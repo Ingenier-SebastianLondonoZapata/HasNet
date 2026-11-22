@@ -45,7 +45,7 @@ public class ingreso extends javax.swing.JInternalFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlContenedor = new javax.swing.JPanel();
 
-        pnlContenedor.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenedor.setBackground(new java.awt.Color(251, 252, 253));
         pnlContenedor.addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 pnlContenedorComponentResized(evt);

@@ -188,7 +188,9 @@ public class DaoResoluciones {
                 }
             }
 
-            conexion().commit();
+            if (autoCommitPrevio) {
+                conexion().commit();
+            }
             return true;
         } catch (SQLException e) {
             System.err.println("Error al guardar las resoluciones: " + e.getMessage());
@@ -203,6 +205,28 @@ public class DaoResoluciones {
                 conexion().setAutoCommit(autoCommitPrevio);
             } catch (SQLException e) {
                 System.err.println("No se pudo restaurar el autocommit: " + e.getMessage());
+            }
+        }
+    }
+
+    public ModeloResolucion obtenerResolucionVencida(int idResolucion) throws SQLException {
+        String sql = "SELECT descripcionResolucion, tipoResolucion, DATE_FORMAT(fechaFinal, '%d/%m/%Y') AS fechaFinal "
+                + "FROM bdResoluciones WHERE idResolucion = ? AND tipoResolucion NOT IN (?, ?) AND fechaFinal < CURDATE()";
+
+        try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
+            stmt.setInt(1, idResolucion);
+            stmt.setString(2, Constantes.FACTURA_NORMAL);
+            stmt.setString(3, Constantes.COMPRA_NORMAL);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                ModeloResolucion vencida = new ModeloResolucion();
+                vencida.setIdResolucion(idResolucion);
+                vencida.setDescripcionResolucion(rs.getString("descripcionResolucion"));
+                vencida.setTipoResolucion(rs.getString("tipoResolucion"));
+                vencida.setFechaFinal(rs.getString("fechaFinal"));
+                return vencida;
             }
         }
     }

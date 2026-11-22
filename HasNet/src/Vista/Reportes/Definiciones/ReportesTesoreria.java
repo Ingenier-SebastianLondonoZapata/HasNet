@@ -8,7 +8,7 @@ import Vista.Reportes.Filtros.FiltroCasillas;
 import Vista.Reportes.Filtros.FiltroLista;
 import Vista.Reportes.Filtros.FiltroOpcion;
 import clases.Instancias;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -27,7 +27,7 @@ public final class ReportesTesoreria {
         return Instancias.getInstancias();
     }
 
-    private static ndUsuario usuario() {
+    private static ModeloUsuarioSesion usuario() {
         return instancias().getUsuarioLog();
     }
 

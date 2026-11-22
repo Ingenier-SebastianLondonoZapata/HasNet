@@ -15,9 +15,7 @@ public class GeneradorReporteRestaurante extends GeneradorReporteBase {
     public void verComanda(String condicion, String factura, String observaciones, String facturaTerm, String mesa,
             boolean previsualizar, String impresora, String vendedor) {
 
-        if (vendedor.equals("Seleccione un vendedor")) {
-            vendedor = "";
-        }
+        vendedor = Utilidades.Contactos.SeleccionEmpleado.nombre(vendedor);
 
         Map<String, Object> parametros = new HashMap<>();
         parametros.put("factura", facturaTerm.replace("FACT-", ""));

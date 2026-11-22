@@ -33,19 +33,21 @@ public class DaoUsuarios extends AbstractDao {
     }
 
     public ModeloUsuario consultar(String usuario) {
-        String sql = "SELECT nombre, usuario, contra, " + columnasPermisos() + " FROM " + TABLA + " WHERE usuario = ?";
+        String sql = "SELECT * FROM " + TABLA + " WHERE usuario = ?";
         try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
             stmt.setString(1, usuario);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (!rs.next()) {
                     return null;
                 }
+                java.util.Set<String> columnas = columnasResultado(rs);
                 ModeloUsuario modelo = new ModeloUsuario();
                 modelo.setNombre(rs.getString("nombre"));
                 modelo.setUsuario(rs.getString("usuario"));
                 modelo.setContra(rs.getString("contra"));
                 for (PermisoUsuario permiso : PermisoUsuario.values()) {
-                    modelo.setPermiso(permiso, rs.getBoolean(permiso.getColumna()));
+                    boolean existe = columnas.contains(permiso.getColumna().toLowerCase(java.util.Locale.ROOT));
+                    modelo.setPermiso(permiso, existe && rs.getBoolean(permiso.getColumna()));
                 }
                 return modelo;
             }
@@ -189,6 +191,15 @@ public class DaoUsuarios extends AbstractDao {
 
     private static String valor(String texto) {
         return texto == null ? "" : texto;
+    }
+
+    private static java.util.Set<String> columnasResultado(ResultSet rs) throws SQLException {
+        java.util.Set<String> columnas = new java.util.HashSet<>();
+        java.sql.ResultSetMetaData metadatos = rs.getMetaData();
+        for (int i = 1; i <= metadatos.getColumnCount(); i++) {
+            columnas.add(metadatos.getColumnLabel(i).toLowerCase(java.util.Locale.ROOT));
+        }
+        return columnas;
     }
 
     private String columnasPermisos() {

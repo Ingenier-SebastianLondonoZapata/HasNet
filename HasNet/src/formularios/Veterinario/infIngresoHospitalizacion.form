@@ -192,7 +192,7 @@
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Component id="txtId" min="-2" pref="111" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
                                                   <Component id="btnBuscTerceros" min="-2" pref="33" max="-2" attributes="0"/>
                                                   <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                                   <Component id="lbRazon2" min="-2" pref="80" max="-2" attributes="0"/>
@@ -206,7 +206,7 @@
                                           <Component id="lbRazon" min="-2" pref="87" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="txtCodigoMascota" min="-2" pref="110" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
                                           <Component id="btnBuscMascota" min="-2" pref="33" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
@@ -218,7 +218,7 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="btnGuardar" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="btnNuevo" min="-2" pref="124" max="-2" attributes="0"/>
+                                  <Component id="btnNuevo" min="-2" pref="140" max="-2" attributes="0"/>
                                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                               </Group>
                           </Group>

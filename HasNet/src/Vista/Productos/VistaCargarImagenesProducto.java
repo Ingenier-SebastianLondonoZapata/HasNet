@@ -56,28 +56,28 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
 
         jPanel3 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
+        jLabel5 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblImagenes = new javax.swing.JTable();
-        btnArchivos = new javax.swing.JButton();
-        btnCarpeta = new javax.swing.JButton();
+        tblImagenes = new Vista.Estilos.Componentes.TablaEstilo();
+        btnArchivos = new Vista.Estilos.Componentes.BotonAccion();
+        btnCarpeta = new Vista.Estilos.Componentes.BotonAccion();
         chkSubcarpetas = new javax.swing.JCheckBox();
         chkReemplazar = new javax.swing.JCheckBox();
         barraProgreso = new javax.swing.JProgressBar();
-        jButton2 = new javax.swing.JButton();
-        jLabel9 = new javax.swing.JLabel();
-        txtCargados = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        txtOmitidos = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        txtErrados = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        txtTotal = new javax.swing.JLabel();
+        jButton2 = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel9 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCargados = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel8 = new Vista.Estilos.Componentes.Etiqueta();
+        txtOmitidos = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel11 = new Vista.Estilos.Componentes.Etiqueta();
+        txtErrados = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel7 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotal = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("FOTOS DE LOS PRODUCTOS");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -104,7 +104,6 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
         tblImagenes.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(tblImagenes);
 
-        btnArchivos.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnArchivos.setText("SELECCIONAR FOTOS");
         btnArchivos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -112,7 +111,6 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
             }
         });
 
-        btnCarpeta.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnCarpeta.setText("SELECCIONAR CARPETA");
         btnCarpeta.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -132,7 +130,6 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
         barraProgreso.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         barraProgreso.setStringPainted(true);
 
-        jButton2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton2.setText("SALIR");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -246,6 +243,7 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -443,23 +441,23 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JProgressBar barraProgreso;
-    private javax.swing.JButton btnArchivos;
-    private javax.swing.JButton btnCarpeta;
+    private Vista.Estilos.Componentes.BotonAccion btnArchivos;
+    private Vista.Estilos.Componentes.BotonAccion btnCarpeta;
     private javax.swing.JCheckBox chkReemplazar;
     private javax.swing.JCheckBox chkSubcarpetas;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
+    private Vista.Estilos.Componentes.BotonAccion jButton2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel11;
+    private Vista.Estilos.Componentes.Etiqueta jLabel5;
+    private Vista.Estilos.Componentes.Etiqueta jLabel7;
+    private Vista.Estilos.Componentes.Etiqueta jLabel8;
+    private Vista.Estilos.Componentes.Etiqueta jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblImagenes;
-    private javax.swing.JLabel txtCargados;
-    private javax.swing.JLabel txtErrados;
-    private javax.swing.JLabel txtOmitidos;
-    private javax.swing.JLabel txtTotal;
+    private Vista.Estilos.Componentes.TablaEstilo tblImagenes;
+    private Vista.Estilos.Componentes.Etiqueta txtCargados;
+    private Vista.Estilos.Componentes.Etiqueta txtErrados;
+    private Vista.Estilos.Componentes.Etiqueta txtOmitidos;
+    private Vista.Estilos.Componentes.Etiqueta txtTotal;
     // End of variables declaration//GEN-END:variables
 }

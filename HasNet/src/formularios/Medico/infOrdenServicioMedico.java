@@ -49,6 +49,19 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     private String valor, convenio = "", simbolo = "";
     DefaultTableModel modelo;
 
+    public final void cargarMedicos() {
+        Object seleccionado = cmbMedico.getSelectedItem();
+        cmbMedico.removeAllItems();
+        Object[][] aux = instancias.getSql().getEmpleadosCargo("Medico");
+        cmbMedico.addItem("");
+        for (int i = 0; i < aux.length; i++) {
+            cmbMedico.addItem(aux[i][1].toString());
+        }
+        if (seleccionado != null) {
+            cmbMedico.setSelectedItem(seleccionado);
+        }
+    }
+
     public infOrdenServicioMedico() {
 
         initComponents();
@@ -70,12 +83,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         txtCuota.setText(this.simbolo + " 0");
 
         btnLimpiarActionPerformed(null);
-        cmbMedico.removeAllItems();
-        Object[][] aux = instancias.getSql().getEmpleadosCargo("Medico");
-        cmbMedico.addItem("");
-        for (int i = 0; i < aux.length; i++) {
-            cmbMedico.addItem(aux[i][1].toString());
-        }
+        cargarMedicos();
 
         txtCopago.setEnabled(false);
         txtCuota.setEnabled(false);
@@ -1139,15 +1147,15 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
-                .addComponent(btnActualizar1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnActualizar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -1558,6 +1566,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         consecutivo = txtConsecutivo.getText().substring(0, 5);
         consecutivo = consecutivo + "-" + instancias.getSql().getNumConsecutivoEps(consecutivo)[0];
 
+        if (!instancias.getFactura().validarVigenciaComprobante()) {
+            return;
+        }
+
         String factura = facturar();
 
         //ESTE CODIGO HACE LA FACTURA NO TIENE EPS, SI TIENE EPS DEBE TENER UN COPAGO SINO NO LA REALIZA YA QUE
@@ -1730,6 +1742,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
             if (!nodoDos.getAcobrar().equalsIgnoreCase(nodo.getAcobrar()) || !nodoDos.getPaciente().equalsIgnoreCase(nodo.getPaciente())
                     || !nodoDos.getCopago().equalsIgnoreCase(nodo.getCopago()) || !nodoDos.getDescuento().equalsIgnoreCase(nodo.getDescuento())) {
+
+                if (!instancias.getFactura().validarVigenciaComprobante()) {
+                    return;
+                }
 
                 if (!nodoDos.getOrden().equals("")) {
                     ModeloDocumento factura = new Dao.Documentos.DaoDocumentos().obtenerPorFactura(Dao.Documentos.DaoDocumentos.TIPOS_FACTURA, nodoDos.getOrden());

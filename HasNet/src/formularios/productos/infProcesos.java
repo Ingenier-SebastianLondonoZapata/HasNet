@@ -44,35 +44,33 @@ public class infProcesos extends javax.swing.JInternalFrame {
 
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        lbNit10 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        lbTelefono = new javax.swing.JLabel();
-        lbCelular = new javax.swing.JLabel();
-        lbRazon = new javax.swing.JLabel();
-        lbNit = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        txtCodigo = new javax.swing.JTextField();
+        lbNit10 = new Vista.Estilos.Componentes.Etiqueta();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbTelefono = new Vista.Estilos.Componentes.Etiqueta();
+        lbCelular = new Vista.Estilos.Componentes.Etiqueta();
+        lbRazon = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtObservaciones = new javax.swing.JTextArea();
-        cmbUnidad = new javax.swing.JComboBox();
-        lbInfoObligatorios = new javax.swing.JLabel();
+        cmbUnidad = new Vista.Estilos.Componentes.CampoLista();
+        lbInfoObligatorios = new Vista.Estilos.Componentes.Etiqueta();
         jPanel2 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnNuevo = new javax.swing.JButton();
-        btnBuscar = new javax.swing.JButton();
-        btnActualizar = new javax.swing.JButton();
-        btnBusProd = new javax.swing.JButton();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnNuevo = new Vista.Estilos.Componentes.BotonAccion();
+        btnBuscar = new Vista.Estilos.Componentes.BotonAccion();
+        btnActualizar = new Vista.Estilos.Componentes.BotonAccion();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
         lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("PROCESOS");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Adobe Arabic", 1, 12))); // NOI18N
 
         lbTelefono.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
         lbTelefono.setText("Unidad de medida:   *");
@@ -162,72 +160,37 @@ public class infProcesos extends javax.swing.JInternalFrame {
         lbInfoObligatorios.setText("Los campos marcados (*) son obligatorios. Ademas de por lo menos un medio de ");
         lbInfoObligatorios.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR       ");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnNuevo.setBackground(new java.awt.Color(255, 204, 51));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO         ");
-        btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnNuevo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnNuevo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNuevoActionPerformed(evt);
             }
         });
 
-        btnBuscar.setBackground(new java.awt.Color(204, 102, 255));
-        btnBuscar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnBuscar.setText("BUSCAR        ");
-        btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBuscar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscarActionPerformed(evt);
             }
         });
 
-        btnActualizar.setBackground(new java.awt.Color(0, 0, 0));
-        btnActualizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
-        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar.setText("MODIFICAR  ");
-        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnActualizar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnActualizarActionPerformed(evt);
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(153, 0, 204));
-        btnBusProd.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
-        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/producto.png"))); // NOI18N
         btnBusProd.setText("LISTADO        ");
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
@@ -468,25 +431,25 @@ public class infProcesos extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizar;
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnBuscar;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnNuevo;
-    private javax.swing.JComboBox cmbUnidad;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.BotonAccion btnActualizar;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnNuevo;
+    private Vista.Estilos.Componentes.CampoLista cmbUnidad;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbCelular;
-    private javax.swing.JLabel lbInfoObligatorios;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit10;
-    private javax.swing.JLabel lbRazon;
-    private javax.swing.JLabel lbTelefono;
+    private Vista.Estilos.Componentes.Etiqueta lbCelular;
+    private Vista.Estilos.Componentes.Etiqueta lbInfoObligatorios;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNit10;
+    private Vista.Estilos.Componentes.Etiqueta lbRazon;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     private javax.swing.JTextArea txtObservaciones;
     // End of variables declaration//GEN-END:variables
 }

@@ -414,11 +414,11 @@
                           <EmptySpace max="32767" attributes="0"/>
                           <Component id="btnBuscar" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="btnNuevo" min="-2" pref="139" max="-2" attributes="0"/>
+                          <Component id="btnNuevo" min="-2" pref="140" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="btnGuardar1" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" max="-2" attributes="0"/>
-                          <Component id="btnActualizar1" min="-2" pref="139" max="-2" attributes="0"/>
+                          <Component id="btnActualizar1" min="-2" pref="140" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>

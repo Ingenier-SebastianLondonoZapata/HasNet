@@ -21,9 +21,27 @@ public class ModeloValidacionFactura {
     private int tipoPlazoIndex = 0;
     private String fechaDesenvolso = "";
     private int filasTablaCuotas = 0;
+    private boolean validarCliente = true;
+    private String vendedor = "";
+
+    public String getVendedor() {
+        return vendedor;
+    }
+
+    public void setVendedor(String vendedor) {
+        this.vendedor = vendedor == null ? "" : vendedor;
+    }
 
     public ModeloValidacionFactura(ModeloContacto datosCliente) {
         this.datosCliente = datosCliente;
+    }
+
+    public boolean isValidarCliente() {
+        return validarCliente;
+    }
+
+    public void setValidarCliente(boolean validarCliente) {
+        this.validarCliente = validarCliente;
     }
 
     public ModeloContacto getDatosCliente() {

@@ -79,8 +79,8 @@ public final class verLogo extends javax.swing.JDialog {
 
         filtro = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
-        lbTitulo = new javax.swing.JLabel();
-        lbFoto = new javax.swing.JLabel();
+        lbTitulo = new Vista.Estilos.Componentes.Etiqueta();
+        lbFoto = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Vista previa");
@@ -93,7 +93,7 @@ public final class verLogo extends javax.swing.JDialog {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -176,8 +176,8 @@ public final class verLogo extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup filtro;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lbFoto;
-    private javax.swing.JLabel lbTitulo;
+    private Vista.Estilos.Componentes.Etiqueta lbFoto;
+    private Vista.Estilos.Componentes.Etiqueta lbTitulo;
     // End of variables declaration//GEN-END:variables
 //
 //    private void registerKeyboardAction(ActionListener accionTeclas, String cerrar, KeyStroke CTRL_G, int WHEN_IN_FOCUSED_WINDOW) {

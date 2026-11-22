@@ -98,25 +98,25 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        txtCodigo = new javax.swing.JTextField();
-        lblTiempo = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        lblTiempo = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel8 = new Vista.Estilos.Componentes.Etiqueta();
         jPanel4 = new javax.swing.JPanel();
-        lblValor = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        lblValor = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel9 = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel10 = new Vista.Estilos.Componentes.Etiqueta();
         jPanel5 = new javax.swing.JPanel();
-        lblTotal = new javax.swing.JLabel();
+        lblTotal = new Vista.Estilos.Componentes.Etiqueta();
         jPanel3 = new javax.swing.JPanel();
-        lblArticulos = new javax.swing.JTextField();
-        lblNombre = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        btnBuscTerceros = new javax.swing.JButton();
+        lblArticulos = new Vista.Estilos.Componentes.CampoTexto();
+        lblNombre = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        btnBuscTerceros = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Verificador de precios...");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -132,7 +132,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setText("TOTALIZADO");
 
-        jPanel4.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel4.setBackground(new java.awt.Color(251, 252, 253));
 
         lblValor.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         lblValor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -159,7 +159,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel10.setText("VALOR UNITARIO");
 
-        jPanel5.setBackground(new java.awt.Color(204, 204, 204));
+        jPanel5.setBackground(new java.awt.Color(251, 252, 253));
 
         lblTotal.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -178,7 +178,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
                 .addGap(2, 2, 2))
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
         lblArticulos.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         lblArticulos.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -212,14 +212,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscTerceros.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscTercerosActionPerformed(evt);
@@ -402,20 +395,20 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBuscTerceros;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel10;
+    private Vista.Estilos.Componentes.Etiqueta jLabel8;
+    private Vista.Estilos.Componentes.Etiqueta jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JTextField lblArticulos;
-    private javax.swing.JLabel lblNombre;
-    private javax.swing.JLabel lblTiempo;
-    private javax.swing.JLabel lblTotal;
-    private javax.swing.JLabel lblValor;
-    private javax.swing.JTextField txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto lblArticulos;
+    private Vista.Estilos.Componentes.Etiqueta lblNombre;
+    private Vista.Estilos.Componentes.Etiqueta lblTiempo;
+    private Vista.Estilos.Componentes.Etiqueta lblTotal;
+    private Vista.Estilos.Componentes.Etiqueta lblValor;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
     // End of variables declaration//GEN-END:variables
 }

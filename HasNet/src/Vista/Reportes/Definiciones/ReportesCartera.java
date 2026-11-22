@@ -10,7 +10,7 @@ import Vista.Reportes.EntradaReporte;
 import Vista.Reportes.Filtros.FiltroLista;
 import Vista.Reportes.Filtros.FiltroOpcion;
 import clases.Instancias;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -33,7 +33,7 @@ public final class ReportesCartera {
         return Instancias.getInstancias();
     }
 
-    private static ndUsuario usuario() {
+    private static ModeloUsuarioSesion usuario() {
         return instancias().getUsuarioLog();
     }
 

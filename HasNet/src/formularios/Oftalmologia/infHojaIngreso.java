@@ -947,7 +947,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                                     .addComponent(txtSegundoApellido, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                                         .addComponent(txtIdentificacion)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGap(0, 0, 0)
                                         .addComponent(btnBuscTerceros))))
                             .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addComponent(btnCargar, javax.swing.GroupLayout.PREFERRED_SIZE, 0, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1758,7 +1758,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                 .addComponent(txtCodServicioo, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(txtCodProducto)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(btnBusProd)
                 .addContainerGap())
         );

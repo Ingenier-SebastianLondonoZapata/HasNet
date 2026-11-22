@@ -57,7 +57,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         jLabel7 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblPendientes = new javax.swing.JTable();
+        tblPendientes = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel1 = new javax.swing.JPanel();
         btnAceptar = new javax.swing.JButton();
         btnRechazar = new javax.swing.JButton();
@@ -92,7 +92,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        tblPendientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblPendientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblPendientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -110,7 +110,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
             }
         });
         tblPendientes.setInheritsPopupMenu(true);
-        tblPendientes.setRowHeight(22);
+        tblPendientes.setRowHeight(28);
         tblPendientes.getTableHeader().setReorderingAllowed(false);
         tblPendientes.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -130,12 +130,12 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
             tblPendientes.getColumnModel().getColumn(1).setMinWidth(50);
             tblPendientes.getColumnModel().getColumn(1).setPreferredWidth(85);
             tblPendientes.getColumnModel().getColumn(1).setMaxWidth(100);
-            tblPendientes.getColumnModel().getColumn(2).setMinWidth(30);
-            tblPendientes.getColumnModel().getColumn(2).setPreferredWidth(40);
+            tblPendientes.getColumnModel().getColumn(2).setMinWidth(56);
+            tblPendientes.getColumnModel().getColumn(2).setPreferredWidth(60);
             tblPendientes.getColumnModel().getColumn(2).setMaxWidth(60);
-            tblPendientes.getColumnModel().getColumn(4).setMinWidth(55);
-            tblPendientes.getColumnModel().getColumn(4).setPreferredWidth(55);
-            tblPendientes.getColumnModel().getColumn(4).setMaxWidth(55);
+            tblPendientes.getColumnModel().getColumn(4).setMinWidth(70);
+            tblPendientes.getColumnModel().getColumn(4).setPreferredWidth(70);
+            tblPendientes.getColumnModel().getColumn(4).setMaxWidth(70);
             tblPendientes.getColumnModel().getColumn(5).setMinWidth(0);
             tblPendientes.getColumnModel().getColumn(5).setPreferredWidth(0);
             tblPendientes.getColumnModel().getColumn(5).setMaxWidth(0);
@@ -245,7 +245,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnRechazar, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -414,7 +414,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable tblPendientes;
+    private Vista.Estilos.Componentes.TablaEstilo tblPendientes;
     private javax.swing.JTextField txtHora;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextArea txtNota;

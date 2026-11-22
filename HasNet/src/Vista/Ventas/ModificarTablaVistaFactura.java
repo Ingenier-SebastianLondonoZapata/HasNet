@@ -1,9 +1,12 @@
 package Vista.Ventas;
 
+import Vista.Estilos.EstiloFormulario;
+import Vista.Estilos.EstiloModal;
 import clases.IconCellRenderer;
 import java.awt.Color;
 import java.awt.Component;
 import java.util.Set;
+import javax.swing.JComponent;
 import javax.swing.JTable;
 
 public class ModificarTablaVistaFactura extends IconCellRenderer {
@@ -20,9 +23,13 @@ public class ModificarTablaVistaFactura extends IconCellRenderer {
 
     @Override
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-        Component componente = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+        Component componente = super.getTableCellRendererComponent(table, value, isSelected, false, row, column);
+        if (componente instanceof JComponent) {
+            ((JComponent) componente).setBorder(EstiloFormulario.MARGEN_CELDA);
+        }
         if (!isSelected) {
-            componente.setBackground(esFilaDeProductoDisenado(table, row) ? VERDE_PRODUCTO_DISENADO : table.getBackground());
+            componente.setBackground(esFilaDeProductoDisenado(table, row) ? VERDE_PRODUCTO_DISENADO : EstiloFormulario.fondoFila(row));
+            componente.setForeground(EstiloModal.TEXTO);
         }
         return componente;
     }

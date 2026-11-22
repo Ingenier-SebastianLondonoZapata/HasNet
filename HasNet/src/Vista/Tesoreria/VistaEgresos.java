@@ -1,6 +1,7 @@
 package Vista.Tesoreria;
 
 import Utilidades.DatosMaestra;
+import Procesos.Compras.Servicio.ServicioAnulacionCompras;
 import Consumidor.DocumentoSoporte.ConsumidorDocumentoSoporte;
 import Controlador.Alertas.ControladorAlertas;
 import Impresiones.ImpresionesEgresos.GeneradorReporteEgreso;
@@ -176,64 +177,63 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
         tapEgresos = new javax.swing.JTabbedPane();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblConceptos = new javax.swing.JTable();
-        jPanel5 = new javax.swing.JPanel();
-        lbTelefono1 = new javax.swing.JLabel();
-        lbTelefono2 = new javax.swing.JLabel();
-        txtCodigoConcepto = new javax.swing.JTextField();
-        txtDescripcionConcepto = new javax.swing.JTextField();
-        lbTelefono3 = new javax.swing.JLabel();
+        tblConceptos = new Vista.Estilos.Componentes.TablaEstilo();
+        jPanel5 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbTelefono1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbTelefono2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigoConcepto = new Vista.Estilos.Componentes.CampoTexto();
+        txtDescripcionConcepto = new Vista.Estilos.Componentes.CampoTexto();
+        lbTelefono3 = new Vista.Estilos.Componentes.Etiqueta();
         jPanel6 = new javax.swing.JPanel();
-        btnInactivarConcepto = new javax.swing.JButton();
-        btnModificarConcepto = new javax.swing.JButton();
-        btnAgregarConcepto = new javax.swing.JButton();
+        btnInactivarConcepto = new Vista.Estilos.Componentes.BotonAccion();
+        btnModificarConcepto = new Vista.Estilos.Componentes.BotonAccion();
+        btnAgregarConcepto = new Vista.Estilos.Componentes.BotonAccion();
+        btnNuevoConcepto = new Vista.Estilos.Componentes.BotonAccion();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        pnlCliente = new javax.swing.JPanel();
-        txtTelefono = new javax.swing.JTextField();
-        lbTelefono = new javax.swing.JLabel();
-        lbRazon = new javax.swing.JLabel();
-        txtDireccion = new javax.swing.JTextField();
-        lbDireccion = new javax.swing.JLabel();
-        lbNit = new javax.swing.JLabel();
-        txtNombreCliente = new javax.swing.JTextField();
-        txtIdCliente = new javax.swing.JTextField();
-        btnBuscTerceros = new javax.swing.JButton();
-        pnlValores = new javax.swing.JPanel();
-        lbBanco = new javax.swing.JLabel();
-        txtBanco = new javax.swing.JTextField();
-        lbEfectivo = new javax.swing.JLabel();
-        lbCheque = new javax.swing.JLabel();
-        txtEfectivo = new javax.swing.JTextField();
-        txtCheque = new javax.swing.JTextField();
-        lbLetras4 = new javax.swing.JLabel();
-        cmbTipoImpresion = new javax.swing.JComboBox();
+        pnlCliente = new Vista.Estilos.Componentes.PanelTarjeta();
+        txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
+        lbTelefono = new Vista.Estilos.Componentes.Etiqueta();
+        lbRazon = new Vista.Estilos.Componentes.Etiqueta();
+        txtDireccion = new Vista.Estilos.Componentes.CampoTexto();
+        lbDireccion = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreCliente = new Vista.Estilos.Componentes.CampoTexto();
+        txtIdCliente = new Vista.Estilos.Componentes.CampoTexto();
+        btnBuscTerceros = new Vista.Estilos.Componentes.BotonAccion();
+        pnlValores = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbBanco = new Vista.Estilos.Componentes.Etiqueta();
+        txtBanco = new Vista.Estilos.Componentes.CampoTexto();
+        lbEfectivo = new Vista.Estilos.Componentes.Etiqueta();
+        lbCheque = new Vista.Estilos.Componentes.Etiqueta();
+        txtEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        txtCheque = new Vista.Estilos.Componentes.CampoTexto();
+        lbLetras4 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoImpresion = new Vista.Estilos.Componentes.CampoLista();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblEgresos = new javax.swing.JTable();
+        tblEgresos = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel1 = new javax.swing.JPanel();
-        lbLetras = new javax.swing.JLabel();
-        txtTotalLetras = new javax.swing.JTextField();
-        lbLetras8 = new javax.swing.JLabel();
-        txtCodigo = new javax.swing.JTextField();
-        btnBusProd = new javax.swing.JButton();
+        lbLetras = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalLetras = new Vista.Estilos.Componentes.CampoTexto();
+        lbLetras8 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
         jPanel2 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        btnAnularEgreso = new javax.swing.JButton();
-        btnBuscTerceros3 = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
-        lbLetras2 = new javax.swing.JLabel();
-        txtTotal = new javax.swing.JLabel();
-        lbLetras9 = new javax.swing.JLabel();
-        txtSubTotal = new javax.swing.JLabel();
-        lbLetras3 = new javax.swing.JLabel();
-        txtIVA = new javax.swing.JLabel();
-        lbLetras1 = new javax.swing.JLabel();
-        cmbTipoEgreso = new javax.swing.JComboBox();
-        lbLetras5 = new javax.swing.JLabel();
-        lbNoEgreso = new javax.swing.JLabel();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbLetras2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotal = new Vista.Estilos.Componentes.Etiqueta();
+        lbLetras9 = new Vista.Estilos.Componentes.Etiqueta();
+        txtSubTotal = new Vista.Estilos.Componentes.Etiqueta();
+        lbLetras3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtIVA = new Vista.Estilos.Componentes.Etiqueta();
+        lbLetras1 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoEgreso = new Vista.Estilos.Componentes.CampoLista();
+        lbLetras5 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNoEgreso = new Vista.Estilos.Componentes.Etiqueta();
         jtblComprobantes = new javax.swing.JScrollPane();
-        tblComprobantes = new javax.swing.JTable();
+        tblComprobantes = new Vista.Estilos.Componentes.TablaEstilo();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -275,8 +275,6 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
         });
         jScrollPane2.setViewportView(tblConceptos);
 
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
 
         lbTelefono1.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
         lbTelefono1.setText("Descripción:");
@@ -304,35 +302,31 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnInactivarConcepto.setBackground(new java.awt.Color(241, 148, 138));
-        btnInactivarConcepto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnInactivarConcepto.setText("INACTIVAR");
-        btnInactivarConcepto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnInactivarConcepto.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnInactivarConcepto.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnInactivarConcepto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnInactivarConceptoActionPerformed(evt);
             }
         });
 
-        btnModificarConcepto.setBackground(new java.awt.Color(93, 173, 226));
-        btnModificarConcepto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnModificarConcepto.setText("MODIFICAR");
-        btnModificarConcepto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnModificarConcepto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModificarConceptoActionPerformed(evt);
             }
         });
 
-        btnAgregarConcepto.setBackground(new java.awt.Color(46, 204, 113));
-        btnAgregarConcepto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnAgregarConcepto.setText("AGREGAR");
-        btnAgregarConcepto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAgregarConcepto.setText("GUARDAR");
         btnAgregarConcepto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAgregarConceptoActionPerformed(evt);
+            }
+        });
+
+        btnNuevoConcepto.setText("NUEVO");
+        btnNuevoConcepto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNuevoConceptoActionPerformed(evt);
             }
         });
 
@@ -342,11 +336,13 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnInactivarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNuevoConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnInactivarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnModificarConcepto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAgregarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAgregarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
@@ -357,7 +353,8 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
                     .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnModificarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnInactivarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(btnAgregarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAgregarConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnNuevoConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, 0))
         );
 
@@ -425,8 +422,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        pnlCliente.setBackground(new java.awt.Color(255, 255, 255));
-        pnlCliente.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información del egreso", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlCliente.setTitulo("Información del egreso");
 
         txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -494,14 +490,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
             }
         });
 
-        btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscTerceros.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscTercerosActionPerformed(evt);
@@ -523,7 +512,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
                 .addGroup(pnlClienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlClienteLayout.createSequentialGroup()
                         .addComponent(txtIdCliente, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(66, 66, 66))
                     .addComponent(txtNombreCliente)
@@ -556,8 +545,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
                 .addGap(10, 10, 10))
         );
 
-        pnlValores.setBackground(new java.awt.Color(255, 255, 255));
-        pnlValores.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Forma de pago", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlValores.setTitulo("Forma de pago");
 
         lbBanco.setBackground(new java.awt.Color(255, 255, 255));
         lbBanco.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -773,14 +761,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
@@ -795,7 +776,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
                 .addComponent(lbLetras8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(5, 5, 5)
+                .addGap(0, 0, 0)
                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
                 .addComponent(lbLetras)
@@ -817,55 +798,17 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR  ");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
-            }
-        });
-
-        btnAnularEgreso.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnularEgreso.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnularEgreso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
-        btnAnularEgreso.setText("ANULAR  ");
-        btnAnularEgreso.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAnularEgreso.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnularEgreso.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnAnularEgreso.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAnularEgresoActionPerformed(evt);
-            }
-        });
-
-        btnBuscTerceros3.setBackground(new java.awt.Color(247, 220, 111));
-        btnBuscTerceros3.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
-        btnBuscTerceros3.setText("REIMPRIMIR");
-        btnBuscTerceros3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBuscTerceros3.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros3.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnBuscTerceros3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBuscTerceros3ActionPerformed(evt);
             }
         });
 
@@ -877,11 +820,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
                 .addContainerGap(268, Short.MAX_VALUE)
                 .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnBuscTerceros3, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAnularEgreso, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(269, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -890,14 +829,11 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardar)
-                    .addComponent(btnLimpiar)
-                    .addComponent(btnBuscTerceros3)
-                    .addComponent(btnAnularEgreso))
+                    .addComponent(btnLimpiar))
                 .addGap(5, 5, 5))
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Totales del egreso", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        jPanel3.setTitulo("Totales del egreso");
 
         lbLetras2.setBackground(new java.awt.Color(255, 255, 255));
         lbLetras2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
@@ -1279,11 +1215,21 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
         guardarEgreso();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
+    public boolean validarVigenciaComprobante() {
+        for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
+            if (Boolean.TRUE.equals(tblComprobantes.getValueAt(i, 2))) {
+                Object idResolucion = tblComprobantes.getValueAt(i, 0);
+                return "0".equals(String.valueOf(idResolucion)) || Validaciones.Configuraciones.VigenciaResolucion.validar(idResolucion);
+            }
+        }
+        return true;
+    }
+
     private void guardarEgreso() {
 
         cancelarEgreso = false;
 
-        if (cancelarEgreso) {
+        if (cancelarEgreso || !validarVigenciaComprobante()) {
             return;
         }
 
@@ -1297,7 +1243,9 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
         String egreso2 = "EGR-" + prefijo + consecutivo;
         String estado = cmbTipoEgreso.getSelectedIndex() == 2 ? "REALIZADO" : "PENDIENTE";
 
-        if (instancias.getConfiguraciones().isFacturaElectronica() && Constantes.esDocumentoSoporte(obtenerTipoComprobante())) {
+        String tipoComprobanteEgreso = Constantes.esDocumentoSoporte(obtenerTipoComprobante()) ? Constantes.DOCUMENTO_SOPORTE : Constantes.EGRESO_NORMAL;
+
+        if (instancias.getConfiguraciones().isFacturaElectronica() && Constantes.esDocumentoSoporte(tipoComprobanteEgreso)) {
             boolean documentoSoporteExitoso = false;
             ModeloDocumentoSoporte modeloDocumentoSoporte = crearModeloDocumentoSoporte(identificadorEgreso, DATOS_CLIENTE_CARGADO);
 
@@ -1317,7 +1265,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
             DATOS_CLIENTE_CARGADO.getIdSistema(), "", "", "", big.getMoneda(txtCheque.getText()),
             big.getMoneda(txtBanco.getText()), big.getMoneda(txtEfectivo.getText()), metodos.fechaConsulta(metodosGenerales.fecha()),
             identificadorEgreso.replace("EGR-", ""), instancias.getUsuario(), instancias.getTerminal(), estado, cmbTipoEgreso.getSelectedItem(), ingresoAsociado,
-            egreso2, ""};
+            egreso2, tipoComprobanteEgreso};
 
         ndEgreso nodo = metodos.llenarEgreso(vector);
 
@@ -1446,91 +1394,7 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
-    private void btnBuscTerceros3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscTerceros3ActionPerformed
-        String consecutivo = "EGR-" + metodos.msgIngresarEnter(this, "Documento a reimprimir");
 
-        if (consecutivo != null && consecutivo.equals("EGR-")) {
-            return;
-        }
-
-        boolean anulado;
-        try {
-            anulado = instancias.getSql().getDocumentoAnulado("bdEgreso", "Where egreso ='" + consecutivo + "' ");
-        } catch (Exception e) {
-            ControladorAlertas.alertFail("El egreso no existe");
-            return;
-        }
-
-        if (anulado) {
-            ControladorAlertas.alert("El egreso ya esta anulado");
-            return;
-        }
-
-        ndEgreso nodo = instancias.getSql().getDatosEgreso(consecutivo);
-
-        if (nodo.getId() == null) {
-            ControladorAlertas.alertFail("Este egreso no existe.");
-            return;
-        }
-
-        String tipo = "";
-        if (cmbTipoImpresion.getSelectedIndex() == 1) {
-            tipo = "Pos";
-        }
-
-        new GeneradorReporteEgreso(instancias).ver_Egreso(consecutivo, instancias.getInformacionEmpresa(), convertirNumeroALetras.Convertir(nodo.getTotal()), false, tipo);
-    }//GEN-LAST:event_btnBuscTerceros3ActionPerformed
-
-    private void btnAnularEgresoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularEgresoActionPerformed
-        String consecutivo = "EGR-" + metodos.msgIngresarEnter(this, "Documento a anular");
-        if (consecutivo.equals("EGR-")) {
-            return;
-        }
-
-        boolean anulado;
-        try {
-            anulado = instancias.getSql().getDocumentoAnulado("bdEgreso", "Where egreso = '" + consecutivo + "' ");
-        } catch (Exception e) {
-            ControladorAlertas.alertFail("El egreso no existe");
-            return;
-        }
-
-        if (anulado) {
-            ControladorAlertas.alert("El egreso ya esta anulado");
-            return;
-        }
-
-        String pago = instancias.getSql().getIngresoAsociado(consecutivo);
-        String mensaje = pago.isEmpty() ? "¿Anular egreso?" : "¿Anular egreso y " + pago;
-
-        if (ControladorAlertas.option(mensaje)) {
-            if (pago.equals("")) {
-                //No hace nada
-            } else if (pago.contains("PAGO")) {
-                String id = instancias.getSql().getIdCxp("Where recibo ='" + pago + "' ");
-                String estadoCuenta = instancias.getSql().getEstadoPago("Where ingreso = '" + id + "' and tipo <> 'PAGO' ");
-
-                if (!estadoCuenta.equals("PEND")) {
-                    instancias.getSql().modificarRegistroCxp(" where ingreso = '" + id + "' and tipo <> 'PAGO' ");
-                }
-
-                instancias.getSql().modificarRegistroCxp1(pago, "ANULADO");
-            } else {
-                instancias.getIngresos().anularCompra(pago);
-            }
-
-            if (!instancias.getSql().anularEgreso(consecutivo)) {
-                ControladorAlertas.alertFail("Hubo un problema al anular el egreso");
-                return;
-            }
-
-            if (pago.equals("")) {
-                ControladorAlertas.alertSuccess("Egreso anulado con éxito");
-            } else if (pago.contains("PAGO")) {
-                ControladorAlertas.alertSuccess("Egreso y pago anulado con éxito");
-            }
-        }
-    }//GEN-LAST:event_btnAnularEgresoActionPerformed
 
     private void txtTotalLetrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTotalLetrasActionPerformed
         // TODO add your handling code here:
@@ -1691,6 +1555,22 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
             txtCodigoConcepto.requestFocus();
         }
     }//GEN-LAST:event_btnAgregarConceptoActionPerformed
+
+    private void btnNuevoConceptoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoConceptoActionPerformed
+        limpiarConcepto();
+    }//GEN-LAST:event_btnNuevoConceptoActionPerformed
+
+    private void limpiarConcepto() {
+        txtCodigoConcepto.setText("");
+        txtDescripcionConcepto.setText("");
+        this.CODIGO_CONCEPTO_SELECCIONADO = null;
+        btnInactivarConcepto.setText("INACTIVAR");
+        btnAgregarConcepto.setVisible(true);
+        btnModificarConcepto.setVisible(false);
+        btnInactivarConcepto.setVisible(false);
+        tblConceptos.clearSelection();
+        txtCodigoConcepto.requestFocus();
+    }
 
     private void btnInactivarConceptoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInactivarConceptoActionPerformed
         if (btnInactivarConcepto.getText().equalsIgnoreCase("ACTIVAR")) {
@@ -2265,68 +2145,67 @@ public class VistaEgresos extends javax.swing.JInternalFrame {
 //    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAgregarConcepto;
-    private javax.swing.JButton btnAnularEgreso;
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnBuscTerceros;
-    private javax.swing.JButton btnBuscTerceros3;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnInactivarConcepto;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnModificarConcepto;
-    private javax.swing.JComboBox cmbTipoEgreso;
-    private javax.swing.JComboBox cmbTipoImpresion;
+    private Vista.Estilos.Componentes.BotonAccion btnAgregarConcepto;
+    private Vista.Estilos.Componentes.BotonAccion btnNuevoConcepto;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnInactivarConcepto;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnModificarConcepto;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoEgreso;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoImpresion;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jtblComprobantes;
-    private javax.swing.JLabel lbBanco;
-    private javax.swing.JLabel lbCheque;
-    private javax.swing.JLabel lbDireccion;
-    private javax.swing.JLabel lbEfectivo;
-    private javax.swing.JLabel lbLetras;
-    private javax.swing.JLabel lbLetras1;
-    private javax.swing.JLabel lbLetras2;
-    private javax.swing.JLabel lbLetras3;
-    private javax.swing.JLabel lbLetras4;
-    private javax.swing.JLabel lbLetras5;
-    private javax.swing.JLabel lbLetras8;
-    private javax.swing.JLabel lbLetras9;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNoEgreso;
-    private javax.swing.JLabel lbRazon;
-    private javax.swing.JLabel lbTelefono;
-    private javax.swing.JLabel lbTelefono1;
-    private javax.swing.JLabel lbTelefono2;
-    private javax.swing.JLabel lbTelefono3;
-    private javax.swing.JPanel pnlCliente;
+    private Vista.Estilos.Componentes.Etiqueta lbBanco;
+    private Vista.Estilos.Componentes.Etiqueta lbCheque;
+    private Vista.Estilos.Componentes.Etiqueta lbDireccion;
+    private Vista.Estilos.Componentes.Etiqueta lbEfectivo;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras1;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras2;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras3;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras4;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras5;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras8;
+    private Vista.Estilos.Componentes.Etiqueta lbLetras9;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNoEgreso;
+    private Vista.Estilos.Componentes.Etiqueta lbRazon;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono1;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono2;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono3;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlCliente;
     private javax.swing.JPanel pnlFormulario;
-    private javax.swing.JPanel pnlValores;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlValores;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JTabbedPane tapEgresos;
-    private javax.swing.JTable tblComprobantes;
-    private javax.swing.JTable tblConceptos;
-    private javax.swing.JTable tblEgresos;
-    private javax.swing.JTextField txtBanco;
-    private javax.swing.JTextField txtCheque;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtCodigoConcepto;
-    private javax.swing.JTextField txtDescripcionConcepto;
-    private javax.swing.JTextField txtDireccion;
-    private javax.swing.JTextField txtEfectivo;
-    private javax.swing.JLabel txtIVA;
-    private javax.swing.JTextField txtIdCliente;
-    private javax.swing.JTextField txtNombreCliente;
-    private javax.swing.JLabel txtSubTotal;
-    private javax.swing.JTextField txtTelefono;
-    private javax.swing.JLabel txtTotal;
-    private javax.swing.JTextField txtTotalLetras;
+    private Vista.Estilos.Componentes.TablaEstilo tblComprobantes;
+    private Vista.Estilos.Componentes.TablaEstilo tblConceptos;
+    private Vista.Estilos.Componentes.TablaEstilo tblEgresos;
+    private Vista.Estilos.Componentes.CampoTexto txtBanco;
+    private Vista.Estilos.Componentes.CampoTexto txtCheque;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigoConcepto;
+    private Vista.Estilos.Componentes.CampoTexto txtDescripcionConcepto;
+    private Vista.Estilos.Componentes.CampoTexto txtDireccion;
+    private Vista.Estilos.Componentes.CampoTexto txtEfectivo;
+    private Vista.Estilos.Componentes.Etiqueta txtIVA;
+    private Vista.Estilos.Componentes.CampoTexto txtIdCliente;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreCliente;
+    private Vista.Estilos.Componentes.Etiqueta txtSubTotal;
+    private Vista.Estilos.Componentes.CampoTexto txtTelefono;
+    private Vista.Estilos.Componentes.Etiqueta txtTotal;
+    private Vista.Estilos.Componentes.CampoTexto txtTotalLetras;
     // End of variables declaration//GEN-END:variables
 }

@@ -75,21 +75,21 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
         grpEncabezados = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        txtId = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        txtIdentificacion = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        btnEste = new javax.swing.JButton();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtIdentificacion = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        btnEste = new Vista.Estilos.Componentes.BotonAccion();
         jSeparator1 = new javax.swing.JSeparator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModal(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
@@ -160,8 +160,6 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
             }
         });
 
-        btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnEste.setText("OK");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -169,7 +167,7 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
             }
         });
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -311,18 +309,18 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEste;
+    private Vista.Estilos.Componentes.BotonAccion btnEste;
     private javax.swing.ButtonGroup grpEncabezados;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel6;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
+    private Vista.Estilos.Componentes.Etiqueta jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtId;
-    private javax.swing.JTextField txtIdentificacion;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
+    private Vista.Estilos.Componentes.CampoTexto txtIdentificacion;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     // End of variables declaration//GEN-END:variables
 }

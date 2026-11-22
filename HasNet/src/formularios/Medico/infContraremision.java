@@ -9,7 +9,7 @@ import clases.Medico.ndIncapacidad;
 import clases.Medico.ndRemision;
 import clases.big;
 import clases.metodosGenerales;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import Modelo.Contactos.ModeloContacto;
 import java.awt.Dimension;
 import java.awt.Event;
@@ -465,7 +465,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
             String telefono = Paciente.getTelefono();
             String edad = metodosGenerales.calcularEdad2(metodos.fecha(Paciente.getNacimiento())) + "";
 
-            ndUsuario medico1 = instancias.getUsuarioLog();
+            ModeloUsuarioSesion medico1 = instancias.getUsuarioLog();
 
             String medico;
             String cedulaMedico;
@@ -475,7 +475,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
                 medico = datosMedico[0][1].toString();
                 cedulaMedico = datosMedico[0][0].toString();
             } catch (Exception e) {
-                ndUsuario nodo1 = instancias.getSql().getDatosUsuario(medico1.getUsuario());
+                ModeloUsuarioSesion nodo1 = instancias.getSql().getDatosUsuario(medico1.getUsuario());
                 medico = nodo1.getNombre();
                 cedulaMedico = nodo1.getUsuario();
             }

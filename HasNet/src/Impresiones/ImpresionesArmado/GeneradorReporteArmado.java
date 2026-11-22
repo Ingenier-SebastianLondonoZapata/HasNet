@@ -15,6 +15,8 @@ public class GeneradorReporteArmado extends GeneradorReporteBase {
         Map<String, Object> parametros = new HashMap<>();
         parametros.put("documento", factura.replace("CST-", ""));
         parametros.put("numFactura", factura);
+        parametros.put("info", instancias.getInformacionEmpresa());
+        parametros.put("urlImagen", logo());
         parametros.put("simbolo", instancias.getSimbolo());
         parametros.put("cadenaDecimales", instancias.getCadenaDecimales());
         ejecutar("costeo" + tipo, parametros);

@@ -12,6 +12,19 @@ public class MySql_connection {
     private static Connection conexion;
     private static MySql_connection mysql_connection;
     private static String baseDatosActual = Constantes.BASE_DATOS_PRINCIPAL;
+    private static final ThreadLocal<Connection> TRANSACCION = new ThreadLocal<>();
+
+    public interface OperacionTransaccional {
+
+        void ejecutar() throws SQLException;
+    }
+
+    public static final class ConfirmacionInciertaException extends SQLException {
+
+        private ConfirmacionInciertaException(SQLException causa) {
+            super("No se pudo confirmar la transacción", causa);
+        }
+    }
 
     private MySql_connection() {
     }
@@ -86,7 +99,48 @@ public class MySql_connection {
         return abrirConexion(baseDatosActual);
     }
 
+    public void ejecutarEnTransaccion(OperacionTransaccional operacion) throws SQLException {
+        if (TRANSACCION.get() != null) {
+            throw new SQLException("Ya hay una transacción en curso");
+        }
+        Connection propia = crearConexionIndependiente();
+        boolean completada = false;
+        try {
+            propia.setAutoCommit(false);
+            TRANSACCION.set(propia);
+            operacion.ejecutar();
+            completada = true;
+            try {
+                propia.commit();
+            } catch (SQLException ex) {
+                throw new ConfirmacionInciertaException(ex);
+            }
+        } finally {
+            TRANSACCION.remove();
+            cerrarTransaccion(propia, completada);
+        }
+    }
+
+    private static void cerrarTransaccion(Connection propia, boolean completada) {
+        try {
+            if (!completada && !propia.isClosed()) {
+                propia.rollback();
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, "No se pudo revertir la transacción", ex);
+        }
+        try {
+            propia.close();
+        } catch (SQLException ex) {
+            Logger.getLogger(MySql_connection.class.getName()).log(Level.WARNING, "No se pudo cerrar la conexión de la transacción", ex);
+        }
+    }
+
     public Connection getConnection() {
+        Connection enTransaccion = TRANSACCION.get();
+        if (enTransaccion != null) {
+            return enTransaccion;
+        }
         synchronized (MySql_connection.class) {
             if (!conexionAbierta()) {
                 conectar();

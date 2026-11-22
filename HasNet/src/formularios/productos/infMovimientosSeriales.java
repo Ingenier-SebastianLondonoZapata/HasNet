@@ -17,7 +17,9 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
     DefaultTableModel modelo;
     TableRowSorter modeloOrdenado;
 
-    Object[][] ventas, compras, anulas, ajustesEntrada, ajustesSalida, prestado, congelada, separes, notasCredito;
+    Object[][] ventas = new Object[0][0], compras = new Object[0][0], anulas = new Object[0][0], ajustesEntrada = new Object[0][0],
+            ajustesSalida = new Object[0][0], prestado = new Object[0][0], congelada = new Object[0][0], separes = new Object[0][0],
+            notasCredito = new Object[0][0];
 
     private Dimension dimBarra = null;
 
@@ -40,39 +42,40 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
         scrFormulario = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        lbNit = new javax.swing.JLabel();
-        txtCodigo = new javax.swing.JTextField();
-        btnBuscar = new javax.swing.JButton();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        btnBuscar = new Vista.Estilos.Componentes.BotonAccion();
         jSeparator1 = new javax.swing.JSeparator();
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
         jPanel16 = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
-        tblEntradas = new javax.swing.JTable();
-        lbNit10 = new javax.swing.JLabel();
-        lbNit12 = new javax.swing.JLabel();
+        tblEntradas = new Vista.Estilos.Componentes.TablaEstilo();
+        lbNit10 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit12 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblSalidas = new javax.swing.JTable();
-        lbNit14 = new javax.swing.JLabel();
+        tblSalidas = new Vista.Estilos.Componentes.TablaEstilo();
+        lbNit14 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane5 = new javax.swing.JScrollPane();
-        tblSepares = new javax.swing.JTable();
+        tblSepares = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
-        tblResultados = new javax.swing.JTable();
-        lbTitulo = new javax.swing.JLabel();
+        tblResultados = new Vista.Estilos.Componentes.TablaEstilo();
+        lbTitulo = new Vista.Estilos.Componentes.Etiqueta();
         jPanel4 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        txtDocumento = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        txtNit = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        txtFecha = new javax.swing.JTextField();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtDocumento = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNit = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtFecha = new Vista.Estilos.Componentes.CampoTexto();
 
         jRadioButton1.setText("jRadioButton1");
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbNit.setText("Serial: ");
@@ -88,14 +91,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             }
         });
 
-        btnBuscar.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBuscar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscarActionPerformed(evt);
@@ -114,9 +110,9 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(lbNit)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, 0)
+                        .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -125,14 +121,14 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(9, 9, 9)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtCodigo, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(txtCodigo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanel16.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel16.setBackground(new java.awt.Color(251, 252, 253));
 
         tblEntradas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         tblEntradas.setModel(new javax.swing.table.DefaultTableModel(
@@ -143,7 +139,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 {"N. Credito", null, " VER DETALLES"}
             },
             new String [] {
-                "", "", ""
+                "Tipo", "Cant.", "Detalle"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -183,7 +179,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 {"Ajustes. S", null, " VER DETALLES"}
             },
             new String [] {
-                "", "", ""
+                "Tipo", "Cant.", "Detalle"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -220,7 +216,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 {"Prestados", null, " VER DETALLES"}
             },
             new String [] {
-                "", "", ""
+                "Tipo", "Cant.", "Detalle"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -253,15 +249,15 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbNit10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(lbNit12, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lbNit12, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(lbNit14, javax.swing.GroupLayout.PREFERRED_SIZE, 267, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lbNit14, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel16Layout.setVerticalGroup(
@@ -274,13 +270,13 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                     .addComponent(lbNit14))
                 .addGap(3, 3, 3)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
         tblResultados.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         tblResultados.setModel(new javax.swing.table.DefaultTableModel(
@@ -309,9 +305,9 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             tblResultados.getColumnModel().getColumn(1).setMinWidth(100);
             tblResultados.getColumnModel().getColumn(1).setPreferredWidth(125);
             tblResultados.getColumnModel().getColumn(1).setMaxWidth(180);
-            tblResultados.getColumnModel().getColumn(3).setMinWidth(99);
-            tblResultados.getColumnModel().getColumn(3).setPreferredWidth(99);
-            tblResultados.getColumnModel().getColumn(3).setMaxWidth(99);
+            tblResultados.getColumnModel().getColumn(3).setMinWidth(125);
+            tblResultados.getColumnModel().getColumn(3).setPreferredWidth(125);
+            tblResultados.getColumnModel().getColumn(3).setMaxWidth(125);
             tblResultados.getColumnModel().getColumn(4).setMinWidth(80);
             tblResultados.getColumnModel().getColumn(4).setPreferredWidth(120);
             tblResultados.getColumnModel().getColumn(4).setMaxWidth(180);
@@ -357,7 +353,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 .addGap(3, 3, 3))
         );
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBackground(new java.awt.Color(251, 252, 253));
 
         jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         jLabel1.setText("# Documento:");
@@ -502,8 +498,6 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             tblSepares.setValueAt("", 0, 1);
             tblSepares.setValueAt("", 1, 1);
             tblSepares.setValueAt("", 2, 1);
-
-            txtCodigo.setText("");
 
             DefaultTableModel modelo1 = (DefaultTableModel) tblResultados.getModel();
             while (tblResultados.getRowCount() > 0) {
@@ -816,7 +810,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             anulas = instancias.getSql().getProductosVentasAnuladasImei(cod);
             ajustesSalida = instancias.getSql().getProductosAjustes(cod, "Ajuste Salida");
             ajustesEntrada = instancias.getSql().getProductosAjustes(cod, "Ajustes Entrada");
-            //prestado = instancias.getSql().getProductosPrestamos(cod);
+            prestado = new Object[0][0];
 
             tblEntradas.setValueAt(compras.length, 0, 1);
             tblEntradas.setValueAt(ajustesEntrada.length, 1, 1);
@@ -834,12 +828,12 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBuscar;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscar;
     private javax.swing.ButtonGroup grupoTipo;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel16;
     private javax.swing.JPanel jPanel2;
@@ -851,20 +845,20 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit10;
-    private javax.swing.JLabel lbNit12;
-    private javax.swing.JLabel lbNit14;
-    private javax.swing.JLabel lbTitulo;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNit10;
+    private Vista.Estilos.Componentes.Etiqueta lbNit12;
+    private Vista.Estilos.Componentes.Etiqueta lbNit14;
+    private Vista.Estilos.Componentes.Etiqueta lbTitulo;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblEntradas;
-    private javax.swing.JTable tblResultados;
-    private javax.swing.JTable tblSalidas;
-    private javax.swing.JTable tblSepares;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtDocumento;
-    private javax.swing.JTextField txtFecha;
-    private javax.swing.JTextField txtNit;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.TablaEstilo tblEntradas;
+    private Vista.Estilos.Componentes.TablaEstilo tblResultados;
+    private Vista.Estilos.Componentes.TablaEstilo tblSalidas;
+    private Vista.Estilos.Componentes.TablaEstilo tblSepares;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtDocumento;
+    private Vista.Estilos.Componentes.CampoTexto txtFecha;
+    private Vista.Estilos.Componentes.CampoTexto txtNit;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     // End of variables declaration//GEN-END:variables
 }

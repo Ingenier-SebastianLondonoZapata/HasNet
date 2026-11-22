@@ -36,7 +36,7 @@ public class DaoReimpresiones {
         List<String> columnas = new ArrayList<>(Arrays.asList("factura", "fechaFactura", "vendedor", "totalGeneral", "terminal"));
         if (incluirDatosFactura) {
             columnas.add("turno");
-            columnas.add("modeloContable");
+            columnas.add("tipoComprobante");
         }
 
         String filtro = ConsultaDocumentos.filtroTipos(tipos);
@@ -63,7 +63,7 @@ public class DaoReimpresiones {
                 documento.setTerminal(rs.getString("terminal"));
                 if (incluirDatosFactura) {
                     documento.setTurno(rs.getString("turno"));
-                    documento.setTipoFactura(rs.getString("modeloContable"));
+                    documento.setTipoFactura(rs.getString("tipoComprobante"));
                 }
                 listaDocumentos.add(documento);
             }

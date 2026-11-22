@@ -8,85 +8,385 @@ import Dao.Productos.DaoProducto;
 
 import Utilidades.Utilidades;
 import clases.Instancias;
-import clases.metodosGenerales;
 import Modelo.Productos.ModeloProducto;
 import Modelo.Contactos.ModeloContacto;
 import Vista.Productos.VistaBuscadorProductos;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JComponent;
-import javax.swing.JDialog;
 import javax.swing.KeyStroke;
 import javax.swing.table.DefaultTableModel;
 
 public class VistaProductosCambio extends javax.swing.JDialog {
+
+    private static final String TITULO = "Productos para cambio";
+    private static final String DISENO_SIN_NOMBRE = "DISEÑO SIN NOMBRE";
+    private static final String CANTIDAD_INICIAL = "1";
+    private static final int COLUMNA_ID = 0;
+    private static final int COLUMNA_DESCRIPCION = 1;
+    private static final int COLUMNA_CANTIDAD = 2;
+
     private final DaoProducto daoProducto = new DaoProducto();
+    private final Instancias instancias = Instancias.getInstancias();
+    private final DefaultTableModel modelo;
+    private final boolean modoCambio;
+    private final String idProducto;
+    private final ModeloProducto diseno;
+    private final int filaPreparacion;
 
-    private Instancias instancias;
-    metodosGenerales metodos = new metodosGenerales();
-    String factura;
-    String prodPrimero1;
-    ModeloProducto nodo;
-    int fila1 = 0;
-    DefaultTableModel modelo;
-
-    public VistaProductosCambio(java.awt.Frame parent, boolean modal, String prodPrimero, String codPrincipal, String fila, String actual) {
-        super(parent, modal);
-        initComponents();
-
-        modelo = (DefaultTableModel) tblListado.getModel();
-
-        try {
-            fila1 = Integer.parseInt(fila) + 1;
-        } catch (Exception e) {
-        }
-
-        metodosGenerales metodos = new metodosGenerales();
-
-        this.setLocationRelativeTo(null);
-        this.setTitle("Productos para cambio");
-
-        prodPrimero1 = prodPrimero;
-        instancias = Instancias.getInstancias();
-
-        nodo = daoProducto.obtenerDatosProducto(codPrincipal, Bodegas.predeterminada());
-        lbProducto.setText(nodo.getDescripcion());
-
-        cargarTabla();
-
-        if (!fila.equals("")) {
-            lbSeleccionados.setVisible(false);
-            lbRelacionados.setText("Cambiar por:");
-            txtNombre.setVisible(false);
-            lbProducto.setText(actual);
-            txtCod.setVisible(false);
-            btnGuardar.setText("CARGAR");
-
-            for (int i = 0; i < tblListado.getRowCount(); i++) {
-                if (tblListado.getValueAt(i, 1).equals(actual)) {
-                    modelo.removeRow(i);
-                    break;
-                }
-            }
-        }
-
-        this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+    public static VistaProductosCambio paraDiseno(String idProducto, String descripcionProducto, String codigoDiseno, String descripcionDiseno) {
+        VistaProductosCambio vista = new VistaProductosCambio(false, idProducto, codigoDiseno, -1);
+        vista.configurarDiseno(descripcionProducto, descripcionDiseno);
+        return vista;
     }
 
-    private ActionListener accion(final String opc, final JDialog ventana) {
-        ActionListener a = new ActionListener() {
+    public static VistaProductosCambio paraPreparacion(String idProducto, String codigoPrincipal, int fila, String descripcionActual) {
+        VistaProductosCambio vista = new VistaProductosCambio(true, idProducto, codigoPrincipal, fila);
+        vista.configurarCambio(descripcionActual);
+        return vista;
+    }
+
+    private VistaProductosCambio(boolean modoCambio, String idProducto, String codigoPrincipal, int filaPreparacion) {
+        super((java.awt.Frame) null, true);
+        initComponents();
+
+        this.modelo = (DefaultTableModel) tblListado.getModel();
+        this.modoCambio = modoCambio;
+        this.idProducto = idProducto;
+        this.filaPreparacion = filaPreparacion;
+        this.diseno = estaVacio(codigoPrincipal) ? null : daoProducto.obtenerDatosProducto(codigoPrincipal, Bodegas.predeterminada());
+
+        setTitle(TITULO);
+        construirDiseno();
+        getRootPane().registerKeyboardAction(e -> dispose(), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+    }
+
+    private void configurarDiseno(String descripcionProducto, String descripcionDiseno) {
+        lbEncabezado.setText("OPCIONES DE CAMBIO DEL DISEÑO");
+        lbProducto.setText(primeroConTexto(descripcionDiseno, descripcionDe(diseno), DISENO_SIN_NOMBRE));
+        txtNombre.setText(primeroConTexto(descripcionProducto, descripcionDe(producto(idProducto)), idProducto));
+        lbVacio.setText("<html><center>Aún no hay opciones de cambio para este producto.<br>"
+                + "Busque un producto arriba para agregarlo.</center></html>");
+        lbAyuda.setText("Edite la cantidad directamente en la tabla");
+        lbAviso.setVisible(!disenoGuardado());
+        if (disenoGuardado()) {
+            cargarRelacionados();
+        }
+        finalizarConfiguracion();
+        txtCod.requestFocusInWindow();
+    }
+
+    private void configurarCambio(String descripcionActual) {
+        lbEncabezado.setText("CAMBIAR PRODUCTO");
+        lbProducto.setText(descripcionActual);
+        pnlSuperior.setVisible(false);
+        btnQuitar.setVisible(false);
+        btnGuardar.setText("CARGAR");
+        lbVacio.setText("<html><center>Este producto no tiene opciones de cambio configuradas.</center></html>");
+        lbAyuda.setText("Doble clic sobre una opción para cambiarla");
+
+        if (disenoGuardado()) {
+            agregarProductoOriginal();
+            cargarRelacionados();
+        }
+        quitarFilaPorDescripcion(descripcionActual);
+        finalizarConfiguracion();
+    }
+
+    private void finalizarConfiguracion() {
+        actualizarEstadoVacio();
+        if (modelo.getRowCount() > 0) {
+            tblListado.setRowSelectionInterval(0, 0);
+        }
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private static final java.awt.Color COLOR_ENCABEZADO = new java.awt.Color(44, 62, 80);
+    private static final java.awt.Color COLOR_ENCABEZADO_SECUNDARIO = new java.awt.Color(174, 214, 241);
+    private static final java.awt.Color COLOR_BORDE = new java.awt.Color(220, 224, 230);
+    private static final java.awt.Color COLOR_FONDO_SUAVE = new java.awt.Color(247, 249, 250);
+    private static final java.awt.Color COLOR_TEXTO_SECUNDARIO = new java.awt.Color(120, 130, 140);
+    private static final java.awt.Color COLOR_GUARDAR = new java.awt.Color(46, 204, 113);
+    private static final java.awt.Color COLOR_QUITAR = new java.awt.Color(241, 148, 138);
+    private static final java.awt.Color COLOR_CANCELAR = new java.awt.Color(220, 223, 228);
+    private static final String TARJETA_TABLA = "tabla";
+    private static final String TARJETA_VACIA = "vacia";
+
+    private final javax.swing.JLabel lbEncabezado = new javax.swing.JLabel();
+    private final javax.swing.JLabel lbVacio = new javax.swing.JLabel("", javax.swing.SwingConstants.CENTER);
+    private final javax.swing.JLabel lbAyuda = new javax.swing.JLabel();
+    private final javax.swing.JLabel lbAviso = new javax.swing.JLabel(
+            "Guarde el diseño para poder registrar sus opciones de cambio.");
+    private final javax.swing.JPanel pnlSuperior = new javax.swing.JPanel();
+    private final javax.swing.JPanel pnlTarjetaProducto =new javax.swing.JPanel(new java.awt.BorderLayout(0, 2));
+    private final javax.swing.JPanel pnlBusqueda = new javax.swing.JPanel(new java.awt.BorderLayout(0, 6));
+    private final java.awt.CardLayout tarjetasTabla = new java.awt.CardLayout();
+    private final javax.swing.JPanel pnlContenidoTabla = new javax.swing.JPanel(tarjetasTabla);
+    private final javax.swing.JButton btnQuitar = new javax.swing.JButton("QUITAR");
+    private final javax.swing.JButton btnCancelar = new javax.swing.JButton("CANCELAR");
+    private final javax.swing.JButton btnBuscar = new javax.swing.JButton();
+
+    private void construirDiseno() {
+        javax.swing.JPanel raiz = new javax.swing.JPanel(new java.awt.BorderLayout());
+        raiz.setBackground(java.awt.Color.WHITE);
+        raiz.add(construirEncabezado(), java.awt.BorderLayout.NORTH);
+        raiz.add(construirCuerpo(), java.awt.BorderLayout.CENTER);
+        raiz.add(construirPie(), java.awt.BorderLayout.SOUTH);
+        setContentPane(raiz);
+        setResizable(false);
+        raiz.setPreferredSize(new java.awt.Dimension(640, 600));
+
+        estilizarTabla();
+        modelo.addTableModelListener(e -> actualizarEstadoVacio());
+    }
+
+    private javax.swing.JPanel construirEncabezado() {
+        javax.swing.JPanel encabezado = new javax.swing.JPanel();
+        encabezado.setLayout(new javax.swing.BoxLayout(encabezado, javax.swing.BoxLayout.Y_AXIS));
+        encabezado.setBackground(COLOR_ENCABEZADO);
+        encabezado.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 22, 16, 22));
+
+        lbEncabezado.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 12));
+        lbEncabezado.setForeground(COLOR_ENCABEZADO_SECUNDARIO);
+        lbProducto.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 22));
+        lbProducto.setForeground(java.awt.Color.WHITE);
+        lbProducto.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+
+        encabezado.add(lbEncabezado);
+        encabezado.add(javax.swing.Box.createVerticalStrut(4));
+        encabezado.add(lbProducto);
+        return encabezado;
+    }
+
+    private javax.swing.JPanel construirCuerpo() {
+        javax.swing.JPanel cuerpo = new javax.swing.JPanel(new java.awt.BorderLayout(0, 12));
+        cuerpo.setBackground(java.awt.Color.WHITE);
+        cuerpo.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 22, 12, 22));
+
+        pnlSuperior.setLayout(new javax.swing.BoxLayout(pnlSuperior, javax.swing.BoxLayout.Y_AXIS));
+        pnlSuperior.setOpaque(false);
+        javax.swing.JPanel superior = pnlSuperior;
+
+        lbAviso.setOpaque(true);
+        lbAviso.setBackground(new java.awt.Color(254, 245, 231));
+        lbAviso.setForeground(new java.awt.Color(156, 100, 12));
+        lbAviso.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 13));
+        lbAviso.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(245, 203, 167)),
+                javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12)));
+        lbAviso.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        lbAviso.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 40));
+
+        pnlTarjetaProducto.setBackground(COLOR_FONDO_SUAVE);
+        pnlTarjetaProducto.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(COLOR_BORDE),
+                javax.swing.BorderFactory.createEmptyBorder(10, 14, 10, 14)));
+        pnlTarjetaProducto.add(etiquetaSeccion("PRODUCTO DEL DISEÑO"), java.awt.BorderLayout.NORTH);
+        txtNombre.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 17));
+        txtNombre.setForeground(COLOR_ENCABEZADO);
+        pnlTarjetaProducto.add(txtNombre, java.awt.BorderLayout.CENTER);
+        pnlTarjetaProducto.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        pnlTarjetaProducto.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 70));
+
+        pnlBusqueda.setOpaque(false);
+        pnlBusqueda.add(etiquetaSeccion("AGREGAR OPCIÓN DE CAMBIO"), java.awt.BorderLayout.NORTH);
+        javax.swing.JPanel filaBusqueda = new javax.swing.JPanel(new java.awt.BorderLayout(6, 0));
+        filaBusqueda.setOpaque(false);
+        txtCod.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 15));
+        txtCod.setToolTipText("Escriba el código o nombre del producto y presione Enter");
+        txtCod.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(COLOR_BORDE),
+                javax.swing.BorderFactory.createEmptyBorder(4, 8, 4, 8)));
+        txtCod.setPreferredSize(new java.awt.Dimension(200, 36));
+        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png")));
+        btnBuscar.setToolTipText("Buscar producto");
+        btnBuscar.setBackground(COLOR_CANCELAR);
+        btnBuscar.setFocusPainted(false);
+        btnBuscar.setPreferredSize(new java.awt.Dimension(48, 36));
+        btnBuscar.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        btnBuscar.addActionListener(e -> ventanaProductos(txtCod.getText().trim()));
+        filaBusqueda.add(txtCod, java.awt.BorderLayout.CENTER);
+        filaBusqueda.add(btnBuscar, java.awt.BorderLayout.EAST);
+        pnlBusqueda.add(filaBusqueda, java.awt.BorderLayout.CENTER);
+        pnlBusqueda.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        pnlBusqueda.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 70));
+
+        superior.add(lbAviso);
+        superior.add(javax.swing.Box.createVerticalStrut(10));
+        superior.add(pnlTarjetaProducto);
+        superior.add(javax.swing.Box.createVerticalStrut(12));
+        superior.add(pnlBusqueda);
+        cuerpo.add(superior, java.awt.BorderLayout.NORTH);
+
+        javax.swing.JScrollPane desplazamiento = new javax.swing.JScrollPane(tblListado);
+        desplazamiento.setBorder(javax.swing.BorderFactory.createLineBorder(COLOR_BORDE));
+        desplazamiento.getViewport().setBackground(java.awt.Color.WHITE);
+
+        lbVacio.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 14));
+        lbVacio.setForeground(COLOR_TEXTO_SECUNDARIO);
+        javax.swing.JPanel vacio = new javax.swing.JPanel(new java.awt.BorderLayout());
+        vacio.setBackground(COLOR_FONDO_SUAVE);
+        vacio.setBorder(javax.swing.BorderFactory.createDashedBorder(COLOR_BORDE, 1.5f, 6f, 4f, false));
+        vacio.add(lbVacio, java.awt.BorderLayout.CENTER);
+
+        pnlContenidoTabla.setOpaque(false);
+        pnlContenidoTabla.add(desplazamiento, TARJETA_TABLA);
+        pnlContenidoTabla.add(vacio, TARJETA_VACIA);
+        cuerpo.add(pnlContenidoTabla, java.awt.BorderLayout.CENTER);
+
+        lbAyuda.setFont(new java.awt.Font("Arial", java.awt.Font.ITALIC, 12));
+        lbAyuda.setForeground(COLOR_TEXTO_SECUNDARIO);
+        cuerpo.add(lbAyuda, java.awt.BorderLayout.SOUTH);
+        return cuerpo;
+    }
+
+    private javax.swing.JPanel construirPie() {
+        javax.swing.JPanel pie = new javax.swing.JPanel(new java.awt.BorderLayout());
+        pie.setBackground(COLOR_FONDO_SUAVE);
+        pie.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, COLOR_BORDE),
+                javax.swing.BorderFactory.createEmptyBorder(12, 22, 12, 22)));
+
+        estilizarBoton(btnQuitar, COLOR_QUITAR, new java.awt.Color(120, 40, 30));
+        btnQuitar.setToolTipText("Quitar la opción seleccionada");
+        btnQuitar.addActionListener(e -> popBorrarActionPerformed(null));
+        estilizarBoton(btnCancelar, COLOR_CANCELAR, COLOR_ENCABEZADO);
+        btnCancelar.addActionListener(e -> dispose());
+        estilizarBoton(btnGuardar, COLOR_GUARDAR, java.awt.Color.WHITE);
+        btnGuardar.setPreferredSize(new java.awt.Dimension(150, 40));
+
+        javax.swing.JPanel izquierda = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+        izquierda.setOpaque(false);
+        izquierda.add(btnQuitar);
+        pie.add(izquierda, java.awt.BorderLayout.WEST);
+
+        javax.swing.JPanel botones = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
+        botones.setOpaque(false);
+        botones.add(btnCancelar);
+        botones.add(btnGuardar);
+        pie.add(botones, java.awt.BorderLayout.EAST);
+        return pie;
+    }
+
+    private javax.swing.JLabel etiquetaSeccion(String texto) {
+        javax.swing.JLabel etiqueta = new javax.swing.JLabel(texto);
+        etiqueta.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 11));
+        etiqueta.setForeground(COLOR_TEXTO_SECUNDARIO);
+        return etiqueta;
+    }
+
+    private void estilizarBoton(javax.swing.JButton boton, java.awt.Color fondo, java.awt.Color texto) {
+        boton.setBackground(fondo);
+        boton.setForeground(texto);
+        boton.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14));
+        boton.setFocusPainted(false);
+        boton.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 8, 16));
+        boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        if (boton.getPreferredSize().height < 40) {
+            boton.setPreferredSize(new java.awt.Dimension(Math.max(110, boton.getPreferredSize().width), 40));
+        }
+    }
+
+    private void estilizarTabla() {
+        tblListado.setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 15));
+        tblListado.setRowHeight(34);
+        tblListado.setShowVerticalLines(false);
+        tblListado.setGridColor(new java.awt.Color(236, 239, 242));
+        tblListado.setSelectionBackground(new java.awt.Color(214, 234, 248));
+        tblListado.setSelectionForeground(COLOR_ENCABEZADO);
+        tblListado.setFillsViewportHeight(true);
+        tblListado.setIntercellSpacing(new java.awt.Dimension(0, 1));
+        tblListado.putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
+
+        javax.swing.table.JTableHeader encabezado = tblListado.getTableHeader();
+        encabezado.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 13));
+        encabezado.setBackground(new java.awt.Color(236, 240, 241));
+        encabezado.setForeground(COLOR_ENCABEZADO);
+        encabezado.setPreferredSize(new java.awt.Dimension(0, 32));
+        tblListado.getColumnModel().getColumn(COLUMNA_DESCRIPCION).setHeaderValue("Producto");
+        tblListado.getColumnModel().getColumn(COLUMNA_CANTIDAD).setHeaderValue("Cantidad");
+
+        tblListado.getColumnModel().getColumn(COLUMNA_DESCRIPCION).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                switch (opc) {
-                    case "cerrar":
-                        ventana.dispose();
-                        break;
-                }
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tabla, Object valor, boolean seleccionado,
+                    boolean foco, int fila, int columna) {
+                super.getTableCellRendererComponent(tabla, valor, seleccionado, false, fila, columna);
+                setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 12));
+                return this;
             }
-        };
-        return a;
+        });
+        javax.swing.table.DefaultTableCellRenderer centrado = new javax.swing.table.DefaultTableCellRenderer();
+        centrado.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        javax.swing.table.TableColumn cantidad = tblListado.getColumnModel().getColumn(COLUMNA_CANTIDAD);
+        cantidad.setCellRenderer(centrado);
+        cantidad.setMinWidth(100);
+        cantidad.setPreferredWidth(110);
+        cantidad.setMaxWidth(130);
+
+        javax.swing.JTextField editorCantidad = new javax.swing.JTextField();
+        editorCantidad.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        editorCantidad.setFont(tblListado.getFont());
+        cantidad.setCellEditor(new javax.swing.DefaultCellEditor(editorCantidad));
+    }
+
+    private void actualizarEstadoVacio() {
+        tarjetasTabla.show(pnlContenidoTabla, modelo.getRowCount() == 0 ? TARJETA_VACIA : TARJETA_TABLA);
+        btnQuitar.setEnabled(modelo.getRowCount() > 0);
+    }
+
+    private boolean disenoGuardado() {
+        return diseno != null && !estaVacio(diseno.getIdSistema());
+    }
+
+    private ModeloProducto producto(String codigo) {
+        return estaVacio(codigo) ? null : daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
+    }
+
+    private void cargarRelacionados() {
+        ModeloProducto original = producto(idProducto);
+        if (original == null || estaVacio(original.getIdSistema())) {
+            return;
+        }
+        for (Object[] relacionado : instancias.getSql().getProductosRelacionados(original.getIdSistema(), diseno.getIdSistema())) {
+            modelo.addRow(new Object[]{relacionado[3], relacionado[4], relacionado[5]});
+        }
+    }
+
+    private void agregarProductoOriginal() {
+        ModeloProducto original = producto(idProducto);
+        if (original != null && !estaVacio(original.getIdSistema())
+                && instancias.getSql().getProductosRelacionados(original.getIdSistema(), diseno.getIdSistema()).length > 0) {
+            modelo.addRow(new Object[]{original.getIdSistema(), original.getDescripcion(), CANTIDAD_INICIAL});
+        }
+    }
+
+    private void quitarFilaPorDescripcion(String descripcion) {
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            if (String.valueOf(modelo.getValueAt(i, COLUMNA_DESCRIPCION)).equals(descripcion)) {
+                modelo.removeRow(i);
+                return;
+            }
+        }
+    }
+
+    private static String descripcionDe(ModeloProducto producto) {
+        return producto == null ? null : producto.getDescripcion();
+    }
+
+    private static String primeroConTexto(String... opciones) {
+        for (String opcion : opciones) {
+            if (!estaVacio(opcion)) {
+                return opcion.trim();
+            }
+        }
+        return "";
+    }
+
+    private static boolean estaVacio(String texto) {
+        return texto == null || texto.trim().isEmpty() || "null".equalsIgnoreCase(texto.trim());
     }
 
     @SuppressWarnings("unchecked")
@@ -299,46 +599,72 @@ public class VistaProductosCambio extends javax.swing.JDialog {
     }//GEN-LAST:event_tblListadoKeyReleased
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-        if (btnGuardar.getText().equals("CARGAR")) {
-            BigDecimal cantidad = Utilidades.convertirBigDecimal(tblListado.getValueAt(tblListado.getSelectedRow(), 2).toString());
+        if (tblListado.isEditing()) {
+            tblListado.getCellEditor().stopCellEditing();
+        }
+        if (modoCambio ? cargarCambio() : guardarRelacionados()) {
+            dispose();
+        }
+    }//GEN-LAST:event_btnGuardarActionPerformed
 
-            instancias.getPreparacion().cambiarDeProducto(fila1 - 1, tblListado.getValueAt(tblListado.getSelectedRow(), 0).toString(),
-                    tblListado.getValueAt(tblListado.getSelectedRow(), 1).toString(), cantidad);
-        } else {
-            if (tblListado.getRowCount() <= 0) {
-                ControladorAlertas.alertFail("No ha cargado ningun producto relacionado");
-                return;
+    private boolean cargarCambio() {
+        int fila = tblListado.getSelectedRow();
+        if (fila < 0) {
+            ControladorAlertas.alert("Seleccione el producto por el cual desea cambiar");
+            return false;
+        }
+        BigDecimal cantidad = Utilidades.convertirBigDecimal(String.valueOf(tblListado.getValueAt(fila, COLUMNA_CANTIDAD)));
+        instancias.getPreparacion().cambiarDeProducto(filaPreparacion, String.valueOf(tblListado.getValueAt(fila, COLUMNA_ID)),
+                String.valueOf(tblListado.getValueAt(fila, COLUMNA_DESCRIPCION)), cantidad);
+        return true;
+    }
+
+    private boolean guardarRelacionados() {
+        if (!disenoGuardado()) {
+            ControladorAlertas.alertFail("Para relacionar un cambio, el diseño ya debe estar guardado");
+            return false;
+        }
+        if (modelo.getRowCount() == 0) {
+            ControladorAlertas.alertFail("No ha cargado ningun producto relacionado");
+            return false;
+        }
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            if (cantidadValida(modelo.getValueAt(i, COLUMNA_CANTIDAD)) == null) {
+                ControladorAlertas.alertFail("Ingrese cantidad válida de " + modelo.getValueAt(i, COLUMNA_DESCRIPCION));
+                return false;
             }
-
-            for (int i = 0; i < tblListado.getRowCount(); i++) {
-                try {
-                    Double cant = Double.parseDouble(tblListado.getValueAt(i, 2).toString().replace(",", "."));
-                } catch (Exception e) {
-                    ControladorAlertas.alertFail("Ingrese cantidad válida de " + tblListado.getValueAt(i, 1));
-                    return;
-                }
-            }
-
-            try {
-                instancias.getSql().eliminar_registro("bdRelacionados", "prod = ? and idProducto = ?", prodPrimero1, nodo.getIdSistema());
-                for (int i = 0; i < tblListado.getRowCount(); i++) {
-                    if (!instancias.getSql().agregarProductosRelacionados(nodo.getIdSistema(), prodPrimero1, txtNombre.getText(),
-                            tblListado.getValueAt(i, 0).toString(), tblListado.getValueAt(i, 1).toString(),
-                            tblListado.getValueAt(i, 2).toString().replace(",", "."))) {
-                        ControladorAlertas.alertFail("Hubo un error al guardar los productos relacionados");
-                        return;
-                    }
-                }
-            } catch (Exception e) {
-                ControladorAlertas.alertFail("Para relacionar un cambio, el diseño ya debe estar guardado");
-                return;
-            }
-
-            ControladorAlertas.alertSuccess("Productos guardados con exito!");
         }
 
-        this.dispose();
-    }//GEN-LAST:event_btnGuardarActionPerformed
+        try {
+            instancias.getSql().eliminar_registro("bdRelacionados", "prod = ? and idProducto = ?", idProducto, diseno.getIdSistema());
+            for (int i = 0; i < modelo.getRowCount(); i++) {
+                if (!instancias.getSql().agregarProductosRelacionados(diseno.getIdSistema(), idProducto, txtNombre.getText(),
+                        String.valueOf(modelo.getValueAt(i, COLUMNA_ID)), String.valueOf(modelo.getValueAt(i, COLUMNA_DESCRIPCION)),
+                        cantidadValida(modelo.getValueAt(i, COLUMNA_CANTIDAD)))) {
+                    ControladorAlertas.alertFail("Hubo un error al guardar los productos relacionados");
+                    return false;
+                }
+            }
+        } catch (Exception e) {
+            ControladorAlertas.alertFail("Hubo un error al guardar los productos relacionados: " + e.getMessage());
+            return false;
+        }
+
+        ControladorAlertas.alertSuccess("Productos guardados con exito!");
+        return true;
+    }
+
+    private static String cantidadValida(Object valor) {
+        if (valor == null) {
+            return null;
+        }
+        String texto = valor.toString().trim().replace(",", ".");
+        try {
+            return Double.parseDouble(texto) > 0 ? texto : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
 
     private void btnGuardarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnGuardarKeyReleased
         // TODO add your handling code here:
@@ -363,49 +689,78 @@ public class VistaProductosCambio extends javax.swing.JDialog {
     }//GEN-LAST:event_popBorrarActionPerformed
 
     private void tblListadoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblListadoMouseClicked
-        if (evt.getClickCount() > 1 && btnGuardar.getText().equals("CARGAR")) {
+        if (evt.getClickCount() > 1 && modoCambio) {
             btnGuardarActionPerformed(null);
         }
     }//GEN-LAST:event_tblListadoMouseClicked
 
     public void cargarProducto(String codigo) {
-
-        for (int j = 0; j < tblListado.getRowCount(); j++) {
-            if (codigo.equalsIgnoreCase((String) tblListado.getValueAt(j, 0))) {
-                ControladorAlertas.alert("El producto ya esta cargado");
-                tblListado.setColumnSelectionInterval(3, 3);
-                tblListado.setRowSelectionInterval(j, j);
-                tblListado.editCellAt(j, 3);
-                tblListado.transferFocus();
-                txtCod.setText("");
-                return;
-            }
-        }
-
-        ModeloProducto nodo = null;
-
-        String codigoProd = "";
-        if (codigo.equals("")) {
-            codigoProd = "";
-        } else {
-            nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
-            if (nodo.getIdSistema() != null) {
-                codigoProd = nodo.getIdSistema();
-            }
-        }
-
-        if (!codigoProd.equals("")) {
-            DefaultTableModel model = (DefaultTableModel) tblListado.getModel();
-            model.addRow(new Object[]{nodo.getIdSistema(), nodo.getDescripcion()});
-            txtCod.setText("");
+        ModeloProducto encontrado = producto(codigo);
+        if (encontrado == null || estaVacio(encontrado.getIdSistema())) {
+            ventanaProductos(codigo);
             return;
         }
-        ventanaProductos(codigo);
+
+        int existente = filaDe(encontrado.getIdSistema());
+        if (existente >= 0) {
+            ControladorAlertas.alert("El producto ya esta cargado");
+            tblListado.setRowSelectionInterval(existente, existente);
+            tblListado.editCellAt(existente, COLUMNA_CANTIDAD);
+        } else if (encontrado.getIdSistema().equalsIgnoreCase(idProducto)) {
+            ControladorAlertas.alert("No puede relacionar el mismo producto como opción de cambio");
+        } else {
+            agregarOpcion(encontrado);
+        }
+        txtCod.setText("");
+    }
+
+    private void cargarSeleccionados(List<String> ids) {
+        List<String> repetidos = new ArrayList<>();
+        int agregados = 0;
+        for (String id : ids) {
+            ModeloProducto encontrado = producto(id);
+            if (encontrado == null || estaVacio(encontrado.getIdSistema())) {
+                continue;
+            }
+            if (encontrado.getIdSistema().equalsIgnoreCase(idProducto)) {
+                repetidos.add(encontrado.getDescripcion() + " (es el mismo producto del diseño)");
+            } else if (filaDe(encontrado.getIdSistema()) >= 0) {
+                repetidos.add(encontrado.getDescripcion() + " (ya estaba cargado)");
+            } else {
+                agregarOpcion(encontrado);
+                agregados++;
+            }
+        }
+        txtCod.setText("");
+
+        if (agregados > 0) {
+            int ultima = modelo.getRowCount() - 1;
+            tblListado.setRowSelectionInterval(ultima, ultima);
+            tblListado.scrollRectToVisible(tblListado.getCellRect(ultima, 0, true));
+        }
+        if (!repetidos.isEmpty()) {
+            ControladorAlertas.alertaGrandeListado("No se agregaron los siguientes productos...", new ArrayList<Object>(repetidos), false);
+        }
+        txtCod.requestFocusInWindow();
+    }
+
+    private void agregarOpcion(ModeloProducto producto) {
+        modelo.addRow(new Object[]{producto.getIdSistema(), producto.getDescripcion(), CANTIDAD_INICIAL});
+    }
+
+    private int filaDe(String idSistema) {
+        for (int fila = 0; fila < modelo.getRowCount(); fila++) {
+            if (idSistema.equalsIgnoreCase(String.valueOf(modelo.getValueAt(fila, COLUMNA_ID)))) {
+                return fila;
+            }
+        }
+        return -1;
     }
 
     public void ventanaProductos(String codigo) {
         VistaBuscadorProductos buscar = new VistaBuscadorProductos(instancias.getMenu(), rootPaneCheckingEnabled, false, "");
         buscar.setLocationRelativeTo(null);
+        buscar.setAlSeleccionarVarios(this::cargarSeleccionados);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtCod);
         txtCod.requestFocus();
@@ -413,74 +768,6 @@ public class VistaProductosCambio extends javax.swing.JDialog {
         buscar.show();
     }
 
-    public void cargarTabla() {
-        ModeloProducto nodo1 = daoProducto.obtenerDatosProducto(prodPrimero1, Bodegas.predeterminada());
-
-        txtNombre.setText(nodo.getDescripcion());
-
-        Object[][] listado = instancias.getSql().getProductosRelacionados(nodo1.getIdSistema(), nodo.getIdSistema());
-
-        if (listado.length > 0) {
-
-            try {
-                if (fila1 > 0) {
-                    ModeloProducto nodo = daoProducto.obtenerDatosProducto(listado[0][1].toString(), Bodegas.predeterminada());
-                    modelo.addRow(new Object[]{listado[0][1], nodo.getDescripcion()});
-                }
-            } catch (Exception e) {
-            }
-
-            for (int i = 0; i < listado.length; i++) {
-                modelo.addRow(new Object[]{listado[i][3], listado[i][4], listado[i][5]});
-            }
-        }
-    }
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(VistaProductosCambio.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(VistaProductosCambio.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(VistaProductosCambio.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(VistaProductosCambio.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                VistaProductosCambio dialog = new VistaProductosCambio(new javax.swing.JFrame(), true, null, "", "", "");
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnGuardar;

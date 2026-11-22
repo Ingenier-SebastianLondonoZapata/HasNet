@@ -30,6 +30,8 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
     private TipoContacto tipoContacto;
     private boolean soloSeleccion;
     private String contactoSeleccionado;
+    private javax.swing.JRadioButton[] opcionesFiltro;
+    private final javax.swing.JLabel lbFiltroActual = new javax.swing.JLabel();
 
     public void setTipoContacto(TipoContacto tipoContacto) {
         this.tipoContacto = tipoContacto;
@@ -54,6 +56,7 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
     public VistaBuscadorContactos(java.awt.Frame parent, boolean modal, boolean buscarInactivos, Object[][] datos, String cod) {
         super(parent, modal);
         initComponents();
+        construirDiseno();
 
         this.instancias = Instancias.getInstancias();
 
@@ -65,6 +68,103 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
         this.buscarInactivos = buscarInactivos;
 
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+    }
+
+    private void construirDiseno() {
+        opcionesFiltro = new javax.swing.JRadioButton[]{rd2, rd1, rdTelefono};
+        for (javax.swing.JRadioButton opcion : opcionesFiltro) {
+            filtro.add(opcion);
+        }
+        rd2.setSelected(true);
+
+        javax.swing.JLabel lbBuscar = new javax.swing.JLabel("Buscar:");
+        Vista.Estilos.EstiloFormulario.etiqueta(lbBuscar);
+        Vista.Estilos.EstiloFormulario.campo(txtId, 15);
+        txtId.setPreferredSize(new java.awt.Dimension(380, 36));
+        txtId.setToolTipText("Escriba para filtrar. Flechas izquierda/derecha cambian el campo de búsqueda");
+
+        javax.swing.JLabel lbFiltro = new javax.swing.JLabel("Filtrar por:");
+        Vista.Estilos.EstiloFormulario.etiqueta(lbFiltro);
+        lbFiltroActual.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 13));
+        lbFiltroActual.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
+        lbFiltroActual.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbFiltroActual.setPreferredSize(new java.awt.Dimension(110, 34));
+        javax.swing.JButton btnFiltroAnterior = new javax.swing.JButton();
+        javax.swing.JButton btnFiltroSiguiente = new javax.swing.JButton();
+        Vista.Estilos.EstiloFormulario.botonIcono(btnFiltroAnterior, Vista.Estilos.IconoAccion.Tipo.ANTERIOR, "Filtro anterior (flecha izquierda)");
+        Vista.Estilos.EstiloFormulario.botonIcono(btnFiltroSiguiente, Vista.Estilos.IconoAccion.Tipo.SIGUIENTE, "Filtro siguiente (flecha derecha)");
+        btnFiltroAnterior.setPreferredSize(new java.awt.Dimension(34, 34));
+        btnFiltroSiguiente.setPreferredSize(new java.awt.Dimension(34, 34));
+        btnFiltroAnterior.addActionListener(e -> cambiarFiltro(-1));
+        btnFiltroSiguiente.addActionListener(e -> cambiarFiltro(1));
+
+        javax.swing.JPanel selectorFiltro = new javax.swing.JPanel(new java.awt.BorderLayout());
+        selectorFiltro.setBackground(java.awt.Color.WHITE);
+        selectorFiltro.setBorder(javax.swing.BorderFactory.createLineBorder(Vista.Estilos.EstiloFormulario.BORDE_TARJETA));
+        selectorFiltro.add(btnFiltroAnterior, java.awt.BorderLayout.WEST);
+        selectorFiltro.add(lbFiltroActual, java.awt.BorderLayout.CENTER);
+        selectorFiltro.add(btnFiltroSiguiente, java.awt.BorderLayout.EAST);
+
+        javax.swing.JPanel busqueda = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
+        busqueda.setOpaque(false);
+        busqueda.add(lbBuscar);
+        busqueda.add(txtId);
+        busqueda.add(javax.swing.Box.createHorizontalStrut(14));
+        busqueda.add(lbFiltro);
+        busqueda.add(selectorFiltro);
+
+        javax.swing.JPanel encabezado = new javax.swing.JPanel(new java.awt.BorderLayout());
+        Vista.Estilos.EstiloFormulario.tarjeta(encabezado, 10, 14);
+        encabezado.add(busqueda, java.awt.BorderLayout.CENTER);
+
+        btnAgregarContacto.setText("NUEVO CONTACTO");
+        Vista.Estilos.EstiloFormulario.boton(btnAgregarContacto, Vista.Estilos.IconoAccion.Tipo.AGREGAR, Vista.Estilos.EstiloFormulario.Variante.CONTORNO);
+        btnEste.setText("SELECCIONAR");
+        Vista.Estilos.EstiloFormulario.boton(btnEste, Vista.Estilos.IconoAccion.Tipo.GUARDAR, Vista.Estilos.EstiloFormulario.Variante.PRIMARIO);
+        btnEste.setToolTipText("Seleccionar el contacto (Enter)");
+        javax.swing.JPanel pie = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 0));
+        pie.setOpaque(false);
+        pie.add(btnAgregarContacto);
+        pie.add(btnEste);
+
+        jPanel1.removeAll();
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 12));
+        jPanel1.setBackground(Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 20, 14, 20));
+        jPanel1.add(encabezado, java.awt.BorderLayout.NORTH);
+        jPanel1.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        jPanel1.add(pie, java.awt.BorderLayout.SOUTH);
+        jPanel1.setPreferredSize(new java.awt.Dimension(1000, 640));
+        Vista.Estilos.EstiloFormulario.marcar(jPanel1);
+        Vista.Estilos.EstiloFormulario.tabla(jScrollPane1, tblRegistros);
+
+        actualizarEtiquetaFiltro();
+        pack();
+    }
+
+    private void cambiarFiltro(int paso) {
+        int actual = 0;
+        for (int i = 0; i < opcionesFiltro.length; i++) {
+            if (opcionesFiltro[i].isSelected()) {
+                actual = i;
+            }
+        }
+        int siguiente = (actual + paso + opcionesFiltro.length) % opcionesFiltro.length;
+        opcionesFiltro[siguiente].setSelected(true);
+        actualizarEtiquetaFiltro();
+        txtId.requestFocus();
+    }
+
+    private void actualizarEtiquetaFiltro() {
+        for (javax.swing.JRadioButton opcion : opcionesFiltro) {
+            if (opcion.isSelected()) {
+                lbFiltroActual.setText(opcion.getText());
+            }
+        }
+    }
+
+    private RowFilter<Object, Object> filtroTexto(int columna) {
+        return RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(txtId.getText()), columna);
     }
 
     private ActionListener accion(final String opc, final JDialog ventana) {
@@ -100,16 +200,16 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
         rd1 = new javax.swing.JRadioButton();
         rd2 = new javax.swing.JRadioButton();
         rdTelefono = new javax.swing.JRadioButton();
-        txtId = new javax.swing.JTextField();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        btnEste = new javax.swing.JButton();
-        btnAgregarContacto = new javax.swing.JButton();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
+        btnEste = new Vista.Estilos.Componentes.BotonAccion();
+        btnAgregarContacto = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Buscador de clientes...");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         rd4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd4.setSelected(true);
@@ -186,8 +286,6 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
 
-        btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -195,8 +293,6 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
             }
         });
 
-        btnAgregarContacto.setBackground(new java.awt.Color(46, 204, 113));
-        btnAgregarContacto.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnAgregarContacto.setText("NUEVO CONTACTO");
         btnAgregarContacto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -227,7 +323,7 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnAgregarContacto, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -357,27 +453,31 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
             return;
         }
 
+        if (evt.getSource() == txtId && (evt.getKeyCode() == KeyEvent.VK_RIGHT || evt.getKeyCode() == KeyEvent.VK_LEFT)) {
+            cambiarFiltro(evt.getKeyCode() == KeyEvent.VK_RIGHT ? 1 : -1);
+            return;
+        }
+
+        if (modeloOrdenado == null) {
+            return;
+        }
+
         int i = -1;
-        if (rd4.isSelected()) {
-            modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + txtId.getText(), 0));
+        if (rd2.isSelected()) {
+            modeloOrdenado.setRowFilter(filtroTexto(0));
             if (tblRegistros.getRowCount() == 0) {
-                modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + txtId.getText(), 1));
+                modeloOrdenado.setRowFilter(filtroTexto(1));
                 if (tblRegistros.getRowCount() == 0) {
-                    modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + txtId.getText(), 2));
-                    if (tblRegistros.getRowCount() == 0) {
-                        modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + txtId.getText(), 3));
-                    }
+                    modeloOrdenado.setRowFilter(filtroTexto(3));
                 }
             }
-        } else if (rd2.isSelected()) {
-            i = 0;
         } else if (rd1.isSelected()) {
             i = 1;
         } else if (rdTelefono.isSelected()) {
             i = 3;
         }
         if (i > -1) {
-            modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + txtId.getText(), i));
+            modeloOrdenado.setRowFilter(filtroTexto(i));
         }
 
         try {
@@ -460,12 +560,7 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
 
         txtId.requestFocus();
 
-        filtro.add(rd1);
-        filtro.add(rd2);
-        filtro.add(rdTelefono);
-        filtro.add(rd4);
-
-        modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + codigo, 1));
+        modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + java.util.regex.Pattern.quote(codigo), 1));
         try {
             tblRegistros.getSelectionModel().setSelectionInterval(0, 0);
         } catch (ArrayIndexOutOfBoundsException exp) {
@@ -545,8 +640,8 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAgregarContacto;
-    private javax.swing.JButton btnEste;
+    private Vista.Estilos.Componentes.BotonAccion btnAgregarContacto;
+    private Vista.Estilos.Componentes.BotonAccion btnEste;
     private javax.swing.ButtonGroup filtro;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
@@ -554,7 +649,7 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
     private javax.swing.JRadioButton rd2;
     private javax.swing.JRadioButton rd4;
     private javax.swing.JRadioButton rdTelefono;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtId;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
     // End of variables declaration//GEN-END:variables
 }

@@ -13,7 +13,7 @@ import Vista.Reportes.Filtros.FiltroLista;
 import Vista.Reportes.Filtros.FiltroOpcion;
 import Vista.Reportes.Filtros.FiltroRango;
 import clases.Instancias;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import formularios.Ventas.infIndicadoresVentas;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,7 +29,7 @@ public final class ReportesVentas {
         return Instancias.getInstancias();
     }
 
-    private static ndUsuario usuario() {
+    private static ModeloUsuarioSesion usuario() {
         return instancias().getUsuarioLog();
     }
 
@@ -55,7 +55,7 @@ public final class ReportesVentas {
     }
 
     private static List<OpcionFiltro> tiposPermitidos() {
-        ndUsuario usuario = usuario();
+        ModeloUsuarioSesion usuario = usuario();
         ConfiguracionSistema configuracion = configuracion();
         List<OpcionFiltro> tipos = new ArrayList<>();
         if (usuario.isReportesVentas() || usuario.isReporteCreditos() || usuario.isReporteVentasAnuladas()) {

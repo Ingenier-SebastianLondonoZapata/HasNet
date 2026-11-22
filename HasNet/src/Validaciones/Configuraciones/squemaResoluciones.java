@@ -72,7 +72,7 @@ public class squemaResoluciones extends javax.swing.JPanel {
             errores_validacion.add("Debe seleccionar la fecha de inicio de la resolución");
         }
 
-        if (fechaFinal == null) {
+        if (fechaFinal == null && !esCompraVentaNormal(tipoComprobante)) {
             errores_validacion.add("Debe seleccionar la fecha de finalización de la resolución");
         }
 
@@ -110,7 +110,7 @@ public class squemaResoluciones extends javax.swing.JPanel {
     }
 
     private boolean esCompraVentaNormal(String tipoResolucion) {
-        return tipoResolucion.equals("Factura Normal") || tipoResolucion.equals("Compra Normal");
+        return Constantes.esResolucionSinVencimiento(tipoResolucion);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -23,6 +23,7 @@ import clases.metodosGenerales;
 import Dao.Productos.DaoProducto;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -86,7 +87,8 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
     private final Map<String, ModeloProducto> productosCargados = new LinkedHashMap<>();
     private DefaultTableModel modeloInventario;
     private JTable tblInventario;
-    private JLabel lbResumen;
+    private JLabel lbUnidades;
+    private JLabel lbProductos;
     private JLabel lbCostoGeneral;
     private boolean recalculando;
     private boolean excelCargado;
@@ -117,26 +119,26 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         scrFormulario = new javax.swing.JScrollPane();
         pnlInventarioInicial = new javax.swing.JPanel();
         pnlInvisible = new javax.swing.JPanel();
-        txtProducto1 = new javax.swing.JTextField();
+        txtProducto1 = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane4 = new javax.swing.JScrollPane();
-        tblDetalle = new javax.swing.JTable();
-        pnlBotones = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        pnlCargarProducto = new javax.swing.JPanel();
-        lbCantidad = new javax.swing.JLabel();
-        txtCantidad = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        txtProducto = new javax.swing.JTextField();
-        btnBusProd = new javax.swing.JButton();
-        btnCargarPlantilla = new javax.swing.JButton();
-        btnQuitarProducto = new javax.swing.JButton();
-        btnDescargarPlantilla = new javax.swing.JButton();
+        tblDetalle = new Vista.Estilos.Componentes.TablaEstilo();
+        pnlBotones = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        pnlCargarProducto = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbCantidad = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantidad = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtProducto = new Vista.Estilos.Componentes.CampoTexto();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
+        btnCargarPlantilla = new Vista.Estilos.Componentes.BotonAccion();
+        btnQuitarProducto = new Vista.Estilos.Componentes.BotonAccion();
+        btnDescargarPlantilla = new Vista.Estilos.Componentes.BotonAccion();
         pnlTabla = new javax.swing.JPanel();
 
         setTitle("Factura");
 
-        pnlInventarioInicial.setBackground(new java.awt.Color(255, 255, 255));
+        pnlInventarioInicial.setBackground(new java.awt.Color(251, 252, 253));
 
         txtProducto1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         txtProducto1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -159,6 +161,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         ));
         jScrollPane4.setViewportView(tblDetalle);
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -182,16 +185,8 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
                 .addContainerGap())
         );
 
-        pnlBotones.setBackground(new java.awt.Color(255, 255, 255));
-        pnlBotones.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR  ");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -203,13 +198,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR  ");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
@@ -237,7 +226,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
                 .addGap(10, 10, 10))
         );
 
-        pnlCargarProducto.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Cargar producto", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlCargarProducto.setTitulo("Cargar producto");
 
         lbCantidad.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbCantidad.setText("Cantidad:");
@@ -265,26 +254,14 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
             }
         });
 
-        btnCargarPlantilla.setBackground(new java.awt.Color(46, 204, 113));
-        btnCargarPlantilla.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnCargarPlantilla.setText("Cargar plantilla");
-        btnCargarPlantilla.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnCargarPlantilla.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnCargarPlantilla.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnCargarPlantilla.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCargarPlantillaActionPerformed(evt);
@@ -296,12 +273,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
-        btnQuitarProducto.setBackground(new java.awt.Color(241, 148, 138));
-        btnQuitarProducto.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnQuitarProducto.setText("Quitar producto");
-        btnQuitarProducto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnQuitarProducto.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnQuitarProducto.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnQuitarProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnQuitarProductoActionPerformed(evt);
@@ -313,12 +285,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
-        btnDescargarPlantilla.setBackground(new java.awt.Color(46, 204, 113));
-        btnDescargarPlantilla.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnDescargarPlantilla.setText("Descargar plantilla ");
-        btnDescargarPlantilla.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnDescargarPlantilla.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnDescargarPlantilla.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnDescargarPlantilla.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDescargarPlantillaActionPerformed(evt);
@@ -338,7 +305,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
                 .addComponent(btnDescargarPlantilla)
@@ -367,7 +334,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
 
         txtProducto.getAccessibleContext().setAccessibleName("");
 
-        pnlTabla.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTabla.setBackground(new java.awt.Color(251, 252, 253));
 
         javax.swing.GroupLayout pnlTablaLayout = new javax.swing.GroupLayout(pnlTabla);
         pnlTabla.setLayout(pnlTablaLayout);
@@ -469,6 +436,8 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
+        configurarBorradoFilas();
+
         tblInventario.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -480,41 +449,107 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
-        lbResumen = new JLabel(" ");
-        lbResumen.setFont(new Font("Arial", Font.PLAIN, 14));
+        lbUnidades = new JLabel("0");
+        lbProductos = new JLabel("0");
         lbCostoGeneral = new JLabel(" ");
-        lbCostoGeneral.setFont(new Font("Arial", Font.BOLD, 18));
 
         txtCantidad.setPreferredSize(new Dimension(70, 34));
         txtProducto.setPreferredSize(new Dimension(380, 34));
         btnBusProd.setPreferredSize(new Dimension(40, 34));
 
-        JPanel superior = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
-        superior.setBackground(Color.WHITE);
+        JPanel herramientas = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        herramientas.setOpaque(false);
+        herramientas.setAlignmentX(Component.LEFT_ALIGNMENT);
+        btnDescargarPlantilla.setText("DESCARGAR PLANTILLA");
+        btnCargarPlantilla.setText("CARGAR INVENTARIO INICIAL");
+        btnDescargarPlantilla.setToolTipText("Descargar la plantilla de Excel para cargar el inventario inicial");
+        btnCargarPlantilla.setToolTipText("Cargar los productos desde la plantilla de Excel diligenciada");
+        Vista.Estilos.EstiloModal.botonHerramienta(btnDescargarPlantilla, Vista.Estilos.IconoAccion.Tipo.DESCARGAR, false);
+        Vista.Estilos.EstiloModal.botonHerramienta(btnCargarPlantilla, Vista.Estilos.IconoAccion.Tipo.IMPORTAR, true);
+        for (JButton boton : new JButton[]{btnDescargarPlantilla, btnCargarPlantilla}) {
+            Vista.Estilos.EstiloFormulario.fijarAltoBoton(boton, Vista.Estilos.EstiloFormulario.ALTO_MINIMO_BOTON);
+            herramientas.add(boton);
+        }
+
+        Vista.Estilos.EstiloFormulario.etiqueta(lbCantidad);
+        Vista.Estilos.EstiloFormulario.etiqueta(jLabel2);
+        jLabel2.setText("Código:");
+        Vista.Estilos.EstiloFormulario.campo(txtCantidad, 16);
+        Vista.Estilos.EstiloFormulario.campo(txtProducto, 15);
+        Vista.Estilos.EstiloFormulario.botonIcono(btnBusProd, Vista.Estilos.IconoAccion.Tipo.BUSCAR, "Buscar productos");
+        btnBusProd.setPreferredSize(new Dimension(40, 34));
+        txtCantidad.setPreferredSize(new Dimension(70, 34));
+        txtProducto.setPreferredSize(new Dimension(380, 34));
+
+        JPanel superior = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        Vista.Estilos.EstiloFormulario.tarjeta(superior, 0, 4);
+        superior.setAlignmentX(Component.LEFT_ALIGNMENT);
         superior.add(lbCantidad);
         superior.add(txtCantidad);
         superior.add(jLabel2);
-        superior.add(txtProducto);
-        superior.add(btnBusProd);
-        superior.add(btnCargarPlantilla);
-        superior.add(btnQuitarProducto);
-        superior.add(btnDescargarPlantilla);
+        JPanel campoBusqueda = new JPanel(new BorderLayout(0, 0));
+        campoBusqueda.setOpaque(false);
+        campoBusqueda.add(txtProducto, BorderLayout.CENTER);
+        campoBusqueda.add(btnBusProd, BorderLayout.EAST);
+        superior.add(campoBusqueda);
 
-        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 4));
-        acciones.setBackground(Color.WHITE);
-        acciones.add(lbCostoGeneral);
-        acciones.add(btnLimpiar);
+        JPanel encabezado = new JPanel();
+        encabezado.setOpaque(false);
+        encabezado.setLayout(new javax.swing.BoxLayout(encabezado, javax.swing.BoxLayout.Y_AXIS));
+        encabezado.add(herramientas);
+        encabezado.add(javax.swing.Box.createVerticalStrut(12));
+        encabezado.add(superior);
+
+        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        acciones.setOpaque(false);
         acciones.add(btnGuardar);
+        acciones.add(btnLimpiar);
+
+        JLabel etiquetaUnidades = new JLabel("Unidades:");
+        JLabel etiquetaProductos = new JLabel("Productos:");
+        Vista.Estilos.EstiloFormulario.etiquetaSecundaria(etiquetaUnidades, 13);
+        Vista.Estilos.EstiloFormulario.etiquetaSecundaria(etiquetaProductos, 13);
+        Vista.Estilos.EstiloFormulario.valor(lbUnidades, 14);
+        Vista.Estilos.EstiloFormulario.valor(lbProductos, 14);
+
+        JPanel conteos = new JPanel(new java.awt.GridLayout(2, 2, 12, 2));
+        conteos.setOpaque(false);
+        conteos.add(etiquetaUnidades);
+        conteos.add(lbUnidades);
+        conteos.add(etiquetaProductos);
+        conteos.add(lbProductos);
+
+        JLabel etiquetaTotal = new JLabel("COSTO TOTAL");
+        etiquetaTotal.setFont(new Font("Century Gothic", Font.BOLD, 14));
+        etiquetaTotal.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
+        Vista.Estilos.EstiloFormulario.marcar(etiquetaTotal);
+        lbCostoGeneral.setFont(new Font("Century Gothic", Font.BOLD, 24));
+        lbCostoGeneral.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
+        Vista.Estilos.EstiloFormulario.marcar(lbCostoGeneral);
+
+        JPanel resumen = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        resumen.setOpaque(false);
+        resumen.add(conteos);
+        resumen.add(javax.swing.Box.createHorizontalStrut(60));
+        resumen.add(etiquetaTotal);
+        resumen.add(javax.swing.Box.createHorizontalStrut(10));
+        resumen.add(lbCostoGeneral);
+        resumen.add(javax.swing.Box.createHorizontalStrut(80));
 
         JPanel inferior = new JPanel(new BorderLayout());
-        inferior.setBackground(Color.WHITE);
-        inferior.add(lbResumen, BorderLayout.WEST);
-        inferior.add(acciones, BorderLayout.EAST);
+        Vista.Estilos.EstiloFormulario.tarjeta(inferior, 8, 12);
+        inferior.add(acciones, BorderLayout.WEST);
+        inferior.add(resumen, BorderLayout.EAST);
+
+        JScrollPane desplazamientoInventario = new JScrollPane(tblInventario);
+        Vista.Estilos.EstiloFormulario.tabla(desplazamientoInventario, tblInventario);
 
         pnlTabla.removeAll();
-        pnlTabla.setLayout(new BorderLayout(0, 8));
-        pnlTabla.add(superior, BorderLayout.NORTH);
-        pnlTabla.add(new JScrollPane(tblInventario), BorderLayout.CENTER);
+        pnlTabla.setLayout(new BorderLayout(0, 10));
+        pnlTabla.setBackground(Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
+        pnlTabla.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        pnlTabla.add(encabezado, BorderLayout.NORTH);
+        pnlTabla.add(desplazamientoInventario, BorderLayout.CENTER);
         pnlTabla.add(inferior, BorderLayout.SOUTH);
 
         getContentPane().removeAll();
@@ -704,6 +739,43 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         return -1;
     }
 
+    private void configurarBorradoFilas() {
+        javax.swing.JMenuItem borrar = new javax.swing.JMenuItem("Borrar");
+        borrar.setFont(new Font("Calibri", Font.BOLD, 14));
+        borrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png")));
+        borrar.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                quitarProductoSeleccionado();
+            }
+        });
+        javax.swing.JPopupMenu menu = new javax.swing.JPopupMenu();
+        menu.add(borrar);
+        tblInventario.setComponentPopupMenu(menu);
+
+        tblInventario.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                if (javax.swing.SwingUtilities.isRightMouseButton(evt)) {
+                    int fila = tblInventario.rowAtPoint(evt.getPoint());
+                    if (fila >= 0) {
+                        tblInventario.setRowSelectionInterval(fila, fila);
+                    }
+                }
+            }
+        });
+
+        btnQuitarProducto.setVisible(false);
+        tblInventario.getInputMap(javax.swing.JComponent.WHEN_FOCUSED)
+                .put(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0), "quitarProducto");
+        tblInventario.getActionMap().put("quitarProducto", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                quitarProductoSeleccionado();
+            }
+        });
+    }
+
     private void quitarProductoSeleccionado() {
         int fila = tblInventario.getSelectedRow();
         if (fila < 0) {
@@ -775,8 +847,9 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             costoGeneral = costoGeneral.add(cantidad.multiply(costoDeFila(i)));
         }
 
-        lbResumen.setText("  Productos: " + modeloInventario.getRowCount() + "     Unidades: " + Utilidades.formatearCantidadVista(unidades));
-        lbCostoGeneral.setText("Costo general: " + big.setMoneda(costoGeneral));
+        lbUnidades.setText(Utilidades.formatearCantidadVista(unidades));
+        lbProductos.setText(String.valueOf(modeloInventario.getRowCount()));
+        lbCostoGeneral.setText(big.setMoneda(costoGeneral));
     }
 
     /**
@@ -1074,25 +1147,25 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
     }//GEN-LAST:event_btnDescargarPlantillaActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnCargarPlantilla;
-    private javax.swing.JButton btnDescargarPlantilla;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnQuitarProducto;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnCargarPlantilla;
+    private Vista.Estilos.Componentes.BotonAccion btnDescargarPlantilla;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnQuitarProducto;
     private javax.swing.ButtonGroup grupoInventarios;
-    private javax.swing.JLabel jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JLabel lbCantidad;
-    private javax.swing.JPanel pnlBotones;
-    private javax.swing.JPanel pnlCargarProducto;
+    private Vista.Estilos.Componentes.Etiqueta lbCantidad;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlBotones;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlCargarProducto;
     private javax.swing.JPanel pnlInventarioInicial;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JPanel pnlTabla;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblDetalle;
-    private javax.swing.JTextField txtCantidad;
-    private javax.swing.JTextField txtProducto;
-    private javax.swing.JTextField txtProducto1;
+    private Vista.Estilos.Componentes.TablaEstilo tblDetalle;
+    private Vista.Estilos.Componentes.CampoTexto txtCantidad;
+    private Vista.Estilos.Componentes.CampoTexto txtProducto;
+    private Vista.Estilos.Componentes.CampoTexto txtProducto1;
     // End of variables declaration//GEN-END:variables
 }

@@ -170,6 +170,20 @@ public class DaoContactos extends AbstractDao {
         return consultarUnTexto("SELECT idSistema FROM bdTerceros WHERE Id = ? LIMIT 1", identificacion);
     }
 
+    public boolean usuarioTieneCargo(String usuario, String cargo) {
+        String sql = "SELECT 1 FROM bdTerceros WHERE usuarioAsociado = ? AND cargo = ? AND (activo IS NULL OR activo = 0) LIMIT 1";
+        try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
+            stmt.setString(1, usuario);
+            stmt.setString(2, cargo);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al verificar el cargo " + cargo + " del usuario " + usuario, e);
+            return false;
+        }
+    }
+
     private String consultarUnTexto(String sql, String parametro) {
         try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
             stmt.setString(1, parametro);

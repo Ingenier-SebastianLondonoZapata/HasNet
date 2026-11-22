@@ -31,6 +31,7 @@ public class buscMedicamentos extends javax.swing.JDialog {
     public buscMedicamentos(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste2);
         instancias = Instancias.getInstancias();
         cargarMedicamentos();
 

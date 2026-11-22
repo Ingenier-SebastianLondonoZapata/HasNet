@@ -55,7 +55,7 @@ public class DaoInventarioInicial extends AbstractDao {
     public void insertarIngresoInicial(String idIngreso, BigDecimal total, String fecha, String hora, String usuario, String terminal) throws SQLException {
         String sql = "INSERT INTO " + Tablas.INGRESO.getNombre()
                 + " (id, proveedor, fechaFactura, fechaVencimiento, tipo, concepto, credito, cxp, usuario, terminal, observaciones, hora, estado, bodega,"
-                + " modeloContable, total, descuentos, iva, subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, rtIca, efectivo, cheque, tarjeta,"
+                + " tipoComprobante, total, descuentos, iva, subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, rtIca, efectivo, cheque, tarjeta,"
                 + " descFinanciero, descProntoPago)"
                 + " VALUES (?, NULL, ?, ?, ?, ' ', ?, '', ?, ?, '', ?, ?, '', '', ?, 0, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)";
 

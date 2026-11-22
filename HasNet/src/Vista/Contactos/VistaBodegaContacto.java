@@ -100,19 +100,19 @@ public class VistaBodegaContacto extends javax.swing.JDialog {
     private void initComponents() {
 
         pnlContenido = new javax.swing.JPanel();
-        lbTitulo = new javax.swing.JLabel();
-        lbCodigo = new javax.swing.JLabel();
-        txtCodigo = new javax.swing.JTextField();
-        lbNombre = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        btnCancelar = new javax.swing.JButton();
-        btnAceptar = new javax.swing.JButton();
+        lbTitulo = new Vista.Estilos.Componentes.Etiqueta();
+        lbCodigo = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        lbNombre = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        btnCancelar = new Vista.Estilos.Componentes.BotonAccion();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Datos de la bodega");
         setResizable(false);
 
-        pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
         lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
         lbTitulo.setText("Datos de la bodega");
@@ -127,7 +127,6 @@ public class VistaBodegaContacto extends javax.swing.JDialog {
         lbNombre.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNombre.setText("Nombre:");
 
-        txtNombre.setBackground(new java.awt.Color(255, 204, 204));
         txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -135,20 +134,14 @@ public class VistaBodegaContacto extends javax.swing.JDialog {
             }
         });
 
-        btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnCancelar.setText("Cancelar");
-        btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelarActionPerformed(evt);
             }
         });
 
-        btnAceptar.setBackground(new java.awt.Color(46, 204, 113));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnAceptar.setText("Guardar");
-        btnAceptar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarActionPerformed(evt);
@@ -228,13 +221,13 @@ public class VistaBodegaContacto extends javax.swing.JDialog {
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JLabel lbCodigo;
-    private javax.swing.JLabel lbNombre;
-    private javax.swing.JLabel lbTitulo;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vista.Estilos.Componentes.Etiqueta lbCodigo;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre;
+    private Vista.Estilos.Componentes.Etiqueta lbTitulo;
     private javax.swing.JPanel pnlContenido;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     // End of variables declaration//GEN-END:variables
 }

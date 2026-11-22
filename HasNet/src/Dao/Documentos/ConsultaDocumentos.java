@@ -22,7 +22,7 @@ public final class ConsultaDocumentos {
             "anulada", "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "terminal",
             "devuelta", "resolucion", "cuadreAnulacion", "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "terminos",
             "conseMesa", "turno", "mesFacturado", "tarjetaCredito",
-            "totalPropina", "porcPropina", "idCosteo", "sisteCredito", "bodega", "modeloContable", "inicio", "hasta",
+            "totalPropina", "porcPropina", "idCosteo", "sisteCredito", "bodega", "tipoComprobante", "inicio", "hasta",
             "cantIncremento", "fechaUltimoPago", "cantFacturados"));
 
     private static final Set<String> DETALLE = new HashSet<>(Arrays.asList(

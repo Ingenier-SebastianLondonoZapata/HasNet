@@ -1379,7 +1379,7 @@ public class metodosGenerales {
         nodo.setTerminos((String) vector[37]);
         nodo.setNotaAnulacion((String) vector[38]);
         nodo.setConseMesa((String) vector[39]);
-        nodo.setModeloContable((String) vector[40]);
+        nodo.setTipoComprobante((String) vector[40]);
         return nodo;
     }
 
@@ -1696,7 +1696,7 @@ public class metodosGenerales {
         nodo.setDescFinanciero(String.valueOf(vector[25]));
         nodo.setDescProntoPago(String.valueOf(vector[26]));
         nodo.setBodega((String) vector[27]);
-        nodo.setModeloContable((String) vector[28]);
+        nodo.setTipoComprobante((String) vector[28]);
         return nodo;
     }
 
@@ -1712,539 +1712,6 @@ public class metodosGenerales {
         return nodo;
     }
 
-
-    public ndUsuario llenarUsuario(Object[] vector) {
-
-        ndUsuario nodo = new ndUsuario();
-
-        nodo.setNombre((String) vector[0]);
-        nodo.setUsuario((String) vector[1]);
-        nodo.setContra((String) vector[2]);
-
-        try {
-            nodo.setFacturas((boolean) vector[3]);
-        } catch (NullPointerException e) {
-            nodo.setFacturas(false);
-        }
-
-        try {
-            nodo.setCongeladas((boolean) vector[4]);
-        } catch (NullPointerException e) {
-            nodo.setCongeladas(false);
-        }
-
-        try {
-            nodo.setCotizaciones((boolean) vector[5]);
-        } catch (NullPointerException e) {
-            nodo.setCotizaciones(false);
-        }
-
-        try {
-            nodo.setPlanSepares((boolean) vector[6]);
-        } catch (NullPointerException e) {
-            nodo.setPlanSepares(false);
-        }
-
-        try {
-            nodo.setCreditos((boolean) vector[7]);
-        } catch (NullPointerException e) {
-            nodo.setCreditos(false);
-        }
-
-        try {
-            nodo.setPedidos((boolean) vector[8]);
-        } catch (NullPointerException e) {
-            nodo.setPedidos(false);
-        }
-
-        try {
-            nodo.setOrdenesServicio((boolean) vector[9]);
-        } catch (NullPointerException e) {
-            nodo.setOrdenesServicio(false);
-        }
-
-        try {
-            nodo.setAnulaciones((boolean) vector[10]);
-        } catch (NullPointerException e) {
-            nodo.setAnulaciones(false);
-        }
-
-        try {
-            nodo.setReimpresion((boolean) vector[11]);
-        } catch (NullPointerException e) {
-            nodo.setReimpresion(false);
-        }
-
-        try {
-            nodo.setReportesVentas((boolean) vector[12]);
-        } catch (NullPointerException e) {
-            nodo.setReportesVentas(false);
-        }
-
-        try {
-            nodo.setReporteVentasAnuladas((boolean) vector[13]);
-        } catch (NullPointerException e) {
-            nodo.setReporteVentasAnuladas(false);
-        }
-
-        try {
-            nodo.setReporteCotizaciones((boolean) vector[14]);
-        } catch (NullPointerException e) {
-            nodo.setReporteCotizaciones(false);
-        }
-
-        try {
-            nodo.setReportePlanSepares((boolean) vector[15]);
-        } catch (NullPointerException e) {
-            nodo.setReportePlanSepares(false);
-        }
-
-        try {
-            nodo.setReporteCreditos((boolean) vector[16]);
-        } catch (NullPointerException e) {
-            nodo.setReporteCreditos(false);
-        }
-
-        try {
-            nodo.setReporteOrdenesServicio((boolean) vector[17]);
-        } catch (NullPointerException e) {
-            nodo.setReporteOrdenesServicio(false);
-        }
-
-        try {
-            nodo.setReporteIvasVentas((boolean) vector[18]);
-        } catch (NullPointerException e) {
-            nodo.setReporteIvasVentas(false);
-        }
-
-        try {
-            nodo.setReporteDia((boolean) vector[19]);
-        } catch (NullPointerException e) {
-            nodo.setReporteDia(false);
-        }
-
-        try {
-            nodo.setCreacionProductos((boolean) vector[20]);
-        } catch (NullPointerException e) {
-            nodo.setCreacionProductos(false);
-        }
-
-        try {
-            nodo.setOrdenesCompras((boolean) vector[21]);
-        } catch (NullPointerException e) {
-            nodo.setOrdenesCompras(false);
-        }
-
-        try {
-            nodo.setCompras((boolean) vector[22]);
-        } catch (NullPointerException e) {
-            nodo.setCompras(false);
-        }
-
-        try {
-            nodo.setTrasladosExternos((boolean) vector[23]);
-        } catch (NullPointerException e) {
-            nodo.setTrasladosExternos(false);
-        }
-
-        try {
-            nodo.setTrasladosInternos((boolean) vector[24]);
-        } catch (NullPointerException e) {
-            nodo.setTrasladosInternos(false);
-        }
-
-        try {
-            nodo.setAjustesEntrada((boolean) vector[25]);
-        } catch (NullPointerException e) {
-            nodo.setAjustesEntrada(false);
-        }
-
-        try {
-            nodo.setAjustesSalida((boolean) vector[26]);
-        } catch (NullPointerException e) {
-            nodo.setAjustesSalida(false);
-        }
-
-        try {
-            nodo.setGrupos((boolean) vector[27]);
-        } catch (NullPointerException e) {
-            nodo.setGrupos(false);
-        }
-
-        try {
-            nodo.setDisenos((boolean) vector[28]);
-        } catch (NullPointerException e) {
-            nodo.setDisenos(false);
-        }
-
-        try {
-            nodo.setArmados((boolean) vector[29]);
-        } catch (NullPointerException e) {
-            nodo.setArmados(false);
-        }
-
-        try {
-            nodo.setInventarioInicial((boolean) vector[30]);
-        } catch (NullPointerException e) {
-            nodo.setInventarioInicial(false);
-        }
-
-        try {
-            nodo.setTrasladoDetalle((boolean) vector[31]);
-        } catch (NullPointerException e) {
-            nodo.setTrasladoDetalle(false);
-        }
-
-        try {
-            nodo.setKardex((boolean) vector[32]);
-        } catch (NullPointerException e) {
-            nodo.setKardex(false);
-        }
-
-        try {
-            nodo.setReporteProductos((boolean) vector[33]);
-        } catch (NullPointerException e) {
-            nodo.setReporteProductos(false);
-        }
-
-        try {
-            nodo.setReportePrestamos((boolean) vector[34]);
-        } catch (NullPointerException e) {
-            nodo.setReportePrestamos(false);
-        }
-
-        try {
-            nodo.setReporteCompras((boolean) vector[35]);
-        } catch (NullPointerException e) {
-            nodo.setReporteCompras(false);
-        }
-
-        try {
-            nodo.setReporteAjustes((boolean) vector[36]);
-        } catch (NullPointerException e) {
-            nodo.setReporteAjustes(false);
-        }
-
-        try {
-            nodo.setReporteOrdenCompras((boolean) vector[37]);
-        } catch (NullPointerException e) {
-            nodo.setReporteOrdenCompras(false);
-        }
-
-        try {
-            nodo.setReporteInventario((boolean) vector[38]);
-        } catch (NullPointerException e) {
-            nodo.setReporteInventario(false);
-        }
-
-        try {
-            nodo.setReporteTrasladoInterno((boolean) vector[39]);
-        } catch (NullPointerException e) {
-            nodo.setReporteTrasladoInterno(false);
-        }
-
-        try {
-            nodo.setReporteIvasCompras((boolean) vector[40]);
-        } catch (NullPointerException e) {
-            nodo.setReporteIvasCompras(false);
-        }
-
-        try {
-            nodo.setReporteMovimientoSerial((boolean) vector[41]);
-        } catch (NullPointerException e) {
-            nodo.setReporteMovimientoSerial(false);
-        }
-
-        try {
-            nodo.setCrearClientes((boolean) vector[42]);
-        } catch (NullPointerException e) {
-            nodo.setCrearClientes(false);
-        }
-
-        try {
-            nodo.setCrearProveedor((boolean) vector[43]);
-        } catch (NullPointerException e) {
-            nodo.setCrearProveedor(false);
-        }
-
-        try {
-            nodo.setCrearEmpleado((boolean) vector[44]);
-        } catch (NullPointerException e) {
-            nodo.setCrearEmpleado(false);
-        }
-
-        try {
-            nodo.setBodegasInternas((boolean) vector[45]);
-        } catch (NullPointerException e) {
-            nodo.setBodegasInternas(false);
-        }
-
-        try {
-            nodo.setClientesPrestamos((boolean) vector[46]);
-        } catch (NullPointerException e) {
-            nodo.setClientesPrestamos(false);
-        }
-
-        try {
-            nodo.setShowRoom((boolean) vector[47]);
-        } catch (NullPointerException e) {
-            nodo.setShowRoom(false);
-        }
-
-        try {
-            nodo.setReporteClientes((boolean) vector[48]);
-        } catch (NullPointerException e) {
-            nodo.setReporteClientes(false);
-        }
-
-        try {
-            nodo.setReporteProveedor((boolean) vector[49]);
-        } catch (NullPointerException e) {
-            nodo.setReporteProveedor(false);
-        }
-
-        try {
-            nodo.setReporteEmpleados((boolean) vector[50]);
-        } catch (NullPointerException e) {
-            nodo.setReporteEmpleados(false);
-        }
-
-        try {
-            nodo.setAbonosCxC((boolean) vector[51]);
-        } catch (NullPointerException e) {
-            nodo.setAbonosCxC(false);
-        }
-
-        try {
-            nodo.setAbonosCxP((boolean) vector[52]);
-        } catch (NullPointerException e) {
-            nodo.setAbonosCxP(false);
-        }
-
-        try {
-            nodo.setNotasCredito((boolean) vector[53]);
-        } catch (NullPointerException e) {
-            nodo.setNotasCredito(false);
-        }
-
-        try {
-            nodo.setReporteCarteraCxC((boolean) vector[54]);
-        } catch (NullPointerException e) {
-            nodo.setReporteCarteraCxC(false);
-        }
-
-        try {
-            nodo.setReporteAbonosCxC((boolean) vector[55]);
-        } catch (NullPointerException e) {
-            nodo.setCreditos(false);
-        }
-
-        try {
-            nodo.setReporteCarteraCxP((boolean) vector[56]);
-        } catch (NullPointerException e) {
-            nodo.setReporteCarteraCxP(false);
-        }
-
-        try {
-            nodo.setReporteAbonosCxP((boolean) vector[57]);
-        } catch (NullPointerException e) {
-            nodo.setReporteAbonosCxP(false);
-        }
-
-        try {
-            nodo.setReporteNotasCredito((boolean) vector[58]);
-        } catch (NullPointerException e) {
-            nodo.setReporteNotasCredito(false);
-        }
-
-        try {
-            nodo.setCodigos((boolean) vector[59]);
-        } catch (NullPointerException e) {
-            nodo.setCodigos(false);
-        }
-
-        try {
-            nodo.setEgresos((boolean) vector[60]);
-        } catch (NullPointerException e) {
-            nodo.setEgresos(false);
-        }
-
-        try {
-            nodo.setBancos((boolean) vector[61]);
-        } catch (NullPointerException e) {
-            nodo.setBancos(false);
-        }
-
-        try {
-            nodo.setCuadreCaja((boolean) vector[62]);
-        } catch (NullPointerException e) {
-            nodo.setCuadreCaja(false);
-        }
-
-        try {
-            nodo.setReporteEgresos((boolean) vector[63]);
-        } catch (NullPointerException e) {
-            nodo.setReporteEgresos(false);
-        }
-
-        try {
-            nodo.setReporteBancos((boolean) vector[64]);
-        } catch (NullPointerException e) {
-            nodo.setReporteBancos(false);
-        }
-
-        try {
-            nodo.setReporteCuadreCaja((boolean) vector[65]);
-        } catch (NullPointerException e) {
-            nodo.setReporteCuadreCaja(false);
-        }
-
-        try {
-            nodo.setRegistrarAgenda((boolean) vector[66]);
-        } catch (NullPointerException e) {
-            nodo.setRegistrarAgenda(false);
-        }
-
-        try {
-            nodo.setReportesAgenda((boolean) vector[67]);
-        } catch (NullPointerException e) {
-            nodo.setReportesAgenda(false);
-        }
-
-        try {
-            nodo.setMascotas((boolean) vector[68]);
-        } catch (NullPointerException e) {
-            nodo.setMascotas(false);
-        }
-
-        try {
-            nodo.setHistoriaClinica((boolean) vector[69]);
-        } catch (NullPointerException e) {
-            nodo.setHistoriaClinica(false);
-        }
-
-        try {
-            nodo.setGuarderia((boolean) vector[70]);
-        } catch (NullPointerException e) {
-            nodo.setGuarderia(false);
-        }
-
-        try {
-            nodo.setPeluqueria((boolean) vector[71]);
-        } catch (NullPointerException e) {
-            nodo.setPeluqueria(false);
-        }
-
-        try {
-            nodo.setHospitalizacion((boolean) vector[72]);
-        } catch (NullPointerException e) {
-            nodo.setHospitalizacion(false);
-        }
-
-        try {
-            nodo.setAlertas((boolean) vector[73]);
-        } catch (NullPointerException e) {
-            nodo.setAlertas(false);
-        }
-
-        try {
-            nodo.setReporteMascotas((boolean) vector[74]);
-        } catch (NullPointerException e) {
-            nodo.setReporteMascotas(false);
-        }
-
-        try {
-            nodo.setReporteGuarderia((boolean) vector[75]);
-        } catch (NullPointerException e) {
-            nodo.setReportesAgenda(false);
-        }
-
-        try {
-            nodo.setReportePeluqueria((boolean) vector[76]);
-        } catch (NullPointerException e) {
-            nodo.setReportePeluqueria(false);
-        }
-
-        try {
-            nodo.setReporteHospitalizacion((boolean) vector[77]);
-        } catch (NullPointerException e) {
-            nodo.setReporteHospitalizacion(false);
-        }
-
-        try {
-            nodo.setFormatos((boolean) vector[78]);
-        } catch (NullPointerException e) {
-            nodo.setFormatos(false);
-        }
-
-        try {
-            nodo.setOrdenesServicioMedica((boolean) vector[79]);
-        } catch (NullPointerException e) {
-            nodo.setOrdenesServicioMedica(false);
-        }
-
-        try {
-            nodo.setHistoria((boolean) vector[80]);
-        } catch (NullPointerException e) {
-            nodo.setHistoria(false);
-        }
-
-        try {
-            nodo.setFormatosMedicas((boolean) vector[81]);
-        } catch (NullPointerException e) {
-            nodo.setFormatosMedicas(false);
-        }
-
-        try {
-            nodo.setConvenio((boolean) vector[82]);
-        } catch (NullPointerException e) {
-            nodo.setConvenio(false);
-        }
-
-        try {
-            nodo.setNotaEnfermaria((boolean) vector[83]);
-        } catch (NullPointerException e) {
-            nodo.setNotaEnfermaria(false);
-        }
-
-        try {
-            nodo.setMedicamentos((boolean) vector[84]);
-        } catch (NullPointerException e) {
-            nodo.setMedicamentos(false);
-        }
-
-        try {
-            nodo.setReporteOrdenes((boolean) vector[85]);
-        } catch (NullPointerException e) {
-            nodo.setReporteOrdenes(false);
-        }
-
-        try {
-            nodo.setReporteFormulas((boolean) vector[86]);
-        } catch (NullPointerException e) {
-            nodo.setReporteFormulas(false);
-        }
-
-        try {
-            nodo.setCertificadoEstudiante((boolean) vector[87]);
-        } catch (NullPointerException e) {
-            nodo.setCertificadoEstudiante(false);
-        }
-
-        try {
-            nodo.setCertificadoMedico((boolean) vector[88]);
-        } catch (NullPointerException e) {
-            nodo.setCertificadoMedico(false);
-        }
-
-        try {
-            nodo.setCertificadoOyS((boolean) vector[89]);
-        } catch (NullPointerException e) {
-            nodo.setCertificadoOyS(false);
-        }
-
-        return nodo;
-    }
 
     public ndCompra llenarCompra(Object[] vector) {
 
@@ -2354,7 +1821,7 @@ public class metodosGenerales {
         nodo.setTipo(String.valueOf(vector[20]));
         nodo.setIngresoAsociado((String) vector[21]);
         nodo.setEgreso((String) vector[22]);
-        nodo.setModeloContable((String) vector[23]);
+        nodo.setTipoComprobante((String) vector[23]);
 
         return nodo;
     }
@@ -2365,7 +1832,7 @@ public class metodosGenerales {
             nodo.getFechaVencimiento(), nodo.getComprobante(), nodo.getCotizacion(), nodo.getAnula(),
             nodo.isAnulada(), nodo.isCredito(), nodo.getCxc(), nodo.getUsuario(), nodo.getObservaciones(), nodo.getFechaAlerta(),
             nodo.getTerminal(), nodo.getEstado(), nodo.getFactura(), nodo.getResolucion(), nodo.getPlaca(), nodo.getGarantia(), nodo.getDiasGarantia(),
-            nodo.getRango(), nodo.getTerminos(), nodo.getNotaAnulacion(), nodo.getConseMesa(), nodo.getModeloContable()};
+            nodo.getRango(), nodo.getTerminos(), nodo.getNotaAnulacion(), nodo.getConseMesa(), nodo.getTipoComprobante()};
 
         return vector;
     }
@@ -2462,44 +1929,6 @@ public class metodosGenerales {
         return vector;
     }
 
-    public Object[] pasarModUsuario(ndUsuario nodo) {
-        Object[] vector = {nodo.getUsuario(), nodo.getNombre(), nodo.getContra(), nodo.isFacturas(), nodo.isCongeladas(), nodo.isCotizaciones(), nodo.isPlanSepares(),
-            nodo.isCreditos(), nodo.isPedidos(), nodo.isOrdenesServicio(), nodo.isAnulaciones(), nodo.isReimpresion(), nodo.isReportesVentas(), nodo.isReporteVentasAnuladas(),
-            nodo.isReporteCotizaciones(), nodo.isReportePlanSepares(), nodo.isReporteCreditos(), nodo.isReporteOrdenesServicio(), nodo.isReporteIvasVentas(), nodo.isReporteDia(),
-            nodo.isCreacionProductos(), nodo.isOrdenesCompras(), nodo.isCompras(), nodo.isTrasladosExternos(), nodo.isTrasladosInternos(), nodo.isAjustesEntrada(),
-            nodo.isAjustesSalida(), nodo.isGrupos(), nodo.isDisenos(), nodo.isArmados(), nodo.isInventarioInicial(), nodo.isTrasladoDetalle(), nodo.isKardex(),
-            nodo.isReporteProductos(), nodo.isReportePrestamos(), nodo.isReporteCompras(), nodo.isReporteAjustes(), nodo.isReporteOrdenCompras(), nodo.isReporteInventario(),
-            nodo.isReporteTrasladoInterno(), nodo.isReporteIvasCompras(), nodo.isReporteMovimientoSerial(), nodo.isCrearClientes(), nodo.isCrearProveedor(), nodo.isCrearEmpleado(),
-            nodo.isBodegasInternas(), nodo.isClientesPrestamos(), nodo.isShowRoom(), nodo.isReporteClientes(), nodo.isReporteProveedor(), nodo.isReporteEmpleados(),
-            nodo.isAbonosCxC(), nodo.isAbonosCxP(), nodo.isNotasCredito(), nodo.isReporteCarteraCxC(), nodo.isReporteAbonosCxC(), nodo.isReporteCarteraCxP(),
-            nodo.isReporteAbonosCxP(), nodo.isReporteNotasCredito(), nodo.isCodigos(), nodo.isEgresos(), nodo.isBancos(), nodo.isCuadreCaja(), nodo.isReporteEgresos(),
-            nodo.isReporteBancos(), nodo.isReporteCuadreCaja(), nodo.isRegistrarAgenda(), nodo.isReportesAgenda(), nodo.isMascotas(), nodo.isHistoriaClinica(),
-            nodo.isGuarderia(), nodo.isPeluqueria(), nodo.isHospitalizacion(), nodo.isAlertas(), nodo.isReporteMascotas(), nodo.isReporteGuarderia(),
-            nodo.isReportePeluqueria(), nodo.isReporteHospitalizacion(), nodo.isFormatos(), nodo.isOrdenesServicioMedica(), nodo.isHistoria(), nodo.isFormatos(),
-            nodo.isConvenio(), nodo.isNotaEnfermaria(), nodo.isMedicamentos(), nodo.isReporteOrdenes(), nodo.isReporteFormulas(), nodo.isCertificadoEstudiante(),
-            nodo.isCertificadoMedico(), nodo.isCertificadoOyS()};
-        return vector;
-    }
-
-    public Object[] pasarDatosUsuario(ndUsuario nodo) {
-        Object[] vector = {nodo.getUsuario(), nodo.getNombre(), nodo.getContra(), nodo.isFacturas(), nodo.isCongeladas(), nodo.isCotizaciones(), nodo.isPlanSepares(),
-            nodo.isCreditos(), nodo.isPedidos(), nodo.isOrdenesServicio(), nodo.isAnulaciones(), nodo.isReimpresion(), nodo.isReportesVentas(), nodo.isReporteVentasAnuladas(),
-            nodo.isReporteCotizaciones(), nodo.isReportePlanSepares(), nodo.isReporteCreditos(), nodo.isReporteOrdenesServicio(), nodo.isReporteIvasVentas(), nodo.isReporteDia(),
-            nodo.isCreacionProductos(), nodo.isOrdenesCompras(), nodo.isCompras(), nodo.isTrasladosExternos(), nodo.isTrasladosInternos(), nodo.isAjustesEntrada(),
-            nodo.isAjustesSalida(), nodo.isGrupos(), nodo.isDisenos(), nodo.isArmados(), nodo.isInventarioInicial(), nodo.isTrasladoDetalle(), nodo.isKardex(),
-            nodo.isReporteProductos(), nodo.isReportePrestamos(), nodo.isReporteCompras(), nodo.isReporteAjustes(), nodo.isReporteOrdenCompras(), nodo.isReporteInventario(),
-            nodo.isReporteTrasladoInterno(), nodo.isReporteIvasCompras(), nodo.isReporteMovimientoSerial(), nodo.isCrearClientes(), nodo.isCrearProveedor(), nodo.isCrearEmpleado(),
-            nodo.isBodegasInternas(), nodo.isClientesPrestamos(), nodo.isShowRoom(), nodo.isReporteClientes(), nodo.isReporteProveedor(), nodo.isReporteEmpleados(),
-            nodo.isAbonosCxC(), nodo.isAbonosCxP(), nodo.isNotasCredito(), nodo.isReporteCarteraCxC(), nodo.isReporteAbonosCxC(), nodo.isReporteCarteraCxP(),
-            nodo.isReporteAbonosCxP(), nodo.isReporteNotasCredito(), nodo.isCodigos(), nodo.isEgresos(), nodo.isBancos(), nodo.isCuadreCaja(), nodo.isReporteEgresos(),
-            nodo.isReporteBancos(), nodo.isReporteCuadreCaja(), nodo.isRegistrarAgenda(), nodo.isReportesAgenda(), nodo.isMascotas(), nodo.isHistoriaClinica(),
-            nodo.isGuarderia(), nodo.isPeluqueria(), nodo.isHospitalizacion(), nodo.isAlertas(), nodo.isReporteMascotas(), nodo.isReporteGuarderia(),
-            nodo.isReportePeluqueria(), nodo.isReporteHospitalizacion(), nodo.isFormatos(), nodo.isOrdenesServicioMedica(), nodo.isHistoria(), nodo.isFormatosMedicas(),
-            nodo.isConvenio(), nodo.isNotaEnfermaria(), nodo.isMedicamentos(), nodo.isReporteOrdenes(), nodo.isReporteFormulas(), nodo.isCertificadoEstudiante(),
-            nodo.isCertificadoMedico(), nodo.isCertificadoOyS()};
-        return vector;
-    }
-
 
     public Object[] pasarDatosIngresoEx(ndIngresoEx nodo) {
         Object[] vector = {nodo.getId(), nodo.getProveedor(), nodo.getFechaFactura(), nodo.getFechaVencimiento(), nodo.getTipo(),
@@ -2512,7 +1941,7 @@ public class metodosGenerales {
         Object[] vector = {nodo.getId(), nodo.getProveedor(), nodo.getFechaFactura(),
             nodo.getFechaVencimiento(), nodo.getTipo(), nodo.getConcepto(), nodo.isCredito(),
             nodo.getCxp(), nodo.getUsuario(), nodo.getTerminal(), nodo.getObservaciones(), nodo.getHora(),
-            nodo.getEstado(), nodo.getBodega(), nodo.getModeloContable()};
+            nodo.getEstado(), nodo.getBodega(), nodo.getTipoComprobante()};
         return vector;
     }
 
@@ -2555,7 +1984,7 @@ public class metodosGenerales {
         Object[] vector = {nodo.getId(), nodo.getNit(), nodo.getRazon(), nodo.getTelefono(), nodo.getDireccion(),
             nodo.getCred1(), nodo.getCred2(), nodo.getDeb1(), nodo.getDeb2(), nodo.getFecha(),
             nodo.getDocumento(), nodo.getUsuario(), nodo.getTerminal(), nodo.getEstado(), nodo.getTipo(), nodo.getIngresoAsociado(),
-            nodo.getEgreso(), nodo.getModeloContable()};
+            nodo.getEgreso(), nodo.getTipoComprobante()};
         return vector;
     }
 
@@ -3338,15 +2767,17 @@ public class metodosGenerales {
             instancias.getNc().getOcultarIva()
         };
 
-        for (Object[] componentes : componentesPorFormulario) {
+        for (int indice = 0; indice < componentesPorFormulario.length; indice++) {
+            Object[] componentes = componentesPorFormulario[indice];
             if (componentes == null || componentes.length == 0 || !(componentes[0] instanceof JTable)) {
                 continue;
             }
 
             JTable tablaProductos = (JTable) componentes[0];
-            establecerAnchoColumna(tablaProductos, 5, descuentoValor ? 0 : 50, descuentoValor ? 0 : 50, descuentoValor ? 0 : 50);
+            boolean ocultarImpoconsumo = preciosConImpuestos || indice == 0;
+            establecerAnchoColumna(tablaProductos, 5, descuentoValor ? 0 : 70, descuentoValor ? 0 : 70, descuentoValor ? 0 : 70);
             establecerAnchoColumna(tablaProductos, 6, descuentoValor ? 100 : 0, descuentoValor ? 100 : 0, descuentoValor ? 100 : 0);
-            establecerAnchoColumna(tablaProductos, 8, preciosConImpuestos ? 0 : 80, preciosConImpuestos ? 0 : 100, preciosConImpuestos ? 0 : 130);
+            establecerAnchoColumna(tablaProductos, 8, ocultarImpoconsumo ? 0 : 80, ocultarImpoconsumo ? 0 : 100, ocultarImpoconsumo ? 0 : 130);
             ocultarItems(conIva, componentes);
         }
 

@@ -67,48 +67,46 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel2 = new Vista.Estilos.Componentes.PanelTarjeta();
         jPanel8 = new javax.swing.JPanel();
-        lbNit1 = new javax.swing.JLabel();
-        txtCliente = new javax.swing.JTextField();
-        lbVendedor6 = new javax.swing.JLabel();
-        cmbMes = new javax.swing.JComboBox();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCliente = new Vista.Estilos.Componentes.CampoTexto();
+        lbVendedor6 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbMes = new Vista.Estilos.Componentes.CampoLista();
         jPanel11 = new javax.swing.JPanel();
-        btnAggCliente = new javax.swing.JButton();
-        btnRemCliente = new javax.swing.JButton();
+        btnAggCliente = new Vista.Estilos.Componentes.BotonAccion();
+        btnRemCliente = new Vista.Estilos.Componentes.BotonAccion();
         jPanel12 = new javax.swing.JPanel();
-        cmbClientes = new javax.swing.JComboBox();
-        jButton2 = new javax.swing.JButton();
-        lbAbono = new javax.swing.JLabel();
-        txtLote = new javax.swing.JLabel();
+        cmbClientes = new Vista.Estilos.Componentes.CampoLista();
+        jButton2 = new Vista.Estilos.Componentes.BotonAccion();
+        lbAbono = new Vista.Estilos.Componentes.Etiqueta();
+        txtLote = new Vista.Estilos.Componentes.Etiqueta();
         jPanel3 = new javax.swing.JPanel();
-        btnLimpiar = new javax.swing.JButton();
-        btnFacturar = new javax.swing.JButton();
-        btnAnular = new javax.swing.JButton();
-        btnReImprimir1 = new javax.swing.JButton();
-        btnActualizar = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        txtDiasPlazo = new javax.swing.JTextField();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        btnFacturar = new Vista.Estilos.Componentes.BotonAccion();
+        btnAnular = new Vista.Estilos.Componentes.BotonAccion();
+        btnReImprimir1 = new Vista.Estilos.Componentes.BotonAccion();
+        btnActualizar = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtDiasPlazo = new Vista.Estilos.Componentes.CampoTexto();
         txtFechaFactura = new datechooser.beans.DateChooserCombo();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        txtId = new javax.swing.JTextField();
+        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
         chkPendientes = new javax.swing.JCheckBox();
-        jLabel4 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
         chkTodos = new javax.swing.JCheckBox();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblClientes = new javax.swing.JTable();
+        tblClientes = new Vista.Estilos.Componentes.TablaEstilo();
         chkNinguno = new javax.swing.JCheckBox();
-        lbAbono1 = new javax.swing.JLabel();
-        txtCantidadRegistros = new javax.swing.JTextField();
+        lbAbono1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantidadRegistros = new Vista.Estilos.Componentes.CampoTexto();
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -164,22 +162,14 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
-        btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAggClienteActionPerformed(evt);
             }
         });
 
-        btnRemCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btnRemCliente.setForeground(new java.awt.Color(153, 0, 0));
         btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
-        btnRemCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRemCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRemClienteActionPerformed(evt);
@@ -211,10 +201,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         cmbClientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
-        jButton2.setBackground(new java.awt.Color(204, 204, 204));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         jButton2.setText("GENERAR");
-        jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton2ActionPerformed(evt);
@@ -286,28 +273,16 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
             }
         });
 
-        btnFacturar.setBackground(new java.awt.Color(46, 204, 113));
-        btnFacturar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnFacturar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnFacturar.setText("FACTURAR");
-        btnFacturar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnFacturar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnFacturar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnFacturar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnFacturarActionPerformed(evt);
@@ -319,39 +294,21 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnAnular.setText("ANULAR");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAnular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAnularActionPerformed(evt);
             }
         });
 
-        btnReImprimir1.setBackground(new java.awt.Color(247, 220, 111));
-        btnReImprimir1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnReImprimir1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnReImprimir1.setText("REIMPRIMIR");
-        btnReImprimir1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReImprimir1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReImprimir1.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReImprimir1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReImprimir1ActionPerformed(evt);
             }
         });
 
-        btnActualizar.setBackground(new java.awt.Color(93, 173, 226));
-        btnActualizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar.setText("ACTUALIZAR");
-        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnActualizar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnActualizarActionPerformed(evt);
@@ -380,7 +337,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnReImprimir1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addComponent(btnAnular)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
@@ -409,8 +366,6 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 .addGap(22, 22, 22))
         );
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         jLabel3.setText("Identificación:");
@@ -1153,43 +1108,43 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizar;
-    private javax.swing.JButton btnAggCliente;
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnFacturar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReImprimir1;
-    private javax.swing.JButton btnRemCliente;
+    private Vista.Estilos.Componentes.BotonAccion btnActualizar;
+    private Vista.Estilos.Componentes.BotonAccion btnAggCliente;
+    private Vista.Estilos.Componentes.BotonAccion btnAnular;
+    private Vista.Estilos.Componentes.BotonAccion btnFacturar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnReImprimir1;
+    private Vista.Estilos.Componentes.BotonAccion btnRemCliente;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JCheckBox chkNinguno;
     private javax.swing.JCheckBox chkPendientes;
     private javax.swing.JCheckBox chkTodos;
-    private javax.swing.JComboBox cmbClientes;
-    private javax.swing.JComboBox cmbMes;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private Vista.Estilos.Componentes.CampoLista cmbClientes;
+    private Vista.Estilos.Componentes.CampoLista cmbMes;
+    private Vista.Estilos.Componentes.BotonAccion jButton2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
-    private javax.swing.JPanel jPanel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbAbono;
-    private javax.swing.JLabel lbAbono1;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbVendedor6;
+    private Vista.Estilos.Componentes.Etiqueta lbAbono;
+    private Vista.Estilos.Componentes.Etiqueta lbAbono1;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor6;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblClientes;
-    private javax.swing.JTextField txtCantidadRegistros;
-    private javax.swing.JTextField txtCliente;
-    private javax.swing.JTextField txtDiasPlazo;
+    private Vista.Estilos.Componentes.TablaEstilo tblClientes;
+    private Vista.Estilos.Componentes.CampoTexto txtCantidadRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtCliente;
+    private Vista.Estilos.Componentes.CampoTexto txtDiasPlazo;
     private datechooser.beans.DateChooserCombo txtFechaFactura;
-    private javax.swing.JTextField txtId;
-    private javax.swing.JLabel txtLote;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
+    private Vista.Estilos.Componentes.Etiqueta txtLote;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     // End of variables declaration//GEN-END:variables
 }

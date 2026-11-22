@@ -21,6 +21,7 @@ public class buscAbonos extends javax.swing.JDialog {
     public buscAbonos(java.awt.Frame parent, boolean modal, String contrato) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste);
         this.contrato = contrato;
     }
 
@@ -31,9 +32,9 @@ public class buscAbonos extends javax.swing.JDialog {
 
         filtro = new javax.swing.ButtonGroup();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        txtId = new javax.swing.JTextField();
-        btnEste = new javax.swing.JButton();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
+        btnEste = new Vista.Estilos.Componentes.BotonAccion();
         rd1 = new javax.swing.JRadioButton();
         rd2 = new javax.swing.JRadioButton();
 
@@ -279,12 +280,12 @@ public class buscAbonos extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEste;
+    private Vista.Estilos.Componentes.BotonAccion btnEste;
     private javax.swing.ButtonGroup filtro;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JRadioButton rd1;
     private javax.swing.JRadioButton rd2;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtId;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
     // End of variables declaration//GEN-END:variables
 }

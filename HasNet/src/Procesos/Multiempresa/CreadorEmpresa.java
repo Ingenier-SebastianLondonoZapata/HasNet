@@ -72,7 +72,6 @@ public class CreadorEmpresa {
             }
             EsquemaEmpresa.copiarDatos(conexion, principal, destino, "bdbodegas", "codigo = '" + BODEGA_POR_DEFECTO + "'");
             prepararConfiguracion(conexion, destino, empresa);
-            DatosBaseEmpresa.asegurar(conexion, destino);
 
             if (opciones.isGrupos()) {
                 informar(progreso, "Copiando grupos y subgrupos");
@@ -96,6 +95,8 @@ public class CreadorEmpresa {
                 informar(progreso, "Copiando diseños");
                 EsquemaEmpresa.copiarDatos(conexion, origenDatos, destino, "bddiscosteo", null);
             }
+
+            DatosBaseEmpresa.asegurar(conexion, destino);
 
             informar(progreso, "Registrando la empresa");
             daoEmpresas.registrar(empresa, usuario);

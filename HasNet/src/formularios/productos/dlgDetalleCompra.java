@@ -85,22 +85,20 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel14 = new javax.swing.JPanel();
         chkPonderado = new javax.swing.JCheckBox();
         chkCosto = new javax.swing.JCheckBox();
-        txtCodProducto = new javax.swing.JTextField();
-        lbProducto = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        txtCodProducto = new Vista.Estilos.Componentes.CampoTexto();
+        lbProducto = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -128,7 +126,6 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
                 return canEdit [columnIndex];
             }
         });
-        tblProductos.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         tblProductos.setRowHeight(24);
         tblProductos.getTableHeader().setReorderingAllowed(false);
         tblProductos.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -743,13 +740,13 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JCheckBox chkCosto;
     private javax.swing.JCheckBox chkPonderado;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbProducto;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtCodProducto;
+    private Vista.Estilos.Componentes.Etiqueta lbProducto;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.CampoTexto txtCodProducto;
     // End of variables declaration//GEN-END:variables
 }

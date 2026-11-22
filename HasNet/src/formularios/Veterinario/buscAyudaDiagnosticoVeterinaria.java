@@ -20,6 +20,7 @@ public class buscAyudaDiagnosticoVeterinaria extends javax.swing.JDialog {
     public buscAyudaDiagnosticoVeterinaria(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste1);
 
     }
 
@@ -123,7 +124,7 @@ public class buscAyudaDiagnosticoVeterinaria extends javax.swing.JDialog {
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(136, 136, 136))
         );
         jPanel1Layout.setVerticalGroup(

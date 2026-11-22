@@ -22,7 +22,7 @@ import Vista.Aterrizaje.VistaMenu;
 import Vista.BarraProceso.vistaBarraProceso;
 import clases.Instancias;
 import clases.metodosGenerales;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -172,7 +172,7 @@ public class controladorInicioSesion {
 
         generarTokenFacturacion(empresa);
 
-        ndUsuario nodo = instancias.getSql().getDatosUsuario(modelo.getUsuario());
+        ModeloUsuarioSesion nodo = instancias.getSql().getDatosUsuario(modelo.getUsuario());
         iniciarCargado iniciarDatos = new iniciarCargado(nodo);
         vistaBarraProceso barraProceso = new vistaBarraProceso(iniciarDatos, instancias);
         barraProceso.show();
@@ -229,9 +229,9 @@ public class controladorInicioSesion {
     class iniciarCargado extends controladorBarraProceso {
 
         Instancias instancias;
-        ndUsuario nodo;
+        ModeloUsuarioSesion nodo;
 
-        iniciarCargado(ndUsuario nodo) {
+        iniciarCargado(ModeloUsuarioSesion nodo) {
             this.instancias = Instancias.getInstancias();
             this.nodo = nodo;
         }

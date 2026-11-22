@@ -19,7 +19,7 @@ import Vista.Reportes.Filtros.FiltroLista;
 import Vista.Reportes.Filtros.FiltroOpcion;
 import Vista.Reportes.Filtros.FiltroRango;
 import clases.Instancias;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import formularios.productos.infMovimientosSeriales;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -47,7 +47,7 @@ public final class ReportesProductos {
         return Instancias.getInstancias();
     }
 
-    private static ndUsuario usuario() {
+    private static ModeloUsuarioSesion usuario() {
         return instancias().getUsuarioLog();
     }
 
@@ -193,7 +193,7 @@ public final class ReportesProductos {
     public static DefinicionReporte inventario() {
         boolean detallados = configuracion().isProductosDetallados();
         return new DefinicionReporte("Reporte de inventario")
-                .etiquetaFechas("Fecha de compra")
+                .sinFechas()
                 .filtro(new FiltroOpcion(FiltrosComunes.BODEGA, "Bodega", ReportesProductos::bodegasInternas)
                         .visibleSi(() -> configuracion().isInventarioBodegas())
                         .siOculto(() -> Collections.singletonList(OpcionFiltro.de(Bodegas.predeterminada()))))
@@ -208,9 +208,9 @@ public final class ReportesProductos {
                 .filtro(FiltrosComunes.grupo())
                 .filtro(FiltroBusqueda.textoLibre(SERIAL, "Serial").visibleSi(() -> detallados))
                 .filtro(FiltrosComunes.color().visibleSi(() -> detallados))
-                .accion("Generar general", "Reporte inventario de productos", s -> instancias().getReporte()
+                .accion("Generar inventario general", "Reporte inventario de productos", s -> instancias().getReporte()
                 .verHistorico(DaoInventario.consultaReporteInventario(filtroInventario(s))))
-                .accionSi(detallados, "Generar detallado", "Reporte inventario de productos detallado", s -> instancias().getReporte()
+                .accionSi(detallados, "Generar inventario detallado", "Reporte inventario de productos detallado", s -> instancias().getReporte()
                 .verInventarioDetallado(DaoDetalleProducto.consultaReporteInventarioDetallado(filtroInventario(s))));
     }
 
@@ -222,9 +222,6 @@ public final class ReportesProductos {
         }
         if (seleccion.tieneRango(RANGO_INVENTARIO)) {
             filtro.setRangoInventario(seleccion.rangoDesde(RANGO_INVENTARIO), seleccion.rangoHasta(RANGO_INVENTARIO));
-        }
-        if (seleccion.hayFechas()) {
-            filtro.setRangoFechas(seleccion.getFechaInicial(), seleccion.getFechaFinal());
         }
         filtro.getProveedores().addAll(seleccion.valores(FiltrosComunes.PROVEEDOR));
         filtro.getProductos().addAll(seleccion.valores(FiltrosComunes.PRODUCTO));

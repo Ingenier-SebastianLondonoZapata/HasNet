@@ -162,31 +162,31 @@
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
-                              <EmptySpace pref="13" max="32767" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
-                                      <Component id="lbOtroConsecutivo" min="-2" pref="334" max="-2" attributes="0"/>
+                                      <Component id="lbOtroConsecutivo" min="-2" pref="354" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="txtNumeroFactosElectronicas" min="-2" pref="90" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
-                                      <Component id="jScrollPane19" min="-2" pref="522" max="-2" attributes="0"/>
+                                      <Component id="jScrollPane19" pref="468" max="32767" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="jScrollPane23" pref="0" max="32767" attributes="0"/>
+                                      <Component id="jScrollPane23" pref="468" max="32767" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="jScrollPane21" min="-2" max="-2" attributes="0"/>
+                                          <Component id="jScrollPane21" pref="468" max="32767" attributes="0"/>
                                           <Component id="lbAyudaConfiguraciones" min="0" pref="0" max="32767" attributes="0"/>
                                       </Group>
-                                      <EmptySpace max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="jScrollPane22" min="-2" max="-2" attributes="0"/>
+                                          <Component id="jScrollPane22" pref="468" max="32767" attributes="0"/>
                                           <Component id="lbAyudaConfiguraciones1" min="0" pref="0" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
-                              <EmptySpace pref="12" max="32767" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -200,8 +200,8 @@
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="jScrollPane23" pref="171" max="32767" attributes="0"/>
-                                  <Component id="jScrollPane19" pref="0" max="32767" attributes="0"/>
+                                  <Component id="jScrollPane23" pref="0" max="32767" attributes="0"/>
+                                  <Component id="jScrollPane19" pref="171" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
@@ -272,11 +272,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblInformacionEmpresa">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblInformacionEmpresa">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="1">
                                 <Column editable="true" title="Datos de la empresa" type="java.lang.Object">
@@ -299,7 +296,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                             </Property>
@@ -314,11 +314,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblConfiguraciones">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblConfiguraciones">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="1">
                                 <Column editable="true" title="Datos de la empresa" type="java.lang.Object">
@@ -341,7 +338,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                             </Property>
@@ -356,11 +356,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblConfiguraciones1">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblConfiguraciones1">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="1">
                                 <Column editable="true" title="Datos de la empresa" type="java.lang.Object">
@@ -383,7 +380,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                             </Property>
@@ -444,11 +444,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblResponsabilidadesFiscales">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblResponsabilidadesFiscales">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="1">
                                 <Column editable="true" title="Datos de la empresa" type="java.lang.Object">
@@ -471,7 +468,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                             </Property>
@@ -608,11 +608,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblBodegasInternas">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblBodegasInternas">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Arial" size="16" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="3" rowCount="0">
                                     <Column editable="false" title="Codigo" type="java.lang.Object"/>
@@ -620,7 +617,29 @@
                                     <Column editable="false" title="Estado" type="java.lang.Object"/>
                                   </Table>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="24"/>
+                                <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                                  <TableColumnModel selectionModel="0">
+                                    <Column maxWidth="0" minWidth="0" prefWidth="0" resizable="true">
+                                      <Title/>
+                                      <Editor/>
+                                      <Renderer/>
+                                    </Column>
+                                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                                      <Title/>
+                                      <Editor/>
+                                      <Renderer/>
+                                    </Column>
+                                    <Column maxWidth="100" minWidth="90" prefWidth="90" resizable="true">
+                                      <Title/>
+                                      <Editor/>
+                                      <Renderer/>
+                                    </Column>
+                                  </TableColumnModel>
+                                </Property>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="16" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                               </Properties>
                             </Component>
                           </SubComponents>
@@ -766,11 +785,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblComprobantes">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblComprobantes">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Arial" size="16" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="12" rowCount="0">
                                     <Column editable="false" title="ID" type="java.lang.Object"/>
@@ -819,12 +835,12 @@
                                       <Editor/>
                                       <Renderer/>
                                     </Column>
-                                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                                    <Column maxWidth="100" minWidth="100" prefWidth="100" resizable="true">
                                       <Title/>
                                       <Editor/>
                                       <Renderer/>
                                     </Column>
-                                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                                    <Column maxWidth="100" minWidth="100" prefWidth="100" resizable="true">
                                       <Title/>
                                       <Editor/>
                                       <Renderer/>
@@ -851,7 +867,10 @@
                                     </Column>
                                   </TableColumnModel>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="24"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="16" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="selectionModel" type="javax.swing.ListSelectionModel" editor="org.netbeans.modules.form.editors2.JTableSelectionModelEditor">
                                   <JTableSelectionModel selectionMode="0"/>
                                 </Property>
@@ -970,11 +989,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblPrefijos">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPrefijos">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Arial" size="16" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="2" rowCount="4">
                                     <Column editable="false" title="Documento" type="java.lang.Object">
@@ -986,7 +1002,10 @@
                                     <Column editable="true" title="Prefijo" type="java.lang.Object"/>
                                   </Table>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="24"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="16" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                 </Property>
@@ -1035,9 +1054,9 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="pnlImpresionesGrupo" max="32767" attributes="0"/>
                                   <Group type="102" attributes="0">
-                                      <Component id="jScrollPane16" min="-2" pref="463" max="-2" attributes="0"/>
+                                      <Component id="jScrollPane16" min="-2" pref="530" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="jScrollPane17" min="-2" pref="341" max="-2" attributes="0"/>
+                                      <Component id="jScrollPane17" min="-2" pref="420" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                           <Component id="pnlLogo" max="32767" attributes="0"/>
@@ -1060,7 +1079,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                  <Component id="jScrollPane16" alignment="0" pref="199" max="32767" attributes="0"/>
+                                  <Component id="jScrollPane16" alignment="0" pref="240" max="32767" attributes="0"/>
                                   <Component id="jScrollPane17" alignment="0" pref="0" max="32767" attributes="0"/>
                                   <Group type="102" attributes="0">
                                       <Component id="pnlLogo" max="32767" attributes="0"/>
@@ -1069,12 +1088,12 @@
                                   </Group>
                               </Group>
                               <EmptySpace min="-2" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="jScrollPane18" pref="198" max="32767" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="jScrollPane18" pref="240" max="32767" attributes="0"/>
                                   <Component id="jScrollPane20" pref="0" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" max="-2" attributes="0"/>
-                              <Component id="pnlImpresionesGrupo" max="32767" attributes="0"/>
+                              <Component id="pnlImpresionesGrupo" pref="340" max="32767" attributes="0"/>
                               <EmptySpace min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -1101,7 +1120,7 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="jScrollPane3" pref="0" max="32767" attributes="0"/>
+                                              <Component id="jScrollPane3" pref="300" max="32767" attributes="0"/>
                                               <Component id="jLabel9" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -1148,11 +1167,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblImpresoras1">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblImpresoras1">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Arial" size="16" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="6" rowCount="0">
                                     <Column editable="false" title="Grupos" type="java.lang.Object"/>
@@ -1197,7 +1213,10 @@
                                     </Column>
                                   </TableColumnModel>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="27"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="16" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                 </Property>
@@ -1237,11 +1256,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblImpresoras">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblImpresoras">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Arial" size="16" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="1" rowCount="0">
                                     <Column editable="false" title="Nombre" type="java.lang.Object"/>
@@ -1256,7 +1272,10 @@
                                     </Column>
                                   </TableColumnModel>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="27"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="16" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                                 </Property>
@@ -1305,11 +1324,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblImpresionDocumentos">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblImpresionDocumentos">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="4" rowCount="7">
                                 <Column editable="true" title="Tipo Documento" type="java.lang.Object">
@@ -1328,7 +1344,7 @@
                             </Property>
                             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                               <TableColumnModel selectionModel="0">
-                                <Column maxWidth="140" minWidth="140" prefWidth="140" resizable="true">
+                                <Column maxWidth="150" minWidth="150" prefWidth="150" resizable="true">
                                   <Title/>
                                   <Editor/>
                                   <Renderer/>
@@ -1338,19 +1354,22 @@
                                   <Editor/>
                                   <Renderer/>
                                 </Column>
-                                <Column maxWidth="120" minWidth="120" prefWidth="120" resizable="true">
+                                <Column maxWidth="130" minWidth="130" prefWidth="130" resizable="true">
                                   <Title/>
                                   <Editor/>
                                   <Renderer/>
                                 </Column>
-                                <Column maxWidth="70" minWidth="70" prefWidth="70" resizable="true">
+                                <Column maxWidth="80" minWidth="80" prefWidth="80" resizable="true">
                                   <Title/>
                                   <Editor/>
                                   <Renderer/>
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                             </Property>
@@ -1365,11 +1384,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblImpresoraPorTipo">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblImpresoraPorTipo">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="3" rowCount="5">
                                 <Column editable="true" title="Tipo Documento" type="java.lang.Object">
@@ -1385,7 +1401,7 @@
                             </Property>
                             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                               <TableColumnModel selectionModel="0">
-                                <Column maxWidth="120" minWidth="120" prefWidth="120" resizable="true">
+                                <Column maxWidth="130" minWidth="130" prefWidth="130" resizable="true">
                                   <Title/>
                                   <Editor/>
                                   <Renderer/>
@@ -1395,14 +1411,17 @@
                                   <Editor/>
                                   <Renderer/>
                                 </Column>
-                                <Column maxWidth="70" minWidth="70" prefWidth="70" resizable="true">
+                                <Column maxWidth="95" minWidth="95" prefWidth="95" resizable="true">
                                   <Title/>
                                   <Editor/>
                                   <Renderer/>
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                             </Property>
@@ -1417,11 +1436,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblOpcionesImpresiones">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblOpcionesImpresiones">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="7">
                                 <Column editable="true" title="Opci&#xf3;n" type="java.lang.Object">
@@ -1429,7 +1445,7 @@
                                   <Data value="Imprimir hora en documentos"/>
                                   <Data value="Imprimir retenciones en factura"/>
                                   <Data value="Imprimir impoconsumo en factura"/>
-                                  <Data value="Imprimir recodiga en cuadre de caja"/>
+                                  <Data value="Imprimir recogida en cuadre de caja"/>
                                   <Data value="Imprimir cuadre fiscal en cuadre de caja"/>
                                   <Data value="Impresi&#xf3;n por grupo"/>
                                 </Column>
@@ -1450,7 +1466,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                             </Property>
@@ -1465,11 +1484,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblInformacionImpresion">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblInformacionImpresion">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="4">
                                 <Column editable="true" title="Informaci&#xf3;n impresi&#xf3;n" type="java.lang.Object">
@@ -1483,7 +1499,7 @@
                             </Property>
                             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                               <TableColumnModel selectionModel="0">
-                                <Column maxWidth="180" minWidth="180" prefWidth="180" resizable="true">
+                                <Column maxWidth="200" minWidth="200" prefWidth="200" resizable="true">
                                   <Title/>
                                   <Editor/>
                                   <Renderer/>
@@ -1495,7 +1511,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="24"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                             </Property>
@@ -1572,14 +1591,14 @@
                                           <Group type="102" alignment="0" attributes="0">
                                               <Component id="lbCelular4" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                              <Component id="txtColumnas" min="-2" pref="54" max="-2" attributes="0"/>
+                                              <Component id="txtColumnas" min="-2" pref="70" max="-2" attributes="0"/>
                                               <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                                               <Component id="lbCelular8" min="-2" max="-2" attributes="0"/>
-                                              <EmptySpace max="-2" attributes="0"/>
-                                              <Component id="txtFilas" min="-2" pref="61" max="-2" attributes="0"/>
+                                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                              <Component id="txtFilas" min="-2" pref="70" max="-2" attributes="0"/>
                                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="btnGenerarTabla" min="-2" pref="119" max="-2" attributes="0"/>
-                                              <EmptySpace min="-2" pref="292" max="-2" attributes="0"/>
+                                              <Component id="btnGenerarTabla" min="-2" pref="140" max="-2" attributes="0"/>
+                                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
@@ -1599,35 +1618,19 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="2" attributes="0">
+                                  <Component id="lbCelular4" alignment="2" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtColumnas" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                  <Component id="lbCelular8" alignment="2" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtFilas" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                  <Component id="btnGenerarTabla" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                                  <Component id="btnActualizarMesas" alignment="2" min="-2" pref="38" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="102" attributes="0">
-                                      <EmptySpace min="33" pref="33" max="-2" attributes="0"/>
-                                      <Component id="jScrollPane11" pref="347" max="32767" attributes="0"/>
-                                  </Group>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                          <Component id="btnActualizarMesas" max="32767" attributes="0"/>
-                                          <Group type="102" alignment="0" attributes="0">
-                                              <EmptySpace min="1" pref="1" max="-2" attributes="0"/>
-                                              <Component id="lbCelular8" max="32767" attributes="0"/>
-                                          </Group>
-                                          <Component id="lbCelular4" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="txtColumnas" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="txtFilas" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="btnGenerarTabla" alignment="1" pref="27" max="32767" attributes="0"/>
-                                      </Group>
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="102" attributes="0">
-                                              <EmptySpace min="-2" pref="103" max="-2" attributes="0"/>
-                                              <Component id="cmbDoctores2" min="-2" pref="0" max="-2" attributes="0"/>
-                                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                                          </Group>
-                                          <Group type="102" attributes="0">
-                                              <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                                              <Component id="jScrollPane12" pref="0" max="32767" attributes="0"/>
-                                          </Group>
-                                      </Group>
-                                  </Group>
+                                  <Component id="jScrollPane11" pref="347" max="32767" attributes="0"/>
+                                  <Component id="jScrollPane12" pref="0" max="32767" attributes="0"/>
+                                  <Component id="cmbDoctores2" min="-2" pref="0" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -1698,11 +1701,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblRestaurante">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblRestaurante">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="20" style="1"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="26" rowCount="0">
                                 <Column editable="false" title="A" type="java.lang.Object"/>
@@ -1867,7 +1867,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="25"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="20" style="1"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="false"/>
                             </Property>
@@ -1913,11 +1916,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblMesas">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblMesas">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="16" style="0"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="2" rowCount="0">
                                 <Column editable="false" title="Mesa" type="java.lang.Object"/>
@@ -1938,7 +1938,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="25"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="false"/>
                             </Property>
@@ -2798,11 +2801,8 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="javax.swing.JTable" name="tblExamenes">
+                        <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblExamenes">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="14" style="1"/>
-                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                               <Table columnCount="4" rowCount="27">
                                 <Column editable="true" title="CUPS" type="java.lang.Object"/>
@@ -2891,7 +2891,10 @@
                                 </Column>
                               </TableColumnModel>
                             </Property>
-                            <Property name="rowHeight" type="int" value="26"/>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="14" style="1"/>
+                            </Property>
+                            <Property name="rowHeight" type="int" value="28"/>
                             <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                               <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                             </Property>
@@ -3232,11 +3235,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblHoras">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblHoras">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Century Gothic" size="12" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="2" rowCount="0">
                                     <Column editable="false" title="Hora" type="java.lang.Object"/>
@@ -3260,7 +3260,10 @@
                                 <Property name="componentPopupMenu" type="javax.swing.JPopupMenu" editor="org.netbeans.modules.form.ComponentChooserEditor">
                                   <ComponentRef name="jPopupMenu2"/>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="24"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="12" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                 </Property>
@@ -3331,11 +3334,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblDiasBloqueo">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblDiasBloqueo">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Century Gothic" size="12" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="5" rowCount="0">
                                     <Column editable="false" title="D&#xed;a Bloqueado" type="java.lang.Object"/>
@@ -3347,7 +3347,7 @@
                                 </Property>
                                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                                   <TableColumnModel selectionModel="0">
-                                    <Column maxWidth="90" minWidth="90" prefWidth="90" resizable="true">
+                                    <Column maxWidth="115" minWidth="115" prefWidth="115" resizable="true">
                                       <Title/>
                                       <Editor/>
                                       <Renderer/>
@@ -3377,7 +3377,10 @@
                                 <Property name="componentPopupMenu" type="javax.swing.JPopupMenu" editor="org.netbeans.modules.form.ComponentChooserEditor">
                                   <ComponentRef name="jPopupMenu2"/>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="24"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="12" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                 </Property>
@@ -3772,7 +3775,7 @@
                               <Component id="jPanel49" max="32767" attributes="0"/>
                               <EmptySpace min="-2" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jPanel50" alignment="0" pref="686" max="32767" attributes="0"/>
+                                  <Component id="jPanel50" alignment="0" max="32767" attributes="0"/>
                                   <Component id="jPanel47" alignment="0" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
@@ -3835,11 +3838,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblCascos">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblCascos">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Century Gothic" size="18" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="26" rowCount="0">
                                     <Column editable="false" title="A" type="java.lang.Object"/>
@@ -3870,7 +3870,10 @@
                                     <Column editable="false" title="Z" type="java.lang.Object"/>
                                   </Table>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="25"/>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Arial" size="18" style="0"/>
+                                </Property>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="false"/>
                                 </Property>
@@ -4025,7 +4028,7 @@
                                           <Component id="jLabel15" min="-2" pref="210" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="txtCodProducto" min="-2" pref="234" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
                                           <Component id="btnBusProd" min="-2" pref="38" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
@@ -4037,7 +4040,7 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                  <Component id="jScrollPane14" pref="27" max="32767" attributes="0"/>
+                                  <Component id="jScrollPane14" min="-2" pref="130" max="32767" attributes="0"/>
                                   <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                       <Component id="jLabel15" alignment="0" max="32767" attributes="0"/>
@@ -4057,11 +4060,8 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                           <SubComponents>
-                            <Component class="javax.swing.JTable" name="tblConfig">
+                            <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblConfig">
                               <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Century Gothic" size="14" style="0"/>
-                                </Property>
                                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                   <Table columnCount="16" rowCount="0">
                                     <Column editable="false" title="Codigo" type="java.lang.Object"/>
@@ -4099,22 +4099,22 @@
                                       <Editor/>
                                       <Renderer/>
                                     </Column>
-                                    <Column maxWidth="70" minWidth="70" prefWidth="70" resizable="true">
+                                    <Column maxWidth="90" minWidth="90" prefWidth="90" resizable="true">
+                                      <Title/>
+                                      <Editor/>
+                                      <Renderer/>
+                                    </Column>
+                                    <Column maxWidth="96" minWidth="96" prefWidth="96" resizable="true">
+                                      <Title/>
+                                      <Editor/>
+                                      <Renderer/>
+                                    </Column>
+                                    <Column maxWidth="130" minWidth="130" prefWidth="130" resizable="true">
                                       <Title/>
                                       <Editor/>
                                       <Renderer/>
                                     </Column>
                                     <Column maxWidth="80" minWidth="80" prefWidth="80" resizable="true">
-                                      <Title/>
-                                      <Editor/>
-                                      <Renderer/>
-                                    </Column>
-                                    <Column maxWidth="110" minWidth="110" prefWidth="110" resizable="true">
-                                      <Title/>
-                                      <Editor/>
-                                      <Renderer/>
-                                    </Column>
-                                    <Column maxWidth="65" minWidth="65" prefWidth="65" resizable="true">
                                       <Title/>
                                       <Editor/>
                                       <Renderer/>
@@ -4154,7 +4154,7 @@
                                       <Editor/>
                                       <Renderer/>
                                     </Column>
-                                    <Column maxWidth="80" minWidth="80" prefWidth="80" resizable="true">
+                                    <Column maxWidth="90" minWidth="90" prefWidth="90" resizable="true">
                                       <Title/>
                                       <Editor/>
                                       <Renderer/>
@@ -4169,7 +4169,7 @@
                                 <Property name="componentPopupMenu" type="javax.swing.JPopupMenu" editor="org.netbeans.modules.form.ComponentChooserEditor">
                                   <ComponentRef name="jPopupMenu3"/>
                                 </Property>
-                                <Property name="rowHeight" type="int" value="20"/>
+                                <Property name="rowHeight" type="int" value="28"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                 </Property>
@@ -4267,7 +4267,7 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                   <Component id="jPanel51" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="638" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                   <Component id="jPanel52" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
                               </Group>
@@ -4612,9 +4612,9 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="pnlUsuario" max="32767" attributes="0"/>
-                                  <Component id="pnlBotones" max="32767" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="pnlBotones" min="-2" max="-2" attributes="0"/>
+                                  <Component id="pnlUsuario" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="tapPanelPermisos" max="32767" attributes="0"/>
@@ -4629,7 +4629,7 @@
                                       <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
                                       <Component id="pnlUsuario" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" max="-2" attributes="0"/>
-                                      <Component id="pnlBotones" min="-2" max="-2" attributes="0"/>
+                                      <Component id="pnlBotones" min="-2" pref="96" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" max="-2" attributes="0"/>
@@ -4679,7 +4679,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel14" max="32767" attributes="0"/>
-                                          <Component id="jScrollPane25" pref="491" max="32767" attributes="0"/>
+                                          <Component id="jScrollPane25" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -4718,11 +4718,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosVentas">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosVentas">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -4743,7 +4740,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -4774,7 +4774,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel19" max="32767" attributes="0"/>
-                                          <Component id="jScrollPane26" pref="491" max="32767" attributes="0"/>
+                                          <Component id="jScrollPane26" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -4813,11 +4813,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosProductos">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosProductos">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -4838,7 +4835,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -4869,7 +4869,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel33" max="32767" attributes="0"/>
-                                          <Component id="scrPermisosTerceros" pref="491" max="32767" attributes="0"/>
+                                          <Component id="scrPermisosTerceros" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -4908,11 +4908,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosTerceros">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosTerceros">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -4933,7 +4930,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -4964,7 +4964,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel56" max="32767" attributes="0"/>
-                                          <Component id="scrPermisosCartera" pref="491" max="32767" attributes="0"/>
+                                          <Component id="scrPermisosCartera" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -5003,11 +5003,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosCartera">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosCartera">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -5028,7 +5025,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -5059,7 +5059,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel35" max="32767" attributes="0"/>
-                                          <Component id="scrPermisosTesoreria" pref="491" max="32767" attributes="0"/>
+                                          <Component id="scrPermisosTesoreria" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -5098,11 +5098,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosTesoreria">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosTesoreria">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -5123,7 +5120,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -5154,7 +5154,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel68" max="32767" attributes="0"/>
-                                          <Component id="scrPermisosAgenda" pref="491" max="32767" attributes="0"/>
+                                          <Component id="scrPermisosAgenda" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -5193,11 +5193,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosAgenda">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosAgenda">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -5218,7 +5215,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -5249,7 +5249,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel51" max="32767" attributes="0"/>
-                                          <Component id="scrPermisosMedico" pref="491" max="32767" attributes="0"/>
+                                          <Component id="scrPermisosMedico" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -5288,11 +5288,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosMedico">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosMedico">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -5313,7 +5310,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -5344,7 +5344,7 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="jLabel66" max="32767" attributes="0"/>
-                                          <Component id="scrPermisosVeterinaria" pref="491" max="32767" attributes="0"/>
+                                          <Component id="scrPermisosVeterinaria" pref="472" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                   </Group>
@@ -5383,11 +5383,8 @@
 
                               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                               <SubComponents>
-                                <Component class="javax.swing.JTable" name="tblPermisosVeterinaria">
+                                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPermisosVeterinaria">
                                   <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Arial" size="16" style="0"/>
-                                    </Property>
                                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                                       <Table columnCount="2" rowCount="0">
                                         <Column editable="false" title="Acci&#xf3;n" type="java.lang.Object"/>
@@ -5408,7 +5405,10 @@
                                         </Column>
                                       </TableColumnModel>
                                     </Property>
-                                    <Property name="rowHeight" type="int" value="24"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Arial" size="16" style="0"/>
+                                    </Property>
+                                    <Property name="rowHeight" type="int" value="28"/>
                                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                       <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                     </Property>
@@ -5444,7 +5444,7 @@
                                           <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                                           <Component id="jButton1" min="-2" pref="84" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                          <Component id="lbFoto" max="32767" attributes="0"/>
+                                          <Component id="lbFoto" pref="280" max="32767" attributes="0"/>
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -5458,17 +5458,19 @@
                                               <Component id="jLabel111" alignment="0" min="-2" pref="159" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="txtContra2" min="-2" pref="200" max="-2" attributes="0"/>
-                                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                  <Component id="txtContra" pref="200" max="32767" attributes="0"/>
-                                                  <Component id="txtNombre" alignment="1" max="32767" attributes="0"/>
-                                                  <Component id="txtUsuario" alignment="1" max="32767" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                              <Component id="txtContra" max="32767" attributes="0"/>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Component id="txtUsuario" pref="175" max="32767" attributes="0"/>
+                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <Component id="btnListarUsuarios" min="-2" pref="51" max="-2" attributes="0"/>
                                               </Group>
+                                              <Component id="txtNombre" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="txtContra2" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
-                                  <EmptySpace pref="23" max="32767" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -5477,23 +5479,24 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="txtUsuario" alignment="0" pref="24" max="32767" attributes="0"/>
-                                      <Component id="jLabel1" alignment="0" pref="24" max="32767" attributes="0"/>
+                                      <Component id="txtUsuario" alignment="0" pref="30" max="32767" attributes="0"/>
+                                      <Component id="jLabel1" alignment="0" pref="30" max="32767" attributes="0"/>
+                                      <Component id="btnListarUsuarios" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabel112" alignment="0" pref="24" max="32767" attributes="0"/>
-                                      <Component id="txtNombre" alignment="0" pref="24" max="32767" attributes="0"/>
+                                      <Component id="jLabel112" alignment="0" pref="30" max="32767" attributes="0"/>
+                                      <Component id="txtNombre" alignment="0" pref="30" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="txtContra" alignment="0" pref="24" max="32767" attributes="0"/>
-                                      <Component id="jLabel5" alignment="0" pref="24" max="32767" attributes="0"/>
+                                      <Component id="txtContra" alignment="0" pref="30" max="32767" attributes="0"/>
+                                      <Component id="jLabel5" alignment="0" pref="30" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="jLabel111" alignment="0" pref="24" max="32767" attributes="0"/>
-                                      <Component id="txtContra2" alignment="0" pref="24" max="32767" attributes="0"/>
+                                      <Component id="jLabel111" alignment="0" pref="30" max="32767" attributes="0"/>
+                                      <Component id="txtContra2" alignment="0" pref="30" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
@@ -5608,6 +5611,31 @@
                             <Property name="requestFocusEnabled" type="boolean" value="false"/>
                           </Properties>
                         </Component>
+                        <Component class="javax.swing.JButton" name="btnListarUsuarios">
+                          <Properties>
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="cc" green="cc" red="cc" type="rgb"/>
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Arial" size="16" style="0"/>
+                            </Property>
+                            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                              <Image iconType="3" name="/imagenes/comun/buscar1.png"/>
+                            </Property>
+                            <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+                              <Color id="Default Cursor"/>
+                            </Property>
+                            <Property name="horizontalAlignment" type="int" value="2"/>
+                            <Property name="horizontalTextPosition" type="int" value="0"/>
+                            <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
+                              <Insets value="[2, 14, 2, 5]"/>
+                            </Property>
+                            <Property name="verticalTextPosition" type="int" value="1"/>
+                          </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnListarUsuariosActionPerformed"/>
+                          </Events>
+                        </Component>
                       </SubComponents>
                     </Container>
                     <Container class="javax.swing.JPanel" name="pnlBotones">
@@ -5621,17 +5649,16 @@
                         <DimensionLayout dim="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
+                                  <EmptySpace pref="44" max="32767" attributes="0"/>
+                                  <Component id="btnNuevo" min="-2" pref="174" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="btnGuardar" min="-2" pref="169" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
-                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="btnNuevo" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="btnActualizar" alignment="1" max="32767" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="btnListarUsuarios" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="btnGuardar" alignment="0" max="32767" attributes="0"/>
-                                  </Group>
+                              </Group>
+                              <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="btnActualizar" min="-2" pref="171" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="92" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -5644,11 +5671,8 @@
                                       <Component id="btnGuardar" alignment="3" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="btnActualizar" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="btnListarUsuarios" alignment="0" max="32767" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                                  <Component id="btnActualizar" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -5724,30 +5748,6 @@
                           </Properties>
                           <Events>
                             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGuardarActionPerformed"/>
-                          </Events>
-                        </Component>
-                        <Component class="javax.swing.JButton" name="btnListarUsuarios">
-                          <Properties>
-                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="6f" green="dc" red="f7" type="rgb"/>
-                            </Property>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
-                            </Property>
-                            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                              <Image iconType="3" name="/imagenes/comun/listado.png"/>
-                            </Property>
-                            <Property name="text" type="java.lang.String" value="LISTADO"/>
-                            <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                              <Color id="Default Cursor"/>
-                            </Property>
-                            <Property name="horizontalTextPosition" type="int" value="2"/>
-                            <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
-                              <Insets value="[2, 14, 2, 5]"/>
-                            </Property>
-                          </Properties>
-                          <Events>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnListarUsuariosActionPerformed"/>
                           </Events>
                         </Component>
                       </SubComponents>

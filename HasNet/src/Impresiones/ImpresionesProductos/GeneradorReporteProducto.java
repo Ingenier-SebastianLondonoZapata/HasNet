@@ -1,5 +1,6 @@
 package Impresiones.ImpresionesProductos;
 
+import Dao.Productos.DaoAjusteInventario;
 import Enums.Reportes;
 import Impresiones.GeneradorReporteBase;
 import clases.Instancias;
@@ -27,6 +28,9 @@ public class GeneradorReporteProducto extends GeneradorReporteBase {
     }
 
     public void verIngresoDetalle(String factura) {
+        if (!new DaoAjusteInventario().tieneDetalleProductos(factura)) {
+            return;
+        }
         Map<String, String> parametros = new HashMap<>();
         parametros.put("numFactura", factura);
         ejecutar(Reportes.AJUSTES_INVENTARIO_DETALLE.getNombre(), parametros);

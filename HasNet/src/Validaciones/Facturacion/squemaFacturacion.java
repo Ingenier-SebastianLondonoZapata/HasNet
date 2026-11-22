@@ -4,6 +4,7 @@ import Utilidades.DatosMaestra;
 import Utilidades.Utilidades;
 import Controlador.Alertas.ControladorAlertas;
 import Enums.TipoDocumento;
+import Modelo.Contactos.ModeloContacto;
 import Modelo.Ventas.ModeloValidacionFactura;
 import Modelo.Ventas.ResultadoValidacionInventario;
 import Utilidades.Constantes;
@@ -50,13 +51,16 @@ public class squemaFacturacion extends javax.swing.JPanel {
         List<Object> errores = new ArrayList<>();
         List<Object> alertas = new ArrayList<>();
 
-        if (null == datos.getDatosCliente().getIdSistema()) {
-            errores.add("No ha cargado ningún cliente");
+        if (datos.isValidarCliente() && !clienteCargado(datos.getDatosCliente())) {
+            errores.add(MENSAJE_CLIENTE_NO_CARGADO);
         }
 
         if (TipoDocumento.MESA.getValor().equals(datos.getTipoProceso()) && "DOMICILIO".equals(datos.getTitulo())) {
             if (datos.getNit().isEmpty() || datos.getNit().equals(USUARIO_POR_DEFECTO)) {
                 errores.add("¡Debe asociar un cliente!");
+            }
+            if (datos.getVendedor().trim().isEmpty()) {
+                errores.add("Debe seleccionar el domiciliario");
             }
         }
 
@@ -121,6 +125,22 @@ public class squemaFacturacion extends javax.swing.JPanel {
         return true;
     }
     private static final String USUARIO_POR_DEFECTO = "1010";
+    private static final String MENSAJE_CLIENTE_NO_CARGADO = "No ha cargado ningún cliente";
+
+    private boolean clienteCargado(ModeloContacto datosCliente) {
+        return null != datosCliente && null != datosCliente.getIdSistema();
+    }
+
+    public boolean validarClienteCargado(ModeloContacto datosCliente) {
+        if (clienteCargado(datosCliente)) {
+            return true;
+        }
+
+        List<Object> errores = new ArrayList<>();
+        errores.add(MENSAJE_CLIENTE_NO_CARGADO);
+        ControladorAlertas.alertaGrandeListado("Se presentaron los siguientes errores...", errores, false);
+        return false;
+    }
 
     private String obtenerValorTabla(JTable tablaProductos, String campoTabla, int posicionProducto, boolean esNotaCredito) {
         switch (campoTabla) {

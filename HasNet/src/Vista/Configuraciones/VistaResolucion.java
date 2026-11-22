@@ -1,6 +1,7 @@
 package Vista.Configuraciones;
 
 import Modelo.Maestra.ModeloResolucion;
+import Utilidades.Constantes;
 import Utilidades.Fechas;
 import Validaciones.Configuraciones.squemaResoluciones;
 import java.awt.event.ActionEvent;
@@ -20,6 +21,8 @@ public class VistaResolucion extends javax.swing.JDialog {
     public VistaResolucion(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        cmbTipoComprobante.addActionListener(e -> sincronizarFechaFinal());
+        dtFechaInicio.addPropertyChangeListener("date", e -> sincronizarFechaFinal());
         this.getRootPane().registerKeyboardAction(accionCerrar(), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
                 JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
     }
@@ -78,7 +81,23 @@ public class VistaResolucion extends javax.swing.JDialog {
             txtNumeracionDel.setText(numero(datos.getNumeracionDel()));
             txtNumeracionHasta.setText(numero(datos.getNumeracionHasta()));
         }
+        sincronizarFechaFinal();
         txtDescripcion.requestFocus();
+    }
+
+    private boolean esSinVencimiento() {
+        Object tipo = cmbTipoComprobante.getSelectedItem();
+        return tipo != null && Constantes.esResolucionSinVencimiento(tipo.toString());
+    }
+
+    private void sincronizarFechaFinal() {
+        if (esSinVencimiento()) {
+            dtFechaFinal.setEnabled(false);
+            dtFechaFinal.setDate(dtFechaInicio.getDate());
+        } else if (!dtFechaFinal.isEnabled()) {
+            dtFechaFinal.setEnabled(true);
+            dtFechaFinal.setDate(null);
+        }
     }
 
     private String texto(String valor) {
@@ -103,7 +122,7 @@ public class VistaResolucion extends javax.swing.JDialog {
         String numeroResolucion = txtNumeroResolucion.getText().trim();
         String prefijo = txtPrefijo.getText().trim().toUpperCase();
         Date fechaInicio = dtFechaInicio.getDate();
-        Date fechaFinal = dtFechaFinal.getDate();
+        Date fechaFinal = esSinVencimiento() ? fechaInicio : dtFechaFinal.getDate();
         String numeracionDel = txtNumeracionDel.getText().trim();
         String numeracionHasta = txtNumeracionHasta.getText().trim();
 

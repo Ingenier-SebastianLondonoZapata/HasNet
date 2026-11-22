@@ -59,6 +59,7 @@ public class buscMascotas extends javax.swing.JDialog {
     public buscMascotas(java.awt.Frame parent, boolean modal, String opc, String cliente) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste, btnNuevo);
         this.cliente = cliente;
         this.opc = opc;
 
@@ -184,7 +185,7 @@ public class buscMascotas extends javax.swing.JDialog {
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(248, 248, 248)
-                .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnEste)
                 .addContainerGap(251, Short.MAX_VALUE))

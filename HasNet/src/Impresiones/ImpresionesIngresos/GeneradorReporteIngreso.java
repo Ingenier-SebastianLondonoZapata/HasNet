@@ -8,20 +8,16 @@ import java.util.Map;
 
 public class GeneradorReporteIngreso extends GeneradorReporteBase {
 
+    public static final String FORMATO_CARTA = "";
+    public static final String FORMATO_MEDIA_CARTA = "MediaCarta";
+    public static final String FORMATO_POS = "Pos";
+
     public GeneradorReporteIngreso(Instancias instancias) {
         super(instancias);
     }
 
-    public void verIngreso(String factura, String tipoCompra) {
-        String sufijo = DatosMaestra.getSufijoReporteImpresion();
-        if (!DatosMaestra.isImprimirCodigo()) {
-            sufijo = sufijo + "1";
-        }
-        ejecutar("ingreso" + sufijo, parametrosIngreso(factura, tipoCompra));
-    }
-
-    public void verIngreso(String factura, String tipoCompra, String tipo) {
-        ejecutar("ingreso" + tipo, parametrosIngreso(factura, tipoCompra));
+    public void verIngreso(String factura, String tipoCompra, String formato) {
+        ejecutar("ingreso" + (formato == null ? FORMATO_CARTA : formato), parametrosIngreso(factura, tipoCompra));
     }
 
     private Map<String, Object> parametrosIngreso(String factura, String tipoCompra) {
@@ -32,6 +28,7 @@ public class GeneradorReporteIngreso extends GeneradorReporteBase {
         parametros.put("tipoCompra", esIngreso ? "Ingreso" : "Orden Compra");
         parametros.put("simbolo", instancias.getSimbolo());
         parametros.put("cadenaDecimales", instancias.getCadenaDecimales());
+        parametros.put("mostrarCodigo", DatosMaestra.isImprimirCodigo());
         return parametros;
     }
 }

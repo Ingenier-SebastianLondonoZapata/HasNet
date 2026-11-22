@@ -1,5 +1,7 @@
 package Vista.Cartera;
 
+import Utilidades.Contactos.SeleccionEmpleado;
+
 import Utilidades.Impuestos;
 import Procesos.Inventario.Dao.DaoInventario;
 
@@ -21,6 +23,7 @@ import Modelo.Inventario.DetalleProducto;
 import Modelo.Inventario.MovimientoInventario;
 import Modelo.Solicitudes.AccionesPermisos;
 import Utilidades.Constantes;
+import java.util.Collections;
 import Validaciones.Facturacion.squemaFacturacion;
 import Validaciones.FacturacionElectronica.squemaFacturacionElectronica;
 import clases.Cartera.ndNc;
@@ -84,6 +87,21 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private Dimension dimBarra = null;
     private String terminal;
 
+    private void cargarTarifasIva() {
+        javax.swing.DefaultComboBoxModel<String> tarifas = new javax.swing.DefaultComboBoxModel<>();
+        for (Integer tarifa : Constantes.TARIFAS_IVAS_PERMITIDOS) {
+            tarifas.addElement(String.valueOf(tarifa));
+        }
+        cmbPorcentajeIva.setModel(tarifas);
+    }
+
+    private void seleccionarTarifaIva(int tarifa) {
+        cmbPorcentajeIva.setSelectedItem(String.valueOf(tarifa));
+        if (cmbPorcentajeIva.getSelectedIndex() < 0 && cmbPorcentajeIva.getItemCount() > 0) {
+            cmbPorcentajeIva.setSelectedIndex(0);
+        }
+    }
+
     public VistaNotaCredito() {
         initComponents();
 
@@ -106,12 +124,13 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         lbNoNC.setText(dsPrefijo + (String) instancias.getSql().getNumConsecutivo("NC")[0]);
         txtVendedor.setText(this.instancias.getUsuario());
 
+        cargarTarifasIva();
         if (!instancias.getRegimen().equals("")) {
-            cmbPorcentajeIva.setSelectedIndex(0);
+            seleccionarTarifaIva(0);
             cmbPorcentajeIva.setEnabled(false);
             lbIva.setEnabled(false);
         } else {
-            cmbPorcentajeIva.setSelectedIndex(3);
+            seleccionarTarifaIva(Collections.max(Constantes.TARIFAS_IVAS_PERMITIDOS));
         }
 
         txtBodega.setVisible(false);
@@ -156,76 +175,76 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        cmbListas = new javax.swing.JComboBox();
+        cmbListas = new Vista.Estilos.Componentes.CampoLista();
         jPanel1 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        lbNit = new javax.swing.JLabel();
-        txtNit = new javax.swing.JTextField();
-        lbNit1 = new javax.swing.JLabel();
-        txtTelefono = new javax.swing.JTextField();
-        txtNombre = new javax.swing.JTextField();
-        txtVendedor = new javax.swing.JTextField();
-        lbVendedor = new javax.swing.JLabel();
-        lbDireccion1 = new javax.swing.JLabel();
-        cmbVendedor = new javax.swing.JComboBox();
-        lbVendedor1 = new javax.swing.JLabel();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtNit = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        txtVendedor = new Vista.Estilos.Componentes.CampoTexto();
+        lbVendedor = new Vista.Estilos.Componentes.Etiqueta();
+        lbDireccion1 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbVendedor = new Vista.Estilos.Componentes.CampoLista();
+        lbVendedor1 = new Vista.Estilos.Componentes.Etiqueta();
         scrProductos = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel2 = new javax.swing.JPanel();
-        lbCargar = new javax.swing.JLabel();
-        txtFactura = new javax.swing.JTextField();
-        lbFacturaNo = new javax.swing.JLabel();
-        lbNoNC = new javax.swing.JLabel();
+        lbCargar = new Vista.Estilos.Componentes.Etiqueta();
+        txtFactura = new Vista.Estilos.Componentes.CampoTexto();
+        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
+        lbNoNC = new Vista.Estilos.Componentes.Etiqueta();
         rdReembolsarSi = new javax.swing.JRadioButton();
         rdReembolsarNo = new javax.swing.JRadioButton();
-        jLabel3 = new javax.swing.JLabel();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
         rdPos = new javax.swing.JRadioButton();
-        jPanel6 = new javax.swing.JPanel();
-        lbCodigo = new javax.swing.JLabel();
-        txtValorEfectivo = new javax.swing.JTextField();
-        lbCreditos = new javax.swing.JLabel();
-        txtValorTotal = new javax.swing.JTextField();
-        lbCodigo1 = new javax.swing.JLabel();
-        txtTotalNc = new javax.swing.JTextField();
+        jPanel6 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbCodigo = new Vista.Estilos.Componentes.Etiqueta();
+        txtValorEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        lbCreditos = new Vista.Estilos.Componentes.Etiqueta();
+        txtValorTotal = new Vista.Estilos.Componentes.CampoTexto();
+        lbCodigo1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalNc = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtObservaciones = new javax.swing.JTextArea();
-        lbIva = new javax.swing.JLabel();
-        cmbPorcentajeIva = new javax.swing.JComboBox<String>();
-        lbCodigo2 = new javax.swing.JLabel();
-        txtIvaEfectivo = new javax.swing.JTextField();
-        jPanel7 = new javax.swing.JPanel();
-        btnAnular = new javax.swing.JButton();
-        btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        btnReimprimir = new javax.swing.JButton();
-        jPanel5 = new javax.swing.JPanel();
-        txtTotal = new javax.swing.JLabel();
-        lbSubtotal1 = new javax.swing.JLabel();
-        txtSubTotal = new javax.swing.JLabel();
-        txtIva3 = new javax.swing.JLabel();
-        txtTotalIva = new javax.swing.JLabel();
-        lbTotalDescuento = new javax.swing.JLabel();
-        txtTotalDescuentos = new javax.swing.JLabel();
-        lbImpoconsumo = new javax.swing.JLabel();
-        txtTotalImpoconsumo = new javax.swing.JLabel();
-        txtRtf = new javax.swing.JLabel();
-        txtRiva = new javax.swing.JLabel();
-        lbTotalDescuento1 = new javax.swing.JLabel();
-        txtCantUnidades = new javax.swing.JLabel();
-        lbTotalDescuento2 = new javax.swing.JLabel();
-        txtCantProductos = new javax.swing.JLabel();
-        lbReteIva = new javax.swing.JLabel();
-        lbRtf = new javax.swing.JLabel();
+        lbIva = new Vista.Estilos.Componentes.Etiqueta();
+        cmbPorcentajeIva = new Vista.Estilos.Componentes.CampoLista();
+        lbCodigo2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtIvaEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel7 = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnAnular = new Vista.Estilos.Componentes.BotonAccion();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        btnReimprimir = new Vista.Estilos.Componentes.BotonAccion();
+        jPanel5 = new Vista.Estilos.Componentes.PanelTarjeta();
+        txtTotal = new Vista.Estilos.Componentes.Etiqueta();
+        lbSubtotal1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtSubTotal = new Vista.Estilos.Componentes.Etiqueta();
+        txtIva3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalIva = new Vista.Estilos.Componentes.Etiqueta();
+        lbTotalDescuento = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalDescuentos = new Vista.Estilos.Componentes.Etiqueta();
+        lbImpoconsumo = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalImpoconsumo = new Vista.Estilos.Componentes.Etiqueta();
+        txtRtf = new Vista.Estilos.Componentes.Etiqueta();
+        txtRiva = new Vista.Estilos.Componentes.Etiqueta();
+        lbTotalDescuento1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantUnidades = new Vista.Estilos.Componentes.Etiqueta();
+        lbTotalDescuento2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantProductos = new Vista.Estilos.Componentes.Etiqueta();
+        lbReteIva = new Vista.Estilos.Componentes.Etiqueta();
+        lbRtf = new Vista.Estilos.Componentes.Etiqueta();
         pnlInvisible = new javax.swing.JPanel();
-        txtBodega = new javax.swing.JTextField();
-        txtIdSistema = new javax.swing.JTextField();
-        txtBodega2 = new javax.swing.JTextField();
-        txtRtfPorc = new javax.swing.JTextField();
+        txtBodega = new Vista.Estilos.Componentes.CampoTexto();
+        txtIdSistema = new Vista.Estilos.Componentes.CampoTexto();
+        txtBodega2 = new Vista.Estilos.Componentes.CampoTexto();
+        txtRtfPorc = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane12 = new javax.swing.JScrollPane();
-        tblComprobantes = new javax.swing.JTable();
-        lbVendedor3 = new javax.swing.JLabel();
-        cmbConcepto = new javax.swing.JComboBox();
+        tblComprobantes = new Vista.Estilos.Componentes.TablaEstilo();
+        lbVendedor3 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbConcepto = new Vista.Estilos.Componentes.CampoLista();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -239,7 +258,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
         cmbListas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "L1", "L2", "L3", "L4" }));
         cmbListas.addItemListener(new java.awt.event.ItemListener() {
@@ -268,12 +287,11 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 jPanel1FocusGained(evt);
             }
         });
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbNit.setText("CC/Nit:");
@@ -441,7 +459,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             tblProductos.getColumnModel().getColumn(12).setMaxWidth(0);
         }
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
         lbCargar.setBackground(new java.awt.Color(204, 204, 204));
         lbCargar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
@@ -534,8 +552,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         lbCodigo.setBackground(new java.awt.Color(204, 204, 204));
         lbCodigo.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
@@ -681,55 +697,29 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 .addContainerGap())
         );
 
-        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnAnular.setText("ANULAR ");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAnular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAnularActionPerformed(evt);
             }
         });
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
             }
         });
 
-        btnReimprimir.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReimprimirActionPerformed(evt);
@@ -742,11 +732,11 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnReimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -763,8 +753,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         txtTotal.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
         txtTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -945,6 +933,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             }
         });
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -1314,11 +1303,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_tblProductosMouseEntered
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-        String vendedor = "";
-        try {
-            vendedor = cmbVendedor.getSelectedItem().toString();
-        } catch (Exception e) {
-        }
+        String vendedor = SeleccionEmpleado.nombre(cmbVendedor.getSelectedItem());
 
         if (esFacturacionElectronica()) {
             if (CUFE_FACTURA_ELECTRONICA.isEmpty()) {
@@ -1936,7 +1921,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         modeloIndividual.setUnidadMedida("UNIDAD");
         modeloIndividual.setValorTotalBruto(big.getMoneda(txtValorEfectivo.getText()));
         modeloIndividual.setValorTotalImpuestosRetenciones(big.getMoneda(txtValorEfectivo.getText()).add(valorIva));
-        modeloIndividual.setCodigoVendedor(instancias.getSql().getIdEmpleado(cmbVendedor.getSelectedItem().toString()));
+        modeloIndividual.setCodigoVendedor(instancias.getSql().getIdEmpleado(SeleccionEmpleado.nombre(cmbVendedor.getSelectedItem())));
         modeloIndividual.setObservacionDetalle("");
 
         ModeloDescuentos[] descuentoProducto = new ModeloDescuentos[0];
@@ -1986,7 +1971,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
 
             modeloIndividual.setValorTotalBruto(valorTotalBruto);
             modeloIndividual.setValorTotalImpuestosRetenciones(big.getMoneda(tblProductos.getValueAt(i, 9).toString()).add(big.getMoneda(tblProductos.getValueAt(i, 7).toString())));
-            modeloIndividual.setCodigoVendedor(instancias.getSql().getIdEmpleado(cmbVendedor.getSelectedItem().toString()));
+            modeloIndividual.setCodigoVendedor(instancias.getSql().getIdEmpleado(SeleccionEmpleado.nombre(cmbVendedor.getSelectedItem())));
             modeloIndividual.setObservacionDetalle("");
 
             ModeloDescuentos[] resultadosDescuentos = obtenerDescuentosProducto(modeloIndividual, i);
@@ -2010,7 +1995,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         ModeloFacturacionElectronica modeloFacturacionElectronica = new ModeloFacturacionElectronica();
         modeloFacturacionElectronica.setDsPrefijo(obtenerPrefijoNotaCredito());
         modeloFacturacionElectronica.setDsNumeroFactura(notaCredito.replace("NC-", "").replace(obtenerPrefijoNotaCredito(), ""));
-        modeloFacturacionElectronica.setDsVendedor(cmbVendedor.getSelectedItem().toString());
+        modeloFacturacionElectronica.setDsVendedor(SeleccionEmpleado.nombre(cmbVendedor.getSelectedItem()));
         modeloFacturacionElectronica.setFechaEmision(metodos.fecha4(metodosGenerales.fecha()) + " " + metodosGenerales.fechaHora().split(" ")[1]);
         modeloFacturacionElectronica.setFechaVencimiento(metodos.fecha4(metodosGenerales.fecha()));
         modeloFacturacionElectronica.setEmailAdquiriente(datosCliente.getEmail());
@@ -2462,47 +2447,47 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReimprimir;
+    private Vista.Estilos.Componentes.BotonAccion btnAnular;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnReimprimir;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JComboBox cmbConcepto;
-    private javax.swing.JComboBox cmbListas;
-    private javax.swing.JComboBox<String> cmbPorcentajeIva;
-    private javax.swing.JComboBox cmbVendedor;
-    private javax.swing.JLabel jLabel3;
+    private Vista.Estilos.Componentes.CampoLista cmbConcepto;
+    private Vista.Estilos.Componentes.CampoLista cmbListas;
+    private Vista.Estilos.Componentes.CampoLista cmbPorcentajeIva;
+    private Vista.Estilos.Componentes.CampoLista cmbVendedor;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel5;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel6;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel7;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane12;
-    private javax.swing.JLabel lbCargar;
-    private javax.swing.JLabel lbCodigo;
-    private javax.swing.JLabel lbCodigo1;
-    private javax.swing.JLabel lbCodigo2;
-    private javax.swing.JLabel lbCreditos;
-    private javax.swing.JLabel lbDireccion1;
-    private javax.swing.JLabel lbFacturaNo;
-    private javax.swing.JLabel lbImpoconsumo;
-    private javax.swing.JLabel lbIva;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbNoNC;
-    private javax.swing.JLabel lbReteIva;
-    private javax.swing.JLabel lbRtf;
-    private javax.swing.JLabel lbSubtotal1;
-    private javax.swing.JLabel lbTotalDescuento;
-    private javax.swing.JLabel lbTotalDescuento1;
-    private javax.swing.JLabel lbTotalDescuento2;
-    private javax.swing.JLabel lbVendedor;
-    private javax.swing.JLabel lbVendedor1;
-    private javax.swing.JLabel lbVendedor3;
+    private Vista.Estilos.Componentes.Etiqueta lbCargar;
+    private Vista.Estilos.Componentes.Etiqueta lbCodigo;
+    private Vista.Estilos.Componentes.Etiqueta lbCodigo1;
+    private Vista.Estilos.Componentes.Etiqueta lbCodigo2;
+    private Vista.Estilos.Componentes.Etiqueta lbCreditos;
+    private Vista.Estilos.Componentes.Etiqueta lbDireccion1;
+    private Vista.Estilos.Componentes.Etiqueta lbFacturaNo;
+    private Vista.Estilos.Componentes.Etiqueta lbImpoconsumo;
+    private Vista.Estilos.Componentes.Etiqueta lbIva;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbNoNC;
+    private Vista.Estilos.Componentes.Etiqueta lbReteIva;
+    private Vista.Estilos.Componentes.Etiqueta lbRtf;
+    private Vista.Estilos.Componentes.Etiqueta lbSubtotal1;
+    private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento;
+    private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento1;
+    private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento2;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor1;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor3;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
@@ -2511,31 +2496,31 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private javax.swing.JRadioButton rdReembolsarSi;
     private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JScrollPane scrProductos;
-    private javax.swing.JTable tblComprobantes;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtBodega;
-    private javax.swing.JTextField txtBodega2;
-    private javax.swing.JLabel txtCantProductos;
-    private javax.swing.JLabel txtCantUnidades;
-    private javax.swing.JTextField txtFactura;
-    private javax.swing.JTextField txtIdSistema;
-    private javax.swing.JLabel txtIva3;
-    private javax.swing.JTextField txtIvaEfectivo;
-    private javax.swing.JTextField txtNit;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.TablaEstilo tblComprobantes;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.CampoTexto txtBodega;
+    private Vista.Estilos.Componentes.CampoTexto txtBodega2;
+    private Vista.Estilos.Componentes.Etiqueta txtCantProductos;
+    private Vista.Estilos.Componentes.Etiqueta txtCantUnidades;
+    private Vista.Estilos.Componentes.CampoTexto txtFactura;
+    private Vista.Estilos.Componentes.CampoTexto txtIdSistema;
+    private Vista.Estilos.Componentes.Etiqueta txtIva3;
+    private Vista.Estilos.Componentes.CampoTexto txtIvaEfectivo;
+    private Vista.Estilos.Componentes.CampoTexto txtNit;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     private javax.swing.JTextArea txtObservaciones;
-    private javax.swing.JLabel txtRiva;
-    private javax.swing.JLabel txtRtf;
-    private javax.swing.JTextField txtRtfPorc;
-    private javax.swing.JLabel txtSubTotal;
-    private javax.swing.JTextField txtTelefono;
-    private javax.swing.JLabel txtTotal;
-    private javax.swing.JLabel txtTotalDescuentos;
-    private javax.swing.JLabel txtTotalImpoconsumo;
-    private javax.swing.JLabel txtTotalIva;
-    private javax.swing.JTextField txtTotalNc;
-    private javax.swing.JTextField txtValorEfectivo;
-    private javax.swing.JTextField txtValorTotal;
-    private javax.swing.JTextField txtVendedor;
+    private Vista.Estilos.Componentes.Etiqueta txtRiva;
+    private Vista.Estilos.Componentes.Etiqueta txtRtf;
+    private Vista.Estilos.Componentes.CampoTexto txtRtfPorc;
+    private Vista.Estilos.Componentes.Etiqueta txtSubTotal;
+    private Vista.Estilos.Componentes.CampoTexto txtTelefono;
+    private Vista.Estilos.Componentes.Etiqueta txtTotal;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalDescuentos;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalImpoconsumo;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalIva;
+    private Vista.Estilos.Componentes.CampoTexto txtTotalNc;
+    private Vista.Estilos.Componentes.CampoTexto txtValorEfectivo;
+    private Vista.Estilos.Componentes.CampoTexto txtValorTotal;
+    private Vista.Estilos.Componentes.CampoTexto txtVendedor;
     // End of variables declaration//GEN-END:variables
 }

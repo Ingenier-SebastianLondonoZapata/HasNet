@@ -23,6 +23,7 @@ public class buscUsuarios extends javax.swing.JDialog {
     public buscUsuarios(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste);
         instancias = Instancias.getInstancias();
         tblRegistros.setModel(instancias.getSql().getRegistrosUsuarios());
         modelo = (DefaultTableModel) tblRegistros.getModel();

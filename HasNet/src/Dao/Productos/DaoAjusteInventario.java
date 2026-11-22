@@ -101,6 +101,20 @@ public class DaoAjusteInventario extends AbstractDao {
         }
     }
 
+    public boolean tieneDetalleProductos(String documento) {
+        String sql = "SELECT 1 FROM " + Tablas.DETALLE_PRODUCTO.getNombre() + " WHERE numIngreso = ? LIMIT 1";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, documento);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException ex) {
+            LOGGER.log(Level.SEVERE, "Error al verificar el detalle de productos del ajuste " + documento, ex);
+            return false;
+        }
+    }
+
     private void cargarLineas(ModeloAjusteInventario ajuste) throws SQLException {
         String sql = "SELECT producto, cantidad, cantidad2, idProd FROM " + Tablas.TRASLADOS_DETALLE.getNombre() + " WHERE traslado = ?";
 

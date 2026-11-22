@@ -89,43 +89,41 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
-        lbNit1 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        lbNit2 = new javax.swing.JLabel();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit2 = new Vista.Estilos.Componentes.Etiqueta();
         descuentoSi = new javax.swing.JRadioButton();
         descuentoNo = new javax.swing.JRadioButton();
-        lbVisor = new javax.swing.JLabel();
+        lbVisor = new Vista.Estilos.Componentes.Etiqueta();
         visualizarSi = new javax.swing.JRadioButton();
         visualizarNo = new javax.swing.JRadioButton();
-        btnBuscarGrupo = new javax.swing.JButton();
+        btnBuscarGrupo = new Vista.Estilos.Componentes.BotonAccion();
         jPanel2 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnEliminar = new javax.swing.JButton();
-        btnNuevo = new javax.swing.JButton();
-        btnModificar = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnEliminar = new Vista.Estilos.Componentes.BotonAccion();
+        btnNuevo = new Vista.Estilos.Componentes.BotonAccion();
+        btnModificar = new Vista.Estilos.Componentes.BotonAccion();
+        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblSubGrupos = new javax.swing.JTable();
-        txtNombreSubGrupo = new javax.swing.JTextField();
-        lbNit6 = new javax.swing.JLabel();
-        btnGuardarSubGrupo = new javax.swing.JButton();
-        btnLimpiarSubgrupo = new javax.swing.JButton();
+        tblSubGrupos = new Vista.Estilos.Componentes.TablaEstilo();
+        txtNombreSubGrupo = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit6 = new Vista.Estilos.Componentes.Etiqueta();
+        btnGuardarSubGrupo = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiarSubgrupo = new Vista.Estilos.Componentes.BotonAccion();
         jSeparator1 = new javax.swing.JSeparator();
-        txtCodigoSubGrupo = new javax.swing.JTextField();
-        txtCodigo = new javax.swing.JTextField();
+        txtCodigoSubGrupo = new Vista.Estilos.Componentes.CampoTexto();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Grupos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        jPanel1.setTitulo("Grupos");
 
         lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Descripción del grupo:  *");
 
-        txtNombre.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtNombre.setName("Nombre Grupo"); // NOI18N
 
         lbNit2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
@@ -156,14 +154,7 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
         visualizarNo.setSelected(true);
         visualizarNo.setText("No");
 
-        btnBuscarGrupo.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscarGrupo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnBuscarGrupo.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarGrupo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscarGrupo.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscarGrupo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBuscarGrupo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscarGrupo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscarGrupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscarGrupoActionPerformed(evt);
@@ -172,54 +163,31 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR ");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnEliminar.setBackground(new java.awt.Color(241, 148, 138));
-        btnEliminar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnEliminar.setText("INACTIVAR");
-        btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnEliminar.setEnabled(false);
-        btnEliminar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnEliminar.setMargin(new java.awt.Insets(2, 7, 2, 5));
+        btnEliminar.setAltoFijo(41);
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarActionPerformed(evt);
             }
         });
 
-        btnNuevo.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO    ");
-        btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnNuevo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnNuevo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNuevoActionPerformed(evt);
             }
         });
 
-        btnModificar.setBackground(new java.awt.Color(93, 173, 226));
-        btnModificar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnModificar.setText("MODIFICAR");
-        btnModificar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnModificar.setEnabled(false);
-        btnModificar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnModificar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnModificar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModificarActionPerformed(evt);
@@ -234,11 +202,11 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(btnNuevo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnModificar))
+                    .addComponent(btnModificar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnEliminar))
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -253,7 +221,7 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(3, 3, 3)
-                        .addComponent(btnEliminar)))
+                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -265,8 +233,8 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lbNit2, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbNit1)
-                    .addComponent(lbVisor))
+                    .addComponent(lbNit1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbVisor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -313,10 +281,8 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                         .addGap(21, 21, 21))))
         );
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Subgrupos relacionados al grupo cargado", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        jPanel4.setTitulo("Subgrupos relacionados al grupo cargado");
 
-        tblSubGrupos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
         tblSubGrupos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -333,6 +299,7 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblSubGrupos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
         tblSubGrupos.setRowHeight(24);
         tblSubGrupos.getTableHeader().setReorderingAllowed(false);
         tblSubGrupos.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -358,27 +325,15 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
         lbNit6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit6.setText("Nombre del subgrupo:");
 
-        btnGuardarSubGrupo.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardarSubGrupo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnGuardarSubGrupo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardarSubGrupo.setText("GUARDAR");
-        btnGuardarSubGrupo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardarSubGrupo.setEnabled(false);
-        btnGuardarSubGrupo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardarSubGrupo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardarSubGrupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarSubGrupoActionPerformed(evt);
             }
         });
 
-        btnLimpiarSubgrupo.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiarSubgrupo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        btnLimpiarSubgrupo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnLimpiarSubgrupo.setText("NUEVO    ");
-        btnLimpiarSubgrupo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiarSubgrupo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiarSubgrupo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnLimpiarSubgrupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarSubgrupoActionPerformed(evt);
@@ -398,7 +353,7 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtNombreSubGrupo, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnLimpiarSubgrupo, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnLimpiarSubgrupo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnGuardarSubGrupo, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
@@ -415,11 +370,11 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                         .addComponent(txtNombreSubGrupo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
                     .addComponent(btnLimpiarSubgrupo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
         txtCodigoSubGrupo.setEditable(false);
         txtCodigoSubGrupo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -477,7 +432,7 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(scrFormulario)
+            .addComponent(scrFormulario, javax.swing.GroupLayout.DEFAULT_SIZE, 568, Short.MAX_VALUE)
         );
 
         pack();
@@ -793,33 +748,33 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBuscarGrupo;
-    private javax.swing.JButton btnEliminar;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnGuardarSubGrupo;
-    private javax.swing.JButton btnLimpiarSubgrupo;
-    private javax.swing.JButton btnModificar;
-    private javax.swing.JButton btnNuevo;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscarGrupo;
+    private Vista.Estilos.Componentes.BotonAccion btnEliminar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardarSubGrupo;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiarSubgrupo;
+    private Vista.Estilos.Componentes.BotonAccion btnModificar;
+    private Vista.Estilos.Componentes.BotonAccion btnNuevo;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JRadioButton descuentoNo;
     private javax.swing.JRadioButton descuentoSi;
     private javax.swing.ButtonGroup grupoDescuento;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel4;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbNit2;
-    private javax.swing.JLabel lbNit6;
-    private javax.swing.JLabel lbVisor;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbNit2;
+    private Vista.Estilos.Componentes.Etiqueta lbNit6;
+    private Vista.Estilos.Componentes.Etiqueta lbVisor;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblSubGrupos;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtCodigoSubGrupo;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtNombreSubGrupo;
+    private Vista.Estilos.Componentes.TablaEstilo tblSubGrupos;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigoSubGrupo;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreSubGrupo;
     private javax.swing.JRadioButton visualizarNo;
     private javax.swing.JRadioButton visualizarSi;
     // End of variables declaration//GEN-END:variables

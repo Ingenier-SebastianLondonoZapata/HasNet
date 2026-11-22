@@ -8,6 +8,8 @@ import Modelo.Productos.ModeloArmado;
 import Modelo.Productos.ModeloProducto;
 import Dao.Productos.DaoArmado;
 import Dao.Productos.DaoProducto;
+import Dao.Terceros.DaoBodegas;
+import Utilidades.Utilidades;
 import Utilidades.Contactos.Bodegas;
 import clases.Instancias;
 import clases.metodosGenerales;
@@ -25,11 +27,13 @@ public class ServicioArmado {
 
     public static final String CONSECUTIVO = "CST";
     public static final String PREFIJO = CONSECUTIVO + "-";
+    private static final int LARGO_MAXIMO_DESCRIPCION = 60;
 
     private final Instancias instancias = Instancias.getInstancias();
     private final metodosGenerales metodos = new metodosGenerales();
     private final DaoArmado daoArmado = new DaoArmado();
     private final DaoProducto daoProducto = new DaoProducto();
+    private final DaoBodegas daoBodegas = new DaoBodegas();
 
     public String siguienteConsecutivo() {
         return String.valueOf(instancias.getSql().getNumConsecutivo(CONSECUTIVO)[0]);
@@ -54,7 +58,7 @@ public class ServicioArmado {
         daoArmado.guardar(armado);
 
         try {
-            procesarInventario(armado, TipoDocumento.ARMADO);
+            procesarInventario(armado, movimientos(armado), TipoDocumento.ARMADO);
         } catch (SQLException | RuntimeException e) {
             deshacer(armado.getDocumento());
             throw e;
@@ -77,13 +81,17 @@ public class ServicioArmado {
         }
 
         armado.setIdBodega(Bodegas.resolver(armado.getIdBodega()));
+        validarBodega(armado);
+
+        List<MovimientoInventario> movimientos = movimientos(armado);
+        validarExistencia(armado, movimientos.get(0).getProducto());
 
         if (!daoArmado.anular(documento)) {
             throw new SQLException("No se pudo anular el documento: " + documento);
         }
 
         try {
-            procesarInventario(armado, TipoDocumento.ANULAR_ARMADO);
+            procesarInventario(armado, movimientos, TipoDocumento.ANULAR_ARMADO);
         } catch (SQLException | RuntimeException e) {
             reactivar(documento);
             throw e;
@@ -106,9 +114,47 @@ public class ServicioArmado {
         }
     }
 
-    private void procesarInventario(ModeloArmado armado, TipoDocumento tipoDocumento) throws SQLException {
+    private void validarBodega(ModeloArmado armado) {
+        if (!daoBodegas.existe(armado.getIdBodega())) {
+            throw new AnulacionArmadoNoPermitidaException("No se puede anular el armado " + armado.getDocumento()
+                    + ": su bodega " + armado.getIdBodega() + " no existe en el sistema.");
+        }
+    }
+
+    private void validarExistencia(ModeloArmado armado, ModeloProducto terminado) {
+        if (!Boolean.TRUE.equals(terminado.getManejaInventario())) {
+            return;
+        }
+
+        BigDecimal armadas = armado.getUnidades();
+        BigDecimal existencia = terminado.getInventario();
+        BigDecimal libres = terminado.getFisicoInventario();
+
+        if (existencia.compareTo(armadas) < 0) {
+            BigDecimal vendidas = armadas.subtract(existencia.max(BigDecimal.ZERO));
+            throw new AnulacionArmadoNoPermitidaException("No se puede anular " + armado.getDocumento()
+                    + ": ya se vendieron productos de este armado.\n" + describir(terminado)
+                    + "\nArmadas: " + Utilidades.formatearCantidadVista(armadas)
+                    + "  |  Existencia: " + Utilidades.formatearCantidadVista(existencia)
+                    + "  |  Vendidas o retiradas: " + Utilidades.formatearCantidadVista(vendidas));
+        }
+
+        if (libres.compareTo(armadas) < 0) {
+            throw new AnulacionArmadoNoPermitidaException("No se puede anular " + armado.getDocumento()
+                    + ": hay productos reservados en pedidos o separes.\n" + describir(terminado)
+                    + "\nArmadas: " + Utilidades.formatearCantidadVista(armadas)
+                    + "  |  Disponibles sin reservar: " + Utilidades.formatearCantidadVista(libres));
+        }
+    }
+
+    private String describir(ModeloProducto producto) {
+        String descripcion = producto.getCodigo() + " - " + producto.getDescripcion();
+        return descripcion.length() > LARGO_MAXIMO_DESCRIPCION ? descripcion.substring(0, LARGO_MAXIMO_DESCRIPCION) + "..." : descripcion;
+    }
+
+    private void procesarInventario(ModeloArmado armado, List<MovimientoInventario> movimientos, TipoDocumento tipoDocumento) throws SQLException {
         new ServicioInventario(
-                movimientos(armado),
+                movimientos,
                 Collections.<DetalleProducto>emptyList(),
                 tipoDocumento,
                 armado.getDocumento(),

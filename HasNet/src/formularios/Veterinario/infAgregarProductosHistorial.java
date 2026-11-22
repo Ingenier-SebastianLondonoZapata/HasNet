@@ -235,7 +235,7 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
                                 .addComponent(lbNit)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txtCodProducto)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(0, 0, 0)
                                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(scrProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 490, Short.MAX_VALUE))
                         .addGap(15, 15, 15)

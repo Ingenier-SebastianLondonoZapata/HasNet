@@ -2,15 +2,15 @@ package clases.Egresos;
 
 public class ndEgreso {
 
-    private String id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento, usuario, terminal, estado, tipo, modeloContable;
+    private String id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento, usuario, terminal, estado, tipo, tipoComprobante;
     private String total, cheque, banco, efectivo, subtotal, iva, ingresoAsociado, egreso;
 
-    public String getModeloContable() {
-        return modeloContable;
+    public String getTipoComprobante() {
+        return tipoComprobante;
     }
 
-    public void setModeloContable(String modeloContable) {
-        this.modeloContable = modeloContable;
+    public void setTipoComprobante(String tipoComprobante) {
+        this.tipoComprobante = tipoComprobante;
     }
 
     public String getEgreso() {

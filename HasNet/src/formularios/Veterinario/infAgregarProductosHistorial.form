@@ -66,7 +66,7 @@
                                       <Component id="lbNit" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="txtCodProducto" max="32767" attributes="0"/>
-                                      <EmptySpace max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
                                       <Component id="btnBusProd" min="-2" pref="49" max="-2" attributes="0"/>
                                   </Group>
                                   <Component id="scrProductos" alignment="0" pref="490" max="32767" attributes="0"/>

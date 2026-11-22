@@ -203,7 +203,7 @@
                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                           <Group type="102" attributes="0">
                                               <Component id="txtCodigo" min="-2" pref="121" max="-2" attributes="0"/>
-                                              <EmptySpace max="-2" attributes="0"/>
+                                              <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
                                               <Component id="btnBuscTerceros1" max="32767" attributes="0"/>
                                           </Group>
                                           <Component id="txtNombre" min="-2" pref="171" max="-2" attributes="0"/>
@@ -1097,7 +1097,7 @@
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" alignment="0" attributes="0">
                                                   <Component id="txtServicio" min="-2" pref="304" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
                                                   <Component id="btnBuscarProductos" min="-2" pref="48" max="-2" attributes="0"/>
                                               </Group>
                                               <Component id="cmbMedicoNuevo" alignment="0" min="-2" pref="358" max="-2" attributes="0"/>

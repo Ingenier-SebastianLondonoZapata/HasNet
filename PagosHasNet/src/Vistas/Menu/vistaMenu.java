@@ -69,9 +69,9 @@ public class vistaMenu extends javax.swing.JFrame {
         {"VETERINARIO"},
         {"PARQUEADERO"},
         {"RESTAURANTE"},
-        {GRUPO_ACCIONES_ESPECIALES},
         {"INVENTARIO POR BODEGAS"},
         {"PRODUCTOS DETALLADOS"},
+        {GRUPO_ACCIONES_ESPECIALES},
         {"FACTURACIÓN ELECTRÓNICA"},
         {"PRUEBAS EN FACTURACIÓN ELECTRÓNICA"},
         {"MULTIEMPRESA"},
@@ -2090,7 +2090,7 @@ public class vistaMenu extends javax.swing.JFrame {
     }
 
     private String resumenGrupo(String grupo) {
-        if (GRUPO_MODULOS_ESPECIALES.equals(grupo) || GRUPO_ACCIONES_ESPECIALES.equals(grupo)) {
+        if (GRUPO_MODULOS_ESPECIALES.equals(grupo)) {
             int activos = 0;
             for (String servicio : SERVICIOS_ESPECIALES_MENSUALES) {
                 if (perteneceAGrupo(servicio, grupo) && moduloActivo(servicio)) {

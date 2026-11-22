@@ -7,7 +7,7 @@
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
 	<queryString><![CDATA[SELECT * FROM (
     SELECT p.idSistema, p.Codigo, p.Descripcion, p.grupo AS Grupo, g.nombre AS GrupoDesc, s.nombre AS SubGrupoDesc,
-           p.Proveedor, t.nombre AS nombreProveedor, COALESCE(p.IVA, 0) AS IVA, COALESCE(p.L1, 0) AS L1, COALESCE(l.L2, 0) AS L2, COALESCE(l.L3, 0) AS L3, COALESCE(l.L4, 0) AS L4, COALESCE(l.L5, 0) AS L5, COALESCE(l.L6, 0) AS L6, COALESCE(l.L7, 0) AS L7, COALESCE(l.L8, 0) AS L8, COALESCE(l.L9, 0) AS L9, COALESCE(l.L10, 0) AS L10, COALESCE(l.L11, 0) AS L11, COALESCE(l.L12, 0) AS L12, COALESCE(l.L13, 0) AS L13, COALESCE(l.L14, 0) AS L14, COALESCE(l.L15, 0) AS L15, COALESCE(l.L16, 0) AS L16, COALESCE(l.L17, 0) AS L17, COALESCE(l.L18, 0) AS L18, COALESCE(l.L19, 0) AS L19, COALESCE(l.L20, 0) AS L20,
+           p.Proveedor, t.nombre AS nombreProveedor, COALESCE(p.IVA, 0) AS IVA, CAST(COALESCE(NULLIF(p.impoconsumoVenta, ''), 0) AS DECIMAL(10,2)) AS impoconsumo, COALESCE(p.L1, 0) AS L1, COALESCE(l.L2, 0) AS L2, COALESCE(l.L3, 0) AS L3, COALESCE(l.L4, 0) AS L4, COALESCE(l.L5, 0) AS L5, COALESCE(l.L6, 0) AS L6, COALESCE(l.L7, 0) AS L7, COALESCE(l.L8, 0) AS L8, COALESCE(l.L9, 0) AS L9, COALESCE(l.L10, 0) AS L10, COALESCE(l.L11, 0) AS L11, COALESCE(l.L12, 0) AS L12, COALESCE(l.L13, 0) AS L13, COALESCE(l.L14, 0) AS L14, COALESCE(l.L15, 0) AS L15, COALESCE(l.L16, 0) AS L16, COALESCE(l.L17, 0) AS L17, COALESCE(l.L18, 0) AS L18, COALESCE(l.L19, 0) AS L19, COALESCE(l.L20, 0) AS L20,
            p.Usuario, p.activo, COALESCE(p.minimo, 0) AS minimo, p.unidad, COALESCE(p.costo, 0) AS costo, p.referencia, p.ubicacion1
     FROM bdProductos p
     LEFT JOIN bdGrupo g ON g.codigo = p.grupo
@@ -44,6 +44,7 @@
 	<field name="SubGrupoDesc" class="java.lang.String"/>
 	<field name="nombreProveedor" class="java.lang.String"/>
 	<field name="IVA" class="java.math.BigDecimal"/>
+	<field name="impoconsumo" class="java.math.BigDecimal"/>
 	<field name="L1" class="java.math.BigDecimal"/>
 	<field name="L2" class="java.math.BigDecimal"/>
 	<field name="L3" class="java.math.BigDecimal"/>
@@ -86,7 +87,7 @@
 				<text><![CDATA[Código]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="85" y="0" width="220" height="18" uuid="75c4e406-4267-4873-8ac1-3c442e20dca4" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="85" y="0" width="170" height="18" uuid="75c4e406-4267-4873-8ac1-3c442e20dca4" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -99,7 +100,7 @@
 				<text><![CDATA[Descripción]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="305" y="0" width="110" height="18" uuid="8dfdc471-e667-42fb-a741-0c85ba553e0d" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="255" y="0" width="110" height="18" uuid="8dfdc471-e667-42fb-a741-0c85ba553e0d" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -112,7 +113,7 @@
 				<text><![CDATA[Grupo]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="415" y="0" width="110" height="18" uuid="9f8f4fb8-a67f-4fe9-b460-e5ee641e12e4" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="365" y="0" width="110" height="18" uuid="9f8f4fb8-a67f-4fe9-b460-e5ee641e12e4" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -125,7 +126,7 @@
 				<text><![CDATA[Subgrupo]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="525" y="0" width="130" height="18" uuid="ac8e9830-651b-4162-8d99-84d9ea2c70e2" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="475" y="0" width="130" height="18" uuid="ac8e9830-651b-4162-8d99-84d9ea2c70e2" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -138,7 +139,7 @@
 				<text><![CDATA[Proveedor]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="655" y="0" width="45" height="18" uuid="413bd1e5-6465-4019-a893-8cb18b0a08b4" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="605" y="0" width="45" height="18" uuid="413bd1e5-6465-4019-a893-8cb18b0a08b4" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -149,6 +150,19 @@
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[% IVA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="650" y="0" width="50" height="18" uuid="6a1d3f52-8c4e-4b7a-9e21-3f5b7c9d2e41" mode="Opaque" backcolor="#E8EEF7"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% Impo]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="700" y="0" width="75" height="18" uuid="4b4e41be-bfc4-41a6-9e37-2c92c8cf181f" mode="Opaque" backcolor="#E8EEF7"/>
@@ -246,7 +260,7 @@
 				<textFieldExpression><![CDATA[$F{Codigo}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="85" y="0" width="220" height="15" uuid="36c32c9b-3cdb-4272-8893-c5e47898ac64"/>
+				<reportElement x="85" y="0" width="170" height="15" uuid="36c32c9b-3cdb-4272-8893-c5e47898ac64"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -259,7 +273,7 @@
 				<textFieldExpression><![CDATA[$F{Descripcion}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="305" y="0" width="110" height="15" uuid="124d2638-f6b3-4be7-b55c-e03ffdfc8c15"/>
+				<reportElement x="255" y="0" width="110" height="15" uuid="124d2638-f6b3-4be7-b55c-e03ffdfc8c15"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -272,7 +286,7 @@
 				<textFieldExpression><![CDATA[$F{GrupoDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="415" y="0" width="110" height="15" uuid="c4389385-88e7-4df2-98a4-ccee7e263fb6"/>
+				<reportElement x="365" y="0" width="110" height="15" uuid="c4389385-88e7-4df2-98a4-ccee7e263fb6"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -285,7 +299,7 @@
 				<textFieldExpression><![CDATA[$F{SubGrupoDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="525" y="0" width="130" height="15" uuid="fda911f5-60f4-4076-ae3f-fe4b598a745e"/>
+				<reportElement x="475" y="0" width="130" height="15" uuid="fda911f5-60f4-4076-ae3f-fe4b598a745e"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -298,7 +312,7 @@
 				<textFieldExpression><![CDATA[$F{nombreProveedor}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="655" y="0" width="45" height="15" uuid="10c9c3da-c705-4934-94b9-9f43e3a99046"/>
+				<reportElement x="605" y="0" width="45" height="15" uuid="10c9c3da-c705-4934-94b9-9f43e3a99046"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -309,6 +323,20 @@
 					<font fontName="Arial" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{IVA}]]></textFieldExpression>
+				<patternExpression><![CDATA["#,##0.##"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="650" y="0" width="50" height="15" uuid="9c2e7b14-5d3a-4f86-b1c0-7e4a2d6f8b53"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{impoconsumo}]]></textFieldExpression>
 				<patternExpression><![CDATA["#,##0.##"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">

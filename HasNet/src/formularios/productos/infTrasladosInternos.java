@@ -143,38 +143,38 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
-        txtTraslado = new javax.swing.JTextField();
-        lbFacturaNo = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        lbNombre = new javax.swing.JLabel();
-        lbNit = new javax.swing.JLabel();
-        txtNombreBO = new javax.swing.JTextField();
-        txtNitBO = new javax.swing.JTextField();
-        jPanel3 = new javax.swing.JPanel();
-        lbNombre1 = new javax.swing.JLabel();
-        lbNit1 = new javax.swing.JLabel();
-        txtNombreBD = new javax.swing.JTextField();
-        txtNitBD = new javax.swing.JTextField();
-        jPanel4 = new javax.swing.JPanel();
-        lbNit2 = new javax.swing.JLabel();
-        txtUnidades = new javax.swing.JTextField();
-        lbNit3 = new javax.swing.JLabel();
-        txtValor = new javax.swing.JTextField();
+        txtTraslado = new Vista.Estilos.Componentes.CampoTexto();
+        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
+        jPanel2 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNombre = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreBO = new Vista.Estilos.Componentes.CampoTexto();
+        txtNitBO = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNombre1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreBD = new Vista.Estilos.Componentes.CampoTexto();
+        txtNitBD = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtUnidades = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtValor = new Vista.Estilos.Componentes.CampoTexto();
         jPanel5 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        btnReimprimir = new javax.swing.JButton();
-        btnAnular = new javax.swing.JButton();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        btnReimprimir = new Vista.Estilos.Componentes.BotonAccion();
+        btnAnular = new Vista.Estilos.Componentes.BotonAccion();
         scrProductos = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
-        lbNit5 = new javax.swing.JLabel();
-        txtCodProducto = new javax.swing.JTextField();
-        lbNit6 = new javax.swing.JLabel();
-        txtCant = new javax.swing.JTextField();
-        btnBusProd = new javax.swing.JButton();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
+        lbNit5 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodProducto = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCant = new Vista.Estilos.Componentes.CampoTexto();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
         pnlInvisible = new javax.swing.JPanel();
-        txtBaseOrigen = new javax.swing.JTextField();
-        txtBaseDestino = new javax.swing.JTextField();
+        txtBaseOrigen = new Vista.Estilos.Componentes.CampoTexto();
+        txtBaseDestino = new Vista.Estilos.Componentes.CampoTexto();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -188,12 +188,11 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setBackground(new java.awt.Color(251, 252, 253));
 
         txtTraslado.setEditable(false);
-        txtTraslado.setBackground(new java.awt.Color(255, 255, 255));
         txtTraslado.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         txtTraslado.setForeground(new java.awt.Color(255, 0, 0));
         txtTraslado.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -211,8 +210,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
         lbFacturaNo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbFacturaNo.setOpaque(true);
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Bodega origen", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel2.setTitulo("Bodega origen");
 
         lbNombre.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbNombre.setText("Nombre:");
@@ -274,8 +272,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
                 .addContainerGap())
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Bodega destino", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel3.setTitulo("Bodega destino");
 
         lbNombre1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbNombre1.setText("Nombre:");
@@ -324,8 +321,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
                 .addGap(5, 5, 5))
         );
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Otro", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 16))); // NOI18N
+        jPanel4.setTitulo("Otro");
 
         lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbNit2.setText("Valor:");
@@ -383,54 +379,30 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
                 .addGap(5, 5, 5))
         );
 
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR  ");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
             }
         });
 
-        btnReimprimir.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReimprimirActionPerformed(evt);
             }
         });
 
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnAnular.setText("ANULAR   ");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAnular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAnularActionPerformed(evt);
@@ -571,14 +543,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
@@ -612,7 +577,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
                         .addComponent(lbNit5)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtCodProducto)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -644,6 +609,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
                 .addGap(5, 5, 5))
         );
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -1775,42 +1741,42 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReimprimir;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
+    private Vista.Estilos.Componentes.BotonAccion btnAnular;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnReimprimir;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPopupMenu jPopupMenu1;
-    private javax.swing.JLabel lbFacturaNo;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbNit2;
-    private javax.swing.JLabel lbNit3;
-    private javax.swing.JLabel lbNit5;
-    private javax.swing.JLabel lbNit6;
-    private javax.swing.JLabel lbNombre;
-    private javax.swing.JLabel lbNombre1;
+    private Vista.Estilos.Componentes.Etiqueta lbFacturaNo;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbNit2;
+    private Vista.Estilos.Componentes.Etiqueta lbNit3;
+    private Vista.Estilos.Componentes.Etiqueta lbNit5;
+    private Vista.Estilos.Componentes.Etiqueta lbNit6;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre1;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JScrollPane scrProductos;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtBaseDestino;
-    private javax.swing.JTextField txtBaseOrigen;
-    private javax.swing.JTextField txtCant;
-    private javax.swing.JTextField txtCodProducto;
-    private javax.swing.JTextField txtNitBD;
-    private javax.swing.JTextField txtNitBO;
-    private javax.swing.JTextField txtNombreBD;
-    private javax.swing.JTextField txtNombreBO;
-    private javax.swing.JTextField txtTraslado;
-    private javax.swing.JTextField txtUnidades;
-    private javax.swing.JTextField txtValor;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.CampoTexto txtBaseDestino;
+    private Vista.Estilos.Componentes.CampoTexto txtBaseOrigen;
+    private Vista.Estilos.Componentes.CampoTexto txtCant;
+    private Vista.Estilos.Componentes.CampoTexto txtCodProducto;
+    private Vista.Estilos.Componentes.CampoTexto txtNitBD;
+    private Vista.Estilos.Componentes.CampoTexto txtNitBO;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreBD;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreBO;
+    private Vista.Estilos.Componentes.CampoTexto txtTraslado;
+    private Vista.Estilos.Componentes.CampoTexto txtUnidades;
+    private Vista.Estilos.Componentes.CampoTexto txtValor;
     // End of variables declaration//GEN-END:variables
 }

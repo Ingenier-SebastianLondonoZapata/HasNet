@@ -47,22 +47,17 @@ public class VistaDevuelta extends javax.swing.JDialog {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
-        jPanel1 = new javax.swing.JPanel();
-        btnCerrar = new javax.swing.JButton();
-        lbEtiqueta2 = new javax.swing.JLabel();
-        txtCambio = new javax.swing.JTextField();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnCerrar = new Vista.Estilos.Componentes.BotonAccion();
+        lbEtiqueta2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCambio = new Vista.Estilos.Componentes.CampoTexto();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Forma de pago");
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 5));
 
-        btnCerrar.setBackground(new java.awt.Color(255, 153, 153));
-        btnCerrar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnCerrar.setText("CERRAR");
-        btnCerrar.setBorder(null);
         btnCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCerrarActionPerformed(evt);
@@ -178,10 +173,10 @@ public class VistaDevuelta extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCerrar;
+    private Vista.Estilos.Componentes.BotonAccion btnCerrar;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lbEtiqueta2;
-    private javax.swing.JTextField txtCambio;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
+    private Vista.Estilos.Componentes.Etiqueta lbEtiqueta2;
+    private Vista.Estilos.Componentes.CampoTexto txtCambio;
     // End of variables declaration//GEN-END:variables
 }

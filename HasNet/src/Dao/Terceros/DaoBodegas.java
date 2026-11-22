@@ -131,7 +131,9 @@ public class DaoBodegas extends AbstractDao {
 
             sincronizar(conexion, "", bodegas);
 
-            conexion.commit();
+            if (autoCommitPrevio) {
+                conexion.commit();
+            }
             return true;
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Error al guardar las bodegas internas", e);

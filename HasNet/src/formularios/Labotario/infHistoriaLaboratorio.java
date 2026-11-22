@@ -1465,7 +1465,7 @@ public class infHistoriaLaboratorio extends javax.swing.JInternalFrame {
             jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel17Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnReimprimirConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnReimprimirConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnGuardarConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(411, 411, 411))
@@ -1643,6 +1643,9 @@ public class infHistoriaLaboratorio extends javax.swing.JInternalFrame {
             String consecutivo = "";
 
             if (lista.getSelectedIndex() == 0) {
+                if (!instancias.getFactura().validarVigenciaComprobante()) {
+                    return;
+                }
                 guardarOrden();
 
                 String consulta = instancias.getSql().getNumConsecutivo("CONSULTALAB")[0].toString();

@@ -49,8 +49,8 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
 
     private static final Logger LOGGER = Logger.getLogger(VistaBuscadorProductos.class.getName());
 
-    private static final Icon ICONO_VER = escalarIcono("/imagenes/productos/verLogo.png", 22, 18);
-    private static final Icon ICONO_PLU = escalarIcono("/imagenes/productos/PLU.png", 40, 20);
+    private static final Icon ICONO_VER = new Vista.Estilos.IconoAccion(Vista.Estilos.IconoAccion.Tipo.IMAGEN, Vista.Estilos.EstiloModal.TEXTO);
+    private static final Icon ICONO_PLU = new Vista.Estilos.IconoAccion(Vista.Estilos.IconoAccion.Tipo.PRESENTACIONES, new java.awt.Color(52, 152, 219));
 
     private final DaoProducto daoProducto = new DaoProducto();
     private final DaoBuscadorProductos daoBuscadorProductos = new DaoBuscadorProductos();
@@ -90,8 +90,9 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
         initComponents();
 
         ajustarAreaVisible();
+        construirDiseno();
 
-        tblRegistros.setDefaultRenderer(Object.class, new IconCellRenderer());
+        tblRegistros.setDefaultRenderer(Object.class, new Vista.Estilos.EstiloFormulario.RenderizadorCeldas());
         instancias = Instancias.getInstancias();
 
         TIPO_BUSQUEDA = tipoBusqueda;
@@ -100,6 +101,90 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
         cargarTablaProductos(buscarInactivos);
 
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+    }
+
+    private void construirDiseno() {
+        java.awt.Color fondo = Vista.Estilos.EstiloFormulario.FONDO_PANTALLA;
+
+        javax.swing.JLabel lbBuscar = new javax.swing.JLabel("Buscar:");
+        Vista.Estilos.EstiloFormulario.etiqueta(lbBuscar);
+        Vista.Estilos.EstiloFormulario.campo(txtId, 15);
+        txtId.setPreferredSize(new java.awt.Dimension(420, 36));
+        txtId.setToolTipText("Escriba para filtrar. Flechas izquierda/derecha cambian el campo de búsqueda");
+
+        lbBuscador1.setText("Filtrar por:");
+        lbBuscador.setText("Código");
+        Vista.Estilos.EstiloFormulario.etiqueta(lbBuscador1);
+        lbBuscador.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 13));
+        lbBuscador.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
+        lbBuscador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbBuscador.setPreferredSize(new java.awt.Dimension(110, 34));
+        Vista.Estilos.EstiloFormulario.marcar(lbBuscador);
+        Vista.Estilos.EstiloFormulario.botonIcono(btnIzquierda, Vista.Estilos.IconoAccion.Tipo.ANTERIOR, "Filtro anterior (flecha izquierda)");
+        Vista.Estilos.EstiloFormulario.botonIcono(btnDerecha, Vista.Estilos.IconoAccion.Tipo.SIGUIENTE, "Filtro siguiente (flecha derecha)");
+        for (javax.swing.JButton boton : new javax.swing.JButton[]{btnIzquierda, btnDerecha}) {
+            boton.setPreferredSize(new java.awt.Dimension(34, 34));
+        }
+
+        javax.swing.JPanel selectorFiltro = new javax.swing.JPanel(new java.awt.BorderLayout());
+        selectorFiltro.setBackground(java.awt.Color.WHITE);
+        selectorFiltro.setBorder(javax.swing.BorderFactory.createLineBorder(Vista.Estilos.EstiloFormulario.BORDE_TARJETA));
+        selectorFiltro.add(btnIzquierda, java.awt.BorderLayout.WEST);
+        selectorFiltro.add(lbBuscador, java.awt.BorderLayout.CENTER);
+        selectorFiltro.add(btnDerecha, java.awt.BorderLayout.EAST);
+        Vista.Estilos.EstiloFormulario.marcar(selectorFiltro);
+
+        lbTelefono.setText("Grupo:");
+        Vista.Estilos.EstiloFormulario.etiqueta(lbTelefono);
+        Vista.Estilos.EstiloFormulario.campo(txtGrupo, 14);
+        txtGrupo.setPreferredSize(new java.awt.Dimension(150, 36));
+        Vista.Estilos.EstiloFormulario.botonIcono(btnBuscarGrupos, Vista.Estilos.IconoAccion.Tipo.BUSCAR, "Buscar grupos");
+        btnBuscarGrupos.setPreferredSize(new java.awt.Dimension(40, 36));
+        javax.swing.JPanel campoGrupo = new javax.swing.JPanel(new java.awt.BorderLayout());
+        campoGrupo.setOpaque(false);
+        campoGrupo.add(txtGrupo, java.awt.BorderLayout.CENTER);
+        campoGrupo.add(btnBuscarGrupos, java.awt.BorderLayout.EAST);
+        btnLimpiarFiltroGrupo.setText("LIMPIAR FILTRO");
+        Vista.Estilos.EstiloFormulario.boton(btnLimpiarFiltroGrupo, Vista.Estilos.IconoAccion.Tipo.LIMPIAR, Vista.Estilos.EstiloFormulario.Variante.SECUNDARIO);
+        Vista.Estilos.EstiloFormulario.fijarAltoBoton(btnLimpiarFiltroGrupo, 36);
+
+        javax.swing.JPanel busqueda = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
+        busqueda.setOpaque(false);
+        busqueda.add(lbBuscar);
+        busqueda.add(txtId);
+        busqueda.add(javax.swing.Box.createHorizontalStrut(14));
+        busqueda.add(lbBuscador1);
+        busqueda.add(selectorFiltro);
+
+        javax.swing.JPanel grupo = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 0));
+        grupo.setOpaque(false);
+        grupo.add(lbTelefono);
+        grupo.add(campoGrupo);
+        grupo.add(btnLimpiarFiltroGrupo);
+
+        javax.swing.JPanel encabezado = new javax.swing.JPanel(new java.awt.BorderLayout(20, 0));
+        Vista.Estilos.EstiloFormulario.tarjeta(encabezado, 10, 14);
+        encabezado.add(busqueda, java.awt.BorderLayout.CENTER);
+        encabezado.add(grupo, java.awt.BorderLayout.EAST);
+
+        btnNuevoProducto.setText("NUEVO PRODUCTO");
+        Vista.Estilos.EstiloFormulario.boton(btnNuevoProducto, Vista.Estilos.IconoAccion.Tipo.AGREGAR, Vista.Estilos.EstiloFormulario.Variante.CONTORNO);
+        btnIngresar.setText("INGRESAR");
+        Vista.Estilos.EstiloFormulario.boton(btnIngresar, Vista.Estilos.IconoAccion.Tipo.GUARDAR, Vista.Estilos.EstiloFormulario.Variante.PRIMARIO);
+        btnIngresar.setToolTipText("Ingresar los productos seleccionados (Enter)");
+        javax.swing.JPanel pie = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 0));
+        pie.setOpaque(false);
+        pie.add(btnNuevoProducto);
+        pie.add(btnIngresar);
+
+        jPanel1.removeAll();
+        jPanel1.setLayout(new java.awt.BorderLayout(0, 12));
+        jPanel1.setBackground(fondo);
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 20, 14, 20));
+        jPanel1.add(encabezado, java.awt.BorderLayout.NORTH);
+        jPanel1.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        jPanel1.add(pie, java.awt.BorderLayout.SOUTH);
+        Vista.Estilos.EstiloFormulario.marcar(jPanel1);
     }
 
     private void ajustarAreaVisible() {
@@ -181,8 +266,10 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
     }
 
     private Object[][] construirFilas(List<ProductoBuscador> productos) {
-        JLabel ver = new JLabel(ICONO_VER);
-        JLabel plu = new JLabel(ICONO_PLU);
+        JLabel ver = new JLabel(ICONO_VER, javax.swing.SwingConstants.CENTER);
+        ver.setToolTipText("Ver imagen del producto");
+        JLabel plu = new JLabel(ICONO_PLU, javax.swing.SwingConstants.CENTER);
+        plu.setToolTipText("Tiene varias presentaciones (PLU)");
 
         Object[][] filas = new Object[productos.size()][];
         for (int i = 0; i < productos.size(); i++) {
@@ -239,11 +326,6 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
         }
     }
 
-    private static Icon escalarIcono(String ruta, int ancho, int alto) {
-        ImageIcon imagen = new ImageIcon(VistaBuscadorProductos.class.getResource(ruta));
-        return new ImageIcon(imagen.getImage().getScaledInstance(ancho, alto, Image.SCALE_DEFAULT));
-    }
-
     private RowFilter<Object, Object> filtroTexto(String texto, int columna) {
         return RowFilter.regexFilter("(?i)" + Pattern.quote(texto), columna);
     }
@@ -256,29 +338,29 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(2).setMinWidth(90);
             tblRegistros.getColumnModel().getColumn(2).setPreferredWidth(90);
             tblRegistros.getColumnModel().getColumn(2).setMaxWidth(90);
-            tblRegistros.getColumnModel().getColumn(3).setMinWidth(70);
-            tblRegistros.getColumnModel().getColumn(3).setPreferredWidth(80);
-            tblRegistros.getColumnModel().getColumn(3).setMaxWidth(130);
+            tblRegistros.getColumnModel().getColumn(3).setMinWidth(115);
+            tblRegistros.getColumnModel().getColumn(3).setPreferredWidth(125);
+            tblRegistros.getColumnModel().getColumn(3).setMaxWidth(170);
             tblRegistros.getColumnModel().getColumn(4).setMinWidth(50);
             tblRegistros.getColumnModel().getColumn(4).setPreferredWidth(70);
             tblRegistros.getColumnModel().getColumn(4).setMaxWidth(130);
             tblRegistros.getColumnModel().getColumn(5).setMinWidth(75);
             tblRegistros.getColumnModel().getColumn(5).setPreferredWidth(105);
             tblRegistros.getColumnModel().getColumn(5).setMaxWidth(130);
-            tblRegistros.getColumnModel().getColumn(6).setMinWidth(30);
-            tblRegistros.getColumnModel().getColumn(6).setPreferredWidth(30);
-            tblRegistros.getColumnModel().getColumn(6).setMaxWidth(30);
-            tblRegistros.getColumnModel().getColumn(7).setMinWidth(45);
-            tblRegistros.getColumnModel().getColumn(7).setPreferredWidth(45);
-            tblRegistros.getColumnModel().getColumn(7).setMaxWidth(45);
+            tblRegistros.getColumnModel().getColumn(6).setMinWidth(50);
+            tblRegistros.getColumnModel().getColumn(6).setPreferredWidth(50);
+            tblRegistros.getColumnModel().getColumn(6).setMaxWidth(50);
+            tblRegistros.getColumnModel().getColumn(7).setMinWidth(65);
+            tblRegistros.getColumnModel().getColumn(7).setPreferredWidth(65);
+            tblRegistros.getColumnModel().getColumn(7).setMaxWidth(65);
             tblRegistros.getColumnModel().getColumn(8).setMinWidth(0);
             tblRegistros.getColumnModel().getColumn(8).setPreferredWidth(0);
             tblRegistros.getColumnModel().getColumn(8).setMaxWidth(0);
 
             if (instancias.getUsuario().equals("ADMIN")) {
-                tblRegistros.getColumnModel().getColumn(9).setMinWidth(70);
-                tblRegistros.getColumnModel().getColumn(9).setPreferredWidth(80);
-                tblRegistros.getColumnModel().getColumn(9).setMaxWidth(130);
+                tblRegistros.getColumnModel().getColumn(9).setMinWidth(115);
+                tblRegistros.getColumnModel().getColumn(9).setPreferredWidth(125);
+                tblRegistros.getColumnModel().getColumn(9).setMaxWidth(170);
             } else {
                 tblRegistros.getColumnModel().getColumn(9).setMinWidth(0);
                 tblRegistros.getColumnModel().getColumn(9).setPreferredWidth(0);
@@ -288,18 +370,18 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(10).setMinWidth(0);
             tblRegistros.getColumnModel().getColumn(10).setPreferredWidth(0);
             tblRegistros.getColumnModel().getColumn(10).setMaxWidth(0);
-            tblRegistros.getColumnModel().getColumn(11).setMinWidth(30);
-            tblRegistros.getColumnModel().getColumn(11).setPreferredWidth(30);
-            tblRegistros.getColumnModel().getColumn(11).setMaxWidth(30);
+            tblRegistros.getColumnModel().getColumn(11).setMinWidth(75);
+            tblRegistros.getColumnModel().getColumn(11).setPreferredWidth(75);
+            tblRegistros.getColumnModel().getColumn(11).setMaxWidth(75);
             tblRegistros.getColumnModel().getColumn(12).setMinWidth(0);
             tblRegistros.getColumnModel().getColumn(12).setPreferredWidth(0);
             tblRegistros.getColumnModel().getColumn(12).setMaxWidth(0);
             tblRegistros.getColumnModel().getColumn(13).setMinWidth(0);
             tblRegistros.getColumnModel().getColumn(13).setPreferredWidth(0);
             tblRegistros.getColumnModel().getColumn(13).setMaxWidth(0);
-            tblRegistros.getColumnModel().getColumn(14).setMinWidth(40);
-            tblRegistros.getColumnModel().getColumn(14).setPreferredWidth(40);
-            tblRegistros.getColumnModel().getColumn(14).setMaxWidth(40);
+            tblRegistros.getColumnModel().getColumn(14).setMinWidth(55);
+            tblRegistros.getColumnModel().getColumn(14).setPreferredWidth(55);
+            tblRegistros.getColumnModel().getColumn(14).setMaxWidth(55);
             tblRegistros.getColumnModel().getColumn(15).setMinWidth(0);
             tblRegistros.getColumnModel().getColumn(15).setPreferredWidth(0);
             tblRegistros.getColumnModel().getColumn(15).setMaxWidth(0);
@@ -339,19 +421,19 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
 
         filtro = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
-        btnLimpiarFiltroGrupo = new javax.swing.JButton();
-        btnBuscarGrupos = new javax.swing.JButton();
-        lbTelefono = new javax.swing.JLabel();
-        txtGrupo = new javax.swing.JTextField();
-        lbBuscador1 = new javax.swing.JLabel();
-        lbBuscador = new javax.swing.JLabel();
-        txtId = new javax.swing.JTextField();
+        btnLimpiarFiltroGrupo = new Vista.Estilos.Componentes.BotonAccion();
+        btnBuscarGrupos = new Vista.Estilos.Componentes.BotonAccion();
+        lbTelefono = new Vista.Estilos.Componentes.Etiqueta();
+        txtGrupo = new Vista.Estilos.Componentes.CampoTexto();
+        lbBuscador1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbBuscador = new Vista.Estilos.Componentes.Etiqueta();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        btnIzquierda = new javax.swing.JButton();
-        btnDerecha = new javax.swing.JButton();
-        btnNuevoProducto = new javax.swing.JButton();
-        btnIngresar = new javax.swing.JButton();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
+        btnIzquierda = new Vista.Estilos.Componentes.BotonAccion();
+        btnDerecha = new Vista.Estilos.Componentes.BotonAccion();
+        btnNuevoProducto = new Vista.Estilos.Componentes.BotonAccion();
+        btnIngresar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Buscador de productos...");
@@ -364,10 +446,8 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnLimpiarFiltroGrupo.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiarFiltroGrupo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnLimpiarFiltroGrupo.setText("LIMPIAR FILTRO");
         btnLimpiarFiltroGrupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -375,8 +455,6 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
             }
         });
 
-        btnBuscarGrupos.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscarGrupos.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
         btnBuscarGrupos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscarGrupos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -387,7 +465,6 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
         lbTelefono.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono.setText("Grupo seleccionado:");
 
-        txtGrupo.setBackground(new java.awt.Color(220, 220, 220));
         txtGrupo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtGrupo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtGrupo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -501,8 +578,6 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
             }
         });
 
-        btnNuevoProducto.setBackground(new java.awt.Color(46, 204, 113));
-        btnNuevoProducto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnNuevoProducto.setText("NUEVO PRODUCTO");
         btnNuevoProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -510,8 +585,6 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
             }
         });
 
-        btnIngresar.setBackground(new java.awt.Color(204, 204, 204));
-        btnIngresar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnIngresar.setText("INGRESAR");
         btnIngresar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -755,7 +828,7 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
         switch (pos) {
             case 0:
                 modeloOrdenado.setRowFilter(filtroTexto(txtId.getText(), 0));
-                lbBuscador.setText("Codigo");
+                lbBuscador.setText("Código");
                 if (tblRegistros.getRowCount() == 0) {
                     modeloOrdenado.setRowFilter(filtroTexto(txtId.getText(), 1));
                     lbBuscador.setText("Descripción");
@@ -774,7 +847,7 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
                 modeloOrdenado.setRowFilter(filtroTexto(txtId.getText(), 1));
                 break;
             case 2:
-                lbBuscador.setText("Referencia ");
+                lbBuscador.setText("Referencia");
                 modeloOrdenado.setRowFilter(filtroTexto(txtId.getText(), 2));
                 break;
             case 5:
@@ -792,34 +865,43 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
     }
 
     private void tblRegistrosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRegistrosMouseClicked
-        int filaSeleccionada = tblRegistros.getSelectedRow();
-        int columnaSeleccionada = tblRegistros.getSelectedColumn();
-
-        if (evt.getClickCount() > 1) {
-            btnIngresarActionPerformed(null);
+        int filaSeleccionada = tblRegistros.rowAtPoint(evt.getPoint());
+        int columnaSeleccionada = tblRegistros.columnAtPoint(evt.getPoint());
+        if (filaSeleccionada < 0 || !javax.swing.SwingUtilities.isLeftMouseButton(evt)) {
+            return;
         }
 
-        if (evt.getClickCount() > 0 && filaSeleccionada >= 0) {
-            if (columnaSeleccionada == 11) {
-                verLogo verLogo = new verLogo(null, true, tblRegistros.getValueAt(filaSeleccionada, 10).toString());
-                verLogo.setLocationRelativeTo(null);
-                verLogo.setVisible(true);
-                txtId.requestFocus();
-            } else {
-                boolean estadoColumna = Boolean.parseBoolean(tblRegistros.getValueAt(tblRegistros.getSelectedRow(), 6).toString());
-                tblRegistros.setValueAt(!estadoColumna, filaSeleccionada, 6);
-                if (estadoColumna) {
-                    tblRegistros.setValueAt("", filaSeleccionada, 7);
-                } else {
-                    if (opc != null && !opc.isEmpty()) {
-                        tblRegistros.editCellAt(tblRegistros.getSelectedRow(), 7);
-                        tblRegistros.setColumnSelectionInterval(7, 7);
-                        tblRegistros.transferFocus();
-                        tblRegistros.setValueAt(true, tblRegistros.getSelectedRow(), 6);
-                        txtId.setText("");
-                    }
-                }
+        if (evt.getClickCount() > 1) {
+            tblRegistros.setValueAt(true, filaSeleccionada, ModeloTablaBuscadorProductos.COL_SELECCION);
+            btnIngresarActionPerformed(null);
+            return;
+        }
+
+        if (columnaSeleccionada == ModeloTablaBuscadorProductos.COL_VER) {
+            verLogo verLogo = new verLogo(null, true, tblRegistros.getValueAt(filaSeleccionada, ModeloTablaBuscadorProductos.COL_ID_SISTEMA).toString());
+            verLogo.setLocationRelativeTo(null);
+            verLogo.setVisible(true);
+            txtId.requestFocus();
+            return;
+        }
+
+        if (columnaSeleccionada == ModeloTablaBuscadorProductos.COL_CANTIDAD) {
+            tblRegistros.setValueAt(true, filaSeleccionada, ModeloTablaBuscadorProductos.COL_SELECCION);
+            return;
+        }
+
+        boolean seleccionado = Boolean.TRUE.equals(tblRegistros.getValueAt(filaSeleccionada, ModeloTablaBuscadorProductos.COL_SELECCION));
+        tblRegistros.setValueAt(!seleccionado, filaSeleccionada, ModeloTablaBuscadorProductos.COL_SELECCION);
+        if (seleccionado) {
+            if (tblRegistros.isEditing()) {
+                tblRegistros.getCellEditor().cancelCellEditing();
             }
+            tblRegistros.setValueAt("", filaSeleccionada, ModeloTablaBuscadorProductos.COL_CANTIDAD);
+        } else if (opc != null && !opc.isEmpty()) {
+            tblRegistros.editCellAt(filaSeleccionada, ModeloTablaBuscadorProductos.COL_CANTIDAD);
+            tblRegistros.setColumnSelectionInterval(ModeloTablaBuscadorProductos.COL_CANTIDAD, ModeloTablaBuscadorProductos.COL_CANTIDAD);
+            tblRegistros.transferFocus();
+            txtId.setText("");
         }
     }//GEN-LAST:event_tblRegistrosMouseClicked
 
@@ -1046,20 +1128,20 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBuscarGrupos;
-    private javax.swing.JButton btnDerecha;
-    private javax.swing.JButton btnIngresar;
-    private javax.swing.JButton btnIzquierda;
-    private javax.swing.JButton btnLimpiarFiltroGrupo;
-    private javax.swing.JButton btnNuevoProducto;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscarGrupos;
+    private Vista.Estilos.Componentes.BotonAccion btnDerecha;
+    private Vista.Estilos.Componentes.BotonAccion btnIngresar;
+    private Vista.Estilos.Componentes.BotonAccion btnIzquierda;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiarFiltroGrupo;
+    private Vista.Estilos.Componentes.BotonAccion btnNuevoProducto;
     private javax.swing.ButtonGroup filtro;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbBuscador;
-    private javax.swing.JLabel lbBuscador1;
-    private javax.swing.JLabel lbTelefono;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtGrupo;
-    private javax.swing.JTextField txtId;
+    private Vista.Estilos.Componentes.Etiqueta lbBuscador;
+    private Vista.Estilos.Componentes.Etiqueta lbBuscador1;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtGrupo;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
     // End of variables declaration//GEN-END:variables
 }

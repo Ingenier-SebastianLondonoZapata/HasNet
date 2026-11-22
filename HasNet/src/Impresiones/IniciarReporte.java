@@ -13,14 +13,11 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperPrintManager;
 import net.sf.jasperreports.engine.JasperReport;
-import net.sf.jasperreports.engine.export.JExcelApiExporter;
-import net.sf.jasperreports.engine.export.JRXlsExporterParameter;
 import net.sf.jasperreports.view.JasperViewer;
 
 public class IniciarReporte extends controladorBarraProceso {
@@ -74,16 +71,8 @@ public class IniciarReporte extends controladorBarraProceso {
     }
 
     private void exportarExcel(JasperPrint jasperPrint) throws JRException {
-        JExcelApiExporter exporter = new JExcelApiExporter();
-        exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
-        exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, false);
-        exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, true);
-        exporter.setParameter(JRXlsExporterParameter.IS_IGNORE_CELL_BORDER, false);
-        exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, false);
-
         try (OutputStream outputfile = new FileOutputStream(new File(instancias.getRutaAguardar()))) {
-            exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputfile);
-            exporter.exportReport();
+            ExportadorExcel.exportar(jasperPrint, outputfile);
         } catch (IOException ex) {
             Logger.getLogger(IniciarReporte.class.getName()).log(Level.SEVERE, null, ex);
         } finally {

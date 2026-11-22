@@ -4,6 +4,8 @@ import Controlador.Alertas.ControladorAlertas;
 import Dao.Configuraciones.DaoUsuarios;
 import Dao.Multiempresa.DaoEmpresas;
 import Modelo.Multiempresa.Empresa;
+import Vista.Estilos.Componentes.TablaEstilo;
+import Vista.Estilos.EstiloFormulario;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -18,7 +20,6 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 public class DialogoAccesosEmpresa extends JDialog {
@@ -38,7 +39,7 @@ public class DialogoAccesosEmpresa extends JDialog {
             return columna == 0;
         }
     };
-    private final JTable tabla = new JTable(modelo);
+    private final TablaEstilo tabla = new TablaEstilo(modelo);
 
     public DialogoAccesosEmpresa(Window propietario, Empresa empresa) {
         super(propietario, "Accesos a " + empresa.getNombre(), ModalityType.APPLICATION_MODAL);
@@ -55,12 +56,15 @@ public class DialogoAccesosEmpresa extends JDialog {
         descripcion.setBorder(BorderFactory.createEmptyBorder(12, 14, 8, 14));
 
         tabla.setFont(FUENTE);
-        tabla.setRowHeight(24);
+        tabla.setRowHeight(28);
+        EstiloFormulario.casillas(tabla);
         tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getColumnModel().getColumn(0).setMaxWidth(70);
+        tabla.getColumnModel().getColumn(0).setMaxWidth(80);
         JScrollPane desplazamiento = new JScrollPane(tabla);
         desplazamiento.setPreferredSize(new Dimension(460, 280));
-        desplazamiento.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createEmptyBorder(0, 14, 0, 14), desplazamiento.getBorder()));
+        JPanel contenedorTabla = new JPanel(new BorderLayout());
+        contenedorTabla.setBorder(BorderFactory.createEmptyBorder(0, 14, 0, 14));
+        contenedorTabla.add(desplazamiento, BorderLayout.CENTER);
 
         JButton btnGuardar = new JButton("Guardar");
         btnGuardar.setFont(FUENTE);
@@ -76,7 +80,7 @@ public class DialogoAccesosEmpresa extends JDialog {
 
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(descripcion, BorderLayout.NORTH);
-        getContentPane().add(desplazamiento, BorderLayout.CENTER);
+        getContentPane().add(contenedorTabla, BorderLayout.CENTER);
         getContentPane().add(botones, BorderLayout.SOUTH);
     }
 

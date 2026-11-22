@@ -1,0 +1,263 @@
+package Dao.Documentos;
+
+import Dao.Generales.DaoGenerales;
+import Modelo.Ventas.ModeloDatosDocumento;
+import Modelo.Ventas.ModeloTablaDocumentos;
+import Utilidades.BaseDatos.MySql_connection;
+import Utilidades.Constantes;
+import Utilidades.Fechas;
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.table.DefaultTableModel;
+
+public class DaoHistorialMovimientos {
+
+    private static final Logger LOGGER = Logger.getLogger(DaoHistorialMovimientos.class.getName());
+
+    public enum Movimiento {
+        AJUSTE("TRAS-"),
+        ARMADO("CST-"),
+        EGRESO("EGR-");
+
+        private final String prefijo;
+
+        Movimiento(String prefijo) {
+            this.prefijo = prefijo;
+        }
+
+        public String getPrefijo() {
+            return prefijo;
+        }
+    }
+
+    private static final String[] COLUMNAS_DETALLE_BD = {
+        "Codigo", "descripcion", "lista", "cantidad", "subtotal", "descuento",
+        "porcIva", "iva", "impoconsumo", "idProd", "preparacion", "idCosteo",
+        "total", "cant2", "idSistema"
+    };
+
+    private static final String[] COLUMNAS_DETALLE_ARMADO = {
+        "Código", "Insumo", "Cant. por unidad", "Cant. total", "Costo unitario", "Descuento",
+        "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
+        "Costo total", "Cant2", "idSistema"
+    };
+
+    private static final String[] COLUMNAS_DETALLE_AJUSTE = {
+        "Código", "Producto", "Valor/Unit", "Cant", "Subtotal", "Descuento",
+        "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
+        "Total", "Cant2", "idSistema"
+    };
+
+    private static final String[] COLUMNAS_DETALLE_EGRESO = {
+        "Código", "Concepto", "Valor", "Cant", "Subtotal", "Descuento",
+        "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
+        "Total", "Cant2", "idSistema"
+    };
+
+    private final DaoGenerales daoGenerales = new DaoGenerales();
+
+    private Connection conexion() {
+        return MySql_connection.getInstancia(Constantes.BASE_DATOS_PRINCIPAL).getConnection();
+    }
+
+    public List<ModeloTablaDocumentos> obtenerDocumentos(Movimiento movimiento, String fechaInicial, String fechaFinal,
+            String terminal, boolean soloAnulados, boolean soloDocumentosSoporte) {
+        List<String> condiciones = new ArrayList<>();
+        List<String> parametros = new ArrayList<>();
+        String sql;
+
+        switch (movimiento) {
+            case AJUSTE:
+                sql = "SELECT t.id AS id, t.fecha AS fecha, '' AS nit, "
+                        + "CASE WHEN t.tipo = 'Ajustes Entrada' THEN 'AJUSTE DE ENTRADA' ELSE 'AJUSTE DE SALIDA' END AS nombre, "
+                        + "t.usuario AS usuario, COALESCE(t.valor, 0) AS total, t.terminal AS terminal, t.tipo AS tipoDocumento "
+                        + "FROM bdTraslados t";
+                condiciones.add("t.id LIKE 'TRAS-%'");
+                condiciones.add("t.tipo IN ('Ajustes Entrada', 'Ajuste Salida')");
+                agregarFiltros(condiciones, parametros, "t", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                break;
+            case ARMADO:
+                sql = "SELECT c.Id AS id, c.fecha AS fecha, P.Codigo AS nit, P.Descripcion AS nombre, c.usuario AS usuario, "
+                        + "COALESCE(c.total, 0) AS total, '' AS terminal, 'ARMADO' AS tipoDocumento "
+                        + "FROM bdCosteo c LEFT JOIN bdProductos P ON P.idSistema = c.producto";
+                condiciones.add("c.Id LIKE 'CST-%'");
+                agregarFiltros(condiciones, parametros, "c", fechaInicial, fechaFinal, terminal, false, soloAnulados);
+                break;
+            default:
+                sql = "SELECT e.Id AS id, e.fecha AS fecha, e.nit AS nit, e.razon AS nombre, e.usuario AS usuario, "
+                        + "COALESCE(e.total, 0) AS total, e.terminal AS terminal, e.tipo AS tipoDocumento "
+                        + "FROM bdEgreso e";
+                condiciones.add("e.Id LIKE 'EGR-%'");
+                if (soloDocumentosSoporte) {
+                    condiciones.add("e.tipoComprobante = ?");
+                    parametros.add(Constantes.DOCUMENTO_SOPORTE);
+                }
+                agregarFiltros(condiciones, parametros, "e", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                break;
+        }
+
+        sql += " WHERE " + String.join(" AND ", condiciones) + " ORDER BY fecha DESC, id DESC";
+
+        List<ModeloTablaDocumentos> documentos = new ArrayList<>();
+        try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
+            for (int i = 0; i < parametros.size(); i++) {
+                stmt.setString(i + 1, parametros.get(i));
+            }
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    ModeloTablaDocumentos documento = new ModeloTablaDocumentos();
+                    documento.setFactura(rs.getString("id"));
+                    documento.setFechaFactura(rs.getString("fecha"));
+                    documento.setIdentificadorCliente(texto(rs.getString("nit")));
+                    documento.setNombreCliente(texto(rs.getString("nombre")));
+                    documento.setVendedor(texto(rs.getString("usuario")));
+                    documento.setTotalGeneral(valor(rs.getBigDecimal("total")));
+                    documento.setTerminal(texto(rs.getString("terminal")));
+                    documento.setTurno("");
+                    documento.setTipoFactura(texto(rs.getString("tipoDocumento")));
+                    documentos.add(documento);
+                }
+            }
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al obtener el historial de " + movimiento, e);
+        }
+        return documentos;
+    }
+
+    private static void agregarFiltros(List<String> condiciones, List<String> parametros, String alias, String fechaInicial,
+            String fechaFinal, String terminal, boolean tieneTerminal, boolean soloAnulados) {
+        if (fechaInicial != null && fechaFinal != null) {
+            condiciones.add(alias + ".fecha >= ? AND " + alias + ".fecha <= ?");
+            parametros.add(fechaInicial);
+            parametros.add(fechaFinal);
+        }
+        if (tieneTerminal && terminal != null) {
+            condiciones.add(alias + ".terminal = ?");
+            parametros.add(terminal);
+        }
+        if (soloAnulados) {
+            condiciones.add("COALESCE(" + alias + ".anulada, 0) = 1");
+        }
+    }
+
+    public ModeloDatosDocumento obtenerDatosDocumento(Movimiento movimiento, String documento) {
+        String sql;
+        switch (movimiento) {
+            case AJUSTE:
+                sql = "SELECT t.id AS id, '' AS cliente, t.usuario AS usuario, t.fecha AS fecha, "
+                        + "CASE WHEN t.tipo = 'Ajustes Entrada' THEN 'AJUSTE DE ENTRADA' ELSE 'AJUSTE DE SALIDA' END AS observaciones, "
+                        + "COALESCE(t.valor, 0) AS subtotal, 0 AS iva, COALESCE(t.valor, 0) AS total, COALESCE(t.anulada, 0) AS anulada, "
+                        + "t.origen AS bodega FROM bdTraslados t WHERE t.id = ?";
+                break;
+            case ARMADO:
+                sql = "SELECT c.Id AS id, '' AS cliente, c.usuario AS usuario, c.fecha AS fecha, "
+                        + "CONCAT('ARMADO DE ', COALESCE(c.unidades, 0), ' UNIDAD(ES) DE ', COALESCE(P.Descripcion, '')) AS observaciones, "
+                        + "COALESCE(c.total, 0) AS subtotal, 0 AS iva, COALESCE(c.total, 0) AS total, COALESCE(c.anulada, 0) AS anulada, "
+                        + "c.bodega AS bodega FROM bdCosteo c LEFT JOIN bdProductos P ON P.idSistema = c.producto WHERE c.Id = ?";
+                break;
+            default:
+                sql = "SELECT e.Id AS id, e.cred1 AS cliente, e.usuario AS usuario, e.fecha AS fecha, "
+                        + "COALESCE(e.tipo, '') AS observaciones, COALESCE(e.subtotal, 0) AS subtotal, COALESCE(e.iva, 0) AS iva, "
+                        + "COALESCE(e.total, 0) AS total, COALESCE(e.anulada, 0) AS anulada, '' AS bodega, e.egreso AS referencia "
+                        + "FROM bdEgreso e WHERE e.Id = ?";
+                break;
+        }
+
+        try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
+            stmt.setString(1, documento);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                ModeloDatosDocumento datos = new ModeloDatosDocumento();
+                datos.setIdentificadorFactura(rs.getString("id"));
+                datos.setIdentificadorCliente(texto(rs.getString("cliente")));
+                datos.setVendedor(texto(rs.getString("usuario")));
+                datos.setFechaFactura(Fechas.formatearFecha1(rs.getString("fecha")));
+                datos.setFechaVencimiento(Fechas.formatearFecha1(rs.getString("fecha")));
+                datos.setObservaciones(texto(rs.getString("observaciones")));
+                datos.setResolucion("");
+                datos.setSubtotalGeneral(valor(rs.getBigDecimal("subtotal")));
+                datos.setDescuentoGeneral(BigDecimal.ZERO);
+                datos.setIvaGeneral(valor(rs.getBigDecimal("iva")));
+                datos.setImpoconsumoGeneral(BigDecimal.ZERO);
+                datos.setTotalGeneral(valor(rs.getBigDecimal("total")));
+                datos.setEsAnulado(rs.getBoolean("anulada"));
+                datos.setBodega(texto(rs.getString("bodega")));
+                datos.setEstadoGeneral("");
+                datos.setEstado2(movimiento == Movimiento.EGRESO ? texto(rs.getString("referencia")) : "");
+                return datos;
+            }
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al obtener el documento " + documento, e);
+            return null;
+        }
+    }
+
+    public DefaultTableModel obtenerDetallesEnTabla(Movimiento movimiento, String documento) {
+        String id = documento.replace("'", "''");
+        String sql;
+        switch (movimiento) {
+            case AJUSTE:
+                sql = "SELECT P.Codigo AS Codigo, COALESCE(NULLIF(d.descripcion, ''), P.Descripcion) AS descripcion, "
+                        + "COALESCE(d.lista, 0) AS lista, COALESCE(d.cantidad, 0) AS cantidad, COALESCE(d.subtotal, 0) AS subtotal, "
+                        + "0 AS descuento, COALESCE(d.porcIva, 0) AS porcIva, COALESCE(d.iva, 0) AS iva, "
+                        + "COALESCE(d.impoconsumo, 0) AS impoconsumo, '' AS idProd, '' AS preparacion, '' AS idCosteo, "
+                        + "COALESCE(d.total, 0) AS total, COALESCE(d.cantidad2, 0) AS cant2, P.idSistema AS idSistema "
+                        + "FROM bdTrasladosDetalle d INNER JOIN bdProductos P ON d.producto = P.idSistema "
+                        + "WHERE d.traslado = '" + id + "'";
+                break;
+            case ARMADO:
+                sql = "SELECT P.Codigo AS Codigo, P.Descripcion AS descripcion, "
+                        + "COALESCE(d.cantidad, 0) AS lista, COALESCE(d.total, 0) AS cantidad, "
+                        + "d.costoTotal / NULLIF(d.total, 0) AS subtotal, 0 AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, d.costoTotal AS total, "
+                        + "COALESCE(d.total, 0) AS cant2, P.idSistema AS idSistema "
+                        + "FROM bdCosteoProd d INNER JOIN bdProductos P ON d.producto = P.idSistema "
+                        + "WHERE d.documento = '" + id + "'";
+                break;
+            default:
+                sql = "SELECT d.codigo AS Codigo, d.descripcion AS descripcion, COALESCE(d.valor, 0) AS lista, 1 AS cantidad, "
+                        + "COALESCE(d.valor, 0) AS subtotal, 0 AS descuento, 0 AS porcIva, COALESCE(d.iva, 0) AS iva, "
+                        + "0 AS impoconsumo, '' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(d.subtotal, 0) AS total, "
+                        + "1 AS cant2, d.codigo AS idSistema "
+                        + "FROM bdEgresoCods d WHERE d.egreso IN ('" + id + "', "
+                        + "(SELECT e.egreso FROM bdEgreso e WHERE e.Id = '" + id + "' LIMIT 1))";
+                break;
+        }
+
+        Object[][] datos = daoGenerales.obtenerDatosTabla(COLUMNAS_DETALLE_BD, sql);
+        return new DefaultTableModel(datos, obtenerTitulosDetalle(movimiento)) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+    }
+
+    private static String[] obtenerTitulosDetalle(Movimiento movimiento) {
+        switch (movimiento) {
+            case AJUSTE:
+                return COLUMNAS_DETALLE_AJUSTE;
+            case ARMADO:
+                return COLUMNAS_DETALLE_ARMADO;
+            default:
+                return COLUMNAS_DETALLE_EGRESO;
+        }
+    }
+
+    private static BigDecimal valor(BigDecimal numero) {
+        return numero == null ? BigDecimal.ZERO : numero;
+    }
+
+    private static String texto(String valor) {
+        return valor == null ? "" : valor;
+    }
+}

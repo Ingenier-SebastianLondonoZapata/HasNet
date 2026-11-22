@@ -4,6 +4,9 @@ import Controlador.Alertas.ControladorAlertas;
 import Dao.Multiempresa.DaoEmpresas;
 import Modelo.Maestra.ConfiguracionSistema;
 import Modelo.Multiempresa.Empresa;
+import Vista.Estilos.Componentes.TablaEstilo;
+import Vista.Estilos.EstiloFormulario;
+import Vista.Estilos.IconoAccion;
 import clases.Instancias;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -18,7 +21,6 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.TitledBorder;
@@ -36,44 +38,49 @@ public class PanelMultiempresas extends JPanel {
             return false;
         }
     };
-    private final JTable tabla = new JTable(modelo);
+    private final TablaEstilo tabla = new TablaEstilo(modelo);
     private final JLabel lbCupo = new JLabel();
     private final JButton btnAgregar = boton("Agregar empresa", new Color(46, 204, 113));
     private final JButton btnModificar = boton("Modificar empresa", new Color(93, 173, 226));
     private final JButton btnEstado = boton("Inactivar empresa", new Color(241, 148, 138));
-    private final JButton btnAccesos = boton("Accesos de usuarios", new Color(245, 176, 65));
+    private final JButton btnAccesos = new JButton("Accesos de usuarios");
     private final List<Empresa> empresas = new ArrayList<>();
 
     public PanelMultiempresas() {
-        setLayout(new BorderLayout(0, 6));
+        setLayout(new BorderLayout());
         setBackground(Color.WHITE);
-        setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createTitledBorder(null, "Multiempresas", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, FUENTE_TITULO),
-                BorderFactory.createEmptyBorder(5, 6, 6, 6)));
+        setBorder(BorderFactory.createTitledBorder(null, "Multiempresas", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, FUENTE_TITULO));
+
+        JPanel contenido = new JPanel(new BorderLayout(0, 6));
+        contenido.setOpaque(false);
+        contenido.setBorder(BorderFactory.createEmptyBorder(5, 6, 6, 6));
+        add(contenido, BorderLayout.CENTER);
 
         lbCupo.setFont(new Font("Arial", Font.PLAIN, 14));
-        add(lbCupo, BorderLayout.NORTH);
+        contenido.add(lbCupo, BorderLayout.NORTH);
 
         tabla.setFont(FUENTE);
-        tabla.setRowHeight(24);
+        tabla.setRowHeight(28);
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getColumnModel().getColumn(0).setPreferredWidth(60);
+        tabla.getColumnModel().getColumn(0).setMinWidth(75);
+        tabla.getColumnModel().getColumn(0).setPreferredWidth(75);
         tabla.getColumnModel().getColumn(1).setPreferredWidth(200);
         tabla.getColumnModel().getColumn(2).setPreferredWidth(110);
         tabla.getColumnModel().getColumn(3).setPreferredWidth(70);
         tabla.getSelectionModel().addListSelectionListener(e -> actualizarBotones());
         JScrollPane desplazamiento = new JScrollPane(tabla);
         desplazamiento.setPreferredSize(new Dimension(460, 120));
-        add(desplazamiento, BorderLayout.CENTER);
+        contenido.add(desplazamiento, BorderLayout.CENTER);
 
         JPanel botones = new JPanel(new GridLayout(2, 2, 6, 6));
         botones.setOpaque(false);
         botones.add(btnAgregar);
         botones.add(btnModificar);
         botones.add(btnEstado);
+        EstiloFormulario.botonCompacto(btnAccesos, IconoAccion.Tipo.LISTA, EstiloFormulario.Variante.CONTORNO, 13);
         botones.add(btnAccesos);
-        add(botones, BorderLayout.SOUTH);
+        contenido.add(botones, BorderLayout.SOUTH);
 
         btnAgregar.addActionListener(e -> agregar());
         btnModificar.addActionListener(e -> modificar());

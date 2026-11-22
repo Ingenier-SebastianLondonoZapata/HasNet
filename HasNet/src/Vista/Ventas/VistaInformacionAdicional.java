@@ -1,6 +1,7 @@
 package Vista.Ventas;
 
 import Controlador.Alertas.ControladorAlertas;
+import Vista.Estilos.EstiloModal;
 
 import clases.Instancias;
 import clases.big;
@@ -11,6 +12,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.function.BooleanSupplier;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
@@ -21,7 +23,9 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     BigDecimal NC, valorTotal, valorNeto;
     String cliente, simbolo;
     private boolean soloInformacion;
+    private String tituloPago;
     private javax.swing.JTextField txtDiasPlazo;
+    private BooleanSupplier validacionAntesDePagar;
     Instancias instancias = Instancias.getInstancias();
     metodosGenerales metodos = new metodosGenerales();
 
@@ -31,6 +35,10 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
 
     public void setCliente(String cliente) {
         this.cliente = cliente;
+    }
+
+    public void setValidacionAntesDePagar(BooleanSupplier validacionAntesDePagar) {
+        this.validacionAntesDePagar = validacionAntesDePagar;
     }
 
     public BigDecimal getNC() {
@@ -44,6 +52,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     public VistaInformacionAdicional(java.awt.Frame parent, boolean modal, BigDecimal valor, Instancias instancias, String cliente, BigDecimal valorNeto) {
         super(parent, modal);
         initComponents();
+        setResizable(false);
         this.setLocationRelativeTo(null);
         this.valorTotal = valor;
         this.valorNeto = valorNeto;
@@ -84,6 +93,56 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         this.getRootPane().registerKeyboardAction(accion("FINALIZAR", this), KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
         cerrarConEscape();
         pnlInformacionAdicional.setVisible(false);
+        aplicarDisenoPago(valor);
+    }
+
+    public void mostrarConsecutivo(javax.swing.JComponent etiqueta, javax.swing.JComponent numero) {
+        if (tituloPago == null || !(getContentPane().getLayout() instanceof java.awt.BorderLayout)) {
+            return;
+        }
+        java.awt.Container contenido = getContentPane();
+        java.awt.Component encabezadoActual = ((java.awt.BorderLayout) contenido.getLayout()).getLayoutComponent(java.awt.BorderLayout.NORTH);
+        if (encabezadoActual != null) {
+            contenido.remove(encabezadoActual);
+        }
+        contenido.add(EstiloModal.encabezado("Registrar pago", tituloPago, etiqueta, numero), java.awt.BorderLayout.NORTH);
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private void aplicarDisenoPago(BigDecimal totalPagar) {
+        for (javax.swing.JTextField campo : new javax.swing.JTextField[]{txtPorcPropina, txtTotalPropina}) {
+            if (campo.isEditable()) {
+                campo.setBackground(Color.WHITE);
+            }
+        }
+
+        jPanel1.remove(btnGuardar);
+        jPanel1.remove(btnCancelar);
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 12, 6, 12));
+        EstiloModal.estilizarContenido(jPanel1);
+
+        txtValor.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(EstiloModal.ENCABEZADO, 2),
+                javax.swing.BorderFactory.createEmptyBorder(2, 6, 2, 6)));
+        calcularEfectivo();
+        btnPagarTodo.setBackground(Color.WHITE);
+        btnPagarTodo.setToolTipText("Pagar el total en efectivo");
+
+        btnGuardar.setText("GUARDAR");
+        btnGuardar.setToolTipText("F5");
+        EstiloModal.botonPrimario(btnGuardar);
+        EstiloModal.botonSecundario(btnCancelar);
+
+        JPanel contenido = new JPanel(new java.awt.BorderLayout());
+        contenido.setBackground(Color.WHITE);
+        tituloPago = "Total a pagar " + big.setMoneda(totalPagar);
+        contenido.add(EstiloModal.encabezado("Registrar pago", tituloPago), java.awt.BorderLayout.NORTH);
+        contenido.add(jPanel1, java.awt.BorderLayout.CENTER);
+        contenido.add(EstiloModal.pie(null, btnCancelar, btnGuardar), java.awt.BorderLayout.SOUTH);
+        setContentPane(contenido);
+        pack();
+        setLocationRelativeTo(null);
     }
 
     public VistaInformacionAdicional(java.awt.Frame parent, boolean modal, BigDecimal valor, Instancias instancias, String cliente, BigDecimal valorNeto, JPanel panelInformacion) {
@@ -100,21 +159,32 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     }
 
     public VistaInformacionAdicional(java.awt.Frame parent, JPanel panelInformacion) {
+        this(parent, panelInformacion, "");
+    }
+
+    public VistaInformacionAdicional(java.awt.Frame parent, JPanel panelInformacion, String documento) {
+        this(parent, panelInformacion, documento, null, null);
+    }
+
+    public VistaInformacionAdicional(java.awt.Frame parent, JPanel panelInformacion, String documento,
+            javax.swing.JComponent etiquetaNumero, javax.swing.JComponent numero) {
         super(parent, true);
         initComponents();
+        setResizable(false);
         this.soloInformacion = true;
+        setTitle("Información adicional");
+
+        EstiloModal.estilizarContenido(panelInformacion);
+        panelInformacion.setVisible(true);
+
+        btnGuardar.setText("ACEPTAR");
+        EstiloModal.botonPrimario(btnGuardar);
 
         JPanel contenido = new JPanel(new java.awt.BorderLayout());
         contenido.setBackground(Color.WHITE);
-        contenido.setBorder(javax.swing.BorderFactory.createLineBorder(Color.BLACK, 2));
-        contenido.add(panelInformacion, java.awt.BorderLayout.CENTER);
-
-        btnGuardar.setText("ACEPTAR");
-        JPanel botones = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
-        botones.setBackground(Color.WHITE);
-        btnGuardar.setPreferredSize(new java.awt.Dimension(141, 40));
-        botones.add(btnGuardar);
-        contenido.add(botones, java.awt.BorderLayout.SOUTH);
+        contenido.add(EstiloModal.encabezado("Información adicional", documento, etiquetaNumero, numero), java.awt.BorderLayout.NORTH);
+        contenido.add(EstiloModal.cuerpo(panelInformacion), java.awt.BorderLayout.CENTER);
+        contenido.add(EstiloModal.pie(null, btnGuardar), java.awt.BorderLayout.SOUTH);
 
         setContentPane(contenido);
         this.getRootPane().registerKeyboardAction(accion("FINALIZAR", this), KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
@@ -142,6 +212,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     }
 
     private void instalarPanelInformacion(JPanel panelInformacion) {
+        EstiloModal.estilizarContenido(panelInformacion);
         pnlInformacionAdicional.removeAll();
         pnlInformacionAdicional.add(panelInformacion, java.awt.BorderLayout.CENTER);
         pnlInformacionAdicional.setVisible(true);
@@ -273,47 +344,45 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
-        jPanel1 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
         jSeparator1 = new javax.swing.JSeparator();
-        btnCancelar = new javax.swing.JButton();
+        btnCancelar = new Vista.Estilos.Componentes.BotonAccion();
         pnlInformacionAdicional = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        lbEfectivo = new javax.swing.JLabel();
-        txtEfectivo = new javax.swing.JTextField();
-        lbEtiqueta = new javax.swing.JLabel();
-        txtValor = new javax.swing.JTextField();
-        btnPagarTodo = new javax.swing.JButton();
-        lbNC = new javax.swing.JLabel();
-        lbCheque2 = new javax.swing.JLabel();
-        txtNC = new javax.swing.JTextField();
-        txtCheque = new javax.swing.JTextField();
-        lbCheque7 = new javax.swing.JLabel();
-        txtTarjetaDebito = new javax.swing.JTextField();
-        lbCheque8 = new javax.swing.JLabel();
-        txtTarjetaCredito = new javax.swing.JTextField();
+        lbEfectivo = new Vista.Estilos.Componentes.Etiqueta();
+        txtEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        lbEtiqueta = new Vista.Estilos.Componentes.Etiqueta();
+        txtValor = new Vista.Estilos.Componentes.CampoTexto();
+        btnPagarTodo = new Vista.Estilos.Componentes.BotonAccion();
+        lbNC = new Vista.Estilos.Componentes.Etiqueta();
+        lbCheque2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNC = new Vista.Estilos.Componentes.CampoTexto();
+        txtCheque = new Vista.Estilos.Componentes.CampoTexto();
+        lbCheque7 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTarjetaDebito = new Vista.Estilos.Componentes.CampoTexto();
+        lbCheque8 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTarjetaCredito = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator2 = new javax.swing.JSeparator();
-        txtTotalDinero = new javax.swing.JTextField();
-        lbCheque1 = new javax.swing.JLabel();
-        lbEtiqueta1 = new javax.swing.JLabel();
-        lbPropina = new javax.swing.JLabel();
-        txtTotal = new javax.swing.JTextField();
-        txtTotalPropina = new javax.swing.JTextField();
-        lbCheque9 = new javax.swing.JLabel();
-        lbEtiqueta2 = new javax.swing.JLabel();
-        txtTotalGeneral = new javax.swing.JTextField();
-        txtCambio = new javax.swing.JTextField();
-        txtPorcPropina = new javax.swing.JTextField();
+        jSeparator2.setForeground(new java.awt.Color(221, 226, 232));
+        txtTotalDinero = new Vista.Estilos.Componentes.CampoTexto();
+        lbCheque1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbEtiqueta1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbPropina = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotal = new Vista.Estilos.Componentes.CampoTexto();
+        txtTotalPropina = new Vista.Estilos.Componentes.CampoTexto();
+        lbCheque9 = new Vista.Estilos.Componentes.Etiqueta();
+        lbEtiqueta2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalGeneral = new Vista.Estilos.Componentes.CampoTexto();
+        txtCambio = new Vista.Estilos.Componentes.CampoTexto();
+        txtPorcPropina = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator4 = new javax.swing.JSeparator();
+        jSeparator4.setForeground(new java.awt.Color(221, 226, 232));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Información adicional");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
-        btnGuardar.setBackground(new java.awt.Color(131, 225, 71));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnGuardar.setText("GUARDAR ");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -321,11 +390,9 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
-        btnCancelar.setBackground(new java.awt.Color(255, 178, 2));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnCancelar.setText("CANCELAR");
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -333,6 +400,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
+        pnlInformacionAdicional.setBackground(new java.awt.Color(255, 255, 255));
         pnlInformacionAdicional.setLayout(new java.awt.BorderLayout());
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
@@ -354,7 +422,6 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbEtiqueta.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbEtiqueta.setText("PAGA:");
 
-        txtValor.setBackground(new java.awt.Color(255, 204, 204));
         txtValor.setFont(new java.awt.Font("Arial", 0, 19)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtValor.setText("0");
@@ -364,10 +431,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
-        btnPagarTodo.setBackground(new java.awt.Color(255, 255, 255));
-        btnPagarTodo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnPagarTodo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ventas/pagarTotal.png"))); // NOI18N
-        btnPagarTodo.setBorderPainted(false);
         btnPagarTodo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPagarTodoActionPerformed(evt);
@@ -380,7 +444,6 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbCheque2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCheque2.setText("Cheque:");
 
-        txtNC.setBackground(new java.awt.Color(255, 204, 204));
         txtNC.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtNC.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtNC.setText("0");
@@ -397,7 +460,6 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
-        txtCheque.setBackground(new java.awt.Color(255, 204, 204));
         txtCheque.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCheque.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtCheque.setText("0");
@@ -414,7 +476,6 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbCheque7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCheque7.setText("Tarjeta débito:");
 
-        txtTarjetaDebito.setBackground(new java.awt.Color(255, 204, 204));
         txtTarjetaDebito.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtTarjetaDebito.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtTarjetaDebito.setText("0");
@@ -431,7 +492,6 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbCheque8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCheque8.setText("Tarjeta crédito:");
 
-        txtTarjetaCredito.setBackground(new java.awt.Color(255, 204, 204));
         txtTarjetaCredito.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
         txtTarjetaCredito.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtTarjetaCredito.setText("0");
@@ -568,9 +628,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                             .addComponent(txtTotalDinero)
                             .addComponent(txtTotal)
                             .addComponent(txtTotalPropina)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(txtTotalGeneral, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(txtTotalGeneral)
                             .addComponent(txtCambio)))
                     .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
@@ -587,7 +645,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtCheque, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtNC, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtValor, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 125, Short.MAX_VALUE)
+                            .addComponent(txtValor, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
                             .addComponent(txtEfectivo, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtTarjetaDebito)
                             .addComponent(txtTarjetaCredito))))
@@ -663,7 +721,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(8, 8, 8)))
@@ -777,6 +835,10 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (soloInformacion) {
             this.dispose();
+            return;
+        }
+
+        if (validacionAntesDePagar != null && !validacionAntesDePagar.getAsBoolean()) {
             return;
         }
 
@@ -996,19 +1058,22 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         txtCambio.setText(big.setMoneda(totalPago.subtract(valorTotal)));
         txtTotalGeneral.setText(big.setMoneda(valorTotal));
 
-        if (totalPago.subtract(valorTotal).compareTo(BigDecimal.ZERO) < 0) {
-            txtValor.setBackground(new Color(255, 153, 153));
-            txtNC.setBackground(new Color(255, 153, 153));
-            txtCheque.setBackground(new Color(255, 153, 153));
-            txtTarjetaCredito.setBackground(new Color(255, 153, 153));
-            txtTarjetaDebito.setBackground(new Color(255, 153, 153));
-        } else {
-            txtValor.setBackground(new Color(153, 255, 153));
-            txtNC.setBackground(new Color(153, 255, 153));
-            txtCheque.setBackground(new Color(153, 255, 153));
-            txtTarjetaCredito.setBackground(new Color(153, 255, 153));
-            txtTarjetaDebito.setBackground(new Color(153, 255, 153));
+        marcarEstadoPago(totalPago.subtract(valorTotal).compareTo(BigDecimal.ZERO) >= 0);
+    }
+
+    private static final Color FONDO_PAGO_INCOMPLETO = new Color(253, 236, 234);
+    private static final Color TEXTO_PAGO_INCOMPLETO = new Color(169, 50, 38);
+    private static final Color FONDO_PAGO_COMPLETO = new Color(232, 248, 240);
+    private static final Color TEXTO_PAGO_COMPLETO = new Color(30, 132, 73);
+
+    private void marcarEstadoPago(boolean completo) {
+        Color fondo = completo ? FONDO_PAGO_COMPLETO : FONDO_PAGO_INCOMPLETO;
+        Color texto = completo ? TEXTO_PAGO_COMPLETO : TEXTO_PAGO_INCOMPLETO;
+        for (javax.swing.JTextField campo : new javax.swing.JTextField[]{txtValor, txtNC, txtCheque, txtTarjetaCredito, txtTarjetaDebito}) {
+            campo.setBackground(fondo);
+            campo.setForeground(texto);
         }
+        txtCambio.setForeground(texto);
     }
 
     public static void main(String args[]) {
@@ -1028,38 +1093,38 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnPagarTodo;
+    private Vista.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnPagarTodo;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator4;
-    private javax.swing.JLabel lbCheque1;
-    private javax.swing.JLabel lbCheque2;
-    private javax.swing.JLabel lbCheque7;
-    private javax.swing.JLabel lbCheque8;
-    private javax.swing.JLabel lbCheque9;
-    private javax.swing.JLabel lbEfectivo;
-    private javax.swing.JLabel lbEtiqueta;
-    private javax.swing.JLabel lbEtiqueta1;
-    private javax.swing.JLabel lbEtiqueta2;
-    private javax.swing.JLabel lbNC;
-    private javax.swing.JLabel lbPropina;
+    private Vista.Estilos.Componentes.Etiqueta lbCheque1;
+    private Vista.Estilos.Componentes.Etiqueta lbCheque2;
+    private Vista.Estilos.Componentes.Etiqueta lbCheque7;
+    private Vista.Estilos.Componentes.Etiqueta lbCheque8;
+    private Vista.Estilos.Componentes.Etiqueta lbCheque9;
+    private Vista.Estilos.Componentes.Etiqueta lbEfectivo;
+    private Vista.Estilos.Componentes.Etiqueta lbEtiqueta;
+    private Vista.Estilos.Componentes.Etiqueta lbEtiqueta1;
+    private Vista.Estilos.Componentes.Etiqueta lbEtiqueta2;
+    private Vista.Estilos.Componentes.Etiqueta lbNC;
+    private Vista.Estilos.Componentes.Etiqueta lbPropina;
     private javax.swing.JPanel pnlInformacionAdicional;
-    private javax.swing.JTextField txtCambio;
-    private javax.swing.JTextField txtCheque;
-    private javax.swing.JTextField txtEfectivo;
-    private javax.swing.JTextField txtNC;
-    private javax.swing.JTextField txtPorcPropina;
-    private javax.swing.JTextField txtTarjetaCredito;
-    private javax.swing.JTextField txtTarjetaDebito;
-    private javax.swing.JTextField txtTotal;
-    private javax.swing.JTextField txtTotalDinero;
-    private javax.swing.JTextField txtTotalGeneral;
-    private javax.swing.JTextField txtTotalPropina;
-    private javax.swing.JTextField txtValor;
+    private Vista.Estilos.Componentes.CampoTexto txtCambio;
+    private Vista.Estilos.Componentes.CampoTexto txtCheque;
+    private Vista.Estilos.Componentes.CampoTexto txtEfectivo;
+    private Vista.Estilos.Componentes.CampoTexto txtNC;
+    private Vista.Estilos.Componentes.CampoTexto txtPorcPropina;
+    private Vista.Estilos.Componentes.CampoTexto txtTarjetaCredito;
+    private Vista.Estilos.Componentes.CampoTexto txtTarjetaDebito;
+    private Vista.Estilos.Componentes.CampoTexto txtTotal;
+    private Vista.Estilos.Componentes.CampoTexto txtTotalDinero;
+    private Vista.Estilos.Componentes.CampoTexto txtTotalGeneral;
+    private Vista.Estilos.Componentes.CampoTexto txtTotalPropina;
+    private Vista.Estilos.Componentes.CampoTexto txtValor;
     // End of variables declaration//GEN-END:variables
 }

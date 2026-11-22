@@ -283,32 +283,32 @@ public class VistaProductoRapido extends javax.swing.JDialog {
     private void initComponents() {
 
         pnlContenido = new javax.swing.JPanel();
-        lbCodigo = new javax.swing.JLabel();
-        txtCodigo = new javax.swing.JTextField();
-        lbDescripcion = new javax.swing.JLabel();
-        txtDescripcion = new javax.swing.JTextField();
-        lbPrecio = new javax.swing.JLabel();
-        txtPrecio = new javax.swing.JTextField();
-        lbIva = new javax.swing.JLabel();
-        cmbIva = new javax.swing.JComboBox();
-        lbImpoconsumo = new javax.swing.JLabel();
-        cmbImpoconsumo = new javax.swing.JComboBox();
-        lbInventario = new javax.swing.JLabel();
-        cmbInventario = new javax.swing.JComboBox();
-        lbGrupo = new javax.swing.JLabel();
-        cmbGrupo = new javax.swing.JComboBox();
-        lbSubgrupo = new javax.swing.JLabel();
-        cmbSubgrupo = new javax.swing.JComboBox();
-        lbUnidad = new javax.swing.JLabel();
-        cmbUnidad = new javax.swing.JComboBox();
-        btnCancelar = new javax.swing.JButton();
-        btnAceptar = new javax.swing.JButton();
+        lbCodigo = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        lbDescripcion = new Vista.Estilos.Componentes.Etiqueta();
+        txtDescripcion = new Vista.Estilos.Componentes.CampoTexto();
+        lbPrecio = new Vista.Estilos.Componentes.Etiqueta();
+        txtPrecio = new Vista.Estilos.Componentes.CampoTexto();
+        lbIva = new Vista.Estilos.Componentes.Etiqueta();
+        cmbIva = new Vista.Estilos.Componentes.CampoLista();
+        lbImpoconsumo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbImpoconsumo = new Vista.Estilos.Componentes.CampoLista();
+        lbInventario = new Vista.Estilos.Componentes.Etiqueta();
+        cmbInventario = new Vista.Estilos.Componentes.CampoLista();
+        lbGrupo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbGrupo = new Vista.Estilos.Componentes.CampoLista();
+        lbSubgrupo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbSubgrupo = new Vista.Estilos.Componentes.CampoLista();
+        lbUnidad = new Vista.Estilos.Componentes.Etiqueta();
+        cmbUnidad = new Vista.Estilos.Componentes.CampoLista();
+        btnCancelar = new Vista.Estilos.Componentes.BotonAccion();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Nuevo producto");
         setResizable(false);
 
-        pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
         lbCodigo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCodigo.setText("Código:");
@@ -362,20 +362,14 @@ public class VistaProductoRapido extends javax.swing.JDialog {
 
         cmbUnidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnCancelar.setText("Cancelar");
-        btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelarActionPerformed(evt);
             }
         });
 
-        btnAceptar.setBackground(new java.awt.Color(46, 204, 113));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnAceptar.setText("Guardar");
-        btnAceptar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarActionPerformed(evt);
@@ -492,26 +486,26 @@ public class VistaProductoRapido extends javax.swing.JDialog {
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JComboBox cmbGrupo;
-    private javax.swing.JComboBox cmbImpoconsumo;
-    private javax.swing.JComboBox cmbInventario;
-    private javax.swing.JComboBox cmbIva;
-    private javax.swing.JComboBox cmbSubgrupo;
-    private javax.swing.JComboBox cmbUnidad;
-    private javax.swing.JLabel lbCodigo;
-    private javax.swing.JLabel lbDescripcion;
-    private javax.swing.JLabel lbGrupo;
-    private javax.swing.JLabel lbImpoconsumo;
-    private javax.swing.JLabel lbInventario;
-    private javax.swing.JLabel lbIva;
-    private javax.swing.JLabel lbPrecio;
-    private javax.swing.JLabel lbSubgrupo;
-    private javax.swing.JLabel lbUnidad;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vista.Estilos.Componentes.CampoLista cmbGrupo;
+    private Vista.Estilos.Componentes.CampoLista cmbImpoconsumo;
+    private Vista.Estilos.Componentes.CampoLista cmbInventario;
+    private Vista.Estilos.Componentes.CampoLista cmbIva;
+    private Vista.Estilos.Componentes.CampoLista cmbSubgrupo;
+    private Vista.Estilos.Componentes.CampoLista cmbUnidad;
+    private Vista.Estilos.Componentes.Etiqueta lbCodigo;
+    private Vista.Estilos.Componentes.Etiqueta lbDescripcion;
+    private Vista.Estilos.Componentes.Etiqueta lbGrupo;
+    private Vista.Estilos.Componentes.Etiqueta lbImpoconsumo;
+    private Vista.Estilos.Componentes.Etiqueta lbInventario;
+    private Vista.Estilos.Componentes.Etiqueta lbIva;
+    private Vista.Estilos.Componentes.Etiqueta lbPrecio;
+    private Vista.Estilos.Componentes.Etiqueta lbSubgrupo;
+    private Vista.Estilos.Componentes.Etiqueta lbUnidad;
     private javax.swing.JPanel pnlContenido;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtDescripcion;
-    private javax.swing.JTextField txtPrecio;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtDescripcion;
+    private Vista.Estilos.Componentes.CampoTexto txtPrecio;
     // End of variables declaration//GEN-END:variables
 }

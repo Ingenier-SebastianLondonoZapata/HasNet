@@ -65,10 +65,10 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        jPanel6 = new javax.swing.JPanel();
+        jPanel6 = new Vista.Estilos.Componentes.PanelTarjeta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblResultados = new javax.swing.JTable();
-        jPanel1 = new javax.swing.JPanel();
+        tblResultados = new Vista.Estilos.Componentes.TablaEstilo();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
         rdGeneral = new javax.swing.JRadioButton();
         rdPorGrupos = new javax.swing.JRadioButton();
         rdCantidadesProductos = new javax.swing.JRadioButton();
@@ -78,28 +78,27 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         rdPorVendedor = new javax.swing.JRadioButton();
         jSeparator1 = new javax.swing.JSeparator();
         jSeparator2 = new javax.swing.JSeparator();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel2 = new Vista.Estilos.Componentes.PanelTarjeta();
         pnlPrincipal = new javax.swing.JPanel();
-        txtCodGrupo = new javax.swing.JTextField();
-        lbFiltro = new javax.swing.JLabel();
-        btnRemGrupo = new javax.swing.JButton();
-        cmbGrupo = new javax.swing.JComboBox();
-        btnAggGrupo = new javax.swing.JButton();
+        txtCodGrupo = new Vista.Estilos.Componentes.CampoTexto();
+        lbFiltro = new Vista.Estilos.Componentes.Etiqueta();
+        btnRemGrupo = new Vista.Estilos.Componentes.BotonAccion();
+        cmbGrupo = new Vista.Estilos.Componentes.CampoLista();
+        btnAggGrupo = new Vista.Estilos.Componentes.BotonAccion();
         jSeparator4 = new javax.swing.JSeparator();
         pnlCombos = new javax.swing.JPanel();
-        lbFiltro1 = new javax.swing.JLabel();
-        btnRemGrupo1 = new javax.swing.JButton();
-        cmbFiltro1 = new javax.swing.JComboBox();
-        btnAggFiltro1 = new javax.swing.JButton();
-        cmbFiltro = new javax.swing.JComboBox();
+        lbFiltro1 = new Vista.Estilos.Componentes.Etiqueta();
+        btnRemGrupo1 = new Vista.Estilos.Componentes.BotonAccion();
+        cmbFiltro1 = new Vista.Estilos.Componentes.CampoLista();
+        btnAggFiltro1 = new Vista.Estilos.Componentes.BotonAccion();
+        cmbFiltro = new Vista.Estilos.Componentes.CampoLista();
         jSeparator3 = new javax.swing.JSeparator();
-        btnGuardar1 = new javax.swing.JButton();
-        btnGuardar = new javax.swing.JButton();
+        btnGuardar1 = new Vista.Estilos.Componentes.BotonAccion();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filtros", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel6.setTitulo("Filtros");
 
         tblResultados.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         tblResultados.setModel(new javax.swing.table.DefaultTableModel(
@@ -139,8 +138,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Menu", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel1.setTitulo("Menu");
 
         buttonGroup1.add(rdGeneral);
         rdGeneral.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
@@ -223,9 +221,9 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
             }
         });
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
-        jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator2.setForeground(new java.awt.Color(221, 226, 232));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -273,8 +271,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filtros", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel2.setTitulo("Filtros");
 
         pnlPrincipal.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -288,26 +285,21 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         lbFiltro.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbFiltro.setText("Grupo:");
 
-        btnRemGrupo.setBackground(new java.awt.Color(241, 148, 138));
-        btnRemGrupo.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         btnRemGrupo.setText("REMOVER ");
-        btnRemGrupo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRemGrupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRemGrupoActionPerformed(evt);
             }
         });
 
-        btnAggGrupo.setBackground(new java.awt.Color(46, 204, 113));
-        btnAggGrupo.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         btnAggGrupo.setText("AGREGAR");
-        btnAggGrupo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggGrupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAggGrupoActionPerformed(evt);
             }
         });
 
+        jSeparator4.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
         javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
@@ -354,10 +346,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         lbFiltro1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbFiltro1.setText("Mes:");
 
-        btnRemGrupo1.setBackground(new java.awt.Color(241, 148, 138));
-        btnRemGrupo1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         btnRemGrupo1.setText("REMOVER ");
-        btnRemGrupo1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRemGrupo1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRemGrupo1ActionPerformed(evt);
@@ -371,10 +360,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
             }
         });
 
-        btnAggFiltro1.setBackground(new java.awt.Color(46, 204, 113));
-        btnAggFiltro1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         btnAggFiltro1.setText("AGREGAR");
-        btnAggFiltro1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggFiltro1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAggFiltro1ActionPerformed(evt);
@@ -383,6 +369,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
 
         cmbFiltro.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
+        jSeparator3.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
         javax.swing.GroupLayout pnlCombosLayout = new javax.swing.GroupLayout(pnlCombos);
@@ -429,15 +416,8 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
                 .addGap(5, 5, 5))
         );
 
-        btnGuardar1.setBackground(new java.awt.Color(204, 204, 204));
-        btnGuardar1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ventas/graficos.png"))); // NOI18N
         btnGuardar1.setText("GENERAR GRAFICOS");
         btnGuardar1.setToolTipText("Ctrl+G");
-        btnGuardar1.setBorder(null);
-        btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar1.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardar1ActionPerformed(evt);
@@ -449,15 +429,8 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
             }
         });
 
-        btnGuardar.setBackground(new java.awt.Color(204, 204, 204));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ventas/verGraficos.png"))); // NOI18N
         btnGuardar.setText("VER EN PANTALLA ");
         btnGuardar.setToolTipText("Ctrl+G");
-        btnGuardar.setBorder(null);
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -1455,27 +1428,27 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAggFiltro1;
-    private javax.swing.JButton btnAggGrupo;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnGuardar1;
-    private javax.swing.JButton btnRemGrupo;
-    private javax.swing.JButton btnRemGrupo1;
+    private Vista.Estilos.Componentes.BotonAccion btnAggFiltro1;
+    private Vista.Estilos.Componentes.BotonAccion btnAggGrupo;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar1;
+    private Vista.Estilos.Componentes.BotonAccion btnRemGrupo;
+    private Vista.Estilos.Componentes.BotonAccion btnRemGrupo1;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JComboBox cmbFiltro;
-    private javax.swing.JComboBox cmbFiltro1;
-    private javax.swing.JComboBox cmbGrupo;
+    private Vista.Estilos.Componentes.CampoLista cmbFiltro;
+    private Vista.Estilos.Componentes.CampoLista cmbFiltro1;
+    private Vista.Estilos.Componentes.CampoLista cmbGrupo;
     private javax.swing.ButtonGroup grupoTipo;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel6;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
-    private javax.swing.JLabel lbFiltro;
-    private javax.swing.JLabel lbFiltro1;
+    private Vista.Estilos.Componentes.Etiqueta lbFiltro;
+    private Vista.Estilos.Componentes.Etiqueta lbFiltro1;
     private javax.swing.JPanel pnlCombos;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlPrincipal;
@@ -1487,7 +1460,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
     private javax.swing.JRadioButton rdPorVendedor;
     private javax.swing.JRadioButton rdValoresProductos;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblResultados;
-    private javax.swing.JTextField txtCodGrupo;
+    private Vista.Estilos.Componentes.TablaEstilo tblResultados;
+    private Vista.Estilos.Componentes.CampoTexto txtCodGrupo;
     // End of variables declaration//GEN-END:variables
 }

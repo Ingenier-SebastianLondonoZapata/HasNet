@@ -4,7 +4,7 @@ import Consumidor.DocumentoSoporte.ConsumidorDocumentoSoporte;
 import Controlador.Alertas.ControladorAlertas;
 import Enums.EstadosDetalleProducto;
 import Impresiones.ImpresionesIngresos.GeneradorReporteIngreso;
-import Impresiones.ImpresionesProductos.GeneradorReporteProducto;
+import Procesos.Compras.Servicio.ServicioAnulacionCompras;
 import Dao.Configuraciones.DaoResoluciones;
 import Enums.TipoDocumento;
 import Enums.TipoProducto;
@@ -50,7 +50,6 @@ import formularios.Ventas.dlgTipoDescuento;
 import Procesos.Inventario.Vista.VistaMovimientoDetalleProducto;
 import formularios.productos.dlgDetalleCompra;
 import Vista.Contactos.VistaBuscadorContactos;
-import Procesos.Inventario.Dao.DaoPonderado;
 import java.awt.Color;
 import java.awt.Event;
 import java.awt.Image;
@@ -95,9 +94,13 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private final DaoResoluciones daoResoluciones = new DaoResoluciones();
     private final DaoDetalleProducto daoDetalleProducto = new DaoDetalleProducto();
     private final DaoProducto daoProducto = new DaoProducto();
-    private final DaoPonderado daoPonderado = new DaoPonderado();
 
     DefaultTableModel modeloComprobantes;
+
+    private static final String PREFIJO_ORDEN_COMPRA = "ORDENCOMPRA-";
+    private static final String ESTADO_ORDEN_REALIZADA = "REALIZADO";
+    private String ordenCompraEnEdicion = null;
+    private String ordenCompraOrigen = null;
 
     private boolean DESCUENTO_GENERAL_CARGADO = false;
     private static final String DESCUENTO_IMPORTADO = "DESCUENTO_NO_CONDICIONADO///DESCUENTO_GENERAL///";
@@ -166,12 +169,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         txtCantidad.setText(DatosMaestra.getCantidadEstablecidaAlCargar());
 
-        if (tipo.equals("ingreso")) {
-            btnImportarExcel.setVisible(true);
-        } else {
-            btnImportarExcel.setEnabled(false);
-            btnImportarExcel1.setEnabled(false);
-        }
+        configurarBotonesHerramientas();
+        aplicarDisenoFormulario();
 
         if (!instancias.getRegimen().equals("")) {
             txtTotalIva.setVisible(false);
@@ -223,8 +222,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 lbTipo.setVisible(false);
                 lbNumero.setVisible(false);
 
-                cmbCargar.setVisible(false);
-                txtCargarCompra.setVisible(false);
+                lbCargar.setText(textoEtiquetaCargar());
+                txtCargarCompra.setToolTipText("Número de la orden de compra pendiente a modificar");
 
                 txtDiasPlazo.setVisible(false);
                 lbDiasPlazo.setVisible(false);
@@ -251,7 +250,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         }
                         break;
                     case "proveedor":
-                        if ((btnAnular.isEnabled()) && (btnAnular.isVisible())) {
+                        if ((btnBuscTerceros.isEnabled()) && (btnBuscTerceros.isVisible())) {
                             btnBuscTercerosActionPerformed(null);
                         }
                         break;
@@ -299,78 +298,76 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         grpTipoDescuento = new javax.swing.ButtonGroup();
         buttonGroup1 = new javax.swing.ButtonGroup();
         pnlFormulario = new javax.swing.JPanel();
-        pblBotones = new javax.swing.JPanel();
-        txtCodigoProducto = new javax.swing.JTextField();
-        lbProducto = new javax.swing.JLabel();
-        btnBusProd = new javax.swing.JButton();
-        lbProducto2 = new javax.swing.JLabel();
-        txtCantidad = new javax.swing.JTextField();
-        cmbCargar = new javax.swing.JComboBox();
-        txtCargarCompra = new javax.swing.JTextField();
-        lbVendedor1 = new javax.swing.JLabel();
-        txtPorcentaje = new javax.swing.JTextField();
+        pblBotones = new Vista.Estilos.Componentes.PanelTarjeta();
+        txtCodigoProducto = new Vista.Estilos.Componentes.CampoTexto();
+        lbProducto = new Vista.Estilos.Componentes.Etiqueta();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
+        lbProducto2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantidad = new Vista.Estilos.Componentes.CampoTexto();
+        lbCargar = new Vista.Estilos.Componentes.Etiqueta();
+        txtCargarCompra = new Vista.Estilos.Componentes.CampoTexto();
+        lbVendedor1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtPorcentaje = new Vista.Estilos.Componentes.CampoTexto();
         scrollTblProductos = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel10 = new javax.swing.JPanel();
-        btnAnular = new javax.swing.JButton();
-        btnGuardar = new javax.swing.JButton();
-        btnReimprimir = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        etiqTotal = new javax.swing.JLabel();
-        txtTotal = new javax.swing.JLabel();
-        lbNumero1 = new javax.swing.JLabel();
-        lbNumero2 = new javax.swing.JLabel();
-        txtCantProductos = new javax.swing.JLabel();
-        txtCantUnidades = new javax.swing.JLabel();
-        btnInformacionAdicional = new javax.swing.JButton();
-        btnBuscTerceros3 = new javax.swing.JButton();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        etiqTotal = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotal = new Vista.Estilos.Componentes.Etiqueta();
+        lbNumero1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNumero2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantProductos = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantUnidades = new Vista.Estilos.Componentes.Etiqueta();
+        btnInformacionAdicional = new Vista.Estilos.Componentes.BotonAccion();
+        btnBuscTerceros3 = new Vista.Estilos.Componentes.BotonAccion();
         pnlInvisible = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
-        tblDetalle = new javax.swing.JTable();
+        tblDetalle = new Vista.Estilos.Componentes.TablaEstilo();
         txtVencimiento = new datechooser.beans.DateChooserCombo();
         pnlDatosAdicionales = new javax.swing.JPanel();
-        lbNoFactura = new javax.swing.JLabel();
-        lbFacturaNo = new javax.swing.JLabel();
+        lbNoFactura = new Vista.Estilos.Componentes.Etiqueta();
+        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
         jPanel1 = new javax.swing.JPanel();
-        lbNit = new javax.swing.JLabel();
-        txtNit = new javax.swing.JTextField();
-        lbNombre = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        btnBuscTerceros = new javax.swing.JButton();
-        lbNombre1 = new javax.swing.JLabel();
-        txtTelefono = new javax.swing.JTextField();
-        lbNumero3 = new javax.swing.JLabel();
-        cmbTipoImpresion = new javax.swing.JComboBox();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtNit = new Vista.Estilos.Componentes.CampoTexto();
+        lbNombre = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        btnBuscTerceros = new Vista.Estilos.Componentes.BotonAccion();
+        lbNombre1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
+        lbNumero3 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoImpresion = new Vista.Estilos.Componentes.CampoLista();
         jtblComprobantes = new javax.swing.JScrollPane();
-        tblComprobantes = new javax.swing.JTable();
-        lbFechaFactura = new javax.swing.JLabel();
+        tblComprobantes = new Vista.Estilos.Componentes.TablaEstilo();
+        lbFechaFactura = new Vista.Estilos.Componentes.Etiqueta();
         txtFechaFactura = new datechooser.beans.DateChooserCombo();
-        lbTipo = new javax.swing.JLabel();
-        cmbTipo = new javax.swing.JComboBox();
-        lbNumero = new javax.swing.JLabel();
-        lbDiasPlazo = new javax.swing.JLabel();
-        txtDiasPlazo = new javax.swing.JTextField();
-        txtNumero = new javax.swing.JTextField();
-        lbProducto1 = new javax.swing.JLabel();
+        lbTipo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipo = new Vista.Estilos.Componentes.CampoLista();
+        lbNumero = new Vista.Estilos.Componentes.Etiqueta();
+        lbDiasPlazo = new Vista.Estilos.Componentes.Etiqueta();
+        txtDiasPlazo = new Vista.Estilos.Componentes.CampoTexto();
+        txtNumero = new Vista.Estilos.Componentes.CampoTexto();
+        lbProducto1 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtObservaciones = new javax.swing.JTextArea();
         jPanel13 = new javax.swing.JPanel();
-        txtTotalInformacion = new javax.swing.JLabel();
-        lbSubtotal = new javax.swing.JLabel();
-        txtIva = new javax.swing.JLabel();
-        lbTotalDescuento = new javax.swing.JLabel();
-        txtSubTotal = new javax.swing.JLabel();
-        etiqTotal1 = new javax.swing.JLabel();
-        txtTotalDescuentos = new javax.swing.JLabel();
-        txtTotalIva = new javax.swing.JLabel();
-        txtTotalImpoconsumo = new javax.swing.JLabel();
-        cmbRtf = new javax.swing.JComboBox();
+        txtTotalInformacion = new Vista.Estilos.Componentes.Etiqueta();
+        lbSubtotal = new Vista.Estilos.Componentes.Etiqueta();
+        txtIva = new Vista.Estilos.Componentes.Etiqueta();
+        lbTotalDescuento = new Vista.Estilos.Componentes.Etiqueta();
+        txtSubTotal = new Vista.Estilos.Componentes.Etiqueta();
+        etiqTotal1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalDescuentos = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalIva = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalImpoconsumo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbRtf = new Vista.Estilos.Componentes.CampoLista();
         jCheckBox1 = new javax.swing.JCheckBox();
-        txtRtf = new javax.swing.JLabel();
-        txtRiva = new javax.swing.JLabel();
-        btnImportarExcel = new javax.swing.JButton();
-        btnImportarExcel1 = new javax.swing.JButton();
-        btnImportarExcel2 = new javax.swing.JButton();
+        txtRtf = new Vista.Estilos.Componentes.Etiqueta();
+        txtRiva = new Vista.Estilos.Componentes.Etiqueta();
+        btnImportarExcel = new Vista.Estilos.Componentes.BotonAccion();
+        btnImportarExcel1 = new Vista.Estilos.Componentes.BotonAccion();
+        btnImportarExcel2 = new Vista.Estilos.Componentes.BotonAccion();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -382,15 +379,13 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         });
         jPopupMenu1.add(popBorrar);
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
         pnlFormulario.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 pnlFormularioMouseClicked(evt);
             }
         });
 
-        pblBotones.setBackground(new java.awt.Color(255, 255, 255));
-        pblBotones.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         txtCodigoProducto.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
         txtCodigoProducto.setName("combo"); // NOI18N
@@ -413,14 +408,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
@@ -456,9 +444,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        cmbCargar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        cmbCargar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Cargar Ingreso", "Cargar Orden" }));
-        cmbCargar.setToolTipText("Cargar una orden o compra ya registradas.");
+        lbCargar.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbCargar.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lbCargar.setText("Cargar compra:");
 
         txtCargarCompra.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         txtCargarCompra.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -513,11 +501,11 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGap(10, 10, 10)
                 .addComponent(lbProducto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtCodigoProducto)
-                .addGap(2, 2, 2)
+                .addComponent(txtCodigoProducto, javax.swing.GroupLayout.DEFAULT_SIZE, 375, Short.MAX_VALUE)
+                .addGap(0, 0, 0)
                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15)
-                .addComponent(cmbCargar, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34)
+                .addComponent(lbCargar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtCargarCompra, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15)
@@ -537,10 +525,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addComponent(lbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lbProducto2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(txtCodigoProducto)
-                    .addComponent(cmbCargar)
                     .addComponent(txtCargarCompra)
                     .addComponent(lbVendedor1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtPorcentaje))
+                    .addComponent(txtPorcentaje)
+                    .addComponent(lbCargar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(5, 5, 5))
         );
 
@@ -562,7 +550,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
         tblProductos.setComponentPopupMenu(jPopupMenu1);
-        tblProductos.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         tblProductos.setRowHeight(25);
         tblProductos.getTableHeader().setReorderingAllowed(false);
         tblProductos.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -657,54 +644,17 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             tblProductos.getColumnModel().getColumn(25).setMaxWidth(0);
         }
 
-        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel10.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
-        btnAnular.setText("ANULAR");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnAnular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAnularActionPerformed(evt);
-            }
-        });
-
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
+        btnGuardar.setVariante("PRIMARIO");
         btnGuardar.setText("GUARDAR");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnReimprimir.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
-        btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnReimprimirActionPerformed(evt);
-            }
-        });
-
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
@@ -731,14 +681,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         txtCantUnidades.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCantUnidades.setText("0");
 
-        btnInformacionAdicional.setBackground(new java.awt.Color(204, 204, 204));
-        btnInformacionAdicional.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnInformacionAdicional.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/listado.png"))); // NOI18N
         btnInformacionAdicional.setText("INFORMACIÓN ADICIONAL");
         btnInformacionAdicional.setToolTipText("Proveedor, comprobante, fechas, plazo, observaciones e impuestos");
-        btnInformacionAdicional.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnInformacionAdicional.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnInformacionAdicional.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnInformacionAdicional.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnInformacionAdicionalActionPerformed(evt);
@@ -751,16 +695,12 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(0, 0, 0)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(btnReimprimir)
-                .addGap(3, 3, 3)
-                .addComponent(btnAnular)
-                .addGap(3, 3, 3)
+                .addComponent(btnGuardar)
+                .addGap(8, 8, 8)
                 .addComponent(btnLimpiar)
-                .addGap(3, 3, 3)
+                .addGap(8, 8, 8)
                 .addComponent(btnInformacionAdicional)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 205, Short.MAX_VALUE)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbNumero2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbNumero1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -779,11 +719,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(3, 3, 3)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnReimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(3, 3, 3))
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(3, 3, 3)
@@ -801,12 +739,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
-        btnBuscTerceros3.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnBuscTerceros3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/productos/boton-de-suma.png"))); // NOI18N
-        btnBuscTerceros3.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBuscTerceros3.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros3.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscTerceros3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscTerceros3ActionPerformed(evt);
@@ -825,6 +758,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         txtVencimiento.setFieldFont(new java.awt.Font("Dialog", java.awt.Font.PLAIN, 12));
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -835,6 +769,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtVencimiento, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(pnlInvisibleLayout.createSequentialGroup()
+                .addComponent(lbFacturaNo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lbNoFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         pnlInvisibleLayout.setVerticalGroup(
             pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -846,9 +784,12 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addComponent(txtVencimiento, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 64, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addComponent(lbFacturaNo)
+                .addComponent(lbNoFactura))
         );
 
-        pnlDatosAdicionales.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDatosAdicionales.setBackground(new java.awt.Color(251, 252, 253));
 
         lbNoFactura.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         lbNoFactura.setForeground(new java.awt.Color(255, 0, 0));
@@ -862,7 +803,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbFacturaNo.setText("Ingreso No.");
         lbFacturaNo.setOpaque(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
         jPanel1.setMaximumSize(new java.awt.Dimension(580, 580));
 
         lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
@@ -883,14 +824,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtNombre.setName("Nombre"); // NOI18N
 
-        btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscTerceros.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscTercerosActionPerformed(evt);
@@ -918,7 +852,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(txtNit)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(txtNombre)
                     .addComponent(txtTelefono))
@@ -929,9 +863,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(txtNit, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnBuscTerceros, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(txtNit, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
+                    .addComponent(btnBuscTerceros, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
+                    .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
                 .addGap(5, 5, 5)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
@@ -948,7 +882,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbNumero3.setText("Tipo Impresión");
 
         cmbTipoImpresion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbTipoImpresion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "CARTA", "POS" }));
+        cmbTipoImpresion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "CARTA", "MEDIA CARTA", "POS" }));
         cmbTipoImpresion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbTipoImpresionActionPerformed(evt);
@@ -1111,7 +1045,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         });
         jScrollPane2.setViewportView(txtObservaciones);
 
-        jPanel13.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel13.setBackground(new java.awt.Color(251, 252, 253));
 
         txtTotalInformacion.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         txtTotalInformacion.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -1244,11 +1178,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
-                        .addComponent(lbFacturaNo, javax.swing.GroupLayout.DEFAULT_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lbNoFactura, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
                     .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 400, Short.MAX_VALUE)
                     .addComponent(lbProducto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane2))
@@ -1279,11 +1209,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(5, 5, 5)
-                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbFacturaNo, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
-                            .addComponent(lbNoFactura, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
-                        .addGap(5, 5, 5)
-                        .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(8, 8, 8)
                         .addComponent(lbProducto1)
                         .addGap(0, 0, 0)
@@ -1313,30 +1239,24 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGap(5, 5, 5))
         );
 
-        btnImportarExcel.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         btnImportarExcel.setText("IMPORTAR COMPRA");
         btnImportarExcel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnImportarExcel.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnImportarExcel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnImportarExcelActionPerformed(evt);
             }
         });
 
-        btnImportarExcel1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         btnImportarExcel1.setText("DESCARGAR PLANTILLA");
         btnImportarExcel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnImportarExcel1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnImportarExcel1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnImportarExcel1ActionPerformed(evt);
             }
         });
 
-        btnImportarExcel2.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         btnImportarExcel2.setText("SOPORTES MERCANTILES");
         btnImportarExcel2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnImportarExcel2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         btnImportarExcel2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnImportarExcel2ActionPerformed(evt);
@@ -1375,12 +1295,12 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     .addComponent(btnImportarExcel, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                     .addComponent(btnImportarExcel1, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                     .addComponent(btnImportarExcel2, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE))
-                .addGap(20, 20, 20)
+                .addGap(10, 10, 10)
                 .addComponent(pblBotones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(scrollTblProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(btnBuscTerceros3, javax.swing.GroupLayout.DEFAULT_SIZE, 85, Short.MAX_VALUE))
+                    .addComponent(btnBuscTerceros3, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE))
                 .addGap(5, 5, 5)
                 .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
@@ -1402,7 +1322,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 746, Short.MAX_VALUE)
+            .addGap(0, 749, Short.MAX_VALUE)
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(pnlFormulario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -1449,6 +1369,16 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         }
 
+        String ordenCompraOrigen = ordenCompraCargadaEnCompra();
+        if (ordenCompraOrigen != null && obtenerOrdenCompraPendiente(ordenCompraOrigen) == null) {
+            return;
+        }
+
+        String ordenCompraAModificar = esOrdenCompra() ? ordenCompraEnEdicion : null;
+        if (ordenCompraAModificar != null && obtenerOrdenCompraPendiente(ordenCompraAModificar) == null) {
+            return;
+        }
+
         cancelarCompra = false;
 
         boolean contado = false;
@@ -1464,17 +1394,20 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             if (null == consecutivoResolucion) {
                 return;
             }
+            if (!saltarPasos && contado && !instancias.getEgresos().validarVigenciaComprobante()) {
+                return;
+            }
 
             ingreso = "ING-" + consecutivoResolucion;
+        } else if (ordenCompraAModificar != null) {
+            ingreso = ordenCompraAModificar;
         } else {
-            ingreso = "ORDENCOMPRA-" + instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0];
+            ingreso = PREFIJO_ORDEN_COMPRA + instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0];
         }
 
+        String tipoComprobanteCompra = obtenerTipoComprobanteCompra();
         if (tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
-            String tipoComprobante = obtenerTipoComprobante();
-            tipoComprobante = tipoComprobante.equals(Constantes.COMPRA_NORMAL) ? Constantes.COMPRA_NORMAL : Constantes.DOCUMENTO_SOPORTE;
-
-            if (instancias.getConfiguraciones().isFacturaElectronica() && tipoComprobante.equals(Constantes.DOCUMENTO_SOPORTE)) {
+            if (instancias.getConfiguraciones().isFacturaElectronica() && Constantes.esDocumentoSoporte(tipoComprobanteCompra)) {
                 boolean documentoSoporteExitoso = false;
                 ModeloDocumentoSoporte modeloDocumentoSoporte = crearModeloDocumentoSoporte(ingreso, DATOS_CLIENTE_CARGADO);
 
@@ -1523,11 +1456,19 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             !txtFechaFactura.getText().equals(txtVencimiento.getText()), "", instancias.getUsuario(), instancias.getTerminal(),
             big.getMoneda(txtRiva.getText()), big.getMoneda(txtRtf.getText()), por, txtObservaciones.getText(), metodosGenerales.hora(),
             big.getMoneda(txtTotalImpoconsumo.getText()), "PENDIENTE", big.getMoneda("0"), big.getMoneda("0"), big.getMoneda("0"),
-            big.getMoneda("0"), big.getMoneda("0"), big.getMoneda("0"), "", ""};
+            big.getMoneda("0"), big.getMoneda("0"), big.getMoneda("0"), "", tipoComprobanteCompra};
 
         ndIngreso nodo = metodos.llenarIngreso(vector);
 
-        if (!instancias.getSql().agregarIngreso(nodo)) {
+        if (ordenCompraAModificar != null) {
+            if (!instancias.getSql().modificarIngreso(nodo)) {
+                ControladorAlertas.alertFail("Hubo un problema al modificar la orden de compra");
+                return;
+            }
+
+            new ServicioAnulacionCompras(instancias).devolverCantidadesDocumento(ingreso, TipoDocumento.ANULAR_ORDEN_COMPRA);
+            instancias.getSql().eliminarCompra(ingreso);
+        } else if (!instancias.getSql().agregarIngreso(nodo)) {
             boolean noPuedaGuardar = false;
             instancias.getSql().eliminarIngreso(ingreso);
             while (!noPuedaGuardar) {
@@ -1595,15 +1536,20 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     noPuedaGuardar = instancias.getSql().eliminarCompra(ingreso);
                 }
 
-                ControladorAlertas.alertFail("Error al guardar la compra");
+                if (ordenCompraAModificar != null) {
+                    preguntaLimpiar = false;
+                    btnLimpiarActionPerformed(null);
+                    ControladorAlertas.alertFail("No se pudieron guardar los productos. La orden de compra fue eliminada y su inventario en tránsito revertido");
+                } else {
+                    ControladorAlertas.alertFail("Error al guardar la compra");
+                }
                 return;
             }
         }
 
-        if (tipoProceso.equals(TipoDocumento.COMPRA.getValor()) && cmbCargar.getSelectedIndex() == 1 && !txtCargarCompra.getText().isEmpty()) {
-            String idOrdenCompra = "ORDENCOMPRA-" + txtCargarCompra.getText();
-            instancias.getSql().cambiarEstadoGeneral("REALIZADO", idOrdenCompra, "bdIngreso");
-            devolverCantidadesDocumento(idOrdenCompra, TipoDocumento.ANULAR_ORDEN_COMPRA);
+        if (ordenCompraOrigen != null) {
+            instancias.getSql().cambiarEstadoGeneral(ESTADO_ORDEN_REALIZADA, ordenCompraOrigen, "bdIngreso");
+            new ServicioAnulacionCompras(instancias).devolverCantidadesDocumento(ordenCompraOrigen, TipoDocumento.ANULAR_ORDEN_COMPRA);
         }
 
         if (tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
@@ -1653,7 +1599,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             aumentarConsecutivoResolucion();
             actualizarTablaResoluciones();
             actualizarConsecutivo(0);
-        } else {
+        } else if (ordenCompraAModificar == null) {
             if (!instancias.getSql().aumentarConsecutivo("ORDENCOMPRA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0]) + 1)) {
                 ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del la compra");
             }
@@ -1670,13 +1616,15 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
                 ControladorAlertas.alertSuccess("Compra Exitosa");
             } else {
-                ControladorAlertas.alertSuccess("Orden de compra exitosa");
+                ControladorAlertas.alertSuccess(ordenCompraAModificar != null ? "Orden de compra modificada" : "Orden de compra exitosa");
             }
         }
 
-        String tipoImp = "";
-        if (cmbTipoImpresion.getSelectedIndex() == 1) {
-            tipoImp = "Pos";
+        String tipoImp = GeneradorReporteIngreso.FORMATO_CARTA;
+        if ("POS".equals(cmbTipoImpresion.getSelectedItem())) {
+            tipoImp = GeneradorReporteIngreso.FORMATO_POS;
+        } else if ("MEDIA CARTA".equals(cmbTipoImpresion.getSelectedItem())) {
+            tipoImp = GeneradorReporteIngreso.FORMATO_MEDIA_CARTA;
         }
 
         if (!saltarPasos) {
@@ -1711,9 +1659,15 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         txtNumero.setText("");
         txtCargarCompra.setText("");
         txtCargarCompra.setEnabled(true);
-        cmbCargar.setEnabled(true);
-        btnReimprimir.setVisible(true);
-        btnAnular.setVisible(true);
+        txtCargarCompra.setEditable(true);
+        lbCargar.setText(textoEtiquetaCargar());
+        btnGuardar.setText("GUARDAR");
+        ordenCompraOrigen = null;
+
+        if (esOrdenCompra() && ordenCompraEnEdicion != null) {
+            ordenCompraEnEdicion = null;
+            lbNoFactura.setText((String) instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0]);
+        }
 
         txtCantProductos.setText("0");
         txtCantUnidades.setText("0");
@@ -1745,64 +1699,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         preguntaLimpiar = true;
     }//GEN-LAST:event_btnLimpiarActionPerformed
-
-    private void btnReimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReimprimirActionPerformed
-        String consecutivo;
-        if (tipoProceso.equals("ingreso")) {
-            consecutivo = "ING-" + metodos.msgIngresarEnter(null, "Documento a reimprimir");
-        } else {
-            consecutivo = "ORDENCOMPRA-" + metodos.msgIngresarEnter(null, "Documento a reimprimir");
-        }
-
-        if (consecutivo.equals("ING-") || consecutivo.equals("ORDENCOMPRA-")) {
-            return;
-        }
-
-        boolean anulado = false;
-        try {
-            anulado = instancias.getSql().getDocumentoAnulado("bdIngreso", "Where id='" + consecutivo + "' ");
-        } catch (Exception e) {
-            ControladorAlertas.alertFail("El documento no existe");
-            return;
-        }
-
-        if (anulado) {
-            ControladorAlertas.alert("El documento se encuentra anulado");
-            return;
-        }
-
-        new GeneradorReporteIngreso(instancias).verIngreso(consecutivo, tipoProceso);
-
-        if (tipoProceso.equals("ingreso")) {
-            if (instancias.getConfiguraciones().isProductosDetallados()) {
-                new GeneradorReporteProducto(instancias).verIngresoDetalle(consecutivo);
-            }
-        }
-    }//GEN-LAST:event_btnReimprimirActionPerformed
-
-    private void btnAnularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularActionPerformed
-        String identificador = tipoProceso.equals(TipoDocumento.ORDEN_COMPRA.getValor()) ? "ORDENCOMPRA-" : "ING-";
-        String consecutivo = identificador + metodos.msgIngresarEnter(null, "Documento a anular");
-        if (consecutivo.equals("ORDENCOMPRA-") || consecutivo.equals("ING-")) {
-            return;
-        }
-
-        boolean anulado = instancias.getSql().getDocumentoAnulado("bdIngreso", "Where id='" + consecutivo + "' ");
-        if (anulado) {
-            ControladorAlertas.alert("El documento se encuentra anulado");
-            return;
-        }
-
-        if (tipoProceso.equals(TipoDocumento.ORDEN_COMPRA.getValor())) {
-            if (ControladorAlertas.option("¿Anular esta orden de compra?")) {
-                anularOrdenCompra(consecutivo);
-            }
-        } else {
-            if (ControladorAlertas.option("¿Anular esta compra?")) {
-                anularCompra(consecutivo);
-            }
-        }
-    }//GEN-LAST:event_btnAnularActionPerformed
 
     private void lbProductoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_lbProductoKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
@@ -1978,43 +1874,205 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             return;
         }
 
-        int opcion = cmbCargar.getSelectedIndex();
-        if (opcion > 1) {
-            ControladorAlertas.alertFail("Debe seleccionar una opción");
+        String numero = txtCargarCompra.getText().trim();
+        if (numero.isEmpty() || !txtCargarCompra.isEditable()) {
             return;
         }
 
-        String idDocumento = txtCargarCompra.getText();
-        String consecutivo = opcion == 0 ? "ING-" + idDocumento : "ORDENCOMPRA-" + idDocumento;
+        if (esOrdenCompra()) {
+            if (!cargarOrdenCompra(numero)) {
+                txtCargarCompra.setText("");
+            }
+        } else {
+            cargarIngresoComoPlantilla(numero);
+        }
+    }//GEN-LAST:event_txtCargarCompraKeyReleased
 
-        preguntaLimpiar = false;
-        btnLimpiarActionPerformed(null);
-        txtCargarCompra.setText(opcion == 0 ? "" : idDocumento);
+    private boolean esOrdenCompra() {
+        return TipoDocumento.ORDEN_COMPRA.getValor().equals(tipoProceso);
+    }
 
-        Object[][] productosOrdenCompra = instancias.getSql().getProductosCargarCompra(consecutivo);
-        if (productosOrdenCompra.length == 0) {
-            ControladorAlertas.alertFail(opcion == 0 ? "El ingreso no existe" : "La orden de compra no existe");
+    private void configurarBotonesHerramientas() {
+        btnImportarExcel1.setText("DESCARGAR PLANTILLA");
+        btnImportarExcel.setText(esOrdenCompra() ? "IMPORTAR ORDEN DE COMPRA" : "IMPORTAR COMPRA");
+        btnImportarExcel1.setToolTipText("Descargar la plantilla de Excel para cargar productos");
+        btnImportarExcel.setToolTipText("Cargar los productos desde la plantilla de Excel diligenciada");
+
+        Vista.Estilos.EstiloModal.botonHerramienta(btnImportarExcel1, Vista.Estilos.IconoAccion.Tipo.DESCARGAR, false);
+        Vista.Estilos.EstiloModal.botonHerramienta(btnImportarExcel, Vista.Estilos.IconoAccion.Tipo.IMPORTAR, true);
+        Vista.Estilos.EstiloModal.botonHerramienta(btnImportarExcel2, Vista.Estilos.IconoAccion.Tipo.DOCUMENTO, false);
+
+        btnImportarExcel2.setVisible(!esOrdenCompra());
+    }
+
+    private void anchoColumna(int columna, int minimo, int preferido, int maximo) {
+        javax.swing.table.TableColumn col = tblProductos.getColumnModel().getColumn(columna);
+        col.setMinWidth(minimo);
+        col.setMaxWidth(maximo);
+        col.setPreferredWidth(preferido);
+    }
+
+    private void aplicarDisenoFormulario() {
+        pnlFormulario.setBackground(Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
+
+        Vista.Estilos.EstiloFormulario.tarjeta(pblBotones, 4, 10);
+        for (JLabel etiqueta : new JLabel[]{lbProducto2, lbProducto, lbCargar, lbVendedor1}) {
+            Vista.Estilos.EstiloFormulario.etiqueta(etiqueta);
+        }
+        lbCargar.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+
+        Vista.Estilos.EstiloFormulario.campo(txtCantidad, 16);
+        Vista.Estilos.EstiloFormulario.campo(txtCodigoProducto, 15);
+        Vista.Estilos.EstiloFormulario.campo(txtCargarCompra, 14);
+        Vista.Estilos.EstiloFormulario.campo(txtPorcentaje, 14);
+        Vista.Estilos.EstiloFormulario.botonIcono(btnBusProd, Vista.Estilos.IconoAccion.Tipo.BUSCAR, "Buscar productos (Ctrl+P)");
+
+        Vista.Estilos.EstiloFormulario.tabla(scrollTblProductos, tblProductos);
+        anchoColumna(5, 70, 80, 95);
+        anchoColumna(6, 90, 110, 130);
+        anchoColumna(7, 0, 0, 0);
+        anchoColumna(8, 0, 0, 0);
+        anchoColumna(10, 80, 95, 110);
+        Vista.Estilos.EstiloFormulario.boton(btnBuscTerceros3, Vista.Estilos.IconoAccion.Tipo.AGREGAR, Vista.Estilos.EstiloFormulario.Variante.SUAVE);
+        btnBuscTerceros3.setText("");
+        btnBuscTerceros3.setBorder(javax.swing.BorderFactory.createLineBorder(Vista.Estilos.EstiloFormulario.BORDE_TARJETA));
+        btnBuscTerceros3.setToolTipText("Ver costos, precios y utilidad de los productos");
+
+        Vista.Estilos.EstiloFormulario.tarjeta(jPanel10, 8, 12);
+        Vista.Estilos.EstiloFormulario.boton(btnGuardar, Vista.Estilos.IconoAccion.Tipo.GUARDAR, Vista.Estilos.EstiloFormulario.Variante.PRIMARIO);
+        Vista.Estilos.EstiloFormulario.boton(btnLimpiar, Vista.Estilos.IconoAccion.Tipo.LIMPIAR, Vista.Estilos.EstiloFormulario.Variante.SECUNDARIO);
+        Vista.Estilos.EstiloFormulario.boton(btnInformacionAdicional, Vista.Estilos.IconoAccion.Tipo.DOCUMENTO, Vista.Estilos.EstiloFormulario.Variante.CONTORNO);
+        btnGuardar.setToolTipText("Ctrl+G");
+        btnLimpiar.setToolTipText("Ctrl+L");
+
+        lbNumero2.setText("Unidades:");
+        lbNumero1.setText("Productos:");
+        Vista.Estilos.EstiloFormulario.etiquetaSecundaria(lbNumero2, 13);
+        Vista.Estilos.EstiloFormulario.etiquetaSecundaria(lbNumero1, 13);
+        Vista.Estilos.EstiloFormulario.valor(txtCantUnidades, 14);
+        Vista.Estilos.EstiloFormulario.valor(txtCantProductos, 14);
+
+        etiqTotal.setText("TOTAL");
+        etiqTotal.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14));
+        etiqTotal.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
+        txtTotal.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 24));
+        txtTotal.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
+        txtTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+    }
+
+    private String textoEtiquetaCargar() {
+        return esOrdenCompra() ? "Cargar orden:" : "Cargar compra:";
+    }
+
+    private void cargarIngresoComoPlantilla(String numero) {
+        String consecutivo = "ING-" + numero;
+        Object[][] productos = instancias.getSql().getProductosCargarCompra(consecutivo);
+        if (productos.length == 0) {
+            ControladorAlertas.alertFail("El ingreso no existe");
             txtCargarCompra.setText("");
             return;
         }
 
         ndIngreso nodo = instancias.getSql().getDatosIngreso(consecutivo);
-        if (!tipoProceso.equals("ordenCompra") && nodo.getEstado().equals("REALIZADO")) {
-            alertas.alert("La orden de compra ya fue cargada");
-            return;
-        }
 
-        btnReimprimir.setVisible(opcion == 0);
-        btnAnular.setVisible(opcion == 0);
-        txtCargarCompra.setEnabled(opcion == 0);
-        cmbCargar.setEnabled(opcion == 0);
+        preguntaLimpiar = false;
+        btnLimpiarActionPerformed(null);
+
         txtNit.setText(nodo.getProveedor());
         cargarCliente(nodo.getProveedor());
-
         cargarDetallesEnTabla(daoDetalleProducto.obtenerDetalleProductosDocumento(consecutivo));
-        cargarProductosDocumento(productosOrdenCompra);
+        cargarProductosDocumento(productos);
         tblProductos.removeEditor();
-    }//GEN-LAST:event_txtCargarCompraKeyReleased
+    }
+
+    public boolean cargarOrdenCompraEnCompra(String ordenCompra) {
+        if (esOrdenCompra()) {
+            return false;
+        }
+
+        if (tblProductos.getRowCount() > 0
+                && !ControladorAlertas.option("La compra en curso tiene productos y se reemplazarán por los de la orden. ¿Desea continuar?")) {
+            return false;
+        }
+
+        return cargarOrdenCompra(ordenCompra.replaceFirst("^" + PREFIJO_ORDEN_COMPRA, ""));
+    }
+
+    private boolean cargarOrdenCompra(String numero) {
+        String consecutivo = PREFIJO_ORDEN_COMPRA + numero;
+        ndIngreso nodo = obtenerOrdenCompraPendiente(consecutivo);
+        if (nodo == null) {
+            return false;
+        }
+
+        Object[][] productos = instancias.getSql().getProductosCargarCompra(consecutivo);
+        if (productos.length == 0) {
+            ControladorAlertas.alertFail("La orden de compra no tiene productos");
+            return false;
+        }
+
+        preguntaLimpiar = false;
+        btnLimpiarActionPerformed(null);
+
+        if (esOrdenCompra()) {
+            ordenCompraEnEdicion = consecutivo;
+            lbNoFactura.setText(numero);
+            btnGuardar.setText("MODIFICAR");
+            txtObservaciones.setText(textoONulo(nodo.getObservaciones()));
+            java.util.Calendar fecha = metodos.haciaDate(nodo.getFechaFactura());
+            if (fecha != null) {
+                txtFechaFactura.setSelectedDate(fecha);
+            }
+        } else {
+            ordenCompraOrigen = consecutivo;
+            lbCargar.setText("Orden compra:");
+        }
+
+        txtCodigoProducto.requestFocusInWindow();
+        txtCargarCompra.setText(numero);
+        txtCargarCompra.setEditable(false);
+
+        txtNit.setText(nodo.getProveedor());
+        cargarCliente(nodo.getProveedor());
+        cargarDetallesEnTabla(daoDetalleProducto.obtenerDetalleProductosDocumento(consecutivo));
+        cargarProductosDocumento(productos);
+        tblProductos.removeEditor();
+        return true;
+    }
+
+    private ndIngreso obtenerOrdenCompraPendiente(String consecutivo) {
+        ndIngreso nodo;
+        try {
+            nodo = instancias.getSql().getDatosIngreso(consecutivo);
+        } catch (RuntimeException e) {
+            nodo = null;
+        }
+
+        if (nodo == null || nodo.getId() == null || nodo.getId().isEmpty()) {
+            ControladorAlertas.alertFail("La orden de compra no existe");
+            return null;
+        }
+
+        if (new ServicioAnulacionCompras(instancias).estaAnulado(consecutivo)) {
+            ControladorAlertas.alert("La orden de compra está anulada");
+            return null;
+        }
+
+        if (ESTADO_ORDEN_REALIZADA.equals(nodo.getEstado())) {
+            ControladorAlertas.alert("La orden de compra ya fue pasada a compra");
+            return null;
+        }
+
+        return nodo;
+    }
+
+    private static String textoONulo(String texto) {
+        return texto == null || "null".equalsIgnoreCase(texto.trim()) ? "" : texto;
+    }
+
+    private String ordenCompraCargadaEnCompra() {
+        return esOrdenCompra() ? null : ordenCompraOrigen;
+    }
 
     private void cargarProductosDocumento(Object[][] productosDocumento) {
         for (Object[] reg : productosDocumento) {
@@ -2123,7 +2181,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
     private void importarCompraDesdeExcel() {
         JFileChooser examinar = new JFileChooser();
-        examinar.setDialogTitle("Compra desde Excel (.xls, .xlsx)");
+        examinar.setDialogTitle((esOrdenCompra() ? "Orden de compra" : "Compra") + " desde Excel (.xls, .xlsx)");
         examinar.setFileFilter(new FileNameExtensionFilter("Excel (*.xls, *.xlsx)", "xls", "xlsx"));
         if (examinar.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
@@ -2252,7 +2310,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }//GEN-LAST:event_pnlFormularioMouseClicked
 
     private void btnInformacionAdicionalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInformacionAdicionalActionPerformed
-        new VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, "Información adicional", false).mostrar();
+        mostrarDatosAdicionales(false);
         txtCodigoProducto.requestFocus();
     }//GEN-LAST:event_btnInformacionAdicionalActionPerformed
 
@@ -2261,8 +2319,16 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             ControladorAlertas.alertFail("Debe agregar al menos un producto");
             return false;
         }
-        String titulo = tipoProceso.equals(TipoDocumento.COMPRA.getValor()) ? "Datos del ingreso" : "Datos de la orden de compra";
-        return new VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, titulo, true).mostrar();
+        return mostrarDatosAdicionales(true);
+    }
+
+    private boolean mostrarDatosAdicionales(boolean solicitarConfirmacion) {
+        return new VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, nombreDocumento(), solicitarConfirmacion,
+                lbFacturaNo, lbNoFactura).mostrar();
+    }
+
+    private String nombreDocumento() {
+        return tipoProceso.equals(TipoDocumento.COMPRA.getValor()) ? "Compra" : "Orden de compra";
     }
 
     private void btnBuscTercerosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscTercerosActionPerformed
@@ -2419,111 +2485,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         new VistaSoporteMercantil(instancias.getMenu(), true).setVisible(true);
     }//GEN-LAST:event_btnImportarExcel2ActionPerformed
 
-    public void anularCompra(String consecutivo) {
-        if (instancias.getSql().getRegistrosPagos(consecutivo).length > 0) {
-            ControladorAlertas.alertFail("Tiene abonos, no se puede anular");
-            btnLimpiarActionPerformed(null);
-            return;
-        }
-
-        instancias.getSql().eliminarPonderadoIngreso(" bdPonderado ", consecutivo);
-
-        Object[][] productos = instancias.getSql().getProductosCompra(consecutivo);
-        for (Object[] producto : productos) {
-            String idPonderado;
-            try {
-                idPonderado = daoPonderado.obtenerIdUltimoRegistroPonderado(producto[0].toString());
-            } catch (SQLException ex) {
-                System.out.println("Hubo un error al obtener el id del ultimo registro ponderado" + ex);
-                return;
-            }
-
-            if (idPonderado != null && !idPonderado.isEmpty()) {
-                Object[] ponderados = instancias.getSql().getUltimoPonderado1(idPonderado);
-                String ingreso = ponderados[9] != null ? ponderados[9].toString() : "";
-                instancias.getSql().modificarPonderado(ponderados[8].toString(), producto[0].toString(),
-                        big.getBigDecimal(ponderados[1].toString()), String.valueOf(ponderados[2]), ponderados[3].toString(),
-                        big.getBigDecimal(ponderados[4]), String.valueOf(ponderados[5]), instancias.getUsuario(),
-                        big.getBigDecimal(ponderados[7]), ingreso);
-            }
-        }
-
-        devolverCantidadesDocumento(consecutivo, TipoDocumento.ANULAR_COMPRA);
-
-        String egreso = "";
-        try {
-            egreso = instancias.getSql().idEgresoIngresoAsociado(consecutivo);
-        } catch (Exception e) {
-        }
-
-        if (!egreso.isEmpty()) {
-            boolean egresoAnulado = instancias.getSql().getDocumentoAnulado("bdEgreso", "Where id='" + egreso + "' ");
-            if (egresoAnulado) {
-                ControladorAlertas.alert("Este egreso ya se encuentra anulado");
-                return;
-            }
-
-            if (!instancias.getSql().anularDocumento(egreso, "bdEgreso")) {
-                ControladorAlertas.alertFail("Hubo un problema al anular el egreso");
-                return;
-            }
-        }
-
-        if (!instancias.getSql().anularDocumento(consecutivo, "bdIngreso")) {
-            ControladorAlertas.alertFail("Hubo un problema al anular la compra");
-            return;
-        }
-
-        if (!instancias.getSql().modificarRegistroCxp(consecutivo, "ANULADA")) {
-            ControladorAlertas.alertFail("Hubo un problema al anular la Cxp");
-            return;
-        }
-
-        ControladorAlertas.alertSuccess(egreso.isEmpty() ? "Compra anulada con éxito" : "Compra y egreso anulados con éxito");
-
-        preguntaLimpiar = false;
-        btnLimpiarActionPerformed(null);
-    }
-
-    private void anularOrdenCompra(String consecutivo) {
-        ndIngreso nodo = instancias.getSql().getDatosIngreso(consecutivo);
-        if (nodo.getEstado().equals("REALIZADO")) {
-            alertas.alert("La orden de compra ya fue procesada");
-            return;
-        }
-
-        if (!instancias.getSql().anularDocumento(consecutivo, "bdIngreso")) {
-            ControladorAlertas.alertFail("Hubo un problema al anular la orden de compra");
-            return;
-        }
-
-        devolverCantidadesDocumento(consecutivo, TipoDocumento.ANULAR_ORDEN_COMPRA);
-        ControladorAlertas.alertSuccess("Orden de compra anulada con éxito");
-
-        preguntaLimpiar = false;
-        btnLimpiarActionPerformed(null);
-    }
-
-    private void devolverCantidadesDocumento(String idDocumento, TipoDocumento tipoAnulacion) {
-        String idBodega = Bodegas.predeterminada();
-        Object[][] productos = instancias.getSql().getProductosCargarCompra(idDocumento);
-        List<MovimientoInventario> productosARevertir = new ArrayList<>();
-        for (Object[] reg : productos) {
-            ModeloProducto prodRevertir = daoProducto.obtenerDatosProducto(reg[0].toString(), idBodega);
-            BigDecimal cantRevertir = Utilidades.convertirBigDecimal(reg[1].toString());
-            productosARevertir.add(new MovimientoInventario(prodRevertir, cantRevertir, BigDecimal.ZERO, ""));
-        }
-
-        ServicioInventario servicioRevertir = new ServicioInventario(
-                productosARevertir, new ArrayList<DetalleProducto>(), tipoAnulacion,
-                idDocumento, idBodega, instancias.getUsuario(), null);
-        try {
-            servicioRevertir.procesarMovimiento();
-        } catch (SQLException ex) {
-            Logger.getLogger(VistaInventarioInicial.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
-
     private boolean existeProductoDetalle(String codigoProducto) {
         for (int i = 0; i < tblDetalle.getRowCount(); i++) {
             String producto = obtenerValorTabla(i, 0, tblDetalle);
@@ -2576,6 +2537,17 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         }
         return resultado;
+    }
+
+    private String obtenerTipoComprobanteCompra() {
+        if (!tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
+            return "";
+        }
+
+        String seleccionado = obtenerTipoComprobante();
+        boolean seEnviaComoSoporte = instancias.getConfiguraciones().isFacturaElectronica() && !Constantes.COMPRA_NORMAL.equals(seleccionado);
+
+        return seEnviaComoSoporte || Constantes.esDocumentoSoporte(seleccionado) ? Constantes.DOCUMENTO_SOPORTE : Constantes.COMPRA_NORMAL;
     }
 
     private String obtenerTipoComprobante() {
@@ -2676,6 +2648,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 String idResolucion = tblComprobantes.getValueAt(i, 0).toString();
                 if (idResolucion == null || idResolucion.trim().isEmpty()) {
                     ControladorAlertas.alert("Resolución sin id, verifique para continuar");
+                    return null;
+                }
+
+                if (!Validaciones.Configuraciones.VigenciaResolucion.validar(idResolucion)) {
                     return null;
                 }
 
@@ -3721,24 +3697,21 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnBuscTerceros;
-    private javax.swing.JButton btnBuscTerceros3;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnImportarExcel;
-    private javax.swing.JButton btnImportarExcel1;
-    private javax.swing.JButton btnImportarExcel2;
-    private javax.swing.JButton btnInformacionAdicional;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReimprimir;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros3;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnImportarExcel;
+    private Vista.Estilos.Componentes.BotonAccion btnImportarExcel1;
+    private Vista.Estilos.Componentes.BotonAccion btnImportarExcel2;
+    private Vista.Estilos.Componentes.BotonAccion btnInformacionAdicional;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JComboBox cmbCargar;
-    private javax.swing.JComboBox cmbRtf;
-    private javax.swing.JComboBox cmbTipo;
-    private javax.swing.JComboBox cmbTipoImpresion;
-    private javax.swing.JLabel etiqTotal;
-    private javax.swing.JLabel etiqTotal1;
+    private Vista.Estilos.Componentes.CampoLista cmbRtf;
+    private Vista.Estilos.Componentes.CampoLista cmbTipo;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoImpresion;
+    private Vista.Estilos.Componentes.Etiqueta etiqTotal;
+    private Vista.Estilos.Componentes.Etiqueta etiqTotal1;
     private javax.swing.ButtonGroup grpTipoDescuento;
     private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JPanel jPanel1;
@@ -3748,55 +3721,56 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jtblComprobantes;
-    private javax.swing.JLabel lbDiasPlazo;
-    private javax.swing.JLabel lbFacturaNo;
-    private javax.swing.JLabel lbFechaFactura;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNoFactura;
-    private javax.swing.JLabel lbNombre;
-    private javax.swing.JLabel lbNombre1;
-    private javax.swing.JLabel lbNumero;
-    private javax.swing.JLabel lbNumero1;
-    private javax.swing.JLabel lbNumero2;
-    private javax.swing.JLabel lbNumero3;
-    private javax.swing.JLabel lbProducto;
-    private javax.swing.JLabel lbProducto1;
-    private javax.swing.JLabel lbProducto2;
-    private javax.swing.JLabel lbSubtotal;
-    private javax.swing.JLabel lbTipo;
-    private javax.swing.JLabel lbTotalDescuento;
-    private javax.swing.JLabel lbVendedor1;
-    private javax.swing.JPanel pblBotones;
+    private Vista.Estilos.Componentes.Etiqueta lbCargar;
+    private Vista.Estilos.Componentes.Etiqueta lbDiasPlazo;
+    private Vista.Estilos.Componentes.Etiqueta lbFacturaNo;
+    private Vista.Estilos.Componentes.Etiqueta lbFechaFactura;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNoFactura;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre1;
+    private Vista.Estilos.Componentes.Etiqueta lbNumero;
+    private Vista.Estilos.Componentes.Etiqueta lbNumero1;
+    private Vista.Estilos.Componentes.Etiqueta lbNumero2;
+    private Vista.Estilos.Componentes.Etiqueta lbNumero3;
+    private Vista.Estilos.Componentes.Etiqueta lbProducto;
+    private Vista.Estilos.Componentes.Etiqueta lbProducto1;
+    private Vista.Estilos.Componentes.Etiqueta lbProducto2;
+    private Vista.Estilos.Componentes.Etiqueta lbSubtotal;
+    private Vista.Estilos.Componentes.Etiqueta lbTipo;
+    private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor1;
+    private Vista.Estilos.Componentes.PanelTarjeta pblBotones;
     private javax.swing.JPanel pnlDatosAdicionales;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JScrollPane scrollTblProductos;
-    private javax.swing.JTable tblComprobantes;
-    private javax.swing.JTable tblDetalle;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JLabel txtCantProductos;
-    private javax.swing.JLabel txtCantUnidades;
-    private javax.swing.JTextField txtCantidad;
-    private javax.swing.JTextField txtCargarCompra;
-    private javax.swing.JTextField txtCodigoProducto;
-    private javax.swing.JTextField txtDiasPlazo;
+    private Vista.Estilos.Componentes.TablaEstilo tblComprobantes;
+    private Vista.Estilos.Componentes.TablaEstilo tblDetalle;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.Etiqueta txtCantProductos;
+    private Vista.Estilos.Componentes.Etiqueta txtCantUnidades;
+    private Vista.Estilos.Componentes.CampoTexto txtCantidad;
+    private Vista.Estilos.Componentes.CampoTexto txtCargarCompra;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigoProducto;
+    private Vista.Estilos.Componentes.CampoTexto txtDiasPlazo;
     private datechooser.beans.DateChooserCombo txtFechaFactura;
-    private javax.swing.JLabel txtIva;
-    private javax.swing.JTextField txtNit;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtNumero;
+    private Vista.Estilos.Componentes.Etiqueta txtIva;
+    private Vista.Estilos.Componentes.CampoTexto txtNit;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtNumero;
     private javax.swing.JTextArea txtObservaciones;
-    private javax.swing.JTextField txtPorcentaje;
-    private javax.swing.JLabel txtRiva;
-    private javax.swing.JLabel txtRtf;
-    private javax.swing.JLabel txtSubTotal;
-    private javax.swing.JTextField txtTelefono;
-    private javax.swing.JLabel txtTotal;
-    private javax.swing.JLabel txtTotalDescuentos;
-    private javax.swing.JLabel txtTotalImpoconsumo;
-    private javax.swing.JLabel txtTotalInformacion;
-    private javax.swing.JLabel txtTotalIva;
+    private Vista.Estilos.Componentes.CampoTexto txtPorcentaje;
+    private Vista.Estilos.Componentes.Etiqueta txtRiva;
+    private Vista.Estilos.Componentes.Etiqueta txtRtf;
+    private Vista.Estilos.Componentes.Etiqueta txtSubTotal;
+    private Vista.Estilos.Componentes.CampoTexto txtTelefono;
+    private Vista.Estilos.Componentes.Etiqueta txtTotal;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalDescuentos;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalImpoconsumo;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalInformacion;
+    private Vista.Estilos.Componentes.Etiqueta txtTotalIva;
     private datechooser.beans.DateChooserCombo txtVencimiento;
     // End of variables declaration//GEN-END:variables
 }

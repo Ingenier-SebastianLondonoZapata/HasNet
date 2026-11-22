@@ -1,52 +1,58 @@
 package Vista.Productos;
 
+import Vista.Estilos.EstiloModal;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import javax.swing.AbstractAction;
-import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
-import javax.swing.SwingConstants;
 
 public class VistaDatosIngreso extends JDialog {
 
     private boolean confirmado = false;
 
-    public VistaDatosIngreso(Frame parent, JPanel panelDatos, String titulo, boolean solicitarConfirmacion) {
-        super(parent, titulo, true);
+    public VistaDatosIngreso(Frame parent, JPanel panelDatos, String documento, boolean solicitarConfirmacion) {
+        this(parent, panelDatos, documento, solicitarConfirmacion, null, null);
+    }
+
+    public VistaDatosIngreso(Frame parent, JPanel panelDatos, String documento, boolean solicitarConfirmacion,
+            JComponent etiquetaNumero, JComponent numero) {
+        super(parent, "Información adicional", true);
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
-        JPanel contenido = new JPanel(new BorderLayout());
-        contenido.setBackground(Color.WHITE);
-        contenido.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
-
+        EstiloModal.estilizarContenido(panelDatos);
         panelDatos.setVisible(true);
-        contenido.add(panelDatos, BorderLayout.CENTER);
 
-        JPanel botones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-        botones.setBackground(Color.WHITE);
-
-        JButton btnAceptar = crearBoton(solicitarConfirmacion ? "GUARDAR" : "ACEPTAR", "/imagenes/comun/guardar.png", new Color(46, 204, 113));
+        JButton btnAceptar = new JButton(solicitarConfirmacion ? "GUARDAR" : "ACEPTAR");
+        cargarIcono(btnAceptar, "/imagenes/comun/guardar.png");
+        EstiloModal.botonPrimario(btnAceptar);
         btnAceptar.addActionListener(e -> confirmar());
 
+        JPanel pie;
         if (solicitarConfirmacion) {
-            JButton btnCancelar = crearBoton("CANCELAR", "/imagenes/comun/borrar2.png", new Color(241, 148, 138));
+            JButton btnCancelar = new JButton("CANCELAR");
+            EstiloModal.botonSecundario(btnCancelar);
             btnCancelar.addActionListener(e -> dispose());
-            botones.add(btnCancelar);
+            pie = EstiloModal.pie(null, btnCancelar, btnAceptar);
+        } else {
+            pie = EstiloModal.pie(null, btnAceptar);
         }
-        botones.add(btnAceptar);
-        contenido.add(botones, BorderLayout.SOUTH);
+
+        String seccion = solicitarConfirmacion ? "Confirme los datos antes de guardar" : "Información adicional";
+        JPanel contenido = new JPanel(new BorderLayout());
+        contenido.setBackground(Color.WHITE);
+        contenido.add(EstiloModal.encabezado(seccion, documento, etiquetaNumero, numero), BorderLayout.NORTH);
+        contenido.add(EstiloModal.cuerpo(panelDatos), BorderLayout.CENTER);
+        contenido.add(pie, BorderLayout.SOUTH);
 
         setContentPane(contenido);
         registrarAtajos();
@@ -65,17 +71,11 @@ public class VistaDatosIngreso extends JDialog {
         dispose();
     }
 
-    private JButton crearBoton(String texto, String icono, Color fondo) {
-        JButton boton = new JButton(texto);
-        boton.setBackground(fondo);
-        boton.setFont(new Font("Century Gothic", Font.BOLD, 12));
-        boton.setHorizontalTextPosition(SwingConstants.LEFT);
-        boton.setPreferredSize(new Dimension(141, 40));
-        try {
-            boton.setIcon(new ImageIcon(getClass().getResource(icono)));
-        } catch (Exception e) {
+    private void cargarIcono(JButton boton, String icono) {
+        java.net.URL recurso = getClass().getResource(icono);
+        if (recurso != null) {
+            boton.setIcon(new ImageIcon(recurso));
         }
-        return boton;
     }
 
     private void registrarAtajos() {

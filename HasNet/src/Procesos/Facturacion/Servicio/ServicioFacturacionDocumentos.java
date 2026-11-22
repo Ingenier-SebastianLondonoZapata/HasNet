@@ -8,6 +8,7 @@ import Modelo.Maestra.ModeloResolucion;
 import Modelo.Ventas.DocumentoMovimiento;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
 import Utilidades.Constantes;
+import Validaciones.Configuraciones.VigenciaResolucion;
 import clases.Cartera.ndCxc;
 import clases.Instancias;
 import Dao.Configuraciones.DaoResoluciones;
@@ -46,6 +47,11 @@ public class ServicioFacturacionDocumentos {
         List<ModeloResolucion> comprobantes = obtenerComprobantes();
         if (indexComprobante < 0 || indexComprobante >= comprobantes.size()) {
             return "El comprobante seleccionado no existe.";
+        }
+
+        String errorVigencia = VigenciaResolucion.obtenerError(comprobantes.get(indexComprobante).getIdResolucion());
+        if (errorVigencia != null) {
+            return errorVigencia;
         }
 
         String tipoResolucion = comprobantes.get(indexComprobante).getTipoResolucion();

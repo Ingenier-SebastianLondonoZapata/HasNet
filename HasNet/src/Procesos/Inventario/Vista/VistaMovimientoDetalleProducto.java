@@ -408,40 +408,40 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         popBorrar = new javax.swing.JMenuItem();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblDetalle = new javax.swing.JTable();
-        lbTitulo = new javax.swing.JLabel();
-        btnCargarRegistros = new javax.swing.JButton();
+        tblDetalle = new Vista.Estilos.Componentes.TablaEstilo();
+        lbTitulo = new Vista.Estilos.Componentes.Etiqueta();
+        btnCargarRegistros = new Vista.Estilos.Componentes.BotonAccion();
         pnlImei = new javax.swing.JPanel();
-        lbImei = new javax.swing.JLabel();
-        txtImei = new javax.swing.JTextField();
-        btnCargarImei = new javax.swing.JButton();
-        lbColor1 = new javax.swing.JLabel();
-        txtColor = new javax.swing.JTextField();
-        pnlBuscadorColorTalla = new javax.swing.JPanel();
-        lbFiltro1 = new javax.swing.JLabel();
-        txtFiltro1 = new javax.swing.JTextField();
-        lbFiltro2 = new javax.swing.JLabel();
-        txtFiltro2 = new javax.swing.JTextField();
-        lbFiltro3 = new javax.swing.JLabel();
-        txtFiltro3 = new javax.swing.JTextField();
+        lbImei = new Vista.Estilos.Componentes.Etiqueta();
+        txtImei = new Vista.Estilos.Componentes.CampoTexto();
+        btnCargarImei = new Vista.Estilos.Componentes.BotonAccion();
+        lbColor1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtColor = new Vista.Estilos.Componentes.CampoTexto();
+        pnlBuscadorColorTalla = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbFiltro1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtFiltro1 = new Vista.Estilos.Componentes.CampoTexto();
+        lbFiltro2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtFiltro2 = new Vista.Estilos.Componentes.CampoTexto();
+        lbFiltro3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtFiltro3 = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator1 = new javax.swing.JSeparator();
         pnlColor = new javax.swing.JPanel();
-        lbColor = new javax.swing.JLabel();
-        txtColor1 = new javax.swing.JTextField();
-        btnCargarColor = new javax.swing.JButton();
-        txtCant = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        lbTalla = new javax.swing.JLabel();
-        txtTalla = new javax.swing.JTextField();
+        lbColor = new Vista.Estilos.Componentes.Etiqueta();
+        txtColor1 = new Vista.Estilos.Componentes.CampoTexto();
+        btnCargarColor = new Vista.Estilos.Componentes.BotonAccion();
+        txtCant = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel6 = new Vista.Estilos.Componentes.Etiqueta();
+        lbTalla = new Vista.Estilos.Componentes.Etiqueta();
+        txtTalla = new Vista.Estilos.Componentes.CampoTexto();
         pnlFechaLote = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        txtLote = new javax.swing.JTextField();
-        btnCargarFecha = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
-        txtTemp = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        txtCant1 = new javax.swing.JTextField();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtLote = new Vista.Estilos.Componentes.CampoTexto();
+        btnCargarFecha = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTemp = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCant1 = new Vista.Estilos.Componentes.CampoTexto();
         dtFVence = new com.toedter.calendar.JDateChooser();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
@@ -466,7 +466,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
         tblDetalle.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
@@ -520,8 +520,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("DETALLADO DEL PRODUCTO:");
 
-        btnCargarRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
-        btnCargarRegistros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/procesos/ventasIco.png"))); // NOI18N
         btnCargarRegistros.setText("Cargar");
         btnCargarRegistros.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -529,12 +527,11 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        pnlImei.setBackground(new java.awt.Color(255, 255, 255));
+        pnlImei.setBackground(new java.awt.Color(251, 252, 253));
 
         lbImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbImei.setText("Imei:");
 
-        txtImei.setBackground(new java.awt.Color(255, 255, 204));
         txtImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtImei.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtImei.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -543,7 +540,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        btnCargarImei.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         btnCargarImei.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/procesos/aceptar1.png"))); // NOI18N
         btnCargarImei.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -554,7 +550,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         lbColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbColor1.setText("Color:");
 
-        txtColor.setBackground(new java.awt.Color(255, 204, 204));
         txtColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtColor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtColor.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -594,8 +589,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        pnlBuscadorColorTalla.setBackground(new java.awt.Color(255, 255, 255));
-        pnlBuscadorColorTalla.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Buscador", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 10))); // NOI18N
+        pnlBuscadorColorTalla.setTitulo("Buscador");
 
         lbFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbFiltro1.setText("Filtro 1:");
@@ -660,14 +654,13 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
-        pnlColor.setBackground(new java.awt.Color(255, 255, 255));
+        pnlColor.setBackground(new java.awt.Color(251, 252, 253));
 
         lbColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbColor.setText("Color:");
 
-        txtColor1.setBackground(new java.awt.Color(255, 204, 204));
         txtColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtColor1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtColor1.addActionListener(new java.awt.event.ActionListener() {
@@ -681,7 +674,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        btnCargarColor.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         btnCargarColor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/procesos/aceptar1.png"))); // NOI18N
         btnCargarColor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -706,7 +698,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         lbTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbTalla.setText("Talla:");
 
-        txtTalla.setBackground(new java.awt.Color(255, 204, 204));
         txtTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtTalla.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTalla.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -756,7 +747,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGap(4, 4, 4))
         );
 
-        pnlFechaLote.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFechaLote.setBackground(new java.awt.Color(251, 252, 253));
 
         jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         jLabel1.setText("F. Vence:");
@@ -772,7 +763,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        btnCargarFecha.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         btnCargarFecha.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/procesos/aceptar1.png"))); // NOI18N
         btnCargarFecha.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1538,46 +1528,46 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCargarColor;
-    private javax.swing.JButton btnCargarFecha;
-    private javax.swing.JButton btnCargarImei;
-    private javax.swing.JButton btnCargarRegistros;
+    private Vista.Estilos.Componentes.BotonAccion btnCargarColor;
+    private Vista.Estilos.Componentes.BotonAccion btnCargarFecha;
+    private Vista.Estilos.Componentes.BotonAccion btnCargarImei;
+    private Vista.Estilos.Componentes.BotonAccion btnCargarRegistros;
     private com.toedter.calendar.JDateChooser dtFVence;
     private javax.swing.ButtonGroup filtro;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel6;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
+    private Vista.Estilos.Componentes.Etiqueta jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JLabel lbColor;
-    private javax.swing.JLabel lbColor1;
-    private javax.swing.JLabel lbFiltro1;
-    private javax.swing.JLabel lbFiltro2;
-    private javax.swing.JLabel lbFiltro3;
-    private javax.swing.JLabel lbImei;
-    private javax.swing.JLabel lbTalla;
-    private javax.swing.JLabel lbTitulo;
-    private javax.swing.JPanel pnlBuscadorColorTalla;
+    private Vista.Estilos.Componentes.Etiqueta lbColor;
+    private Vista.Estilos.Componentes.Etiqueta lbColor1;
+    private Vista.Estilos.Componentes.Etiqueta lbFiltro1;
+    private Vista.Estilos.Componentes.Etiqueta lbFiltro2;
+    private Vista.Estilos.Componentes.Etiqueta lbFiltro3;
+    private Vista.Estilos.Componentes.Etiqueta lbImei;
+    private Vista.Estilos.Componentes.Etiqueta lbTalla;
+    private Vista.Estilos.Componentes.Etiqueta lbTitulo;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlBuscadorColorTalla;
     private javax.swing.JPanel pnlColor;
     private javax.swing.JPanel pnlFechaLote;
     private javax.swing.JPanel pnlImei;
     private javax.swing.JMenuItem popBorrar;
-    private javax.swing.JTable tblDetalle;
-    private javax.swing.JTextField txtCant;
-    private javax.swing.JTextField txtCant1;
-    private javax.swing.JTextField txtColor;
-    private javax.swing.JTextField txtColor1;
-    private javax.swing.JTextField txtFiltro1;
-    private javax.swing.JTextField txtFiltro2;
-    private javax.swing.JTextField txtFiltro3;
-    private javax.swing.JTextField txtImei;
-    private javax.swing.JTextField txtLote;
-    private javax.swing.JTextField txtTalla;
-    private javax.swing.JTextField txtTemp;
+    private Vista.Estilos.Componentes.TablaEstilo tblDetalle;
+    private Vista.Estilos.Componentes.CampoTexto txtCant;
+    private Vista.Estilos.Componentes.CampoTexto txtCant1;
+    private Vista.Estilos.Componentes.CampoTexto txtColor;
+    private Vista.Estilos.Componentes.CampoTexto txtColor1;
+    private Vista.Estilos.Componentes.CampoTexto txtFiltro1;
+    private Vista.Estilos.Componentes.CampoTexto txtFiltro2;
+    private Vista.Estilos.Componentes.CampoTexto txtFiltro3;
+    private Vista.Estilos.Componentes.CampoTexto txtImei;
+    private Vista.Estilos.Componentes.CampoTexto txtLote;
+    private Vista.Estilos.Componentes.CampoTexto txtTalla;
+    private Vista.Estilos.Componentes.CampoTexto txtTemp;
     // End of variables declaration//GEN-END:variables
 
 }

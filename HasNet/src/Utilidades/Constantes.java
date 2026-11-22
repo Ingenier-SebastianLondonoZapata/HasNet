@@ -19,6 +19,7 @@ public class Constantes {
 
     public static final String EGRESO_NORMAL = "Egreso Normal";
     public static final String COMPRA_NORMAL = "Compra Normal";
+    public static final String FACTURA_NORMAL = "Factura Normal";
 
     public static final String BASE_DATOS_PRINCIPAL = "bdHasNet";
 
@@ -67,6 +68,10 @@ public class Constantes {
         return FACTURACION_ELECTRONICA.equals(tipoFacturacion) || FACTURACION_ELECTRONICA_POS.equals(tipoFacturacion);
     }
 
+    public static boolean esResolucionSinVencimiento(String tipoResolucion) {
+        return FACTURA_NORMAL.equals(tipoResolucion) || COMPRA_NORMAL.equals(tipoResolucion);
+    }
+
     public static boolean esDocumentoSoporte(String tipoDocumento) {
         return DOCUMENTO_SOPORTE.equals(tipoDocumento);
     }
@@ -96,6 +101,11 @@ public class Constantes {
         prefijos.put("PEDIDOS", "PEDIDO-");
         prefijos.put("ORDEN DE SERVICIO", "OSERV-");
         prefijos.put("NOTA DÉBITO", "ND-");
+        prefijos.put("COMPRA", "ING-");
+        prefijos.put("ORDEN DE COMPRA", "ORDENCOMPRA-");
+        prefijos.put("AJUSTE DE INVENTARIO", "TRAS-");
+        prefijos.put("ARMADO", "CST-");
+        prefijos.put("EGRESO", "EGR-");
         return prefijos;
     }
 }

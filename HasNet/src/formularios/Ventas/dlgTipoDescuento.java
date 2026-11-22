@@ -85,28 +85,26 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
         jPanel2 = new javax.swing.JPanel();
-        txtDescuento = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        txtPorcentajeDescuento = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        cmbTipoDescuento = new javax.swing.JComboBox();
-        jLabel7 = new javax.swing.JLabel();
-        cmbRazonDescuento = new javax.swing.JComboBox();
+        txtDescuento = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtPorcentajeDescuento = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoDescuento = new Vista.Estilos.Componentes.CampoLista();
+        jLabel7 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbRazonDescuento = new Vista.Estilos.Componentes.CampoLista();
         jPanel3 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnQuitarDesc = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnQuitarDesc = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel5 = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModal(true);
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
         jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -203,15 +201,8 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("APLICAR DESCUENTO");
         btnGuardar.setToolTipText("Ctrl+G");
-        btnGuardar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -223,14 +214,8 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             }
         });
 
-        btnQuitarDesc.setBackground(new java.awt.Color(255, 178, 2));
-        btnQuitarDesc.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         btnQuitarDesc.setText("QUITAR DESCUENTO");
         btnQuitarDesc.setToolTipText("Ctrl+G");
-        btnQuitarDesc.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnQuitarDesc.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnQuitarDesc.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnQuitarDesc.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnQuitarDesc.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnQuitarDescActionPerformed(evt);
@@ -459,20 +444,20 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnQuitarDesc;
-    private javax.swing.JComboBox cmbRazonDescuento;
-    private javax.swing.JComboBox cmbTipoDescuento;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnQuitarDesc;
+    private Vista.Estilos.Componentes.CampoLista cmbRazonDescuento;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoDescuento;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
+    private Vista.Estilos.Componentes.Etiqueta jLabel5;
+    private Vista.Estilos.Componentes.Etiqueta jLabel7;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JTextField txtDescuento;
-    private javax.swing.JTextField txtPorcentajeDescuento;
+    private Vista.Estilos.Componentes.CampoTexto txtDescuento;
+    private Vista.Estilos.Componentes.CampoTexto txtPorcentajeDescuento;
     // End of variables declaration//GEN-END:variables
 }

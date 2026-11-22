@@ -214,6 +214,22 @@ public class DaoProducto extends AbstractDao {
     }
 
     public boolean modificarProducto(ModeloProducto producto) {
+        Connection conn = getConnection();
+        try {
+            conn.setAutoCommit(false);
+            modificarProducto(conn, producto);
+            conn.commit();
+            return true;
+        } catch (SQLException | NumberFormatException e) {
+            LOGGER.log(Level.SEVERE, "Error al modificar el producto " + producto.getIdSistema(), e);
+            revertir(conn);
+            return false;
+        } finally {
+            restaurarAutoCommit(conn);
+        }
+    }
+
+    public void modificarProducto(Connection conn, ModeloProducto producto) throws SQLException {
         List<String> asignaciones = new ArrayList<>();
         for (String columna : COLUMNAS_ESCRITURA) {
             asignaciones.add(columna + " = ?");
@@ -224,25 +240,12 @@ public class DaoProducto extends AbstractDao {
 
         String sql = "UPDATE bdProductos SET " + String.join(", ", asignaciones) + " WHERE idSistema = ?";
 
-        Connection conn = getConnection();
-        try {
-            List<Object> parametros = new ArrayList<>(valoresEscritura(producto));
-            parametros.addAll(valoresNumericos(producto));
-            parametros.add(producto.getIdSistema());
-            conn.setAutoCommit(false);
+        List<Object> parametros = new ArrayList<>(valoresEscritura(producto));
+        parametros.addAll(valoresNumericos(producto));
+        parametros.add(producto.getIdSistema());
 
-            ejecutar(conn, sql, parametros);
-            daoListaPrecio.reemplazarListas(conn, producto.getIdSistema(), producto.getListas());
-
-            conn.commit();
-            return true;
-        } catch (SQLException | NumberFormatException e) {
-            LOGGER.log(Level.SEVERE, "Error al modificar el producto " + producto.getIdSistema(), e);
-            revertir(conn);
-            return false;
-        } finally {
-            restaurarAutoCommit(conn);
-        }
+        ejecutar(conn, sql, parametros);
+        daoListaPrecio.reemplazarListas(conn, producto.getIdSistema(), producto.getListas());
     }
 
     private void ejecutar(Connection conn, String sql, List<Object> parametros) throws SQLException {

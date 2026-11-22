@@ -25,6 +25,7 @@ public class buscRazas extends javax.swing.JDialog {
     public buscRazas(java.awt.Frame parent, boolean modal, String tipo) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste1);
         this.tipo = tipo;
 
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
@@ -143,7 +144,7 @@ public class buscRazas extends javax.swing.JDialog {
                         .addComponent(btnEste1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(0, 126, Short.MAX_VALUE)
-                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 127, Short.MAX_VALUE)))
                 .addContainerGap())
         );

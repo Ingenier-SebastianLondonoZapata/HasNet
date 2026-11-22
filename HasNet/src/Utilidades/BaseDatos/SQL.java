@@ -15,7 +15,6 @@ import clases.Veterinario.*;
 import clases.big;
 import clases.credito.*;
 import clases.metodosGenerales;
-import clases.ndUsuario;
 import clases.productos.*;
 import clases.recordatorios.*;
 import formularios.Agenda.*;
@@ -3618,7 +3617,8 @@ public class SQL {
     public Object[][] getTecnicos() {
         String colName[] = {"nombre"};
         String origen = " bdTerceros";
-        Object dtDatos[][] = getDatos(colName, origen, "select nombre FROM bdTerceros where Cargo = 'Mecanico' AND activo=" + false + " ;", " where Cargo = 'Mecanico' AND activo=" + false + " ");
+        Object dtDatos[][] = getDatos(colName, origen, "select nombre FROM bdTerceros where Cargo IN ('Tecnico', 'Mecanico') AND activo=" + false + " ;",
+                " where Cargo IN ('Tecnico', 'Mecanico') AND activo=" + false + " ");
         return dtDatos;
     }
 
@@ -4715,11 +4715,11 @@ public class SQL {
 
     public ndEgreso getDatosEgreso(String id) {
         String instruccion_sql = "select Id, nit, razon, telefono, direccion,total,subtotal,iva, cred1, cred2, deb1, deb2,cheque, banco, efectivo, "
-                + "fecha, documento,usuario,terminal,estado,tipo, ingresoAsociado, egreso, modeloContable "
+                + "fecha, documento,usuario,terminal,estado,tipo, ingresoAsociado, egreso, tipoComprobante "
                 + "from bdEgreso where Id = '" + id + "' or egreso = '" + id + "'  ;";
         //columnas de la tabla que se        
         String[] colName = {"Id", "nit", "razon", "telefono", "direccion", "total", "subtotal", "iva", "cred1", "cred2", "deb1", "deb2",
-            "cheque", "banco", "efectivo", "fecha", "documento", "usuario", "terminal", "estado", "tipo", "ingresoAsociado", "egreso", "modeloContable"};
+            "cheque", "banco", "efectivo", "fecha", "documento", "usuario", "terminal", "estado", "tipo", "ingresoAsociado", "egreso", "tipoComprobante"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
             true, true, true, true, true, true};
         //se realiza la consulta
@@ -4783,7 +4783,7 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "insert into bdAbonos(id, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
                 + "comprobante, cotizacion, anula, anulada, credito, cxc, usuario, observacion, fechaAlerta, terminal, estado, factura, resolucion, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, modeloContable, efectivo, nc, cheque, targeta, total, descuentos, iva, subtotal, rtIva, "
+                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, tipoComprobante, efectivo, nc, cheque, targeta, total, descuentos, iva, subtotal, rtIva, "
                 + "rtIca, rtFuente, otros, devuelta, copago)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosAbonos(nodo), metodos.pasarValoresGarantia(nodo), instruccion_sql);
@@ -4795,13 +4795,13 @@ public class SQL {
         String instruccion_sql = "select id, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivo, nc, cheque, targeta, comprobante, "
                 + "cotizacion, anula, anulada, credito, total, descuentos, iva, subtotal, cxc, usuario, rtIva, rtIca, rtFuente, otros, "
                 + "observacion,fechaAlerta,terminal,devuelta,estado,factura, resolucion,copago, placa, garantia, diasGarantia, rango, terminos, "
-                + "notaAnulacion, conseMesa, modeloContable from bdAbonos where id = '" + id + "' or factura = '" + id + "'; ";
+                + "notaAnulacion, conseMesa, tipoComprobante from bdAbonos where id = '" + id + "' or factura = '" + id + "'; ";
 
         //columnas de la tabla que se
         String[] colName = {"id", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivo", "nc", "cheque",
             "targeta", "comprobante", "cotizacion", "anula", "anulada", "credito", "total", "descuentos", "iva", "subtotal", "cxc",
             "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "fechaAlerta", "terminal", "devuelta", "estado", "factura",
-            "resolucion", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "modeloContable"};
+            "resolucion", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "tipoComprobante"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true,
             true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
         //se realiza la consulta
@@ -5152,7 +5152,7 @@ public class SQL {
     public boolean agregarIngreso(ndIngreso nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdIngreso(id, proveedor, fechaFactura, fechaVencimiento,"
-                + "tipo, concepto, credito, cxp, usuario,terminal, observaciones, hora, estado, bodega, modeloContable, total, descuentos, iva, "
+                + "tipo, concepto, credito, cxp, usuario,terminal, observaciones, hora, estado, bodega, tipoComprobante, total, descuentos, iva, "
                 + "subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, rtIca, efectivo, cheque, tarjeta, descFinanciero, descProntoPago)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosIngreso(nodo), metodos.pasarValoresIngreso(nodo), instruccion_sql);
@@ -5163,7 +5163,7 @@ public class SQL {
         //LISTO
         boolean ok = false;
         String instruccion_sql = "update bdIngreso set proveedor=?, fechaFactura=?, fechaVencimiento=?,"
-                + "tipo=?, concepto=?, credito=?, cxp=?, usuario=?,terminal=?, observaciones=?, hora=?, estado=?, bodega=?, modeloContable=?, total=?, descuentos=?, iva=?, "
+                + "tipo=?, concepto=?, credito=?, cxp=?, usuario=?,terminal=?, observaciones=?, hora=?, estado=?, bodega=?, tipoComprobante=?, total=?, descuentos=?, iva=?, "
                 + "subtotal=?, rtIva=?, rtFuente=?, porRtFuente=?, impoconsumo=?, rtIca=?, efectivo=?, cheque=?, tarjeta=?, descFinanciero=?, descProntoPago=? "
                 + "where Id='" + nodo.getId() + "' ;";
 
@@ -5282,11 +5282,11 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "select id, proveedor, fechaFactura, fechaVencimiento, total, descuentos, iva, subtotal, tipo, concepto, "
                 + "credito, cxp, usuario,terminal, rtIva, rtFuente, porRtFuente, observaciones, hora, impoconsumo, estado, rtIca, efectivo, "
-                + "cheque, tarjeta, descFinanciero, descProntoPago, bodega, modeloContable "
+                + "cheque, tarjeta, descFinanciero, descProntoPago, bodega, tipoComprobante "
                 + " from bdIngreso where Id = '" + Id + "'; ";
         String[] colName = {"id", "proveedor", "fechaFactura", "fechaVencimiento", "total", "descuentos", "iva", "subtotal", "tipo", "concepto",
             "credito", "cxp", "usuario", "terminal", "rtIva", "rtFuente", "porRtFuente", "observaciones", "hora", "impoconsumo", "estado",
-            "rtIca", "efectivo", "cheque", "tarjeta", "descFinanciero", "descProntoPago", "bodega", "modeloContable"};
+            "rtIca", "efectivo", "cheque", "tarjeta", "descFinanciero", "descProntoPago", "bodega", "tipoComprobante"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, true,
             true, true, true, true, true, true, true, true, true, true, true};
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
@@ -5353,7 +5353,7 @@ public class SQL {
     public boolean agregarEgreso(ndEgreso nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdEgreso(Id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento,"
-                + "usuario,terminal,estado,tipo, ingresoAsociado, egreso, modeloContable, total, cheque, banco, efectivo,subtotal,iva)"
+                + "usuario,terminal,estado,tipo, ingresoAsociado, egreso, tipoComprobante, total, cheque, banco, efectivo,subtotal,iva)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosEgreso(nodo), metodos.pasarValoresEgreso(nodo), instruccion_sql);
         return ok;
@@ -5421,7 +5421,7 @@ public class SQL {
 
     public boolean modificarEstadoEgreso(String fecha, String estado, String documento) {
         boolean ok = false;
-        String instruccion_sql = "update bdEgreso set estado=?, modeloContable=? where fecha = '" + fecha + "' AND "
+        String instruccion_sql = "update bdEgreso set estado=?, cuadre=? where fecha = '" + fecha + "' AND "
                 + "terminal='" + Instancias.getInstancias().getTerminal() + "' AND usuario='" + Instancias.getInstancias().getUsuario() + "'";
         ok = Actualizar_Registro(new Object[]{"", estado, documento}, null, instruccion_sql);
         return ok;
@@ -5998,12 +5998,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean eliminarProdCosteo(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdDisCosteo", "codigo = ?", id);
-        return ok;
-    }
-
     public boolean eliminarProdPlantilla(String id) {
         boolean ok = false;
         ok = eliminar_registro("bdPlantilla", "producto = ?", id);
@@ -6315,24 +6309,8 @@ public class SQL {
         return data[0].toString();
     }
 
-    // Usuarios: las columnas de permisos salen del catálogo PermisoUsuario
-    // (DaoUsuarios), así una columna depurada solo se quita en un lugar.
-    public boolean modificarUsuario(ndUsuario nodo) {
-        return new Dao.Configuraciones.DaoUsuarios().modificar(Modelo.Usuarios.ConversorUsuario.desdeNodo(nodo));
-    }
-
-    public boolean agregarUsuario(ndUsuario nodo) {
-        return new Dao.Configuraciones.DaoUsuarios().guardar(Modelo.Usuarios.ConversorUsuario.desdeNodo(nodo));
-    }
-
-    /**
-     * @return el usuario con sus permisos; si no existe, un ndUsuario vacío
-     * (getUsuario() == null), como esperan el inicio de sesión y demás
-     * llamadores.
-     */
-    public ndUsuario getDatosUsuario(String usuario) {
-        Modelo.Usuarios.ModeloUsuario modelo = new Dao.Configuraciones.DaoUsuarios().consultar(usuario);
-        return modelo == null ? new ndUsuario() : Modelo.Usuarios.ConversorUsuario.aNodo(modelo);
+    public Modelo.Usuarios.ModeloUsuarioSesion getDatosUsuario(String usuario) {
+        return Modelo.Usuarios.ModeloUsuarioSesion.desde(new Dao.Configuraciones.DaoUsuarios().consultar(usuario));
     }
 
     public Object[] obtenerDatosUsuarioIniciado(String usuario) {
@@ -7303,16 +7281,25 @@ public class SQL {
     
     public DefaultTableModel getProductosCosteo(String factura) {
         String columNames[] = {
-            "Codigo", "Descripción", "Cantidad", "Plu", "Cant2", "Cambio", "Costo Ponderado", "Ultimo Costo", "Subtotal"
+            "Codigo", "Descripción", "Cantidad", "Plu", "Cant2", "Cambio", "Costo ponderado", "Último costo", "Subtotal"
         };
 
         String colName[] = {
             "producto", "Descripcion", "cantidad2", "plu", "cantidad", "opcionCambio", "nuevoPonderado", "ultimoCosto"
         };
 
-        String origen = " conDisCosteo where codigo = '" + factura + "'";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select producto, Descripcion, cantidad2, plu, cantidad, opcionCambio, nuevoPonderado, "
-                + "ultimoCosto from conDisCosteo where codigo = '" + factura + "' ").toString(), new Integer[]{5});
+        String consulta = "SELECT d.producto, d.descripcion AS Descripcion, d.cantidad2, d.plu, d.cantidad, "
+                + "CASE WHEN d.opcionCambio <> 0 THEN '1' ELSE '0' END AS opcionCambio, u.nuevoPonderado, u.ultimoCosto "
+                + "FROM bdDisCosteo d LEFT JOIN bdUltimoPonderado u ON u.producto = d.producto "
+                + "WHERE d.codigo = ? ORDER BY d.Id";
+
+        Object[][] filas = consultarFilas(colName, consulta, factura);
+        Object[][] dtDatos2 = new Object[filas.length][];
+        for (int i = 0; i < filas.length; i++) {
+            dtDatos2[i] = java.util.Arrays.copyOf(filas[i], filas[i].length, Object[].class);
+            dtDatos2[i][5] = "1".equals(filas[i][5]);
+        }
+
         DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
             public boolean isCellEditable(int row, int column) {
                 if (column == 5 || column == 2) {

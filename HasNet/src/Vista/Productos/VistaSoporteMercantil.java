@@ -394,42 +394,42 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
     private void initComponents() {
 
         pnlSoporteMercantil = new javax.swing.JPanel();
-        pnlProcesar = new javax.swing.JPanel();
-        lbTituloProcesar = new javax.swing.JLabel();
-        lbArchivoMasivo = new javax.swing.JLabel();
-        btnSubirExcel = new javax.swing.JButton();
-        lbNotaExcel = new javax.swing.JLabel();
-        lbArchivoXml = new javax.swing.JLabel();
-        txtArchivoXml = new javax.swing.JTextField();
-        btnExaminarXml = new javax.swing.JButton();
-        btnSubirXml = new javax.swing.JButton();
-        lbEventos = new javax.swing.JLabel();
+        pnlProcesar = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbTituloProcesar = new Vista.Estilos.Componentes.Etiqueta();
+        lbArchivoMasivo = new Vista.Estilos.Componentes.Etiqueta();
+        btnSubirExcel = new Vista.Estilos.Componentes.BotonAccion();
+        lbNotaExcel = new Vista.Estilos.Componentes.Etiqueta();
+        lbArchivoXml = new Vista.Estilos.Componentes.Etiqueta();
+        txtArchivoXml = new Vista.Estilos.Componentes.CampoTexto();
+        btnExaminarXml = new Vista.Estilos.Componentes.BotonAccion();
+        btnSubirXml = new Vista.Estilos.Componentes.BotonAccion();
+        lbEventos = new Vista.Estilos.Componentes.Etiqueta();
         barraProgreso = new javax.swing.JProgressBar();
-        btnCancelar = new javax.swing.JButton();
+        btnCancelar = new Vista.Estilos.Componentes.BotonAccion();
         scrBitacora = new javax.swing.JScrollPane();
         txtBitacora = new javax.swing.JTextArea();
-        pnlConsultar = new javax.swing.JPanel();
-        lbTituloConsultar = new javax.swing.JLabel();
-        lbFechaInicio = new javax.swing.JLabel();
-        lbFechaFin = new javax.swing.JLabel();
-        lbPrefijo = new javax.swing.JLabel();
-        lbFolio = new javax.swing.JLabel();
+        pnlConsultar = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbTituloConsultar = new Vista.Estilos.Componentes.Etiqueta();
+        lbFechaInicio = new Vista.Estilos.Componentes.Etiqueta();
+        lbFechaFin = new Vista.Estilos.Componentes.Etiqueta();
+        lbPrefijo = new Vista.Estilos.Componentes.Etiqueta();
+        lbFolio = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaInicio = new datechooser.beans.DateChooserCombo();
         dtFechaFin = new datechooser.beans.DateChooserCombo();
-        txtPrefijo = new javax.swing.JTextField();
-        txtFolio = new javax.swing.JTextField();
-        lbCufe = new javax.swing.JLabel();
-        txtCufe = new javax.swing.JTextField();
-        lbNombreEmisor = new javax.swing.JLabel();
-        lbNitEmisor = new javax.swing.JLabel();
-        cmbEmisor = new javax.swing.JComboBox();
-        txtNitEmisor = new javax.swing.JTextField();
-        btnConsultar = new javax.swing.JButton();
-        pnlHistorial = new javax.swing.JPanel();
-        lbTituloHistorial = new javax.swing.JLabel();
+        txtPrefijo = new Vista.Estilos.Componentes.CampoTexto();
+        txtFolio = new Vista.Estilos.Componentes.CampoTexto();
+        lbCufe = new Vista.Estilos.Componentes.Etiqueta();
+        txtCufe = new Vista.Estilos.Componentes.CampoTexto();
+        lbNombreEmisor = new Vista.Estilos.Componentes.Etiqueta();
+        lbNitEmisor = new Vista.Estilos.Componentes.Etiqueta();
+        cmbEmisor = new Vista.Estilos.Componentes.CampoLista();
+        txtNitEmisor = new Vista.Estilos.Componentes.CampoTexto();
+        btnConsultar = new Vista.Estilos.Componentes.BotonAccion();
+        pnlHistorial = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbTituloHistorial = new Vista.Estilos.Componentes.Etiqueta();
         scrHistorial = new javax.swing.JScrollPane();
-        tblHistorial = new javax.swing.JTable();
-        lbTotalRegistros = new javax.swing.JLabel();
+        tblHistorial = new Vista.Estilos.Componentes.TablaEstilo();
+        lbTotalRegistros = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Soportes mercantiles");
@@ -439,10 +439,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
             }
         });
 
-        pnlSoporteMercantil.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSoporteMercantil.setBackground(new java.awt.Color(251, 252, 253));
 
-        pnlProcesar.setBackground(new java.awt.Color(255, 255, 255));
-        pnlProcesar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 220, 220)));
 
         lbTituloProcesar.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTituloProcesar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -451,14 +449,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         lbArchivoMasivo.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         lbArchivoMasivo.setText("Archivo masivo de CUFES");
 
-        btnSubirExcel.setBackground(new java.awt.Color(204, 204, 204));
-        btnSubirExcel.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnSubirExcel.setText("SUBIR Y PROCESAR");
         btnSubirExcel.setToolTipText("Excel con los CUFES que descarga de la DIAN");
-        btnSubirExcel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 14, 8, 14));
-        btnSubirExcel.setContentAreaFilled(false);
-        btnSubirExcel.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnSubirExcel.setFocusPainted(false);
         btnSubirExcel.setOpaque(true);
         btnSubirExcel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -474,26 +466,17 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         lbArchivoXml.setText("Archivo XML o .ZIP");
 
         txtArchivoXml.setEditable(false);
-        txtArchivoXml.setBackground(new java.awt.Color(255, 255, 255));
         txtArchivoXml.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
 
-        btnExaminarXml.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnExaminarXml.setText("Examinar");
-        btnExaminarXml.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnExaminarXml.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnExaminarXmlActionPerformed(evt);
             }
         });
 
-        btnSubirXml.setBackground(new java.awt.Color(204, 204, 204));
-        btnSubirXml.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnSubirXml.setText("SUBIR Y PROCESAR");
         btnSubirXml.setToolTipText("AttachedDocument (.xml) que envía el proveedor, o un .zip con varios");
-        btnSubirXml.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 14, 8, 14));
-        btnSubirXml.setContentAreaFilled(false);
-        btnSubirXml.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnSubirXml.setFocusPainted(false);
         btnSubirXml.setOpaque(true);
         btnSubirXml.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -506,7 +489,6 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
 
         barraProgreso.setStringPainted(true);
 
-        btnCancelar.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnCancelar.setText("CANCELAR");
         btnCancelar.setEnabled(false);
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
@@ -582,8 +564,6 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                 .addContainerGap())
         );
 
-        pnlConsultar.setBackground(new java.awt.Color(255, 255, 255));
-        pnlConsultar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 220, 220)));
 
         lbTituloConsultar.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTituloConsultar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -647,13 +627,7 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
             }
         });
 
-        btnConsultar.setBackground(new java.awt.Color(204, 204, 204));
-        btnConsultar.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnConsultar.setText("CONSULTAR");
-        btnConsultar.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 14, 8, 14));
-        btnConsultar.setContentAreaFilled(false);
-        btnConsultar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnConsultar.setFocusPainted(false);
         btnConsultar.setOpaque(true);
         btnConsultar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -735,8 +709,6 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlHistorial.setBackground(new java.awt.Color(255, 255, 255));
-        pnlHistorial.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 220, 220)));
 
         lbTituloHistorial.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTituloHistorial.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -883,41 +855,41 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JProgressBar barraProgreso;
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JButton btnConsultar;
-    private javax.swing.JButton btnExaminarXml;
-    private javax.swing.JButton btnSubirExcel;
-    private javax.swing.JButton btnSubirXml;
-    private javax.swing.JComboBox cmbEmisor;
+    private Vista.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vista.Estilos.Componentes.BotonAccion btnConsultar;
+    private Vista.Estilos.Componentes.BotonAccion btnExaminarXml;
+    private Vista.Estilos.Componentes.BotonAccion btnSubirExcel;
+    private Vista.Estilos.Componentes.BotonAccion btnSubirXml;
+    private Vista.Estilos.Componentes.CampoLista cmbEmisor;
     private datechooser.beans.DateChooserCombo dtFechaFin;
     private datechooser.beans.DateChooserCombo dtFechaInicio;
-    private javax.swing.JLabel lbArchivoMasivo;
-    private javax.swing.JLabel lbArchivoXml;
-    private javax.swing.JLabel lbCufe;
-    private javax.swing.JLabel lbEventos;
-    private javax.swing.JLabel lbFechaFin;
-    private javax.swing.JLabel lbFechaInicio;
-    private javax.swing.JLabel lbFolio;
-    private javax.swing.JLabel lbNitEmisor;
-    private javax.swing.JLabel lbNombreEmisor;
-    private javax.swing.JLabel lbNotaExcel;
-    private javax.swing.JLabel lbPrefijo;
-    private javax.swing.JLabel lbTituloConsultar;
-    private javax.swing.JLabel lbTituloHistorial;
-    private javax.swing.JLabel lbTituloProcesar;
-    private javax.swing.JLabel lbTotalRegistros;
-    private javax.swing.JPanel pnlConsultar;
-    private javax.swing.JPanel pnlHistorial;
-    private javax.swing.JPanel pnlProcesar;
+    private Vista.Estilos.Componentes.Etiqueta lbArchivoMasivo;
+    private Vista.Estilos.Componentes.Etiqueta lbArchivoXml;
+    private Vista.Estilos.Componentes.Etiqueta lbCufe;
+    private Vista.Estilos.Componentes.Etiqueta lbEventos;
+    private Vista.Estilos.Componentes.Etiqueta lbFechaFin;
+    private Vista.Estilos.Componentes.Etiqueta lbFechaInicio;
+    private Vista.Estilos.Componentes.Etiqueta lbFolio;
+    private Vista.Estilos.Componentes.Etiqueta lbNitEmisor;
+    private Vista.Estilos.Componentes.Etiqueta lbNombreEmisor;
+    private Vista.Estilos.Componentes.Etiqueta lbNotaExcel;
+    private Vista.Estilos.Componentes.Etiqueta lbPrefijo;
+    private Vista.Estilos.Componentes.Etiqueta lbTituloConsultar;
+    private Vista.Estilos.Componentes.Etiqueta lbTituloHistorial;
+    private Vista.Estilos.Componentes.Etiqueta lbTituloProcesar;
+    private Vista.Estilos.Componentes.Etiqueta lbTotalRegistros;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlConsultar;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlHistorial;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlProcesar;
     private javax.swing.JPanel pnlSoporteMercantil;
     private javax.swing.JScrollPane scrBitacora;
     private javax.swing.JScrollPane scrHistorial;
-    private javax.swing.JTable tblHistorial;
-    private javax.swing.JTextField txtArchivoXml;
+    private Vista.Estilos.Componentes.TablaEstilo tblHistorial;
+    private Vista.Estilos.Componentes.CampoTexto txtArchivoXml;
     private javax.swing.JTextArea txtBitacora;
-    private javax.swing.JTextField txtCufe;
-    private javax.swing.JTextField txtFolio;
-    private javax.swing.JTextField txtNitEmisor;
-    private javax.swing.JTextField txtPrefijo;
+    private Vista.Estilos.Componentes.CampoTexto txtCufe;
+    private Vista.Estilos.Componentes.CampoTexto txtFolio;
+    private Vista.Estilos.Componentes.CampoTexto txtNitEmisor;
+    private Vista.Estilos.Componentes.CampoTexto txtPrefijo;
     // End of variables declaration//GEN-END:variables
 }

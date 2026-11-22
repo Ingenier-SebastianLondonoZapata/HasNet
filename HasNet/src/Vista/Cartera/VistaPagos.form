@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 
 <Form version="1.9" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JInternalFrameFormInfo">
   <NonVisualComponents>
@@ -6,21 +6,21 @@
     </Component>
   </NonVisualComponents>
   <Properties>
-    <Property name="title" type="java.lang.String" value="Factura"/>
+    <Property name="title" type="java.lang.String" value="Factura" />
   </Properties>
   <SyntheticProperties>
-    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1" />
   </SyntheticProperties>
   <AuxValues>
-    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
-    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
-    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
-    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
-    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
-    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
   </AuxValues>
 
   <Layout>
@@ -28,20 +28,20 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
               <Group type="103" groupAlignment="1" attributes="0">
-                  <Component id="pnlInvisible" alignment="0" max="32767" attributes="0"/>
-                  <Component id="jTabbedPane1" alignment="0" max="32767" attributes="0"/>
+                  <Component id="pnlInvisible" alignment="0" max="32767" attributes="0" />
+                  <Component id="jTabbedPane1" alignment="0" max="32767" attributes="0" />
               </Group>
-              <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="0" max="-2" attributes="0" />
           </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
-              <Component id="jTabbedPane1" max="32767" attributes="0"/>
-              <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
-              <Component id="pnlInvisible" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="0" max="-2" attributes="0"/>
+              <Component id="jTabbedPane1" max="32767" attributes="0" />
+              <EmptySpace min="-2" pref="0" max="-2" attributes="0" />
+              <Component id="pnlInvisible" min="-2" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="0" max="-2" attributes="0" />
           </Group>
       </Group>
     </DimensionLayout>
@@ -49,46 +49,44 @@
   <SubComponents>
     <Container class="javax.swing.JTabbedPane" name="jTabbedPane1">
 
-      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" />
       <SubComponents>
         <Container class="javax.swing.JScrollPane" name="scrFormulario">
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
               <JTabbedPaneConstraints tabName="VISTA PREVIA">
-                <Property name="tabTitle" type="java.lang.String" value="VISTA PREVIA"/>
+                <Property name="tabTitle" type="java.lang.String" value="VISTA PREVIA" />
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
 
-          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
           <SubComponents>
             <Container class="javax.swing.JPanel" name="pnlFormulario">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                </Property>
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb" /></Property>
               </Properties>
 
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace pref="28" max="32767" attributes="0"/>
+                          <EmptySpace pref="28" max="32767" attributes="0" />
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="pnlDatos" max="32767" attributes="0"/>
-                              <Component id="pnlSaldo" min="-2" max="-2" attributes="0"/>
+                              <Component id="pnlDatos" max="32767" attributes="0" />
+                              <Component id="pnlSaldo" min="-2" max="-2" attributes="0" />
                           </Group>
-                          <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="jPanel3" max="32767" attributes="0"/>
-                              <Component id="pnlAbonos" min="-2" max="-2" attributes="0"/>
+                              <Component id="jPanel3" max="32767" attributes="0" />
+                              <Component id="pnlAbonos" min="-2" max="-2" attributes="0" />
                           </Group>
-                          <EmptySpace min="0" pref="26" max="32767" attributes="0"/>
+                          <EmptySpace min="0" pref="26" max="32767" attributes="0" />
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="jScrollPane3" max="32767" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0" />
+                          <Component id="jScrollPane3" max="32767" attributes="0" />
+                          <EmptySpace max="-2" attributes="0" />
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -97,313 +95,295 @@
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="pnlAbonos" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
-                                  <Component id="jPanel3" min="-2" pref="45" max="-2" attributes="0"/>
+                                  <Component id="pnlAbonos" min="-2" max="-2" attributes="0" />
+                                  <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
+                                  <Component id="jPanel3" min="-2" pref="45" max="-2" attributes="0" />
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="pnlDatos" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="pnlSaldo" min="-2" max="-2" attributes="0"/>
+                                  <Component id="pnlDatos" min="-2" max="-2" attributes="0" />
+                                  <EmptySpace max="-2" attributes="0" />
+                                  <Component id="pnlSaldo" min="-2" max="-2" attributes="0" />
                               </Group>
                           </Group>
-                          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                          <Component id="jScrollPane3" pref="55" max="32767" attributes="0"/>
-                          <EmptySpace min="13" pref="13" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="10" max="-2" attributes="0" />
+                          <Component id="jScrollPane3" pref="55" max="32767" attributes="0" />
+                          <EmptySpace min="13" pref="13" max="-2" attributes="0" />
                       </Group>
                   </Group>
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Container class="javax.swing.JPanel" name="pnlDatos">
+                <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="pnlDatos">
                   <Properties>
-                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                    </Property>
-                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                      <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
-                        <TitledBorder title="Datos factura">
-                          <Font PropertyName="font" name="Calibri" size="14" style="0"/>
-                        </TitledBorder>
-                      </Border>
-                    </Property>
+                    <Property name="titulo" type="java.lang.String" value="Datos factura" />
                   </Properties>
 
                   <Layout>
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
-                              <EmptySpace max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFactura1" max="32767" attributes="0"/>
-                                  <Component id="lbNombre" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="lbValor" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="lbNit" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="lbFactura" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lbFactura1" max="32767" attributes="0" />
+                                  <Component id="lbNombre" alignment="0" max="32767" attributes="0" />
+                                  <Component id="lbValor" alignment="0" max="32767" attributes="0" />
+                                  <Component id="lbNit" alignment="0" max="32767" attributes="0" />
+                                  <Component id="lbFactura" alignment="0" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="txtValor" alignment="0" pref="279" max="32767" attributes="0"/>
-                                  <Component id="txtNombre" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="txtNit" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="txtFactura" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="txtIngreso" max="32767" attributes="0"/>
+                                  <Component id="txtValor" alignment="0" pref="279" max="32767" attributes="0" />
+                                  <Component id="txtNombre" alignment="0" max="32767" attributes="0" />
+                                  <Component id="txtNit" alignment="0" max="32767" attributes="0" />
+                                  <Component id="txtFactura" alignment="0" max="32767" attributes="0" />
+                                  <Component id="txtIngreso" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                     <DimensionLayout dim="1">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lbFactura1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtIngreso" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lbFactura1" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="txtIngreso" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lbFactura" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtFactura" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lbFactura" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="txtFactura" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lbNit" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtNit" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lbNit" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="txtNit" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lbNombre" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtNombre" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lbNombre" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="txtNombre" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lbValor" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtValor" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lbValor" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="txtValor" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="lbFactura">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFactura">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1"/>
+                          <Font name="Century Gothic" size="16" style="1" />
                         </Property>
-                        <Property name="text" type="java.lang.String" value="No. Factura:"/>
+                        <Property name="text" type="java.lang.String" value="No. Factura:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtFactura">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFactura">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFacturaKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFacturaKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFacturaKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFacturaKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNit">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="text" type="java.lang.String" value="CC/NIT:"/>
+                        <Property name="text" type="java.lang.String" value="CC/NIT:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtNit">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNit">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNitActionPerformed"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNitKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNitKeyTyped"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNitActionPerformed" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNitKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNitKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNombre">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNombre">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="text" type="java.lang.String" value="Nombre:"/>
+                        <Property name="text" type="java.lang.String" value="Nombre:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtNombre">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNombre">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNombreActionPerformed"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNombreKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNombreKeyTyped"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNombreActionPerformed" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNombreKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNombreKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbValor">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbValor">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="text" type="java.lang.String" value="Valor factura:"/>
+                        <Property name="text" type="java.lang.String" value="Valor factura:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtValor">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtValor">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtValorKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtValorKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtValorKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtValorKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbFactura1">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFactura1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1"/>
+                          <Font name="Century Gothic" size="16" style="1" />
                         </Property>
-                        <Property name="text" type="java.lang.String" value="No. Ingreso:"/>
+                        <Property name="text" type="java.lang.String" value="No. Ingreso:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtIngreso">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtIngreso">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIngresoKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIngresoKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIngresoKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIngresoKeyTyped" />
                       </Events>
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="pnlAbonos">
+                <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="pnlAbonos">
                   <Properties>
-                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                    </Property>
-                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                      <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
-                        <TitledBorder title="Abonos">
-                          <Font PropertyName="font" name="Calibri" size="18" style="1"/>
-                        </TitledBorder>
-                      </Border>
-                    </Property>
+                    <Property name="titulo" type="java.lang.String" value="Abonos" />
                   </Properties>
 
                   <Layout>
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jSeparator2" alignment="0" max="32767" attributes="0"/>
-                          <Component id="jSeparator1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jSeparator2" alignment="0" max="32767" attributes="0" />
+                          <Component id="jSeparator1" alignment="0" max="32767" attributes="0" />
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="lbTotalAbonos" min="-2" pref="205" max="-2" attributes="0"/>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Component id="txtTotalAbonos" max="32767" attributes="0"/>
+                                      <Component id="lbTotalAbonos" min="-2" pref="205" max="-2" attributes="0" />
+                                      <EmptySpace type="unrelated" max="-2" attributes="0" />
+                                      <Component id="txtTotalAbonos" max="32767" attributes="0" />
                                   </Group>
                                   <Group type="102" attributes="0">
-                                      <EmptySpace max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0" />
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="102" attributes="0">
-                                              <Component id="lbComprobante" min="-2" max="-2" attributes="0"/>
-                                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                              <Component id="txtComprobante" min="-2" pref="98" max="-2" attributes="0"/>
-                                              <EmptySpace max="32767" attributes="0"/>
-                                              <Component id="lbAbono" min="-2" pref="88" max="-2" attributes="0"/>
-                                              <EmptySpace max="-2" attributes="0"/>
-                                              <Component id="txtNoAbono" min="-2" pref="67" max="-2" attributes="0"/>
+                                              <Component id="lbComprobante" min="-2" max="-2" attributes="0" />
+                                              <EmptySpace type="unrelated" max="-2" attributes="0" />
+                                              <Component id="txtComprobante" min="-2" pref="98" max="-2" attributes="0" />
+                                              <EmptySpace max="32767" attributes="0" />
+                                              <Component id="lbAbono" min="-2" pref="88" max="-2" attributes="0" />
+                                              <EmptySpace max="-2" attributes="0" />
+                                              <Component id="txtNoAbono" min="-2" pref="67" max="-2" attributes="0" />
                                           </Group>
                                           <Group type="102" attributes="0">
                                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                                   <Group type="102" alignment="0" attributes="0">
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="txtIva" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="lbEfectivo1" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
+                                                          <Component id="txtIva" alignment="0" max="32767" attributes="0" />
+                                                          <Component id="lbEfectivo1" alignment="0" min="-2" pref="111" max="-2" attributes="0" />
                                                       </Group>
-                                                      <EmptySpace max="-2" attributes="0"/>
+                                                      <EmptySpace max="-2" attributes="0" />
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="txtIca" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="lbCheque1" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
+                                                          <Component id="txtIca" alignment="0" max="32767" attributes="0" />
+                                                          <Component id="lbCheque1" alignment="0" min="-2" pref="111" max="-2" attributes="0" />
                                                       </Group>
-                                                      <EmptySpace max="-2" attributes="0"/>
+                                                      <EmptySpace max="-2" attributes="0" />
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="txtFuente" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="lbTargeta1" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
+                                                          <Component id="txtFuente" alignment="0" max="32767" attributes="0" />
+                                                          <Component id="lbTargeta1" alignment="0" min="-2" pref="111" max="-2" attributes="0" />
                                                       </Group>
-                                                      <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                                                      <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="txtOtro" max="32767" attributes="0"/>
-                                                          <Component id="lbNC1" max="32767" attributes="0"/>
+                                                          <Component id="txtOtro" max="32767" attributes="0" />
+                                                          <Component id="lbNC1" max="32767" attributes="0" />
                                                       </Group>
                                                   </Group>
                                                   <Group type="102" alignment="0" attributes="0">
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="txtEfectivo" max="32767" attributes="0"/>
-                                                          <Component id="lbEfectivo" min="-2" pref="111" max="-2" attributes="0"/>
+                                                          <Component id="txtEfectivo" max="32767" attributes="0" />
+                                                          <Component id="lbEfectivo" min="-2" pref="111" max="-2" attributes="0" />
                                                       </Group>
-                                                      <EmptySpace max="-2" attributes="0"/>
+                                                      <EmptySpace max="-2" attributes="0" />
                                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                                          <Component id="txtCheque" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="lbCheque" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
+                                                          <Component id="txtCheque" alignment="0" max="32767" attributes="0" />
+                                                          <Component id="lbCheque" alignment="0" min="-2" pref="111" max="-2" attributes="0" />
                                                       </Group>
-                                                      <EmptySpace max="-2" attributes="0"/>
+                                                      <EmptySpace max="-2" attributes="0" />
                                                       <Group type="103" groupAlignment="0" attributes="0">
                                                           <Group type="102" attributes="0">
-                                                              <Component id="lbTargeta" min="-2" pref="111" max="-2" attributes="0"/>
-                                                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                                                              <Component id="lbTargeta" min="-2" pref="111" max="-2" attributes="0" />
+                                                              <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                                                           </Group>
                                                           <Group type="102" alignment="1" attributes="0">
-                                                              <Component id="txtTargeta" min="-2" pref="111" max="-2" attributes="0"/>
-                                                              <EmptySpace max="-2" attributes="0"/>
+                                                              <Component id="txtTargeta" min="-2" pref="111" max="-2" attributes="0" />
+                                                              <EmptySpace max="-2" attributes="0" />
                                                           </Group>
                                                       </Group>
                                                       <Group type="103" groupAlignment="0" attributes="0">
-                                                          <Component id="txtDescFinanciero" max="32767" attributes="0"/>
-                                                          <Component id="lbNC2" max="32767" attributes="0"/>
+                                                          <Component id="txtDescFinanciero" max="32767" attributes="0" />
+                                                          <Component id="lbNC2" max="32767" attributes="0" />
                                                       </Group>
                                                   </Group>
                                               </Group>
-                                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                              <EmptySpace min="0" pref="0" max="32767" attributes="0" />
                                           </Group>
-                                          <Component id="jPanel4" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="jPanel4" alignment="0" max="32767" attributes="0" />
                                       </Group>
                                   </Group>
                               </Group>
-                              <EmptySpace max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0" />
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0" />
                               <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                  <Component id="txtAbonado" max="32767" attributes="0"/>
-                                  <Component id="lbAbonado" min="-2" pref="147" max="-2" attributes="0"/>
+                                  <Component id="txtAbonado" max="32767" attributes="0" />
+                                  <Component id="lbAbonado" min="-2" pref="147" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace type="unrelated" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbPendiente" alignment="0" min="-2" pref="147" max="-2" attributes="0"/>
-                                  <Component id="txtPendiente" alignment="0" min="-2" pref="147" max="-2" attributes="0"/>
+                                  <Component id="lbPendiente" alignment="0" min="-2" pref="147" max="-2" attributes="0" />
+                                  <Component id="txtPendiente" alignment="0" min="-2" pref="147" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -412,386 +392,390 @@
                           <Group type="102" alignment="0" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="lbAbonado" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                      <Component id="txtAbonado" min="-2" max="-2" attributes="0"/>
+                                      <Component id="lbAbonado" min="-2" max="-2" attributes="0" />
+                                      <EmptySpace min="-2" pref="4" max="-2" attributes="0" />
+                                      <Component id="txtAbonado" min="-2" max="-2" attributes="0" />
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="lbPendiente" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                      <Component id="txtPendiente" min="-2" max="-2" attributes="0"/>
+                                      <Component id="lbPendiente" min="-2" max="-2" attributes="0" />
+                                      <EmptySpace min="-2" pref="4" max="-2" attributes="0" />
+                                      <Component id="txtPendiente" min="-2" max="-2" attributes="0" />
                                   </Group>
                               </Group>
-                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="jSeparator1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-                              <Component id="jPanel4" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace pref="10" max="32767" attributes="0"/>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0" />
+                              <Component id="jSeparator1" min="-2" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="15" max="-2" attributes="0" />
+                              <Component id="jPanel4" min="-2" max="-2" attributes="0" />
+                              <EmptySpace pref="10" max="32767" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lbNC2" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="lbTargeta" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="lbCheque" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="lbEfectivo" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lbNC2" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="lbTargeta" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="lbCheque" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="lbEfectivo" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
+                              <EmptySpace min="0" pref="0" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="txtDescFinanciero" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtTargeta" alignment="3" max="32767" attributes="0"/>
-                                  <Component id="txtCheque" alignment="3" max="32767" attributes="0"/>
-                                  <Component id="txtEfectivo" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtDescFinanciero" alignment="3" min="-2" max="-2" attributes="0" />
+                                  <Component id="txtTargeta" alignment="3" max="32767" attributes="0" />
+                                  <Component id="txtCheque" alignment="3" max="32767" attributes="0" />
+                                  <Component id="txtEfectivo" alignment="3" min="-2" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="lbEfectivo1" max="32767" attributes="0"/>
-                                      <Component id="lbCheque1" max="32767" attributes="0"/>
-                                      <Component id="lbTargeta1" max="32767" attributes="0"/>
+                                      <Component id="lbEfectivo1" max="32767" attributes="0" />
+                                      <Component id="lbCheque1" max="32767" attributes="0" />
+                                      <Component id="lbTargeta1" max="32767" attributes="0" />
                                   </Group>
-                                  <Component id="lbNC1" alignment="0" min="-2" pref="21" max="-2" attributes="0"/>
+                                  <Component id="lbNC1" alignment="0" min="-2" pref="21" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
+                              <EmptySpace min="0" pref="0" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="txtOtro" max="32767" attributes="0"/>
-                                  <Component id="txtFuente" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="txtIca" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="txtIva" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="txtOtro" max="32767" attributes="0" />
+                                  <Component id="txtFuente" alignment="0" max="32767" attributes="0" />
+                                  <Component id="txtIca" alignment="0" max="32767" attributes="0" />
+                                  <Component id="txtIva" alignment="0" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="jSeparator2" min="-2" pref="7" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0" />
+                              <Component id="jSeparator2" min="-2" pref="7" max="-2" attributes="0" />
+                              <EmptySpace type="unrelated" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="lbTotalAbonos" max="32767" attributes="0"/>
-                                  <Component id="txtTotalAbonos" min="-2" pref="40" max="-2" attributes="0"/>
+                                  <Component id="lbTotalAbonos" max="32767" attributes="0" />
+                                  <Component id="txtTotalAbonos" min="-2" pref="40" max="-2" attributes="0" />
                               </Group>
-                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                  <Component id="txtComprobante" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="txtComprobante" alignment="0" max="32767" attributes="0" />
                                   <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="lbAbono" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtNoAbono" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                                      <Component id="lbAbono" alignment="3" min="-2" max="-2" attributes="0" />
+                                      <Component id="txtNoAbono" alignment="3" min="-2" pref="38" max="-2" attributes="0" />
                                   </Group>
-                                  <Component id="lbComprobante" max="32767" attributes="0"/>
+                                  <Component id="lbComprobante" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace pref="20" max="32767" attributes="0"/>
+                              <EmptySpace pref="20" max="32767" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JTextField" name="txtAbonado">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtAbonado">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtAbonadoKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtAbonadoKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtAbonadoKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtAbonadoKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbAbonado">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbAbonado">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Abonado:"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Abonado:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbPendiente">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbPendiente">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Pendiente:"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Pendiente:" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtPendiente">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtPendiente">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtPendienteKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtPendienteKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtPendienteKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtPendienteKeyTyped" />
                       </Events>
                     </Component>
                     <Component class="javax.swing.JSeparator" name="jSeparator1">
-                    </Component>
-                    <Component class="javax.swing.JLabel" name="lbEfectivo">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
-                        </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Efectivo"/>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="e8" green="e2" red="dd" type="rgb" /></Property>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtEfectivo">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbEfectivo">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Efectivo" noResource="true"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Efectivo" />
+                      </Properties>
+                    </Component>
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtEfectivo">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Century Gothic" size="14" style="0" />
+                        </Property>
+                        <Property name="name" type="java.lang.String" value="Efectivo" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtEfectivoFocusGained"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyTyped"/>
+                        <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtEfectivoFocusGained" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyTyped" />
                       </Events>
                     </Component>
                     <Component class="javax.swing.JSeparator" name="jSeparator2">
-                    </Component>
-                    <Component class="javax.swing.JLabel" name="lbCheque">
                       <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
-                        </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Cheque"/>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="e8" green="e2" red="dd" type="rgb" /></Property>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtCheque">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCheque">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Cheque" noResource="true"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Cheque" />
+                      </Properties>
+                    </Component>
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtCheque">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Century Gothic" size="14" style="0" />
+                        </Property>
+                        <Property name="name" type="java.lang.String" value="Cheque" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbTargeta">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTargeta">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Tarjeta"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Tarjeta" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtTargeta">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtTargeta">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Tarjeta" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Tarjeta" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbTotalAbonos">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTotalAbonos">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1"/>
+                          <Font name="Century Gothic" size="16" style="1" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="TOTAL ABONOS"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="TOTAL ABONOS" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtTotalAbonos">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtTotalAbonos">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Tahoma" size="24" style="0"/>
+                          <Font name="Tahoma" size="24" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTotalAbonosKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTotalAbonosKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTotalAbonosKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTotalAbonosKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbComprobante">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbComprobante">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1"/>
+                          <Font name="Century Gothic" size="16" style="1" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Numero Comprobante"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Numero Comprobante" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtComprobante">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtComprobante">
                       <Properties>
-                        <Property name="name" type="java.lang.String" value="Comprobante" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Comprobante" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtComprobanteKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtComprobanteKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtComprobanteKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtComprobanteKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbAbono">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbAbono">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1"/>
+                          <Font name="Century Gothic" size="16" style="1" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Pago No."/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Pago No." />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="txtNoAbono">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="txtNoAbono">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Tahoma" size="18" style="1"/>
+                          <Font name="Tahoma" size="18" style="1" />
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="0" green="0" red="ff" type="rgb"/>
+                          <Color blue="0" green="0" red="ff" type="rgb" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="3"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="3" />
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                            <LineBorder/>
+                            <LineBorder />
                           </Border>
                         </Property>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtFuente">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFuente">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Rte.Fuente" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Rte.Fuente" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbCheque1">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCheque1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Rte.Ica"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Rte.Ica" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtIva">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtIva">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Rte.Iva" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Rte.Iva" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtIvaFocusGained"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyTyped"/>
+                        <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtIvaFocusGained" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNC1">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNC1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Descuento Pago"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Descuento Pago" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbEfectivo1">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbEfectivo1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Rte.Iva"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Rte.Iva" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbTargeta1">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTargeta1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Rte.Fuente"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Rte.Fuente" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtIca">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtIca">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Rte.Ica" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Rte.Ica" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtOtro">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtOtro">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Otros" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Otros" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNC2">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNC2">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Century Gothic" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="Desc Financiero"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="Desc Financiero" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtDescFinanciero">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtDescFinanciero">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Century Gothic" size="14" style="0" />
                         </Property>
-                        <Property name="name" type="java.lang.String" value="Otros" noResource="true"/>
+                        <Property name="name" type="java.lang.String" value="Otros" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtDescFinancieroActionPerformed"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDescFinancieroKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDescFinancieroKeyTyped"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtDescFinancieroActionPerformed" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDescFinancieroKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDescFinancieroKeyTyped" />
                       </Events>
                     </Component>
                     <Container class="javax.swing.JPanel" name="jPanel4">
                       <Properties>
-                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                        </Property>
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb" /></Property>
                       </Properties>
 
                       <Layout>
                         <DimensionLayout dim="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
-                                  <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="rdAbonoFactura" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                                  <Component id="rdAbonoGeneral" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="32767" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0" />
+                                  <Component id="rdAbonoFactura" min="-2" max="-2" attributes="0" />
+                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+                                  <Component id="rdAbonoGeneral" min="-2" max="-2" attributes="0" />
+                                  <EmptySpace max="32767" attributes="0" />
                               </Group>
                           </Group>
                         </DimensionLayout>
                         <DimensionLayout dim="1">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
-                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                                   <Group type="103" groupAlignment="3" attributes="0">
-                                      <Component id="rdAbonoFactura" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="rdAbonoGeneral" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="rdAbonoFactura" alignment="3" min="-2" max="-2" attributes="0" />
+                                      <Component id="rdAbonoGeneral" alignment="3" min="-2" max="-2" attributes="0" />
                                   </Group>
-                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -800,278 +784,236 @@
                         <Component class="javax.swing.JRadioButton" name="rdAbonoFactura">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                              <Color blue="ff" green="ff" red="ff" type="rgb" />
                             </Property>
                             <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                              <ComponentRef name="buttonGroup1"/>
+                              <ComponentRef name="buttonGroup1" />
                             </Property>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Tahoma" size="14" style="1"/>
+                              <Font name="Tahoma" size="14" style="1" />
                             </Property>
-                            <Property name="selected" type="boolean" value="true"/>
-                            <Property name="text" type="java.lang.String" value="Abono Factura"/>
+                            <Property name="selected" type="boolean" value="true" />
+                            <Property name="text" type="java.lang.String" value="Abono Factura" />
                           </Properties>
                           <Events>
-                            <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="rdAbonoFacturaItemStateChanged"/>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="rdAbonoFacturaActionPerformed"/>
+                            <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="rdAbonoFacturaItemStateChanged" />
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="rdAbonoFacturaActionPerformed" />
                           </Events>
                         </Component>
                         <Component class="javax.swing.JRadioButton" name="rdAbonoGeneral">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                              <Color blue="ff" green="ff" red="ff" type="rgb" />
                             </Property>
                             <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                              <ComponentRef name="buttonGroup1"/>
+                              <ComponentRef name="buttonGroup1" />
                             </Property>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Tahoma" size="14" style="1"/>
+                              <Font name="Tahoma" size="14" style="1" />
                             </Property>
-                            <Property name="text" type="java.lang.String" value="Abono General"/>
+                            <Property name="text" type="java.lang.String" value="Abono General" />
                           </Properties>
                           <Events>
-                            <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="rdAbonoGeneralItemStateChanged"/>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="rdAbonoGeneralActionPerformed"/>
+                            <EventHandler event="itemStateChanged" listener="java.awt.event.ItemListener" parameters="java.awt.event.ItemEvent" handler="rdAbonoGeneralItemStateChanged" />
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="rdAbonoGeneralActionPerformed" />
                           </Events>
                         </Component>
                       </SubComponents>
                     </Container>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="pnlSaldo">
+                <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="pnlSaldo">
                   <Properties>
-                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                    </Property>
-                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                      <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
-                        <TitledBorder/>
-                      </Border>
-                    </Property>
                   </Properties>
 
                   <Layout>
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="24" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="txtSaldoCuentas" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="lbNit26" alignment="1" pref="372" max="32767" attributes="0"/>
-                                  <Component id="txtSaldo" alignment="1" max="32767" attributes="0"/>
-                                  <Component id="lbNit24" alignment="1" max="32767" attributes="0"/>
-                                  <Component id="txtSaldo1" alignment="1" max="32767" attributes="0"/>
-                                  <Component id="lbNit25" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="txtSaldoCuentas" alignment="0" max="32767" attributes="0" />
+                                  <Component id="lbNit26" alignment="1" pref="372" max="32767" attributes="0" />
+                                  <Component id="txtSaldo" alignment="1" max="32767" attributes="0" />
+                                  <Component id="lbNit24" alignment="1" max="32767" attributes="0" />
+                                  <Component id="txtSaldo1" alignment="1" max="32767" attributes="0" />
+                                  <Component id="lbNit25" alignment="1" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="28" max="-2" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                     <DimensionLayout dim="1">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
-                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                              <Component id="lbNit25" min="-2" pref="20" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="txtSaldo1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                              <Component id="lbNit24" min="-2" pref="20" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="txtSaldo" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="lbNit26" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
-                              <Component id="txtSaldoCuentas" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
+                              <Component id="lbNit25" min="-2" pref="20" max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0" />
+                              <Component id="txtSaldo1" min="-2" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
+                              <Component id="lbNit24" min="-2" pref="20" max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0" />
+                              <Component id="txtSaldo" min="-2" max="-2" attributes="0" />
+                              <EmptySpace type="unrelated" max="-2" attributes="0" />
+                              <Component id="lbNit26" min="-2" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
+                              <Component id="txtSaldoCuentas" min="-2" max="-2" attributes="0" />
+                              <EmptySpace max="32767" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JTextField" name="txtSaldo">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtSaldo">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="36" style="0"/>
+                          <Font name="Century Gothic" size="36" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtSaldoActionPerformed"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoKeyTyped"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtSaldoActionPerformed" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoKeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNit24">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit24">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Century Gothic" size="18" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Saldo total"/>
+                        <Property name="horizontalAlignment" type="int" value="2" />
+                        <Property name="text" type="java.lang.String" value="Saldo total" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNit25">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit25">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Century Gothic" size="18" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Saldo"/>
+                        <Property name="horizontalAlignment" type="int" value="2" />
+                        <Property name="text" type="java.lang.String" value="Saldo" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtSaldo1">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtSaldo1">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="36" style="0"/>
+                          <Font name="Century Gothic" size="36" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtSaldo1ActionPerformed"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldo1KeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldo1KeyTyped"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtSaldo1ActionPerformed" />
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldo1KeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldo1KeyTyped" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lbNit26">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit26">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Century Gothic" size="18" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="2"/>
-                        <Property name="text" type="java.lang.String" value="Saldo Cuentas Seleccionadas"/>
+                        <Property name="horizontalAlignment" type="int" value="2" />
+                        <Property name="text" type="java.lang.String" value="Saldo Cuentas Seleccionadas" />
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtSaldoCuentas">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtSaldoCuentas">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false"/>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="36" style="0"/>
+                          <Font name="Century Gothic" size="36" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0"/>
-                        <Property name="text" type="java.lang.String" value="0"/>
-                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+                        <Property name="horizontalAlignment" type="int" value="0" />
+                        <Property name="text" type="java.lang.String" value="0" />
+                        <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyReleased"/>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyReleased" />
+                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyTyped" />
                       </Events>
                     </Component>
                   </SubComponents>
                 </Container>
                 <Container class="javax.swing.JScrollPane" name="jScrollPane3">
                   <AuxValues>
-                    <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                    <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
                   </AuxValues>
 
-                  <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                  <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
                   <SubComponents>
-                    <Component class="javax.swing.JTable" name="tblCartera">
+                    <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblCartera">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Century Gothic" size="18" style="0" />
                         </Property>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                          <Table columnCount="0" rowCount="4"/>
+                          <Table columnCount="0" rowCount="4" />
                         </Property>
                         <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
-                          <TableColumnModel selectionModel="0"/>
+                          <TableColumnModel selectionModel="0" />
                         </Property>
-                        <Property name="rowHeight" type="int" value="25"/>
+                        <Property name="rowHeight" type="int" value="25" />
                         <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
-                          <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
+                          <TableHeader reorderingAllowed="false" resizingAllowed="true" />
                         </Property>
                       </Properties>
                       <Events>
-                        <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblCarteraMouseClicked"/>
-                        <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblCarteraMouseEntered"/>
-                        <EventHandler event="mousePressed" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblCarteraMousePressed"/>
+                        <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblCarteraMouseClicked" />
+                        <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblCarteraMouseEntered" />
+                        <EventHandler event="mousePressed" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblCarteraMousePressed" />
                       </Events>
                     </Component>
                   </SubComponents>
                 </Container>
                 <Container class="javax.swing.JPanel" name="jPanel3">
                   <Properties>
-                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                    </Property>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb" /></Property>
                   </Properties>
 
                   <Layout>
                     <DimensionLayout dim="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="btnVolver" min="-2" pref="132" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnGuardarPago" min="-2" pref="215" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0" />
+                              <Component id="btnVolver" min="-2" pref="132" max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0" />
+                              <Component id="btnGuardarPago" min="-2" pref="215" max="-2" attributes="0" />
+                              <EmptySpace max="32767" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                     <DimensionLayout dim="1">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="2" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="btnGuardarPago" max="32767" attributes="0"/>
-                                  <Component id="btnVolver" max="32767" attributes="0"/>
+                                  <Component id="btnGuardarPago" max="32767" attributes="0" />
+                                  <Component id="btnVolver" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0" />
                           </Group>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JButton" name="btnGuardarPago">
+                    <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnGuardarPago">
                       <Properties>
-                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="71" green="cc" red="2e" type="rgb"/>
-                        </Property>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Arial" size="16" style="0"/>
-                        </Property>
-                        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/imagenes/comun/guardar.png"/>
-                        </Property>
-                        <Property name="text" type="java.lang.String" value="GUARDAR ABONO"/>
-                        <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                          <Color id="Cursor de Mano"/>
-                        </Property>
-                        <Property name="horizontalTextPosition" type="int" value="2"/>
-                        <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
-                          <Insets value="[2, 7, 2, 5]"/>
-                        </Property>
+                        <Property name="text" type="java.lang.String" value="GUARDAR ABONO" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGuardarPagoActionPerformed"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGuardarPagoActionPerformed" />
                       </Events>
                     </Component>
-                    <Component class="javax.swing.JButton" name="btnVolver">
+                    <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnVolver">
                       <Properties>
-                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="cc" green="cc" red="cc" type="rgb"/>
-                        </Property>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Arial" size="14" style="1"/>
-                        </Property>
-                        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/imagenes/comun/anterior.png"/>
-                        </Property>
-                        <Property name="text" type="java.lang.String" value="VOLVER"/>
-                        <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                          <Color id="Cursor de Mano"/>
-                        </Property>
-                        <Property name="horizontalTextPosition" type="int" value="2"/>
-                        <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
-                          <Insets value="[2, 7, 2, 5]"/>
-                        </Property>
+                        <Property name="text" type="java.lang.String" value="VOLVER" />
                       </Properties>
                       <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVolverActionPerformed"/>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVolverActionPerformed" />
                       </Events>
                     </Component>
                   </SubComponents>
@@ -1082,14 +1024,12 @@
         </Container>
         <Container class="javax.swing.JPanel" name="jPanel2">
           <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
-            </Property>
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="ff" red="ff" type="rgb" /></Property>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
               <JTabbedPaneConstraints tabName="LISTA">
-                <Property name="tabTitle" type="java.lang.String" value="LISTA"/>
+                <Property name="tabTitle" type="java.lang.String" value="LISTA" />
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
@@ -1098,38 +1038,38 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0" />
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPane1" max="32767" attributes="0"/>
+                          <Component id="jScrollPane1" max="32767" attributes="0" />
                           <Group type="102" alignment="1" attributes="0">
-                              <Component id="btnAnular" min="-2" pref="170" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="btnActualizar" min="-2" pref="291" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnVerMas" min="-2" pref="148" max="-2" attributes="0"/>
+                              <Component id="btnAnular" min="-2" pref="170" max="-2" attributes="0" />
+                              <EmptySpace max="32767" attributes="0" />
+                              <Component id="btnActualizar" min="-2" pref="291" max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0" />
+                              <Component id="btnVerMas" min="-2" pref="148" max="-2" attributes="0" />
                           </Group>
-                          <Component id="jPanel1" alignment="0" max="32767" attributes="0"/>
+                          <Component id="jPanel1" alignment="0" max="32767" attributes="0" />
                       </Group>
-                      <EmptySpace max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0" />
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace min="-2" max="-2" attributes="0"/>
-                      <Component id="jScrollPane1" pref="396" max="32767" attributes="0"/>
-                      <EmptySpace min="-2" max="-2" attributes="0"/>
-                      <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" max="-2" attributes="0" />
+                      <Component id="jScrollPane1" pref="396" max="32767" attributes="0" />
+                      <EmptySpace min="-2" max="-2" attributes="0" />
+                      <Component id="jPanel1" min="-2" max="-2" attributes="0" />
+                      <EmptySpace min="-2" pref="10" max="-2" attributes="0" />
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                              <Component id="btnActualizar" alignment="3" pref="43" max="32767" attributes="0"/>
-                              <Component id="btnAnular" alignment="3" max="32767" attributes="0"/>
+                              <Component id="btnActualizar" alignment="3" pref="43" max="32767" attributes="0" />
+                              <Component id="btnAnular" alignment="3" max="32767" attributes="0" />
                           </Group>
-                          <Component id="btnVerMas" alignment="0" max="32767" attributes="0"/>
+                          <Component id="btnVerMas" alignment="0" max="32767" attributes="0" />
                       </Group>
-                      <EmptySpace min="-2" pref="11" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="11" max="-2" attributes="0" />
                   </Group>
               </Group>
             </DimensionLayout>
@@ -1137,212 +1077,155 @@
           <SubComponents>
             <Container class="javax.swing.JScrollPane" name="jScrollPane1">
               <AuxValues>
-                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
               </AuxValues>
 
-              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
               <SubComponents>
-                <Component class="javax.swing.JTable" name="tblPagosPendientes">
+                <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPagosPendientes">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="18" style="0"/>
+                      <Font name="Century Gothic" size="18" style="0" />
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="6" rowCount="0">
-                        <Column editable="true" title="INGRESO" type="java.lang.Object"/>
-                        <Column editable="true" title="FACTURA" type="java.lang.Object"/>
-                        <Column editable="true" title="NIT" type="java.lang.Object"/>
-                        <Column editable="true" title="NOM. PROVEEDOR" type="java.lang.Object"/>
-                        <Column editable="true" title="FECHA DE FACTURA" type="java.lang.Object"/>
-                        <Column editable="true" title="VALOR" type="java.lang.Object"/>
+                        <Column editable="true" title="INGRESO" type="java.lang.Object" />
+                        <Column editable="true" title="FACTURA" type="java.lang.Object" />
+                        <Column editable="true" title="NIT" type="java.lang.Object" />
+                        <Column editable="true" title="NOM. PROVEEDOR" type="java.lang.Object" />
+                        <Column editable="true" title="FECHA DE FACTURA" type="java.lang.Object" />
+                        <Column editable="true" title="VALOR" type="java.lang.Object" />
                       </Table>
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
+                          <Title />
+                          <Editor />
+                          <Renderer />
                         </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
+                          <Title />
+                          <Editor />
+                          <Renderer />
                         </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
+                          <Title />
+                          <Editor />
+                          <Renderer />
                         </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
+                          <Title />
+                          <Editor />
+                          <Renderer />
                         </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
+                          <Title />
+                          <Editor />
+                          <Renderer />
                         </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                          <Title/>
-                          <Editor/>
-                          <Renderer/>
+                          <Title />
+                          <Editor />
+                          <Renderer />
                         </Column>
                       </TableColumnModel>
                     </Property>
-                    <Property name="rowHeight" type="int" value="24"/>
+                    <Property name="rowHeight" type="int" value="24" />
                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
-                      <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
+                      <TableHeader reorderingAllowed="false" resizingAllowed="true" />
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMouseClicked"/>
-                    <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMouseEntered"/>
-                    <EventHandler event="mousePressed" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMousePressed"/>
-                    <EventHandler event="mouseReleased" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMouseReleased"/>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMouseClicked" />
+                    <EventHandler event="mouseEntered" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMouseEntered" />
+                    <EventHandler event="mousePressed" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMousePressed" />
+                    <EventHandler event="mouseReleased" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblPagosPendientesMouseReleased" />
                   </Events>
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JButton" name="btnActualizar">
+            <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnActualizar">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="e2" green="ad" red="5d" type="rgb"/>
-                </Property>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="18" style="0"/>
-                </Property>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/imagenes/comun/actualizar.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="Actualizar pagos pendientes"/>
-                <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Cursor de Mano"/>
-                </Property>
-                <Property name="horizontalTextPosition" type="int" value="2"/>
-                <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
-                  <Insets value="[2, 7, 2, 5]"/>
-                </Property>
+                <Property name="text" type="java.lang.String" value="Actualizar pagos pendientes" />
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnActualizarActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnActualizarActionPerformed" />
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="btnVerMas">
+            <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnVerMas">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="cc" green="cc" red="cc" type="rgb"/>
-                </Property>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="18" style="0"/>
-                </Property>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/imagenes/comun/buscar.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="Ver m&#xe1;s"/>
-                <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Cursor de Mano"/>
-                </Property>
-                <Property name="horizontalTextPosition" type="int" value="2"/>
-                <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
-                  <Insets value="[2, 7, 2, 5]"/>
-                </Property>
+                <Property name="text" type="java.lang.String" value="Ver más" />
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVerMasActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVerMasActionPerformed" />
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="btnAnular">
+            <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnAnular">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="8a" green="94" red="f1" type="rgb"/>
-                </Property>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="18" style="0"/>
-                </Property>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/imagenes/comun/borrar2.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="Anular pago"/>
-                <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-                  <Color id="Cursor de Mano"/>
-                </Property>
-                <Property name="horizontalTextPosition" type="int" value="2"/>
-                <Property name="margin" type="java.awt.Insets" editor="org.netbeans.beaninfo.editors.InsetsEditor">
-                  <Insets value="[2, 7, 2, 5]"/>
-                </Property>
+                <Property name="text" type="java.lang.String" value="Anular pago" />
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAnularActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAnularActionPerformed" />
               </Events>
             </Component>
-            <Container class="javax.swing.JPanel" name="jPanel1">
+            <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="jPanel1">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                </Property>
-                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
-                    <TitledBorder title="Filtros">
-                      <Font PropertyName="font" name="Arial" size="14" style="0"/>
-                    </TitledBorder>
-                  </Border>
-                </Property>
+                <Property name="titulo" type="java.lang.String" value="Filtros" />
               </Properties>
 
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="lbNit5" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" max="-2" attributes="0"/>
-                          <Component id="txtBuscadorIngreso" min="-2" pref="89" max="-2" attributes="0"/>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="lbNit2" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" max="-2" attributes="0"/>
-                          <Component id="txtBuscadorFactura" min="-2" pref="89" max="-2" attributes="0"/>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="lbNit3" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="txtBuscadorDocumento" min="-2" pref="169" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="lbNit4" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtBuscadorNombre" pref="257" max="32767" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0" />
+                          <Component id="lbNit5" min="-2" max="-2" attributes="0" />
+                          <EmptySpace min="-2" max="-2" attributes="0" />
+                          <Component id="txtBuscadorIngreso" min="-2" pref="89" max="-2" attributes="0" />
+                          <EmptySpace type="separate" max="-2" attributes="0" />
+                          <Component id="lbNit2" min="-2" max="-2" attributes="0" />
+                          <EmptySpace min="-2" max="-2" attributes="0" />
+                          <Component id="txtBuscadorFactura" min="-2" pref="89" max="-2" attributes="0" />
+                          <EmptySpace type="separate" max="-2" attributes="0" />
+                          <Component id="lbNit3" min="-2" max="-2" attributes="0" />
+                          <EmptySpace max="-2" attributes="0" />
+                          <Component id="txtBuscadorDocumento" min="-2" pref="169" max="-2" attributes="0" />
+                          <EmptySpace type="unrelated" max="-2" attributes="0" />
+                          <Component id="lbNit4" min="-2" max="-2" attributes="0" />
+                          <EmptySpace type="unrelated" min="-2" max="-2" attributes="0" />
+                          <Component id="txtBuscadorNombre" pref="257" max="32767" attributes="0" />
+                          <EmptySpace max="-2" attributes="0" />
                       </Group>
                   </Group>
                 </DimensionLayout>
                 <DimensionLayout dim="1">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
-                                  <Component id="lbNit4" max="32767" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="lbNit4" max="32767" attributes="0" />
+                                  <EmptySpace max="-2" attributes="0" />
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Group type="103" groupAlignment="1" attributes="0">
                                       <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                          <Component id="txtBuscadorIngreso" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="lbNit5" alignment="1" max="32767" attributes="0"/>
+                                          <Component id="txtBuscadorIngreso" alignment="0" max="32767" attributes="0" />
+                                          <Component id="lbNit5" alignment="1" max="32767" attributes="0" />
                                       </Group>
                                       <Group type="103" alignment="1" groupAlignment="0" attributes="0">
                                           <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="txtBuscadorFactura" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="lbNit2" alignment="1" min="-2" pref="26" max="-2" attributes="0"/>
+                                              <Component id="txtBuscadorFactura" alignment="0" max="32767" attributes="0" />
+                                              <Component id="lbNit2" alignment="1" min="-2" pref="26" max="-2" attributes="0" />
                                           </Group>
                                           <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                                              <Component id="lbNit3" alignment="3" min="-2" pref="25" max="-2" attributes="0"/>
-                                              <Component id="txtBuscadorDocumento" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="txtBuscadorNombre" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lbNit3" alignment="3" min="-2" pref="25" max="-2" attributes="0" />
+                                              <Component id="txtBuscadorDocumento" alignment="3" min="-2" max="-2" attributes="0" />
+                                              <Component id="txtBuscadorNombre" alignment="3" min="-2" max="-2" attributes="0" />
                                           </Group>
                                       </Group>
                                   </Group>
-                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                               </Group>
                           </Group>
                       </Group>
@@ -1350,76 +1233,76 @@
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="javax.swing.JLabel" name="lbNit5">
+                <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit5">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="16" style="0"/>
+                      <Font name="Arial" size="16" style="0" />
                     </Property>
-                    <Property name="text" type="java.lang.String" value="N&#xfa;mero ingreso:"/>
+                    <Property name="text" type="java.lang.String" value="Número ingreso:" />
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtBuscadorIngreso">
+                <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtBuscadorIngreso">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="14" style="0"/>
+                      <Font name="Century Gothic" size="14" style="0" />
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorIngresoKeyReleased"/>
+                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorIngresoKeyReleased" />
                   </Events>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtBuscadorFactura">
+                <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtBuscadorFactura">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="14" style="0"/>
+                      <Font name="Century Gothic" size="14" style="0" />
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorFacturaKeyReleased"/>
+                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorFacturaKeyReleased" />
                   </Events>
                 </Component>
-                <Component class="javax.swing.JLabel" name="lbNit2">
+                <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit2">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="16" style="0"/>
+                      <Font name="Arial" size="16" style="0" />
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Factura:"/>
+                    <Property name="text" type="java.lang.String" value="Factura:" />
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="lbNit3">
+                <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit3">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="16" style="0"/>
+                      <Font name="Arial" size="16" style="0" />
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Nit:"/>
+                    <Property name="text" type="java.lang.String" value="Nit:" />
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtBuscadorDocumento">
+                <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtBuscadorDocumento">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="14" style="0"/>
+                      <Font name="Century Gothic" size="14" style="0" />
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorDocumentoKeyReleased"/>
+                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorDocumentoKeyReleased" />
                   </Events>
                 </Component>
-                <Component class="javax.swing.JLabel" name="lbNit4">
+                <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit4">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="16" style="0"/>
+                      <Font name="Arial" size="16" style="0" />
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Nombre:"/>
+                    <Property name="text" type="java.lang.String" value="Nombre:" />
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtBuscadorNombre">
+                <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtBuscadorNombre">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="14" style="0"/>
+                      <Font name="Century Gothic" size="14" style="0" />
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorNombreKeyReleased"/>
+                    <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBuscadorNombreKeyReleased" />
                   </Events>
                 </Component>
               </SubComponents>
@@ -1430,54 +1313,60 @@
     </Container>
     <Container class="javax.swing.JPanel" name="pnlInvisible">
 
+      <Properties>
+
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="fd" green="fc" red="fb" type="rgb" /></Property>
+
+      </Properties>
+
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Component id="txtIdSistema" min="-2" pref="199" max="-2" attributes="0"/>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Component id="cmbListas" min="-2" pref="54" max="-2" attributes="0"/>
-                  <EmptySpace max="32767" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0" />
+                  <Component id="txtIdSistema" min="-2" pref="199" max="-2" attributes="0" />
+                  <EmptySpace max="-2" attributes="0" />
+                  <Component id="cmbListas" min="-2" pref="54" max="-2" attributes="0" />
+                  <EmptySpace max="32767" attributes="0" />
               </Group>
           </Group>
         </DimensionLayout>
         <DimensionLayout dim="1">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Component id="cmbListas" max="32767" attributes="0"/>
-                      <Component id="txtIdSistema" max="32767" attributes="0"/>
+                      <Component id="cmbListas" max="32767" attributes="0" />
+                      <Component id="txtIdSistema" max="32767" attributes="0" />
                   </Group>
-                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
               </Group>
           </Group>
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JTextField" name="txtIdSistema">
+        <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtIdSistema">
           <Properties>
-            <Property name="editable" type="boolean" value="false"/>
+            <Property name="editable" type="boolean" value="false" />
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="14" style="0"/>
+              <Font name="Century Gothic" size="14" style="0" />
             </Property>
-            <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
+            <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtIdSistemaActionPerformed"/>
-            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIdSistemaKeyReleased"/>
-            <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIdSistemaKeyTyped"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtIdSistemaActionPerformed" />
+            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIdSistemaKeyReleased" />
+            <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIdSistemaKeyTyped" />
           </Events>
         </Component>
-        <Component class="javax.swing.JComboBox" name="cmbListas">
+        <Component class="Vista.Estilos.Componentes.CampoLista" name="cmbListas">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
-                <StringItem index="0" value="L1"/>
-                <StringItem index="1" value="L2"/>
-                <StringItem index="2" value="L3"/>
-                <StringItem index="3" value="L4"/>
+                <StringItem index="0" value="L1" />
+                <StringItem index="1" value="L2" />
+                <StringItem index="2" value="L3" />
+                <StringItem index="3" value="L4" />
               </StringArray>
             </Property>
           </Properties>

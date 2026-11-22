@@ -161,10 +161,10 @@
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                   <SubComponents>
-                    <Component class="javax.swing.JTable" name="tblPendientes">
+                    <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblPendientes">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Arial" size="14" style="0"/>
                         </Property>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                           <Table columnCount="8" rowCount="0">
@@ -190,7 +190,7 @@
                               <Editor/>
                               <Renderer/>
                             </Column>
-                            <Column maxWidth="60" minWidth="30" prefWidth="40" resizable="true">
+                            <Column maxWidth="60" minWidth="56" prefWidth="60" resizable="true">
                               <Title/>
                               <Editor/>
                               <Renderer/>
@@ -200,7 +200,7 @@
                               <Editor/>
                               <Renderer/>
                             </Column>
-                            <Column maxWidth="55" minWidth="55" prefWidth="55" resizable="true">
+                            <Column maxWidth="70" minWidth="70" prefWidth="70" resizable="true">
                               <Title/>
                               <Editor/>
                               <Renderer/>
@@ -223,7 +223,7 @@
                           </TableColumnModel>
                         </Property>
                         <Property name="inheritsPopupMenu" type="boolean" value="true"/>
-                        <Property name="rowHeight" type="int" value="22"/>
+                        <Property name="rowHeight" type="int" value="28"/>
                         <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                           <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                         </Property>
@@ -256,7 +256,7 @@
                               <EmptySpace pref="197" max="32767" attributes="0"/>
                               <Component id="btnRechazar" min="-2" pref="134" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnAceptar" min="-2" pref="130" max="-2" attributes="0"/>
+                              <Component id="btnAceptar" min="-2" pref="140" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="191" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
@@ -525,10 +525,10 @@
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                   <SubComponents>
-                    <Component class="javax.swing.JTable" name="tblHistorial">
+                    <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblHistorial">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0"/>
+                          <Font name="Arial" size="14" style="0"/>
                         </Property>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                           <Table columnCount="8" rowCount="0">
@@ -554,7 +554,7 @@
                               <Editor/>
                               <Renderer/>
                             </Column>
-                            <Column maxWidth="60" minWidth="30" prefWidth="40" resizable="true">
+                            <Column maxWidth="60" minWidth="56" prefWidth="60" resizable="true">
                               <Title/>
                               <Editor/>
                               <Renderer/>
@@ -564,7 +564,7 @@
                               <Editor/>
                               <Renderer/>
                             </Column>
-                            <Column maxWidth="55" minWidth="55" prefWidth="55" resizable="true">
+                            <Column maxWidth="70" minWidth="70" prefWidth="70" resizable="true">
                               <Title/>
                               <Editor/>
                               <Renderer/>
@@ -587,7 +587,7 @@
                           </TableColumnModel>
                         </Property>
                         <Property name="inheritsPopupMenu" type="boolean" value="true"/>
-                        <Property name="rowHeight" type="int" value="22"/>
+                        <Property name="rowHeight" type="int" value="28"/>
                         <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                           <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                         </Property>

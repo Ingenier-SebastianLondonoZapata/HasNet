@@ -103,7 +103,7 @@ public class DaoArmado extends AbstractDao {
     }
 
     private void cargarLineas(ModeloArmado armado) throws SQLException {
-        String sql = "SELECT producto, cantidad, total FROM " + Tablas.ARMADO_PRODUCTO.getNombre() + " WHERE documento = ?";
+        String sql = "SELECT producto, cantidad, total, costoTotal FROM " + Tablas.ARMADO_PRODUCTO.getNombre() + " WHERE documento = ?";
 
         try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
             ps.setString(1, armado.getDocumento());
@@ -113,7 +113,8 @@ public class DaoArmado extends AbstractDao {
                     armado.agregarLinea(new LineaArmado(
                             rs.getString("producto"),
                             rs.getBigDecimal("cantidad"),
-                            rs.getBigDecimal("total")));
+                            rs.getBigDecimal("total"),
+                            rs.getBigDecimal("costoTotal")));
                 }
             }
         }
@@ -142,7 +143,7 @@ public class DaoArmado extends AbstractDao {
         }
 
         String sql = "INSERT INTO " + Tablas.ARMADO_PRODUCTO.getNombre()
-                + " (documento, producto, cantidad, total) VALUES (?, ?, ?, ?)";
+                + " (documento, producto, cantidad, total, costoTotal) VALUES (?, ?, ?, ?, ?)";
 
         try (PreparedStatement ps = conexion.prepareStatement(sql)) {
             for (LineaArmado linea : armado.getLineas()) {
@@ -150,6 +151,7 @@ public class DaoArmado extends AbstractDao {
                 ps.setString(2, linea.getProducto());
                 ps.setBigDecimal(3, linea.getCantidadUnitaria());
                 ps.setBigDecimal(4, linea.getCantidadTotal());
+                ps.setBigDecimal(5, linea.getCostoTotal());
                 ps.addBatch();
             }
 

@@ -4880,6 +4880,9 @@ public class infHistoriaMedica extends javax.swing.JInternalFrame {
             if (lista.getSelectedIndex() == 0) {
 
                 if (!DatosMaestra.isGeneraOrdenMedica()) {
+                    if (!instancias.getFactura().validarVigenciaComprobante()) {
+                        return;
+                    }
                     guardarOrden(consecutivo);
                 }
 

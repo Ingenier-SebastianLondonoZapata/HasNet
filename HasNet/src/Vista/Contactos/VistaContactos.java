@@ -27,7 +27,8 @@ import clases.big;
 import clases.metodosGenerales;
 import formularios.Medico.buscConvenio;
 import formularios.Medico.buscEpsPrecargadas;
-import formularios.terceros.buscCargos;
+import Vista.Buscadores.BuscadoresCatalogo;
+import Vista.Buscadores.VistaBuscadorCatalogo;
 import formularios.terceros.buscOcupaciones;
 import java.awt.Dimension;
 import java.awt.Event;
@@ -189,7 +190,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             pnlDatosVehiculo.setVisible(false);
         }
 
-        if (!instancias.getConfiguraciones().isInventarioBodegas()) {
+        if (!puedeGestionarBodegas()) {
             pnlBodegas.setVisible(false);
         }
     }
@@ -225,9 +226,13 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         pnlDatosEmpleado.setVisible(esEmpleado);
         pnlDatosVehiculo.setVisible(!esEmpleado);
 
-        if (instancias.getConfiguraciones().isInventarioBodegas()) {
+        if (puedeGestionarBodegas()) {
             pnlBodegas.setVisible(!esEmpleado);
         }
+    }
+
+    private boolean puedeGestionarBodegas() {
+        return instancias.getConfiguraciones().isInventarioBodegas() && instancias.getUsuarioLog().isClientesPrestamos();
     }
 
     private boolean puedeGestionarEmpleados() {
@@ -269,153 +274,153 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        btnNuevo = new javax.swing.JButton();
-        btnGuardar = new javax.swing.JButton();
-        btnActualizar = new javax.swing.JButton();
-        btnEliminar = new javax.swing.JButton();
-        btnBuscTerceros = new javax.swing.JButton();
-        btnImprimir = new javax.swing.JButton();
+        btnNuevo = new Vista.Estilos.Componentes.BotonAccion();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnActualizar = new Vista.Estilos.Componentes.BotonAccion();
+        btnEliminar = new Vista.Estilos.Componentes.BotonAccion();
+        btnBuscTerceros = new Vista.Estilos.Componentes.BotonAccion();
+        btnImprimir = new Vista.Estilos.Componentes.BotonAccion();
         tabDatosTerceros = new javax.swing.JTabbedPane();
-        pnlDatosContacto = new javax.swing.JPanel();
-        pnlDatosObligatorios = new javax.swing.JPanel();
-        lbTipo = new javax.swing.JLabel();
-        cmbTipoIdentificacion = new javax.swing.JComboBox();
-        lbNit = new javax.swing.JLabel();
-        txtIdentificacion = new javax.swing.JTextField();
-        lbRazon = new javax.swing.JLabel();
-        txtNombreCompleto = new javax.swing.JTextField();
-        lbDepartamento = new javax.swing.JLabel();
-        cmbDepartamento = new javax.swing.JComboBox();
-        lbCiudad = new javax.swing.JLabel();
-        cmbCiudad = new javax.swing.JComboBox();
-        lbDepartamento5 = new javax.swing.JLabel();
-        cmbCodigoPostal = new javax.swing.JComboBox();
-        lbTelefono = new javax.swing.JLabel();
-        txtTelefono = new javax.swing.JTextField();
-        lbEmail = new javax.swing.JLabel();
-        txtEmail = new javax.swing.JTextField();
-        lbCiudad4 = new javax.swing.JLabel();
-        cmbTipoContacto = new javax.swing.JComboBox();
-        pnlDatosEmpleado = new javax.swing.JPanel();
-        lbPlazo6 = new javax.swing.JLabel();
-        txtCargo = new javax.swing.JTextField();
-        lbCupo2 = new javax.swing.JLabel();
-        txtSalario = new javax.swing.JTextField();
-        lbFecha3 = new javax.swing.JLabel();
+        pnlDatosContacto = new Vista.Estilos.Componentes.PanelTarjeta();
+        pnlDatosObligatorios = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbTipo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoIdentificacion = new Vista.Estilos.Componentes.CampoLista();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtIdentificacion = new Vista.Estilos.Componentes.CampoTexto();
+        lbRazon = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreCompleto = new Vista.Estilos.Componentes.CampoTexto();
+        lbDepartamento = new Vista.Estilos.Componentes.Etiqueta();
+        cmbDepartamento = new Vista.Estilos.Componentes.CampoLista();
+        lbCiudad = new Vista.Estilos.Componentes.Etiqueta();
+        cmbCiudad = new Vista.Estilos.Componentes.CampoLista();
+        lbDepartamento5 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbCodigoPostal = new Vista.Estilos.Componentes.CampoLista();
+        lbTelefono = new Vista.Estilos.Componentes.Etiqueta();
+        txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
+        lbEmail = new Vista.Estilos.Componentes.Etiqueta();
+        txtEmail = new Vista.Estilos.Componentes.CampoTexto();
+        lbCiudad4 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoContacto = new Vista.Estilos.Componentes.CampoLista();
+        pnlDatosEmpleado = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbPlazo6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCargo = new Vista.Estilos.Componentes.CampoTexto();
+        lbCupo2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtSalario = new Vista.Estilos.Componentes.CampoTexto();
+        lbFecha3 = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaIngreso = new com.toedter.calendar.JDateChooser();
-        lbFecha4 = new javax.swing.JLabel();
+        lbFecha4 = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaRetiro = new com.toedter.calendar.JDateChooser();
-        lbPlazo7 = new javax.swing.JLabel();
-        cmbUsuarios = new javax.swing.JComboBox();
-        jLabel1 = new javax.swing.JLabel();
+        lbPlazo7 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbUsuarios = new Vista.Estilos.Componentes.CampoLista();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
         rdSiAgendar = new javax.swing.JRadioButton();
         rdNoAgendar = new javax.swing.JRadioButton();
-        lbCiudad2 = new javax.swing.JLabel();
-        txtEps = new javax.swing.JTextField();
-        lbCiudad5 = new javax.swing.JLabel();
-        txtArl = new javax.swing.JTextField();
-        txtccf = new javax.swing.JTextField();
-        lbCiudad8 = new javax.swing.JLabel();
-        pnlDatosVehiculo = new javax.swing.JPanel();
+        lbCiudad2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtEps = new Vista.Estilos.Componentes.CampoTexto();
+        lbCiudad5 = new Vista.Estilos.Componentes.Etiqueta();
+        txtArl = new Vista.Estilos.Componentes.CampoTexto();
+        txtccf = new Vista.Estilos.Componentes.CampoTexto();
+        lbCiudad8 = new Vista.Estilos.Componentes.Etiqueta();
+        pnlDatosVehiculo = new Vista.Estilos.Componentes.PanelTarjeta();
         jScrollPane3 = new javax.swing.JScrollPane();
-        tblAutos = new javax.swing.JTable();
-        btnAgregarVehiculo = new javax.swing.JButton();
-        btnModificarVehiculo = new javax.swing.JButton();
-        btnEliminarVehiculo = new javax.swing.JButton();
-        btnConsultarInformacionDesdeApi = new javax.swing.JButton();
-        pnlBodegas = new javax.swing.JPanel();
+        tblAutos = new Vista.Estilos.Componentes.TablaEstilo();
+        btnAgregarVehiculo = new Vista.Estilos.Componentes.BotonAccion();
+        btnModificarVehiculo = new Vista.Estilos.Componentes.BotonAccion();
+        btnEliminarVehiculo = new Vista.Estilos.Componentes.BotonAccion();
+        btnConsultarInformacionDesdeApi = new Vista.Estilos.Componentes.BotonAccion();
+        pnlBodegas = new Vista.Estilos.Componentes.PanelTarjeta();
         jScrollPane4 = new javax.swing.JScrollPane();
-        tblBodegasContactos = new javax.swing.JTable();
-        btnAgregarBodega = new javax.swing.JButton();
-        btnModificarBodega = new javax.swing.JButton();
-        btnCambiarEstadoBodega = new javax.swing.JButton();
-        pnlDatosVentasYOtros = new javax.swing.JPanel();
-        pnlDatosVentas = new javax.swing.JPanel();
-        lbEmail8 = new javax.swing.JLabel();
-        cmbLista = new javax.swing.JComboBox();
-        cmbVendedor = new javax.swing.JComboBox();
-        lbVendedor = new javax.swing.JLabel();
-        lbPlazo = new javax.swing.JLabel();
-        txtPlazo = new javax.swing.JTextField();
-        txtCupo = new javax.swing.JTextField();
-        lbCupo = new javax.swing.JLabel();
-        lbNota = new javax.swing.JLabel();
+        tblBodegasContactos = new Vista.Estilos.Componentes.TablaEstilo();
+        btnAgregarBodega = new Vista.Estilos.Componentes.BotonAccion();
+        btnModificarBodega = new Vista.Estilos.Componentes.BotonAccion();
+        btnCambiarEstadoBodega = new Vista.Estilos.Componentes.BotonAccion();
+        pnlDatosVentasYOtros = new Vista.Estilos.Componentes.PanelTarjeta();
+        pnlDatosVentas = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbEmail8 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbLista = new Vista.Estilos.Componentes.CampoLista();
+        cmbVendedor = new Vista.Estilos.Componentes.CampoLista();
+        lbVendedor = new Vista.Estilos.Componentes.Etiqueta();
+        lbPlazo = new Vista.Estilos.Componentes.Etiqueta();
+        txtPlazo = new Vista.Estilos.Componentes.CampoTexto();
+        txtCupo = new Vista.Estilos.Componentes.CampoTexto();
+        lbCupo = new Vista.Estilos.Componentes.Etiqueta();
+        lbNota = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtNota = new javax.swing.JTextArea();
-        pnlOtrosDatos = new javax.swing.JPanel();
-        lbNit1 = new javax.swing.JLabel();
-        txtTipoCliente = new javax.swing.JTextField();
-        lbFecha = new javax.swing.JLabel();
+        pnlOtrosDatos = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTipoCliente = new Vista.Estilos.Componentes.CampoTexto();
+        lbFecha = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaNacimiento = new com.toedter.calendar.JDateChooser();
-        lbFecha1 = new javax.swing.JLabel();
-        txtLugarNacimiento = new javax.swing.JTextField();
-        lbNit2 = new javax.swing.JLabel();
-        txtTarjeta = new javax.swing.JTextField();
-        lbCiudad6 = new javax.swing.JLabel();
-        cmbSexo = new javax.swing.JComboBox();
-        lbCiudad7 = new javax.swing.JLabel();
-        cmbEstadoCivil = new javax.swing.JComboBox();
-        lbDepartamento3 = new javax.swing.JLabel();
-        cmbNaturaleza = new javax.swing.JComboBox();
-        lbCiudad3 = new javax.swing.JLabel();
-        cmbRut = new javax.swing.JComboBox();
-        lbBarrio1 = new javax.swing.JLabel();
+        lbFecha1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtLugarNacimiento = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTarjeta = new Vista.Estilos.Componentes.CampoTexto();
+        lbCiudad6 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbSexo = new Vista.Estilos.Componentes.CampoLista();
+        lbCiudad7 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbEstadoCivil = new Vista.Estilos.Componentes.CampoLista();
+        lbDepartamento3 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbNaturaleza = new Vista.Estilos.Componentes.CampoLista();
+        lbCiudad3 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbRut = new Vista.Estilos.Componentes.CampoLista();
+        lbBarrio1 = new Vista.Estilos.Componentes.Etiqueta();
         chkSiResponsableIVA = new javax.swing.JCheckBox();
         chkNoResponsableIVA = new javax.swing.JCheckBox();
-        lbEmail2 = new javax.swing.JLabel();
-        txtOcupacion = new javax.swing.JTextField();
-        btnBuscTerceros1 = new javax.swing.JButton();
-        lbBarrio = new javax.swing.JLabel();
-        txtBarrio = new javax.swing.JTextField();
-        lbCelular = new javax.swing.JLabel();
-        txtCelular = new javax.swing.JTextField();
-        lbDireccion1 = new javax.swing.JLabel();
-        txtDireccion = new javax.swing.JTextField();
+        lbEmail2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtOcupacion = new Vista.Estilos.Componentes.CampoTexto();
+        btnBuscTerceros1 = new Vista.Estilos.Componentes.BotonAccion();
+        lbBarrio = new Vista.Estilos.Componentes.Etiqueta();
+        txtBarrio = new Vista.Estilos.Componentes.CampoTexto();
+        lbCelular = new Vista.Estilos.Componentes.Etiqueta();
+        txtCelular = new Vista.Estilos.Componentes.CampoTexto();
+        lbDireccion1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtDireccion = new Vista.Estilos.Componentes.CampoTexto();
         pnlDatosMedicos = new javax.swing.JPanel();
         pnlDatos = new javax.swing.JPanel();
-        lbCiudad23 = new javax.swing.JLabel();
-        lbCiudad24 = new javax.swing.JLabel();
-        txtNombreMadre = new javax.swing.JTextField();
-        txtNombrePadre = new javax.swing.JTextField();
-        lbCiudad19 = new javax.swing.JLabel();
-        lbCiudad20 = new javax.swing.JLabel();
-        txtNombreResponsable = new javax.swing.JTextField();
-        lbCiudad21 = new javax.swing.JLabel();
-        cmbParentesco = new javax.swing.JComboBox();
-        lbCiudad22 = new javax.swing.JLabel();
-        txtTelefonoResponsable = new javax.swing.JTextField();
-        pnlDatosMedicosImportantes = new javax.swing.JPanel();
-        lbEmail3 = new javax.swing.JLabel();
-        txtCodigoEps = new javax.swing.JTextField();
-        txtNombreEps = new javax.swing.JTextField();
+        lbCiudad23 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad24 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreMadre = new Vista.Estilos.Componentes.CampoTexto();
+        txtNombrePadre = new Vista.Estilos.Componentes.CampoTexto();
+        lbCiudad19 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad20 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreResponsable = new Vista.Estilos.Componentes.CampoTexto();
+        lbCiudad21 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbParentesco = new Vista.Estilos.Componentes.CampoLista();
+        lbCiudad22 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTelefonoResponsable = new Vista.Estilos.Componentes.CampoTexto();
+        pnlDatosMedicosImportantes = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbEmail3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigoEps = new Vista.Estilos.Componentes.CampoTexto();
+        txtNombreEps = new Vista.Estilos.Componentes.CampoTexto();
         jRadioButton2 = new javax.swing.JRadioButton();
         jRadioButton1 = new javax.swing.JRadioButton();
-        lbCiudad12 = new javax.swing.JLabel();
-        lbCiudad13 = new javax.swing.JLabel();
-        lbCiudad14 = new javax.swing.JLabel();
-        lbCiudad9 = new javax.swing.JLabel();
-        cmbRegimen = new javax.swing.JComboBox();
-        cmbAfiliado = new javax.swing.JComboBox();
-        cmbTrabajador = new javax.swing.JComboBox();
-        cmbZona = new javax.swing.JComboBox();
-        txtSangre = new javax.swing.JTextField();
-        txtReligion = new javax.swing.JTextField();
-        lbEmail4 = new javax.swing.JLabel();
-        lbCiudad11 = new javax.swing.JLabel();
-        lbCiudad15 = new javax.swing.JLabel();
-        txtConvenio = new javax.swing.JTextField();
-        txtNombreConvenio = new javax.swing.JTextField();
-        lbEmail11 = new javax.swing.JLabel();
+        lbCiudad12 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad13 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad14 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad9 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbRegimen = new Vista.Estilos.Componentes.CampoLista();
+        cmbAfiliado = new Vista.Estilos.Componentes.CampoLista();
+        cmbTrabajador = new Vista.Estilos.Componentes.CampoLista();
+        cmbZona = new Vista.Estilos.Componentes.CampoLista();
+        txtSangre = new Vista.Estilos.Componentes.CampoTexto();
+        txtReligion = new Vista.Estilos.Componentes.CampoTexto();
+        lbEmail4 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad11 = new Vista.Estilos.Componentes.Etiqueta();
+        lbCiudad15 = new Vista.Estilos.Componentes.Etiqueta();
+        txtConvenio = new Vista.Estilos.Componentes.CampoTexto();
+        txtNombreConvenio = new Vista.Estilos.Componentes.CampoTexto();
+        lbEmail11 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtNota1 = new javax.swing.JTextArea();
-        lbEmail5 = new javax.swing.JLabel();
-        txtCodigoReferido = new javax.swing.JTextField();
-        txtNombreReferido = new javax.swing.JTextField();
-        lbFoto = new javax.swing.JLabel();
-        btnImagen = new javax.swing.JButton();
+        lbEmail5 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigoReferido = new Vista.Estilos.Componentes.CampoTexto();
+        txtNombreReferido = new Vista.Estilos.Componentes.CampoTexto();
+        lbFoto = new Vista.Estilos.Componentes.Etiqueta();
+        btnImagen = new Vista.Estilos.Componentes.BotonAccion();
         pnlInvisible = new javax.swing.JPanel();
-        lbCupo6 = new javax.swing.JLabel();
-        txtIdSistema = new javax.swing.JTextField();
+        lbCupo6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtIdSistema = new Vista.Estilos.Componentes.CampoTexto();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -429,85 +434,49 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
         setTitle("Creación de contactos");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnNuevo.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO        ");
-        btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnNuevo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnNuevo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNuevoActionPerformed(evt);
             }
         });
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnActualizar.setBackground(new java.awt.Color(93, 173, 226));
-        btnActualizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar.setText("MODIFICAR  ");
-        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnActualizar.setEnabled(false);
-        btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnActualizar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnActualizarActionPerformed(evt);
             }
         });
 
-        btnEliminar.setBackground(new java.awt.Color(241, 148, 138));
-        btnEliminar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnEliminar.setText("INACTIVAR ");
-        btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnEliminar.setEnabled(false);
-        btnEliminar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnEliminar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarActionPerformed(evt);
             }
         });
 
-        btnBuscTerceros.setBackground(new java.awt.Color(247, 220, 111));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/cliente.png"))); // NOI18N
         btnBuscTerceros.setText("LISTADO      ");
-        btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnBuscTerceros.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscTercerosActionPerformed(evt);
             }
         });
 
-        btnImprimir.setBackground(new java.awt.Color(255, 255, 255));
-        btnImprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnImprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnImprimir.setText("IMPRIMIR INFORME DEL PACIENTE");
-        btnImprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnImprimir.setEnabled(false);
-        btnImprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnImprimir.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnImprimir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnImprimirActionPerformed(evt);
@@ -560,11 +529,8 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
         tabDatosTerceros.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
 
-        pnlDatosContacto.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosContacto.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Adobe Arabic", 1, 12))); // NOI18N
 
-        pnlDatosObligatorios.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosObligatorios.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos obligatorios", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlDatosObligatorios.setTitulo("Datos obligatorios");
 
         lbTipo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTipo.setText("Tipo identificación: ");
@@ -680,6 +646,22 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             }
         });
 
+        lbDireccion1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbDireccion1.setText("Dirección:");
+
+        txtDireccion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtDireccion.setName("Dirección"); // NOI18N
+        txtDireccion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDireccionActionPerformed(evt);
+            }
+        });
+        txtDireccion.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtDireccionKeyReleased(evt);
+            }
+        });
+
         javax.swing.GroupLayout pnlDatosObligatoriosLayout = new javax.swing.GroupLayout(pnlDatosObligatorios);
         pnlDatosObligatorios.setLayout(pnlDatosObligatoriosLayout);
         pnlDatosObligatoriosLayout.setHorizontalGroup(
@@ -691,10 +673,12 @@ public class VistaContactos extends javax.swing.JInternalFrame {
                     .addComponent(lbTipo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbRazon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbDepartamento, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lbEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lbEmail, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbDireccion1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDatosObligatoriosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtEmail)
+                    .addComponent(txtDireccion)
                     .addGroup(pnlDatosObligatoriosLayout.createSequentialGroup()
                         .addGap(320, 320, 320)
                         .addComponent(txtIdentificacion))
@@ -753,6 +737,10 @@ public class VistaContactos extends javax.swing.JInternalFrame {
                 .addGroup(pnlDatosObligatoriosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                     .addComponent(lbEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE))
+                .addGap(3, 3, 3)
+                .addGroup(pnlDatosObligatoriosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
+                    .addComponent(lbDireccion1, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE))
                 .addGap(10, 10, 10))
         );
 
@@ -762,13 +750,11 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         cmbTipoContacto.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoContacto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TERCERO", "PROVEEDOR", "EMPLEADO" }));
 
-        pnlDatosEmpleado.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosEmpleado.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos del empleado", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlDatosEmpleado.setTitulo("Datos del empleado");
 
         lbPlazo6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbPlazo6.setText("Cargo del empleado: *");
 
-        txtCargo.setBackground(new java.awt.Color(220, 220, 220));
         txtCargo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCargo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCargo.setName("Cargo"); // NOI18N
@@ -829,7 +815,6 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         lbCiudad2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         lbCiudad2.setText("EPS:");
 
-        txtEps.setBackground(new java.awt.Color(220, 220, 220));
         txtEps.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtEps.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtEps.setName("Ciudad"); // NOI18N
@@ -932,8 +917,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
                 .addGap(10, 10, 10))
         );
 
-        pnlDatosVehiculo.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosVehiculo.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos de vehiculos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlDatosVehiculo.setTitulo("Datos de vehiculos");
 
         tblAutos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblAutos.setModel(new javax.swing.table.DefaultTableModel(
@@ -976,39 +960,24 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             tblAutos.getColumnModel().getColumn(6).setMaxWidth(0);
         }
 
-        btnAgregarVehiculo.setBackground(new java.awt.Color(46, 204, 113));
-        btnAgregarVehiculo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnAgregarVehiculo.setText("Agregar vehiculo");
-        btnAgregarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnAgregarVehiculo.setEnabled(false);
-        btnAgregarVehiculo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAgregarVehiculo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAgregarVehiculo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAgregarVehiculoActionPerformed(evt);
             }
         });
 
-        btnModificarVehiculo.setBackground(new java.awt.Color(93, 173, 226));
-        btnModificarVehiculo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnModificarVehiculo.setText("Modificar vehiculo");
-        btnModificarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnModificarVehiculo.setEnabled(false);
-        btnModificarVehiculo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnModificarVehiculo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnModificarVehiculo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModificarVehiculoActionPerformed(evt);
             }
         });
 
-        btnEliminarVehiculo.setBackground(new java.awt.Color(241, 148, 138));
-        btnEliminarVehiculo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnEliminarVehiculo.setText("Eliminar vehiculo");
-        btnEliminarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnEliminarVehiculo.setEnabled(false);
-        btnEliminarVehiculo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnEliminarVehiculo.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnEliminarVehiculo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarVehiculoActionPerformed(evt);
@@ -1051,8 +1020,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             }
         });
 
-        pnlBodegas.setBackground(new java.awt.Color(255, 255, 255));
-        pnlBodegas.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Bodegas del contacto", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlBodegas.setTitulo("Bodegas del contacto");
 
         tblBodegasContactos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblBodegasContactos.setModel(new javax.swing.table.DefaultTableModel(
@@ -1087,39 +1055,24 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             tblBodegasContactos.getColumnModel().getColumn(2).setMaxWidth(150);
         }
 
-        btnAgregarBodega.setBackground(new java.awt.Color(46, 204, 113));
-        btnAgregarBodega.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnAgregarBodega.setText("Agregar bodega");
-        btnAgregarBodega.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnAgregarBodega.setEnabled(false);
-        btnAgregarBodega.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAgregarBodega.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAgregarBodega.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAgregarBodegaActionPerformed(evt);
             }
         });
 
-        btnModificarBodega.setBackground(new java.awt.Color(93, 173, 226));
-        btnModificarBodega.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnModificarBodega.setText("Modificar bodega");
-        btnModificarBodega.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnModificarBodega.setEnabled(false);
-        btnModificarBodega.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnModificarBodega.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnModificarBodega.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModificarBodegaActionPerformed(evt);
             }
         });
 
-        btnCambiarEstadoBodega.setBackground(new java.awt.Color(241, 148, 138));
-        btnCambiarEstadoBodega.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnCambiarEstadoBodega.setText("Inactivar bodega");
-        btnCambiarEstadoBodega.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnCambiarEstadoBodega.setEnabled(false);
-        btnCambiarEstadoBodega.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnCambiarEstadoBodega.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnCambiarEstadoBodega.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCambiarEstadoBodegaActionPerformed(evt);
@@ -1198,11 +1151,8 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
         tabDatosTerceros.addTab("Datos contacto", pnlDatosContacto);
 
-        pnlDatosVentasYOtros.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosVentasYOtros.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
 
-        pnlDatosVentas.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosVentas.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos para ventas", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlDatosVentas.setTitulo("Datos para ventas");
 
         lbEmail8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail8.setText("Lista de precio predeterminada:");
@@ -1327,8 +1277,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
                 .addGap(10, 10, 10))
         );
 
-        pnlOtrosDatos.setBackground(new java.awt.Color(255, 255, 255));
-        pnlOtrosDatos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Otros datos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 13))); // NOI18N
+        pnlOtrosDatos.setTitulo("Otros datos");
 
         lbNit1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit1.setText("Tipo de cliente:");
@@ -1455,7 +1404,6 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         lbEmail2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail2.setText("Ocupación:");
 
-        txtOcupacion.setBackground(new java.awt.Color(220, 220, 220));
         txtOcupacion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtOcupacion.setName("Ocupación"); // NOI18N
         txtOcupacion.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1464,14 +1412,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             }
         });
 
-        btnBuscTerceros1.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBuscTerceros1.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscTerceros1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBuscTerceros1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBuscTerceros1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBuscTerceros1.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBuscTerceros1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBuscTerceros1ActionPerformed(evt);
@@ -1508,22 +1449,6 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbDireccion1.setText("Dirección:    ");
-
-        txtDireccion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        txtDireccion.setName("Dirección"); // NOI18N
-        txtDireccion.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtDireccionActionPerformed(evt);
-            }
-        });
-        txtDireccion.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtDireccionKeyReleased(evt);
-            }
-        });
-
         javax.swing.GroupLayout pnlOtrosDatosLayout = new javax.swing.GroupLayout(pnlOtrosDatos);
         pnlOtrosDatos.setLayout(pnlOtrosDatosLayout);
         pnlOtrosDatosLayout.setHorizontalGroup(
@@ -1543,14 +1468,11 @@ public class VistaContactos extends javax.swing.JInternalFrame {
                         .addComponent(btnBuscTerceros1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlOtrosDatosLayout.createSequentialGroup()
                         .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(lbDireccion1, javax.swing.GroupLayout.DEFAULT_SIZE, 109, Short.MAX_VALUE)
-                                .addComponent(lbBarrio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(lbBarrio, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lbDepartamento3, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lbNit1, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(9, 9, 9)
                         .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtDireccion)
                             .addGroup(pnlOtrosDatosLayout.createSequentialGroup()
                                 .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -1631,10 +1553,6 @@ public class VistaContactos extends javax.swing.JInternalFrame {
                         .addComponent(txtCelular, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)))
                 .addGap(3, 3, 3)
                 .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbDireccion1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
-                .addGroup(pnlOtrosDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbEmail2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBuscTerceros1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -1703,13 +1621,11 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
         txtTelefonoResponsable.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        pnlDatosMedicosImportantes.setBackground(new java.awt.Color(255, 255, 255));
-        pnlDatosMedicosImportantes.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos importantes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlDatosMedicosImportantes.setTitulo("Datos importantes");
 
         lbEmail3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail3.setText("EPS: *");
 
-        txtCodigoEps.setBackground(new java.awt.Color(220, 220, 220));
         txtCodigoEps.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigoEps.setName("Empresa"); // NOI18N
         txtCodigoEps.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1806,7 +1722,6 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         lbCiudad15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCiudad15.setText("Religión:");
 
-        txtConvenio.setBackground(new java.awt.Color(220, 220, 220));
         txtConvenio.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtConvenio.setName("Convenio"); // NOI18N
         txtConvenio.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2056,16 +1971,9 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         lbFoto.setPreferredSize(new java.awt.Dimension(200, 200));
         lbFoto.setRequestFocusEnabled(false);
 
-        btnImagen.setBackground(new java.awt.Color(204, 204, 204));
-        btnImagen.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnImagen.setForeground(new java.awt.Color(255, 255, 255));
-        btnImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/webcam.png"))); // NOI18N
         btnImagen.setText("AGREGAR IMAGEN    ");
         btnImagen.setToolTipText("");
-        btnImagen.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnImagen.setEnabled(false);
-        btnImagen.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnImagen.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnImagen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnImagenActionPerformed(evt);
@@ -2089,6 +1997,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             }
         });
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -2192,7 +2101,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
     private void txtEmailKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtEmailKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            dtFechaNacimiento.requestFocus();
+            txtDireccion.requestFocus();
         }
     }//GEN-LAST:event_txtEmailKeyReleased
 
@@ -2268,7 +2177,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
         String cliente = identificacionSinDigito();
         boolean esEmpleado = tipoSeleccionado() == TipoContacto.EMPLEADO;
-        refrescarModulosRelacionados(contacto);
+        refrescarModulosRelacionados();
         limpiarFormulario();
 
         if (!esEmpleado) {
@@ -2300,7 +2209,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             return;
         }
 
-        refrescarModulosRelacionados(contacto);
+        refrescarModulosRelacionados();
         ControladorAlertas.alertSuccess(etiquetaContacto() + " modificado con éxito");
         limpiarFormulario();
     }//GEN-LAST:event_btnActualizarActionPerformed
@@ -2317,6 +2226,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
             return;
         }
 
+        refrescarModulosRelacionados();
         if (activar) {
             ControladorAlertas.alertSuccess(etiquetaContacto() + " activado con éxito");
         } else {
@@ -2372,7 +2282,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
     private void txtDireccionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDireccionKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            txtEmail.requestFocus();
+            dtFechaNacimiento.requestFocus();
         }
     }//GEN-LAST:event_txtDireccionKeyReleased
 
@@ -2670,12 +2580,10 @@ public class VistaContactos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtArlKeyReleased
 
     private void txtCargoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCargoKeyReleased
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            if (txtCargo.getText().trim().isEmpty()) {
-                ventanaCargos("");
-            } else {
-                dtFechaIngreso.requestFocus();
-            }
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
+            cargarCargo(txtCargo.getText());
+        } else {
+            txtCargo.setText("");
         }
     }//GEN-LAST:event_txtCargoKeyReleased
 
@@ -3109,6 +3017,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
     private void limpiarFormulario() {
         chkNoResponsableIVA.setSelected(true);
+        txtNota.setText("");
         txtNota1.setText("");
 
         txtIdentificacion.setEditable(true);
@@ -3355,20 +3264,8 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         return true;
     }
 
-    private void refrescarModulosRelacionados(ModeloContacto contacto) {
-        if (!TipoContacto.EMPLEADO.getValor().equals(contacto.getTipoTercero())) {
-            return;
-        }
-
-        if (instancias.getConfiguraciones().isVeterinaria()) {
-            instancias.getPeluqueria().titulosTabla();
-        }
-
-        if (contacto.isAgendar() && instancias.getConfiguraciones().isAgenda()) {
-            instancias.getAgendaConsulta().titulosTabla();
-        }
-
-        instancias.getMaestra().llenarVendedores(cmbUsuarios.getSelectedIndex() != 0 ? contacto.getNombre() : "");
+    private void refrescarModulosRelacionados() {
+        instancias.getMaestra().recargarListadosEmpleados();
     }
 
     private void procesarCitaPendiente(String cliente) {
@@ -3497,14 +3394,21 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         ventanaEps(codigo, txtEps);
     }
 
-    public void ventanaCargos(String nit) {
-        buscCargos buscar = new buscCargos(instancias.getMenu(), rootPaneCheckingEnabled);
+    public void cargarCargo(String cargo) {
+        if (!cargo.trim().isEmpty() && instancias.getSql().getDatosCargos(cargo.trim()) != null) {
+            dtFechaIngreso.requestFocus();
+            return;
+        }
+        ventanaCargos(cargo.trim());
+    }
+
+    public void ventanaCargos(String cargo) {
+        VistaBuscadorCatalogo buscar = BuscadoresCatalogo.cargos(instancias.getMenu(), rootPaneCheckingEnabled);
         buscar.setLocationRelativeTo(null);
         instancias.setCampoActual(txtCargo);
         txtCargo.requestFocus();
-        buscar.setInstancia(instancias);
-        buscar.noEncontrado(nit);
-        buscar.show();
+        buscar.noEncontrado(cargo);
+        buscar.setVisible(true);
     }
 
     public void ventanaTerceros(String nit, JTextField campo, String opcionBuscador) {
@@ -3611,40 +3515,40 @@ public class VistaContactos extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizar;
-    private javax.swing.JButton btnAgregarBodega;
-    private javax.swing.JButton btnAgregarVehiculo;
-    private javax.swing.JButton btnBuscTerceros;
-    private javax.swing.JButton btnBuscTerceros1;
-    private javax.swing.JButton btnCambiarEstadoBodega;
-    private javax.swing.JButton btnConsultarInformacionDesdeApi;
-    private javax.swing.JButton btnEliminar;
-    private javax.swing.JButton btnEliminarVehiculo;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnImagen;
-    private javax.swing.JButton btnImprimir;
-    private javax.swing.JButton btnModificarBodega;
-    private javax.swing.JButton btnModificarVehiculo;
-    private javax.swing.JButton btnNuevo;
+    private Vista.Estilos.Componentes.BotonAccion btnActualizar;
+    private Vista.Estilos.Componentes.BotonAccion btnAgregarBodega;
+    private Vista.Estilos.Componentes.BotonAccion btnAgregarVehiculo;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros1;
+    private Vista.Estilos.Componentes.BotonAccion btnCambiarEstadoBodega;
+    private Vista.Estilos.Componentes.BotonAccion btnConsultarInformacionDesdeApi;
+    private Vista.Estilos.Componentes.BotonAccion btnEliminar;
+    private Vista.Estilos.Componentes.BotonAccion btnEliminarVehiculo;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnImagen;
+    private Vista.Estilos.Componentes.BotonAccion btnImprimir;
+    private Vista.Estilos.Componentes.BotonAccion btnModificarBodega;
+    private Vista.Estilos.Componentes.BotonAccion btnModificarVehiculo;
+    private Vista.Estilos.Componentes.BotonAccion btnNuevo;
     private javax.swing.JCheckBox chkNoResponsableIVA;
     private javax.swing.JCheckBox chkSiResponsableIVA;
-    private javax.swing.JComboBox cmbAfiliado;
-    private javax.swing.JComboBox cmbCiudad;
-    private javax.swing.JComboBox cmbCodigoPostal;
-    private javax.swing.JComboBox cmbDepartamento;
-    private javax.swing.JComboBox cmbEstadoCivil;
-    private javax.swing.JComboBox cmbLista;
-    private javax.swing.JComboBox cmbNaturaleza;
-    private javax.swing.JComboBox cmbParentesco;
-    private javax.swing.JComboBox cmbRegimen;
-    private javax.swing.JComboBox cmbRut;
-    private javax.swing.JComboBox cmbSexo;
-    private javax.swing.JComboBox cmbTipoContacto;
-    private javax.swing.JComboBox cmbTipoIdentificacion;
-    private javax.swing.JComboBox cmbTrabajador;
-    private javax.swing.JComboBox cmbUsuarios;
-    private javax.swing.JComboBox cmbVendedor;
-    private javax.swing.JComboBox cmbZona;
+    private Vista.Estilos.Componentes.CampoLista cmbAfiliado;
+    private Vista.Estilos.Componentes.CampoLista cmbCiudad;
+    private Vista.Estilos.Componentes.CampoLista cmbCodigoPostal;
+    private Vista.Estilos.Componentes.CampoLista cmbDepartamento;
+    private Vista.Estilos.Componentes.CampoLista cmbEstadoCivil;
+    private Vista.Estilos.Componentes.CampoLista cmbLista;
+    private Vista.Estilos.Componentes.CampoLista cmbNaturaleza;
+    private Vista.Estilos.Componentes.CampoLista cmbParentesco;
+    private Vista.Estilos.Componentes.CampoLista cmbRegimen;
+    private Vista.Estilos.Componentes.CampoLista cmbRut;
+    private Vista.Estilos.Componentes.CampoLista cmbSexo;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoContacto;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoIdentificacion;
+    private Vista.Estilos.Componentes.CampoLista cmbTrabajador;
+    private Vista.Estilos.Componentes.CampoLista cmbUsuarios;
+    private Vista.Estilos.Componentes.CampoLista cmbVendedor;
+    private Vista.Estilos.Componentes.CampoLista cmbZona;
     private com.toedter.calendar.JDateChooser dtFechaIngreso;
     private com.toedter.calendar.JDateChooser dtFechaNacimiento;
     private com.toedter.calendar.JDateChooser dtFechaRetiro;
@@ -3653,7 +3557,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
     private javax.swing.ButtonGroup grupoConvenio;
     private javax.swing.ButtonGroup grupoResidencia;
     private com.toedter.calendar.JDateChooser jDateChooser1;
-    private javax.swing.JLabel jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
     private com.toedter.calendar.JMonthChooser jMonthChooser1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPopupMenu jPopupMenu1;
@@ -3663,111 +3567,111 @@ public class VistaContactos extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JLabel lbBarrio;
-    private javax.swing.JLabel lbBarrio1;
-    private javax.swing.JLabel lbCelular;
-    private javax.swing.JLabel lbCiudad;
-    private javax.swing.JLabel lbCiudad11;
-    private javax.swing.JLabel lbCiudad12;
-    private javax.swing.JLabel lbCiudad13;
-    private javax.swing.JLabel lbCiudad14;
-    private javax.swing.JLabel lbCiudad15;
-    private javax.swing.JLabel lbCiudad19;
-    private javax.swing.JLabel lbCiudad2;
-    private javax.swing.JLabel lbCiudad20;
-    private javax.swing.JLabel lbCiudad21;
-    private javax.swing.JLabel lbCiudad22;
-    private javax.swing.JLabel lbCiudad23;
-    private javax.swing.JLabel lbCiudad24;
-    private javax.swing.JLabel lbCiudad3;
-    private javax.swing.JLabel lbCiudad4;
-    private javax.swing.JLabel lbCiudad5;
-    private javax.swing.JLabel lbCiudad6;
-    private javax.swing.JLabel lbCiudad7;
-    private javax.swing.JLabel lbCiudad8;
-    private javax.swing.JLabel lbCiudad9;
-    private javax.swing.JLabel lbCupo;
-    private javax.swing.JLabel lbCupo2;
-    private javax.swing.JLabel lbCupo6;
-    private javax.swing.JLabel lbDepartamento;
-    private javax.swing.JLabel lbDepartamento3;
-    private javax.swing.JLabel lbDepartamento5;
-    private javax.swing.JLabel lbDireccion1;
-    private javax.swing.JLabel lbEmail;
-    private javax.swing.JLabel lbEmail11;
-    private javax.swing.JLabel lbEmail2;
-    private javax.swing.JLabel lbEmail3;
-    private javax.swing.JLabel lbEmail4;
-    private javax.swing.JLabel lbEmail5;
-    private javax.swing.JLabel lbEmail8;
-    private javax.swing.JLabel lbFecha;
-    private javax.swing.JLabel lbFecha1;
-    private javax.swing.JLabel lbFecha3;
-    private javax.swing.JLabel lbFecha4;
-    private javax.swing.JLabel lbFoto;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbNit2;
-    private javax.swing.JLabel lbNota;
-    private javax.swing.JLabel lbPlazo;
-    private javax.swing.JLabel lbPlazo6;
-    private javax.swing.JLabel lbPlazo7;
-    private javax.swing.JLabel lbRazon;
-    private javax.swing.JLabel lbTelefono;
-    private javax.swing.JLabel lbTipo;
-    private javax.swing.JLabel lbVendedor;
-    private javax.swing.JPanel pnlBodegas;
+    private Vista.Estilos.Componentes.Etiqueta lbBarrio;
+    private Vista.Estilos.Componentes.Etiqueta lbBarrio1;
+    private Vista.Estilos.Componentes.Etiqueta lbCelular;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad11;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad12;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad13;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad14;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad15;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad19;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad2;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad20;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad21;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad22;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad23;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad24;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad3;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad4;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad5;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad6;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad7;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad8;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad9;
+    private Vista.Estilos.Componentes.Etiqueta lbCupo;
+    private Vista.Estilos.Componentes.Etiqueta lbCupo2;
+    private Vista.Estilos.Componentes.Etiqueta lbCupo6;
+    private Vista.Estilos.Componentes.Etiqueta lbDepartamento;
+    private Vista.Estilos.Componentes.Etiqueta lbDepartamento3;
+    private Vista.Estilos.Componentes.Etiqueta lbDepartamento5;
+    private Vista.Estilos.Componentes.Etiqueta lbDireccion1;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail11;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail2;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail3;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail4;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail5;
+    private Vista.Estilos.Componentes.Etiqueta lbEmail8;
+    private Vista.Estilos.Componentes.Etiqueta lbFecha;
+    private Vista.Estilos.Componentes.Etiqueta lbFecha1;
+    private Vista.Estilos.Componentes.Etiqueta lbFecha3;
+    private Vista.Estilos.Componentes.Etiqueta lbFecha4;
+    private Vista.Estilos.Componentes.Etiqueta lbFoto;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbNit2;
+    private Vista.Estilos.Componentes.Etiqueta lbNota;
+    private Vista.Estilos.Componentes.Etiqueta lbPlazo;
+    private Vista.Estilos.Componentes.Etiqueta lbPlazo6;
+    private Vista.Estilos.Componentes.Etiqueta lbPlazo7;
+    private Vista.Estilos.Componentes.Etiqueta lbRazon;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono;
+    private Vista.Estilos.Componentes.Etiqueta lbTipo;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlBodegas;
     private javax.swing.JPanel pnlDatos;
-    private javax.swing.JPanel pnlDatosContacto;
-    private javax.swing.JPanel pnlDatosEmpleado;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosContacto;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosEmpleado;
     private javax.swing.JPanel pnlDatosMedicos;
-    private javax.swing.JPanel pnlDatosMedicosImportantes;
-    private javax.swing.JPanel pnlDatosObligatorios;
-    private javax.swing.JPanel pnlDatosVehiculo;
-    private javax.swing.JPanel pnlDatosVentas;
-    private javax.swing.JPanel pnlDatosVentasYOtros;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosMedicosImportantes;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosObligatorios;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosVehiculo;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosVentas;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlDatosVentasYOtros;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
-    private javax.swing.JPanel pnlOtrosDatos;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlOtrosDatos;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JRadioButton rdNoAgendar;
     private javax.swing.JRadioButton rdSiAgendar;
     private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JTabbedPane tabDatosTerceros;
-    private javax.swing.JTable tblAutos;
-    private javax.swing.JTable tblBodegasContactos;
-    private javax.swing.JTextField txtArl;
-    private javax.swing.JTextField txtBarrio;
-    private javax.swing.JTextField txtCargo;
-    private javax.swing.JTextField txtCelular;
-    private javax.swing.JTextField txtCodigoEps;
-    private javax.swing.JTextField txtCodigoReferido;
-    private javax.swing.JTextField txtConvenio;
-    private javax.swing.JTextField txtCupo;
-    private javax.swing.JTextField txtDireccion;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtEps;
-    private javax.swing.JTextField txtIdSistema;
-    private javax.swing.JTextField txtIdentificacion;
-    private javax.swing.JTextField txtLugarNacimiento;
-    private javax.swing.JTextField txtNombreCompleto;
-    private javax.swing.JTextField txtNombreConvenio;
-    private javax.swing.JTextField txtNombreEps;
-    private javax.swing.JTextField txtNombreMadre;
-    private javax.swing.JTextField txtNombrePadre;
-    private javax.swing.JTextField txtNombreReferido;
-    private javax.swing.JTextField txtNombreResponsable;
+    private Vista.Estilos.Componentes.TablaEstilo tblAutos;
+    private Vista.Estilos.Componentes.TablaEstilo tblBodegasContactos;
+    private Vista.Estilos.Componentes.CampoTexto txtArl;
+    private Vista.Estilos.Componentes.CampoTexto txtBarrio;
+    private Vista.Estilos.Componentes.CampoTexto txtCargo;
+    private Vista.Estilos.Componentes.CampoTexto txtCelular;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigoEps;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigoReferido;
+    private Vista.Estilos.Componentes.CampoTexto txtConvenio;
+    private Vista.Estilos.Componentes.CampoTexto txtCupo;
+    private Vista.Estilos.Componentes.CampoTexto txtDireccion;
+    private Vista.Estilos.Componentes.CampoTexto txtEmail;
+    private Vista.Estilos.Componentes.CampoTexto txtEps;
+    private Vista.Estilos.Componentes.CampoTexto txtIdSistema;
+    private Vista.Estilos.Componentes.CampoTexto txtIdentificacion;
+    private Vista.Estilos.Componentes.CampoTexto txtLugarNacimiento;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreCompleto;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreConvenio;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreEps;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreMadre;
+    private Vista.Estilos.Componentes.CampoTexto txtNombrePadre;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreReferido;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreResponsable;
     private javax.swing.JTextArea txtNota;
     private javax.swing.JTextArea txtNota1;
-    private javax.swing.JTextField txtOcupacion;
-    private javax.swing.JTextField txtPlazo;
-    private javax.swing.JTextField txtReligion;
-    private javax.swing.JTextField txtSalario;
-    private javax.swing.JTextField txtSangre;
-    private javax.swing.JTextField txtTarjeta;
-    private javax.swing.JTextField txtTelefono;
-    private javax.swing.JTextField txtTelefonoResponsable;
-    private javax.swing.JTextField txtTipoCliente;
-    private javax.swing.JTextField txtccf;
+    private Vista.Estilos.Componentes.CampoTexto txtOcupacion;
+    private Vista.Estilos.Componentes.CampoTexto txtPlazo;
+    private Vista.Estilos.Componentes.CampoTexto txtReligion;
+    private Vista.Estilos.Componentes.CampoTexto txtSalario;
+    private Vista.Estilos.Componentes.CampoTexto txtSangre;
+    private Vista.Estilos.Componentes.CampoTexto txtTarjeta;
+    private Vista.Estilos.Componentes.CampoTexto txtTelefono;
+    private Vista.Estilos.Componentes.CampoTexto txtTelefonoResponsable;
+    private Vista.Estilos.Componentes.CampoTexto txtTipoCliente;
+    private Vista.Estilos.Componentes.CampoTexto txtccf;
     // End of variables declaration//GEN-END:variables
 }

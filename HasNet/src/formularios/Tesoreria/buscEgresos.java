@@ -22,6 +22,7 @@ public class buscEgresos extends javax.swing.JDialog {
     public buscEgresos(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rdCodigo, rdDescripcion}, btnEste);
         instancias = Instancias.getInstancias();
         cargarMedicamentos();
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
@@ -86,20 +87,18 @@ public class buscEgresos extends javax.swing.JDialog {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
-        btnEste = new javax.swing.JButton();
+        btnEste = new Vista.Estilos.Componentes.BotonAccion();
         rdCodigo = new javax.swing.JRadioButton();
         rdDescripcion = new javax.swing.JRadioButton();
-        txtId = new javax.swing.JTextField();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Buscador de conceptos...");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -381,13 +380,13 @@ public class buscEgresos extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEste;
+    private Vista.Estilos.Componentes.BotonAccion btnEste;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JRadioButton rdCodigo;
     private javax.swing.JRadioButton rdDescripcion;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtId;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
     // End of variables declaration//GEN-END:variables
 }

@@ -9,6 +9,9 @@
 	<parameter name="tipoCompra" class="java.lang.String"/>
 	<parameter name="simbolo" class="java.lang.String"/>
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
+	<parameter name="mostrarCodigo" class="java.lang.Boolean" isForPrompting="false">
+		<defaultValueExpression><![CDATA[Boolean.TRUE]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[Select * from ingreso where ingreso=$P{numFactura}]]>
 	</queryString>
@@ -401,7 +404,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{Codigo} + ", " + $F{descripcion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($P{mostrarCodigo}.booleanValue() && $F{Codigo} != null ? $F{Codigo} + ", " : "") + $F{descripcion}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="FixRelativeToBottom" x="92" y="12" width="24" height="11" uuid="96e658dc-e660-482b-82af-7086161ae1b9"/>

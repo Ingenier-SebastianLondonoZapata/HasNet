@@ -5,6 +5,7 @@ import Utilidades.BaseDatos.SQL;
 import Vista.Contactos.RegistradorPlacas;
 import clases.Instancias;
 import java.awt.Frame;
+import javax.swing.table.DefaultTableModel;
 
 public final class BuscadoresCatalogo {
 
@@ -107,6 +108,46 @@ public final class BuscadoresCatalogo {
                         .mensajeError("Hubo un error al guardar")
                         .mensajeExito("Tipo de producto ingresado con exito"));
         return new VistaBuscadorCatalogo(parent, modal, configuracion);
+    }
+
+    public static VistaBuscadorCatalogo cargos(Frame parent, boolean modal) {
+        ConfiguracionBuscadorCatalogo configuracion = new ConfiguracionBuscadorCatalogo("Buscador de cargos...",
+                () -> soloLectura(sql().getRegistrosCargos()))
+                .ocultarColumna(0)
+                .ocultarColumna(2)
+                .columnaFiltro(1)
+                .columnaValor(1)
+                .registro(new RegistroCatalogo()
+                        .enMayusculas()
+                        .mensajeVacio("Debe ingresar el cargo")
+                        .existe(valor -> sql().getDatosCargos(valor) != null)
+                        .mensajeExiste("El cargo ya existe")
+                        .pregunta(valor -> "¿Desea agregar el cargo?")
+                        .guardar(valor -> sql().agregarCargo(valor, false))
+                        .mensajeError("Hubo un error al guardar")
+                        .mensajeExito("Cargo ingresado con exito"));
+        return new VistaBuscadorCatalogo(parent, modal, configuracion);
+    }
+
+    private static DefaultTableModel soloLectura(DefaultTableModel origen) {
+        Object[] columnas = new Object[origen.getColumnCount()];
+        for (int i = 0; i < columnas.length; i++) {
+            columnas[i] = origen.getColumnName(i);
+        }
+        DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return false;
+            }
+        };
+        for (int fila = 0; fila < origen.getRowCount(); fila++) {
+            Object[] datos = new Object[columnas.length];
+            for (int columna = 0; columna < columnas.length; columna++) {
+                datos[columna] = origen.getValueAt(fila, columna);
+            }
+            modelo.addRow(datos);
+        }
+        return modelo;
     }
 
     public static VistaBuscadorCatalogo placas(Frame parent, boolean modal, String idSistemaCliente, boolean permitirRegistro) {

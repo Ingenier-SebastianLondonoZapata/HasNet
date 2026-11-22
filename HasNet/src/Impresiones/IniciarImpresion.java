@@ -8,7 +8,6 @@ import clases.Instancias;
 import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -29,10 +28,8 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperPrintManager;
 import net.sf.jasperreports.engine.JasperReport;
-import net.sf.jasperreports.engine.export.JExcelApiExporter;
 import net.sf.jasperreports.engine.export.JRPrintServiceExporter;
 import net.sf.jasperreports.engine.export.JRPrintServiceExporterParameter;
-import net.sf.jasperreports.engine.export.JRXlsExporterParameter;
 import net.sf.jasperreports.view.JasperViewer;
 
 public class IniciarImpresion extends controladorBarraProceso {
@@ -123,31 +120,14 @@ public class IniciarImpresion extends controladorBarraProceso {
                 if (instancias.getRutaAguardar() == null) {
                     JasperViewer.viewReport(reporte_view, false);
                 } else {
-                    JExcelApiExporter exporter = new JExcelApiExporter();
                     JasperPrint jasperPrint = JasperFillManager.fillReport(reporte, parametros, conexion.getConnection());
-                    OutputStream outputfile = null;
-
-                    try {
-                        outputfile = new FileOutputStream(new File(instancias.getRutaAguardar()));
-                        exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputfile);
-                    } catch (FileNotFoundException ex) {
-                        Logger.getLogger(IniciarImpresion.class.getName()).log(Level.SEVERE, null, ex);
-                    }
-
-                    exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
-                    exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, false);
-                    exporter.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, true);
-                    exporter.setParameter(JRXlsExporterParameter.IS_IGNORE_CELL_BORDER, false);
-                    exporter.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, false);
-                    exporter.exportReport();
-
-                    try {
-                        outputfile.close();
+                    try (OutputStream outputfile = new FileOutputStream(new File(instancias.getRutaAguardar()))) {
+                        ExportadorExcel.exportar(jasperPrint, outputfile);
                     } catch (IOException ex) {
-                        Logger.getLogger(IniciarReporte.class.getName()).log(Level.SEVERE, null, ex);
+                        Logger.getLogger(IniciarImpresion.class.getName()).log(Level.SEVERE, null, ex);
+                    } finally {
+                        instancias.setRutaAguardar(null);
                     }
-
-                    instancias.setRutaAguardar(null);
                 }
             }
 

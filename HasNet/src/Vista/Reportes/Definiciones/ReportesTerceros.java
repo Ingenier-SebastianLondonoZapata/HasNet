@@ -9,7 +9,7 @@ import Vista.Reportes.Filtros.FiltroBusqueda;
 import Vista.Reportes.Filtros.FiltroCasillas;
 import Vista.Reportes.Filtros.FiltroLista;
 import clases.Instancias;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -34,13 +34,18 @@ public final class ReportesTerceros {
         return Instancias.getInstancias();
     }
 
-    private static ndUsuario usuario() {
+    private static ModeloUsuarioSesion usuario() {
         return instancias().getUsuarioLog();
     }
 
     public static List<EntradaReporte> entradas() {
         return Arrays.asList(EntradaReporte.de(() -> !tiposPermitidos().isEmpty(), ReportesTerceros::contactos),
-                EntradaReporte.de(() -> !tiposPermitidos().isEmpty(), ReportesTerceros::cumpleanos));
+                EntradaReporte.de(() -> usuario().isReporteCumpleanos(), ReportesTerceros::cumpleanos));
+    }
+
+    private static List<OpcionFiltro> tiposCumpleanos() {
+        return Arrays.asList(new OpcionFiltro("Clientes", "TERCERO"), new OpcionFiltro("Proveedores", "PROVEEDOR"),
+                new OpcionFiltro("Empleados", EMPLEADO));
     }
 
     private static List<OpcionFiltro> tiposPermitidos() {
@@ -56,11 +61,15 @@ public final class ReportesTerceros {
     }
 
     private static List<String> tiposSeleccionados(SeleccionReporte seleccion) {
+        return tiposSeleccionados(seleccion, tiposPermitidos());
+    }
+
+    private static List<String> tiposSeleccionados(SeleccionReporte seleccion, List<OpcionFiltro> permitidos) {
         if (seleccion.tiene(TIPO_TERCERO)) {
             return seleccion.valores(TIPO_TERCERO);
         }
         List<String> tipos = new ArrayList<>();
-        for (OpcionFiltro tipo : tiposPermitidos()) {
+        for (OpcionFiltro tipo : permitidos) {
             tipos.add(tipo.getValor());
         }
         return tipos;
@@ -107,11 +116,11 @@ public final class ReportesTerceros {
         return new DefinicionReporte("Reporte de cumpleaños")
                 .sinFechas()
                 .filtro(new FiltroLista(MES, "Mes de nacimiento", ReportesTerceros::meses))
-                .filtro(new FiltroLista(TIPO_TERCERO, "Tipo de contacto", ReportesTerceros::tiposPermitidos))
+                .filtro(new FiltroLista(TIPO_TERCERO, "Tipo de contacto", ReportesTerceros::tiposCumpleanos))
                 .filtro(new FiltroCasillas(ESTADO, "Estado", new OpcionFiltro("Activos", ACTIVOS), new OpcionFiltro("Inactivos", INACTIVOS)))
                 .nota("Toma la fecha de nacimiento del contacto. Sin mes seleccionado se incluyen todos, ordenados por mes y día.")
                 .accion("Generar", "Reporte de cumpleaños", s -> {
-                    CondicionSql condicion = conEstado(new CondicionSql().en("tipoTercero", tiposSeleccionados(s)), s)
+                    CondicionSql condicion = conEstado(new CondicionSql().en("tipoTercero", tiposSeleccionados(s, tiposCumpleanos())), s)
                             .en("MONTH(nacimiento)", s.valores(MES));
                     instancias().getReporte().verRepAlertasCumpleanos(condicion.estaVacia() ? "" : "AND " + condicion.sinWhere());
                 });

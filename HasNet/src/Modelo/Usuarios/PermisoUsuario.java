@@ -9,11 +9,12 @@ public enum PermisoUsuario {
     // ---------------- Ventas ----------------
     FACTURAS("facturas", "Realizar facturas", Modulo.VENTAS),
     CONGELADAS("congeladas", "Realizar congeladas", Modulo.VENTAS),
+    DOMICILIOS("domicilios", "Realizar domicilios", Modulo.VENTAS),
     COTIZACIONES("cotizaciones", "Realizar cotizaciones", Modulo.VENTAS),
     PLAN_SEPARES("planSepares", "Realizar plan separes", Modulo.VENTAS),
     CREDITOS("creditos", "Realizar créditos", Modulo.VENTAS),
     PEDIDOS("pedidos", "Realizar pedidos", Modulo.VENTAS),
-    ORDENES_SERVICIO("ordenesServicio", "Realizar  órdenes de servicio", Modulo.VENTAS),
+    ORDENES_SERVICIO("ordenesServicio", "Realizar órdenes de servicio", Modulo.VENTAS),
     ANULACIONES("anulaciones", "Realizar anulaciones", Modulo.VENTAS),
     REIMPRESION("reimpresion", "Generar reimpresiones", Modulo.VENTAS),
     REPORTE_VENTAS("reportesVentas", "Generar reporte de ventas", Modulo.VENTAS),
@@ -53,6 +54,7 @@ public enum PermisoUsuario {
     REPORTE_CLIENTES("reporteClientes", "Generar reporte de clientes", Modulo.TERCEROS),
     REPORTE_PROVEEDOR("reporteProveedor", "Generar reporte de proveedores", Modulo.TERCEROS),
     REPORTE_EMPLEADOS("reporteEmpleados", "Generar reporte de empleados", Modulo.TERCEROS),
+    REPORTE_CUMPLEANOS("reporteCumpleanos", "Generar reporte de cumpleaños", Modulo.TERCEROS),
     // ---------------- Cartera ----------------
     ABONOS_CXC("abonosCxC", "Realizar abonos cuentas por cobrar", Modulo.CARTERA),
     ABONOS_CXP("abonosCxP", "Realizar abonos cuentas por pagar", Modulo.CARTERA),
@@ -125,6 +127,10 @@ public enum PermisoUsuario {
 
     public Modulo getModulo() {
         return modulo;
+    }
+
+    public boolean esReporte() {
+        return name().startsWith("REPORTE");
     }
 
     public static List<PermisoUsuario> delModulo(Modulo modulo) {

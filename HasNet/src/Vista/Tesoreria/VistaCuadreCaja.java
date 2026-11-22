@@ -74,52 +74,52 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         pnlTotalizadosCuaddreCaja = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblIngresos = new javax.swing.JTable();
-        lblBannerIngresos = new javax.swing.JLabel();
+        tblIngresos = new Vista.Estilos.Componentes.TablaEstilo();
+        lblBannerIngresos = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane3 = new javax.swing.JScrollPane();
-        tblSalidas = new javax.swing.JTable();
-        lblBannerEgresos = new javax.swing.JLabel();
+        tblSalidas = new Vista.Estilos.Componentes.TablaEstilo();
+        lblBannerEgresos = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane4 = new javax.swing.JScrollPane();
-        tblValoresEsperados = new javax.swing.JTable();
-        lblBannerEgresos1 = new javax.swing.JLabel();
-        lblBannerResumen = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        pnlValoresActuales = new javax.swing.JPanel();
-        lbNit7 = new javax.swing.JLabel();
-        txtTarjeta = new javax.swing.JTextField();
-        txtNotaCredito = new javax.swing.JTextField();
-        lbNit8 = new javax.swing.JLabel();
-        txtCheque = new javax.swing.JTextField();
-        lbNit9 = new javax.swing.JLabel();
-        txtEfectivo = new javax.swing.JTextField();
-        lbNit10 = new javax.swing.JLabel();
-        lbNit11 = new javax.swing.JLabel();
-        txtTotal = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        mensaje = new javax.swing.JLabel();
-        txtIndicadorValores = new javax.swing.JTextField();
-        btnActualizar = new javax.swing.JButton();
-        btnGuardar = new javax.swing.JButton();
-        btnReimprimir = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
-        lbNit19 = new javax.swing.JLabel();
-        cmbUsuarios = new javax.swing.JComboBox();
-        btnGuardarRecogidaParcial = new javax.swing.JButton();
-        btnGuardarBase = new javax.swing.JButton();
-        btnReimprimir1 = new javax.swing.JButton();
-        lbNit12 = new javax.swing.JLabel();
-        lbConsecutivo = new javax.swing.JLabel();
+        tblValoresEsperados = new Vista.Estilos.Componentes.TablaEstilo();
+        lblBannerEgresos1 = new Vista.Estilos.Componentes.Etiqueta();
+        lblBannerResumen = new Vista.Estilos.Componentes.Etiqueta();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        pnlValoresActuales = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit7 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTarjeta = new Vista.Estilos.Componentes.CampoTexto();
+        txtNotaCredito = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit8 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCheque = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit9 = new Vista.Estilos.Componentes.Etiqueta();
+        txtEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit10 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit11 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotal = new Vista.Estilos.Componentes.Etiqueta();
+        jPanel2 = new Vista.Estilos.Componentes.PanelTarjeta();
+        mensaje = new Vista.Estilos.Componentes.Etiqueta();
+        txtIndicadorValores = new Vista.Estilos.Componentes.CampoTexto();
+        btnActualizar = new Vista.Estilos.Componentes.BotonAccion();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnReimprimir = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit19 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbUsuarios = new Vista.Estilos.Componentes.CampoLista();
+        btnGuardarRecogidaParcial = new Vista.Estilos.Componentes.BotonAccion();
+        btnGuardarBase = new Vista.Estilos.Componentes.BotonAccion();
+        btnReimprimir1 = new Vista.Estilos.Componentes.BotonAccion();
+        lbNit12 = new Vista.Estilos.Componentes.Etiqueta();
+        lbConsecutivo = new Vista.Estilos.Componentes.Etiqueta();
         jPanel4 = new javax.swing.JPanel();
-        lbNit18 = new javax.swing.JLabel();
+        lbNit18 = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaCuadre = new datechooser.beans.DateChooserCombo();
-        lblBannerEgresos2 = new javax.swing.JLabel();
+        lblBannerEgresos2 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane5 = new javax.swing.JScrollPane();
-        tblInformativos = new javax.swing.JTable();
+        tblInformativos = new Vista.Estilos.Componentes.TablaEstilo();
         scrFormulario = new javax.swing.JScrollPane();
         pnlDetalleCuadreCaja = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblDocumentos = new javax.swing.JTable();
+        tblDocumentos = new Vista.Estilos.Componentes.TablaEstilo();
 
         setTitle("Factura");
 
@@ -254,11 +254,8 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         lblBannerResumen.setText("RESUMEN DEL CUADRE");
         lblBannerResumen.setOpaque(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        pnlValoresActuales.setBackground(new java.awt.Color(255, 255, 255));
-        pnlValoresActuales.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CONTEO DINERO", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Arial", 1, 16))); // NOI18N
+        pnlValoresActuales.setTitulo("CONTEO DINERO");
 
         lbNit7.setBackground(new java.awt.Color(255, 255, 255));
         lbNit7.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
@@ -414,8 +411,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "DIFERENCIA", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Arial", 1, 16))); // NOI18N
+        jPanel2.setTitulo("DIFERENCIA");
 
         mensaje.setBackground(new java.awt.Color(204, 255, 204));
         mensaje.setFont(new java.awt.Font("Tahoma", 1, 15)); // NOI18N
@@ -433,52 +429,28 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
             }
         });
 
-        btnActualizar.setBackground(new java.awt.Color(93, 173, 226));
-        btnActualizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar.setText("ACTUALIZAR ");
-        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnActualizar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnActualizarActionPerformed(evt);
             }
         });
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnReimprimir.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReimprimirActionPerformed(evt);
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR       ");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
@@ -523,8 +495,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CAJERO", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 16))); // NOI18N
+        jPanel3.setTitulo("CAJERO");
 
         lbNit19.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         lbNit19.setText("Usuario:");
@@ -546,36 +517,21 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
             }
         });
 
-        btnGuardarRecogidaParcial.setBackground(new java.awt.Color(204, 204, 204));
-        btnGuardarRecogidaParcial.setFont(new java.awt.Font("Calibri", 1, 15)); // NOI18N
         btnGuardarRecogidaParcial.setText("GUARDAR RECOGIDA PARCIAL");
-        btnGuardarRecogidaParcial.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardarRecogidaParcial.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardarRecogidaParcial.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardarRecogidaParcial.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarRecogidaParcialActionPerformed(evt);
             }
         });
 
-        btnGuardarBase.setBackground(new java.awt.Color(204, 204, 204));
-        btnGuardarBase.setFont(new java.awt.Font("Calibri", 1, 15)); // NOI18N
         btnGuardarBase.setText("GUARDAR BASE");
-        btnGuardarBase.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardarBase.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardarBase.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnGuardarBase.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarBaseActionPerformed(evt);
             }
         });
 
-        btnReimprimir1.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
         btnReimprimir1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
-        btnReimprimir1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReimprimir1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir1.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReimprimir1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReimprimir1ActionPerformed(evt);
@@ -1410,18 +1366,18 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizar;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnGuardarBase;
-    private javax.swing.JButton btnGuardarRecogidaParcial;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReimprimir;
-    private javax.swing.JButton btnReimprimir1;
-    private javax.swing.JComboBox cmbUsuarios;
+    private Vista.Estilos.Componentes.BotonAccion btnActualizar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardarBase;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardarRecogidaParcial;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnReimprimir;
+    private Vista.Estilos.Componentes.BotonAccion btnReimprimir1;
+    private Vista.Estilos.Componentes.CampoLista cmbUsuarios;
     private datechooser.beans.DateChooserCombo dtFechaCuadre;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
@@ -1429,35 +1385,35 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JLabel lbConsecutivo;
-    private javax.swing.JLabel lbNit10;
-    private javax.swing.JLabel lbNit11;
-    private javax.swing.JLabel lbNit12;
-    private javax.swing.JLabel lbNit18;
-    private javax.swing.JLabel lbNit19;
-    private javax.swing.JLabel lbNit7;
-    private javax.swing.JLabel lbNit8;
-    private javax.swing.JLabel lbNit9;
-    private javax.swing.JLabel lblBannerEgresos;
-    private javax.swing.JLabel lblBannerEgresos1;
-    private javax.swing.JLabel lblBannerEgresos2;
-    private javax.swing.JLabel lblBannerIngresos;
-    private javax.swing.JLabel lblBannerResumen;
-    private javax.swing.JLabel mensaje;
+    private Vista.Estilos.Componentes.Etiqueta lbConsecutivo;
+    private Vista.Estilos.Componentes.Etiqueta lbNit10;
+    private Vista.Estilos.Componentes.Etiqueta lbNit11;
+    private Vista.Estilos.Componentes.Etiqueta lbNit12;
+    private Vista.Estilos.Componentes.Etiqueta lbNit18;
+    private Vista.Estilos.Componentes.Etiqueta lbNit19;
+    private Vista.Estilos.Componentes.Etiqueta lbNit7;
+    private Vista.Estilos.Componentes.Etiqueta lbNit8;
+    private Vista.Estilos.Componentes.Etiqueta lbNit9;
+    private Vista.Estilos.Componentes.Etiqueta lblBannerEgresos;
+    private Vista.Estilos.Componentes.Etiqueta lblBannerEgresos1;
+    private Vista.Estilos.Componentes.Etiqueta lblBannerEgresos2;
+    private Vista.Estilos.Componentes.Etiqueta lblBannerIngresos;
+    private Vista.Estilos.Componentes.Etiqueta lblBannerResumen;
+    private Vista.Estilos.Componentes.Etiqueta mensaje;
     private javax.swing.JPanel pnlDetalleCuadreCaja;
     private javax.swing.JPanel pnlTotalizadosCuaddreCaja;
-    private javax.swing.JPanel pnlValoresActuales;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlValoresActuales;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblDocumentos;
-    private javax.swing.JTable tblInformativos;
-    private javax.swing.JTable tblIngresos;
-    private javax.swing.JTable tblSalidas;
-    private javax.swing.JTable tblValoresEsperados;
-    private javax.swing.JTextField txtCheque;
-    private javax.swing.JTextField txtEfectivo;
-    private javax.swing.JTextField txtIndicadorValores;
-    private javax.swing.JTextField txtNotaCredito;
-    private javax.swing.JTextField txtTarjeta;
-    private javax.swing.JLabel txtTotal;
+    private Vista.Estilos.Componentes.TablaEstilo tblDocumentos;
+    private Vista.Estilos.Componentes.TablaEstilo tblInformativos;
+    private Vista.Estilos.Componentes.TablaEstilo tblIngresos;
+    private Vista.Estilos.Componentes.TablaEstilo tblSalidas;
+    private Vista.Estilos.Componentes.TablaEstilo tblValoresEsperados;
+    private Vista.Estilos.Componentes.CampoTexto txtCheque;
+    private Vista.Estilos.Componentes.CampoTexto txtEfectivo;
+    private Vista.Estilos.Componentes.CampoTexto txtIndicadorValores;
+    private Vista.Estilos.Componentes.CampoTexto txtNotaCredito;
+    private Vista.Estilos.Componentes.CampoTexto txtTarjeta;
+    private Vista.Estilos.Componentes.Etiqueta txtTotal;
     // End of variables declaration//GEN-END:variables
 }

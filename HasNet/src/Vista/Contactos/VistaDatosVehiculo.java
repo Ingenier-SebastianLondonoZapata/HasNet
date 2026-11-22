@@ -202,31 +202,31 @@ public class VistaDatosVehiculo extends javax.swing.JDialog {
     private void initComponents() {
 
         pnlContenido = new javax.swing.JPanel();
-        lbTitulo = new javax.swing.JLabel();
-        lbPlaca = new javax.swing.JLabel();
-        txtPlaca = new javax.swing.JTextField();
-        lbTipoVehiculo = new javax.swing.JLabel();
-        cmbTipoVehiculo = new javax.swing.JComboBox();
-        lbModelo = new javax.swing.JLabel();
-        txtModelo = new javax.swing.JTextField();
-        lbMarca = new javax.swing.JLabel();
-        cmbMarca = new javax.swing.JComboBox();
-        lbChasis = new javax.swing.JLabel();
-        txtChasis = new javax.swing.JTextField();
-        lbColor = new javax.swing.JLabel();
-        cmbColor = new javax.swing.JComboBox();
-        lbMotor = new javax.swing.JLabel();
-        txtMotor = new javax.swing.JTextField();
-        lbFechaCompra = new javax.swing.JLabel();
+        lbTitulo = new Vista.Estilos.Componentes.Etiqueta();
+        lbPlaca = new Vista.Estilos.Componentes.Etiqueta();
+        txtPlaca = new Vista.Estilos.Componentes.CampoTexto();
+        lbTipoVehiculo = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoVehiculo = new Vista.Estilos.Componentes.CampoLista();
+        lbModelo = new Vista.Estilos.Componentes.Etiqueta();
+        txtModelo = new Vista.Estilos.Componentes.CampoTexto();
+        lbMarca = new Vista.Estilos.Componentes.Etiqueta();
+        cmbMarca = new Vista.Estilos.Componentes.CampoLista();
+        lbChasis = new Vista.Estilos.Componentes.Etiqueta();
+        txtChasis = new Vista.Estilos.Componentes.CampoTexto();
+        lbColor = new Vista.Estilos.Componentes.Etiqueta();
+        cmbColor = new Vista.Estilos.Componentes.CampoLista();
+        lbMotor = new Vista.Estilos.Componentes.Etiqueta();
+        txtMotor = new Vista.Estilos.Componentes.CampoTexto();
+        lbFechaCompra = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaCompra = new datechooser.beans.DateChooserCombo();
-        btnCancelar = new javax.swing.JButton();
-        btnAceptar = new javax.swing.JButton();
+        btnCancelar = new Vista.Estilos.Componentes.BotonAccion();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Datos del vehiculo");
         setResizable(false);
 
-        pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
         lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
         lbTitulo.setText("Datos del vehículo");
@@ -234,7 +234,6 @@ public class VistaDatosVehiculo extends javax.swing.JDialog {
         lbPlaca.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbPlaca.setText("Placa:");
 
-        txtPlaca.setBackground(new java.awt.Color(255, 204, 204));
         txtPlaca.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtPlaca.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -252,7 +251,6 @@ public class VistaDatosVehiculo extends javax.swing.JDialog {
         lbModelo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbModelo.setText("Modelo:");
 
-        txtModelo.setBackground(new java.awt.Color(255, 204, 204));
         txtModelo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtModelo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtModelo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -286,20 +284,14 @@ public class VistaDatosVehiculo extends javax.swing.JDialog {
         lbFechaCompra.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbFechaCompra.setText("Fecha compra:");
 
-        btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnCancelar.setText("Cancelar");
-        btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelarActionPerformed(evt);
             }
         });
 
-        btnAceptar.setBackground(new java.awt.Color(46, 204, 113));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnAceptar.setText("Guardar");
-        btnAceptar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarActionPerformed(evt);
@@ -415,25 +407,25 @@ public class VistaDatosVehiculo extends javax.swing.JDialog {
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JComboBox cmbColor;
-    private javax.swing.JComboBox cmbMarca;
-    private javax.swing.JComboBox cmbTipoVehiculo;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vista.Estilos.Componentes.CampoLista cmbColor;
+    private Vista.Estilos.Componentes.CampoLista cmbMarca;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoVehiculo;
     private datechooser.beans.DateChooserCombo dtFechaCompra;
-    private javax.swing.JLabel lbChasis;
-    private javax.swing.JLabel lbColor;
-    private javax.swing.JLabel lbFechaCompra;
-    private javax.swing.JLabel lbMarca;
-    private javax.swing.JLabel lbModelo;
-    private javax.swing.JLabel lbMotor;
-    private javax.swing.JLabel lbPlaca;
-    private javax.swing.JLabel lbTipoVehiculo;
-    private javax.swing.JLabel lbTitulo;
+    private Vista.Estilos.Componentes.Etiqueta lbChasis;
+    private Vista.Estilos.Componentes.Etiqueta lbColor;
+    private Vista.Estilos.Componentes.Etiqueta lbFechaCompra;
+    private Vista.Estilos.Componentes.Etiqueta lbMarca;
+    private Vista.Estilos.Componentes.Etiqueta lbModelo;
+    private Vista.Estilos.Componentes.Etiqueta lbMotor;
+    private Vista.Estilos.Componentes.Etiqueta lbPlaca;
+    private Vista.Estilos.Componentes.Etiqueta lbTipoVehiculo;
+    private Vista.Estilos.Componentes.Etiqueta lbTitulo;
     private javax.swing.JPanel pnlContenido;
-    private javax.swing.JTextField txtChasis;
-    private javax.swing.JTextField txtModelo;
-    private javax.swing.JTextField txtMotor;
-    private javax.swing.JTextField txtPlaca;
+    private Vista.Estilos.Componentes.CampoTexto txtChasis;
+    private Vista.Estilos.Componentes.CampoTexto txtModelo;
+    private Vista.Estilos.Componentes.CampoTexto txtMotor;
+    private Vista.Estilos.Componentes.CampoTexto txtPlaca;
     // End of variables declaration//GEN-END:variables
 }

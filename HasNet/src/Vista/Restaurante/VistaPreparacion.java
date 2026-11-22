@@ -423,7 +423,7 @@ public class VistaPreparacion extends javax.swing.JDialog {
                         .addComponent(lbAdiciones)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtCodProducto)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -619,11 +619,10 @@ public class VistaPreparacion extends javax.swing.JDialog {
     private void tblProductosPrincipalesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblProductosPrincipalesMouseClicked
         if (tblProductosPrincipales.getSelectedColumn() == 5) {
             if (tblProductosPrincipales.getValueAt(tblProductosPrincipales.getSelectedRow(), 5).equals(" CAMBIAR")) {
-                VistaProductosCambio relacionados = new VistaProductosCambio(null, true,
+                VistaProductosCambio relacionados = VistaProductosCambio.paraPreparacion(
                         tblProductosPrincipales.getValueAt(tblProductosPrincipales.getSelectedRow(), 0).toString(), codigoPrincipal,
-                        String.valueOf(tblProductosPrincipales.getSelectedRow()),
+                        tblProductosPrincipales.getSelectedRow(),
                         tblProductosPrincipales.getValueAt(tblProductosPrincipales.getSelectedRow(), 2).toString());
-                relacionados.setLocationRelativeTo(null);
                 relacionados.setVisible(true);
             } else if (tblProductosPrincipales.getValueAt(tblProductosPrincipales.getSelectedRow(), 5).equals("   QUITAR")) {
                 tablaPrincipal.removeRow(tblProductosPrincipales.getSelectedRow());

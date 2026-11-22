@@ -74,8 +74,8 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        btnIngresar = new javax.swing.JButton();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
+        btnIngresar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Seleccionar PLU");
@@ -104,7 +104,6 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(0).setMaxWidth(150);
         }
 
-        btnIngresar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnIngresar.setText("Ingresar");
         btnIngresar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -310,8 +309,8 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnIngresar;
+    private Vista.Estilos.Componentes.BotonAccion btnIngresar;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblRegistros;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
     // End of variables declaration//GEN-END:variables
 }

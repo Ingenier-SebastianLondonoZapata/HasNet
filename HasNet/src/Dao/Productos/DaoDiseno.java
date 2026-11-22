@@ -45,9 +45,6 @@ public class DaoDiseno extends AbstractDao {
             return;
         }
 
-        String sql = "INSERT INTO bdDisCosteo(producto, cantidad, codigo, usuario, plu, cantidad2, descripcion, opcionCambio, tipo) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
         Connection conexion = MySql_connection.getInstancia(Constantes.BASE_DATOS_PRINCIPAL).getConnection();
         if (conexion == null) {
             throw new SQLException("No se pudo obtener una conexión a la base de datos");
@@ -55,30 +52,46 @@ public class DaoDiseno extends AbstractDao {
 
         try {
             conexion.setAutoCommit(false);
-
-            try (PreparedStatement ps = conexion.prepareStatement(sql)) {
-                for (LineaCosteoDiseno linea : lineas) {
-                    ps.setString(1, linea.getProducto());
-                    ps.setBigDecimal(2, linea.getCantidad());
-                    ps.setString(3, linea.getCodigo());
-                    ps.setString(4, linea.getUsuario());
-                    ps.setString(5, linea.getPlu());
-                    ps.setBigDecimal(6, linea.getCantidad2());
-                    ps.setString(7, linea.getDescripcion());
-                    ps.setBoolean(8, linea.isOpcionCambio());
-                    ps.setString(9, linea.getTipo());
-                    ps.addBatch();
-                }
-
-                ps.executeBatch();
-            }
-
+            insertarLineas(conexion, lineas);
             conexion.commit();
         } catch (SQLException e) {
             revertir(conexion);
             throw e;
         } finally {
             restaurarAutoCommit(conexion);
+        }
+    }
+
+    public void reemplazarLineasCosteo(Connection conexion, String codigoDiseno, List<LineaCosteoDiseno> lineas) throws SQLException {
+        try (PreparedStatement ps = conexion.prepareStatement("DELETE FROM " + Tablas.DISCOSTEO.getNombre() + " WHERE codigo = ?")) {
+            ps.setString(1, codigoDiseno);
+            ps.executeUpdate();
+        }
+
+        if (!lineas.isEmpty()) {
+            insertarLineas(conexion, lineas);
+        }
+    }
+
+    private void insertarLineas(Connection conexion, List<LineaCosteoDiseno> lineas) throws SQLException {
+        String sql = "INSERT INTO bdDisCosteo(producto, cantidad, codigo, usuario, plu, cantidad2, descripcion, opcionCambio, tipo) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            for (LineaCosteoDiseno linea : lineas) {
+                ps.setString(1, linea.getProducto());
+                ps.setBigDecimal(2, linea.getCantidad());
+                ps.setString(3, linea.getCodigo());
+                ps.setString(4, linea.getUsuario());
+                ps.setString(5, linea.getPlu());
+                ps.setBigDecimal(6, linea.getCantidad2());
+                ps.setString(7, linea.getDescripcion());
+                ps.setBoolean(8, linea.isOpcionCambio());
+                ps.setString(9, linea.getTipo());
+                ps.addBatch();
+            }
+
+            ps.executeBatch();
         }
     }
 

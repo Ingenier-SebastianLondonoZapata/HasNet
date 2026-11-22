@@ -108,6 +108,24 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         cargarProductosPrecargados();
 
         pnlInvisible.setVisible(false);
+
+        modeloTablaProductos.addTableModelListener(e -> actualizarConteoProductos());
+        actualizarConteoProductos();
+    }
+
+    private void actualizarConteoProductos() {
+        BigDecimal unidades = BigDecimal.ZERO;
+        for (int i = 0; i < modeloTablaProductos.getRowCount(); i++) {
+            Object valor = modeloTablaProductos.getValueAt(i, 3);
+            if (valor != null && !valor.toString().trim().isEmpty()) {
+                try {
+                    unidades = unidades.add(Utilidades.convertirBigDecimal(valor.toString()));
+                } catch (RuntimeException e) {
+                }
+            }
+        }
+        lbCantUnidades.setText(Utilidades.formatearCantidadVista(unidades));
+        lbCantProductos.setText(String.valueOf(modeloTablaProductos.getRowCount()));
     }
 
     public void consultarPermiso() {
@@ -116,26 +134,18 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
                 ControladorAlertas.alertFail("No tiene permisos");
                 btnGuardar.setEnabled(false);
                 btnLimpiar.setEnabled(false);
-                btnReimprimir.setEnabled(false);
-                btnAnular.setEnabled(false);
             } else {
                 btnGuardar.setEnabled(true);
                 btnLimpiar.setEnabled(true);
-                btnReimprimir.setEnabled(true);
-                btnAnular.setEnabled(true);
             }
         } else {
             if (!instancias.getUsuarioLog().isAjustesSalida()) {
                 ControladorAlertas.alertFail("No tiene permisos");
                 btnGuardar.setEnabled(false);
                 btnLimpiar.setEnabled(false);
-                btnReimprimir.setEnabled(false);
-                btnAnular.setEnabled(false);
             } else {
                 btnGuardar.setEnabled(true);
                 btnLimpiar.setEnabled(true);
-                btnReimprimir.setEnabled(true);
-                btnAnular.setEnabled(true);
             }
         }
     }
@@ -174,28 +184,30 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         pnlFormulario = new javax.swing.JPanel();
         pnlInvisible = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
-        tblDetalle = new javax.swing.JTable();
+        tblDetalle = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel3 = new javax.swing.JPanel();
-        lbProducto = new javax.swing.JLabel();
-        txtCodigoProducto = new javax.swing.JTextField();
+        lbProducto = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigoProducto = new Vista.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
-        lbProducto1 = new javax.swing.JLabel();
-        txtCantidad = new javax.swing.JTextField();
-        btnBusProd = new javax.swing.JButton();
-        pnlBotones = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        btnReimprimir = new javax.swing.JButton();
-        btnAnular = new javax.swing.JButton();
-        lbNit4 = new javax.swing.JLabel();
-        cmbTipoAjuste = new javax.swing.JComboBox();
-        lbNit3 = new javax.swing.JLabel();
-        txtValor = new javax.swing.JTextField();
-        lbNit5 = new javax.swing.JLabel();
-        lbNoFactura = new javax.swing.JLabel();
-        lbNit6 = new javax.swing.JLabel();
-        txtFecha = new javax.swing.JLabel();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
+        lbProducto1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantidad = new Vista.Estilos.Componentes.CampoTexto();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
+        pnlBotones = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        lbNit4 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoAjuste = new Vista.Estilos.Componentes.CampoLista();
+        lbNit3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtValor = new Vista.Estilos.Componentes.CampoTexto();
+        lbUnidades = new Vista.Estilos.Componentes.Etiqueta();
+        lbCantUnidades = new Vista.Estilos.Componentes.Etiqueta();
+        lbProductos = new Vista.Estilos.Componentes.Etiqueta();
+        lbCantProductos = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit5 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNoFactura = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtFecha = new Vista.Estilos.Componentes.Etiqueta();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -210,7 +222,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         setBackground(new java.awt.Color(255, 255, 255));
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -222,6 +234,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         ));
         jScrollPane3.setViewportView(tblDetalle);
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -239,7 +252,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
                 .addContainerGap())
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
         lbProducto.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbProducto.setText("Producto:");
@@ -371,14 +384,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
@@ -401,7 +407,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
                         .addComponent(lbProducto)
                         .addGap(2, 2, 2)
                         .addComponent(txtCodigoProducto, javax.swing.GroupLayout.DEFAULT_SIZE, 319, Short.MAX_VALUE)
-                        .addGap(2, 2, 2)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(5, 5, 5))
         );
@@ -420,58 +426,18 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
                 .addGap(5, 5, 5))
         );
 
-        pnlBotones.setBackground(new java.awt.Color(255, 255, 255));
-        pnlBotones.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
-            }
-        });
-
-        btnReimprimir.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
-        btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnReimprimirActionPerformed(evt);
-            }
-        });
-
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
-        btnAnular.setText("ANULAR");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnAnular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAnularActionPerformed(evt);
             }
         });
 
@@ -493,6 +459,20 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         txtValor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValor.setText("0");
+
+        lbUnidades.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbUnidades.setText("Unidades:");
+
+        lbCantUnidades.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCantUnidades.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbCantUnidades.setText("0");
+
+        lbProductos.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbProductos.setText("Productos:");
+
+        lbCantProductos.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCantProductos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbCantProductos.setText("0");
 
         lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbNit5.setText("Ajuste #:");
@@ -518,26 +498,26 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
                 .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlBotonesLayout.createSequentialGroup()
                         .addGap(10, 10, 10)
-                        .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnReimprimir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnLimpiar, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE)
-                            .addComponent(btnAnular, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(btnLimpiar, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE))
                     .addGroup(pnlBotonesLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(lbNit4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbNit3)
                             .addComponent(lbNit6, javax.swing.GroupLayout.DEFAULT_SIZE, 108, Short.MAX_VALUE)
-                            .addComponent(lbNit5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(lbNit5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbUnidades, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(7, 7, 7)
                         .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(txtFecha, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(cmbTipoAjuste, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtValor)
-                            .addComponent(lbNoFactura, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(lbNoFactura, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbCantUnidades, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbCantProductos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap())
         );
         pnlBotonesLayout.setVerticalGroup(
@@ -559,14 +539,18 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
                 .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbNit3, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
                     .addComponent(txtValor, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(36, 36, 36)
+                .addGap(3, 3, 3)
+                .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lbUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbCantUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lbProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbCantProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
                 .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLimpiar))
-                .addGap(3, 3, 3)
-                .addGroup(pnlBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnReimprimir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnAnular, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(10, 10, 10))
         );
 
@@ -784,33 +768,6 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
-    private void btnReimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReimprimirActionPerformed
-        String documento = ServicioAjusteInventario.PREFIJO + metodos.msgIngresarEnter(this, "Documento a reimprimir");
-        if (documento.equals(ServicioAjusteInventario.PREFIJO)) {
-            return;
-        }
-
-        ModeloAjusteInventario ajuste;
-        try {
-            ajuste = servicioAjusteInventario.obtener(documento);
-        } catch (SQLException ex) {
-            Logger.getLogger(VistaAjusteInventario.class.getName()).log(Level.SEVERE, null, ex);
-            ControladorAlertas.alertFail("Error al consultar el ajuste: " + ex.getMessage());
-            return;
-        }
-
-        if (ajuste == null) {
-            ControladorAlertas.alertFail("El documento no existe");
-            return;
-        }
-
-        if (ajuste.estaAnulado()) {
-            ControladorAlertas.alert("Este documento se encuentra anulado");
-            return;
-        }
-
-        generarReporte(ajuste);
-    }//GEN-LAST:event_btnReimprimirActionPerformed
 
     private void lbProductoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_lbProductoKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
@@ -818,45 +775,6 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         }
     }//GEN-LAST:event_lbProductoKeyReleased
 
-    private void btnAnularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularActionPerformed
-        String documento = ServicioAjusteInventario.PREFIJO + metodos.msgIngresarEnter(this, "Documento a anular");
-        if (documento.equals(ServicioAjusteInventario.PREFIJO)) {
-            return;
-        }
-
-        ModeloAjusteInventario ajuste;
-        try {
-            ajuste = servicioAjusteInventario.obtener(documento);
-        } catch (SQLException ex) {
-            Logger.getLogger(VistaAjusteInventario.class.getName()).log(Level.SEVERE, null, ex);
-            ControladorAlertas.alertFail("Error al consultar el ajuste: " + ex.getMessage());
-            return;
-        }
-
-        if (ajuste == null) {
-            ControladorAlertas.alertFail("El documento no existe");
-            return;
-        }
-
-        if (ajuste.estaAnulado()) {
-            ControladorAlertas.alertFail("El documento se encuentra anulado");
-            return;
-        }
-
-        if (!ControladorAlertas.option("¿Anular este ajuste?")) {
-            return;
-        }
-
-        try {
-            servicioAjusteInventario.anular(documento);
-        } catch (SQLException | RuntimeException ex) {
-            Logger.getLogger(VistaAjusteInventario.class.getName()).log(Level.SEVERE, null, ex);
-            ControladorAlertas.alertFail("Hubo un problema al anular el ajuste: " + ex.getMessage());
-            return;
-        }
-
-        ControladorAlertas.alertSuccess("Ajuste anulado con éxito");
-    }//GEN-LAST:event_btnAnularActionPerformed
 
     private void cmbTipoAjusteItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbTipoAjusteItemStateChanged
         consultarPermiso();
@@ -1480,33 +1398,35 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReimprimir;
-    private javax.swing.JComboBox cmbTipoAjuste;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoAjuste;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JLabel lbNit3;
-    private javax.swing.JLabel lbNit4;
-    private javax.swing.JLabel lbNit5;
-    private javax.swing.JLabel lbNit6;
-    private javax.swing.JLabel lbNoFactura;
-    private javax.swing.JLabel lbProducto;
-    private javax.swing.JLabel lbProducto1;
-    private javax.swing.JPanel pnlBotones;
+    private Vista.Estilos.Componentes.Etiqueta lbCantProductos;
+    private Vista.Estilos.Componentes.Etiqueta lbCantUnidades;
+    private Vista.Estilos.Componentes.Etiqueta lbNit3;
+    private Vista.Estilos.Componentes.Etiqueta lbProductos;
+    private Vista.Estilos.Componentes.Etiqueta lbUnidades;
+    private Vista.Estilos.Componentes.Etiqueta lbNit4;
+    private Vista.Estilos.Componentes.Etiqueta lbNit5;
+    private Vista.Estilos.Componentes.Etiqueta lbNit6;
+    private Vista.Estilos.Componentes.Etiqueta lbNoFactura;
+    private Vista.Estilos.Componentes.Etiqueta lbProducto;
+    private Vista.Estilos.Componentes.Etiqueta lbProducto1;
+    private Vista.Estilos.Componentes.PanelTarjeta pnlBotones;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblDetalle;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtCantidad;
-    private javax.swing.JTextField txtCodigoProducto;
-    private javax.swing.JLabel txtFecha;
-    private javax.swing.JTextField txtValor;
+    private Vista.Estilos.Componentes.TablaEstilo tblDetalle;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.CampoTexto txtCantidad;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigoProducto;
+    private Vista.Estilos.Componentes.Etiqueta txtFecha;
+    private Vista.Estilos.Componentes.CampoTexto txtValor;
     // End of variables declaration//GEN-END:variables
 }

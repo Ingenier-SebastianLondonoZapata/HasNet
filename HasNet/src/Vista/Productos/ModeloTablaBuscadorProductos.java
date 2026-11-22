@@ -23,7 +23,7 @@ public class ModeloTablaBuscadorProductos extends DefaultTableModel {
     public static final int COL_DESCRIPCION_LARGA = 16;
 
     private static final String[] COLUMNAS = {
-        "Codigo", "Descripcion", "Referencia", "PVP", "Inv", "ubicacion", "Sel", "Cant", "Grupo", "U. Costo", "idSistema", "Ver",
+        "Código", "Descripción", "Referencia", "PVP", "Inv.", "Ubicación", "Sel.", "Cant.", "Grupo", "U. Costo", "idSistema", "Imagen",
         "Usuario", "manejaInventario", "PLU", "Ind", "descripcionLarga"
     };
 
@@ -33,7 +33,7 @@ public class ModeloTablaBuscadorProductos extends DefaultTableModel {
 
     @Override
     public boolean isCellEditable(int fila, int columna) {
-        return columna == COL_SELECCION || columna == COL_CANTIDAD;
+        return columna == COL_CANTIDAD;
     }
 
     @Override

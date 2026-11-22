@@ -224,7 +224,7 @@ public class DaoCuadreCaja {
                     + "WHERE n.anulada = 0 AND (n.cuadre IS NULL OR n.cuadre = '') AND n.fecha = ?",
                     "n.usuario", usuario, "", documento, fecha);
 
-            actualizar("UPDATE bdEgreso e SET e.modeloContable = ?, e.estado = 'REALIZADO' "
+            actualizar("UPDATE bdEgreso e SET e.cuadre = ?, e.estado = 'REALIZADO' "
                     + "WHERE e.estado = 'PENDIENTE' AND e.anulada = 0 AND DATE(e.fecha) = ?",
                     "e.usuario", usuario, "", documento, fecha);
 

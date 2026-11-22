@@ -95,7 +95,9 @@ public class VistaListasPrecio extends JPanel {
         });
 
         add(botones, BorderLayout.NORTH);
-        add(new JScrollPane(tabla), BorderLayout.CENTER);
+        JScrollPane desplazamiento = new JScrollPane(tabla);
+        Vista.Estilos.EstiloFormulario.tabla(desplazamiento, tabla);
+        add(desplazamiento, BorderLayout.CENTER);
 
         setOpaque(false);
         refrescarTabla();
@@ -309,13 +311,14 @@ public class VistaListasPrecio extends JPanel {
         tabla.setModel(modelo);
         tabla.getColumnModel().getColumn(COL_LISTA).setPreferredWidth(50);
         tabla.getColumnModel().getColumn(COL_PRECIO).setPreferredWidth(100);
-        tabla.getColumnModel().getColumn(COL_CODIGO).setPreferredWidth(120);
-        tabla.getColumnModel().getColumn(COL_DESCRIPCION).setPreferredWidth(220);
-        tabla.getColumnModel().getColumn(COL_UBICACION).setPreferredWidth(100);
-        tabla.getColumnModel().getColumn(COL_CANTIDAD).setPreferredWidth(70);
-        tabla.getColumnModel().getColumn(COL_PLU).setPreferredWidth(45);
-        tabla.getColumnModel().getColumn(COL_UTILIDAD).setPreferredWidth(100);
-        tabla.getColumnModel().getColumn(COL_PORCENTAJE).setPreferredWidth(80);
+        tabla.getColumnModel().getColumn(COL_CODIGO).setPreferredWidth(100);
+        tabla.getColumnModel().getColumn(COL_DESCRIPCION).setPreferredWidth(180);
+        tabla.getColumnModel().getColumn(COL_UBICACION).setPreferredWidth(95);
+        tabla.getColumnModel().getColumn(COL_CANTIDAD).setPreferredWidth(85);
+        tabla.getColumnModel().getColumn(COL_PLU).setPreferredWidth(55);
+        tabla.getColumnModel().getColumn(COL_UTILIDAD).setPreferredWidth(95);
+        tabla.getColumnModel().getColumn(COL_PORCENTAJE).setPreferredWidth(100);
+        Vista.Estilos.EstiloFormulario.anchoMinimoEncabezados(tabla);
     }
 
     private Object[] fila(ModeloListaPrecio lista, String codigo, String descripcion, String cantidad, boolean plu) {

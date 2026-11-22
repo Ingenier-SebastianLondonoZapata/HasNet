@@ -20,6 +20,7 @@ public class buscTemperamento extends javax.swing.JDialog {
     public buscTemperamento(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste1);
         this.tipo = tipo;
 
     }
@@ -123,7 +124,7 @@ public class buscTemperamento extends javax.swing.JDialog {
                         .addComponent(btnEste1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(0, 127, Short.MAX_VALUE)
-                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 131, Short.MAX_VALUE)))
                 .addContainerGap())
         );

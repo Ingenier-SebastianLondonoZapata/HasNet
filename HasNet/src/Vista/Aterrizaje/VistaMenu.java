@@ -3,6 +3,7 @@ package Vista.Aterrizaje;
 import Controlador.Alertas.ControladorAlertas;
 
 import Utilidades.DatosMaestra;
+import Utilidades.Restaurante.PermisosMesero;
 import Vista.Cartera.VistaNotaCredito;
 import Vista.Configuraciones.VistaConfiguraciones;
 import Vista.InicioSesion.vistaInicioSesion;
@@ -120,6 +121,7 @@ import formularios.Veterinario.infRepPeluqueria;
 import Vista.Productos.VistaAjusteInventario;
 import Vista.Productos.VistaInventarioInicial;
 import Vista.Productos.ordenCompra;
+import Vista.Estilos.EstiloPantalla;
 import formularios.productos.infTrasladosInternos;
 import formularios.recordatorios.infRecordatorios;
 
@@ -147,8 +149,9 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-import clases.ndUsuario;
+import Modelo.Usuarios.ModeloUsuarioSesion;
 import Vista.Aterrizaje.Menu.CatalogoMenu;
+import Vista.Aterrizaje.Menu.IconoMenu;
 import Vista.Aterrizaje.Menu.ModuloMenu;
 import Vista.Aterrizaje.Menu.OpcionMenu;
 import java.util.logging.Level;
@@ -188,27 +191,43 @@ public class VistaMenu extends javax.swing.JFrame {
     private List<OpcionMenu> opcionesActuales = Collections.emptyList();
     private final Map<ModuloMenu, JButton> botonesModulo = new EnumMap<>(ModuloMenu.class);
     private final List<JButton> botonesOpcion = new ArrayList<>();
-    private final ImageIcon iconoOpcion = new ImageIcon(getClass().getResource("/imagenes/menu/flecha.png"));
-    private final ImageIcon iconoOpcionActiva = new ImageIcon(getClass().getResource("/imagenes/menu/flecha1.png"));
     ServerSocket SERVER_SOCKETE;
 
     Boolean noAbrir = true;
 
-    private static final Color COLOR_NAVBAR = new Color(54, 54, 52);
-    private static final Color COLOR_NAVBAR_HOVER = new Color(80, 80, 77);
+    private static final Color COLOR_NAVBAR = Vista.Estilos.EstiloModal.ENCABEZADO;
+    private static final Color COLOR_NAVBAR_HOVER = new Color(60, 84, 107);
     private static final Color COLOR_ALERTA = new Color(255, 170, 0);
-    private static final Color COLOR_BOTON_MENU = new Color(214, 214, 214);
-    private static final Color COLOR_OPCION_ACTIVA = new Color(0, 153, 255);
-    private static final Color COLOR_FONDO_MENU = new Color(242, 244, 244);
+    private static final Color COLOR_FONDO_MENU = Color.WHITE;
+    private static final Color COLOR_LATERAL = Vista.Estilos.EstiloModal.ENCABEZADO;
+    private static final Color COLOR_LATERAL_HOVER = new Color(55, 77, 99);
+    private static final Color COLOR_LATERAL_ACTIVO = new Color(64, 89, 114);
+    private static final Color COLOR_LATERAL_SEPARADOR = new Color(70, 92, 114);
+    private static final Color COLOR_TEXTO_LATERAL = new Color(214, 222, 230);
+    private static final Color COLOR_ACENTO = new Color(52, 152, 219);
+    private static final Color COLOR_BOTON_MENU = COLOR_LATERAL;
+    private static final Color COLOR_BOTON_HOVER = Vista.Estilos.EstiloFormulario.HOVER_SUAVE;
+    private static final Color COLOR_PANEL_OPCIONES = new Color(243, 245, 248);
+    private static final Color COLOR_OPCION = COLOR_PANEL_OPCIONES;
+    private static final Color COLOR_OPCION_HOVER = new Color(229, 235, 242);
+    private static final Color COLOR_OPCION_ACTIVA_FONDO = Color.WHITE;
+    private static final Color COLOR_OPCION_ACTIVA = Vista.Estilos.EstiloModal.ENCABEZADO;
+    private static final Color COLOR_TEXTO_MENU = Vista.Estilos.EstiloModal.TEXTO;
+    private static final Color COLOR_BORDE_MENU = Vista.Estilos.EstiloFormulario.BORDE_TARJETA;
+    private static final String PROPIEDAD_ACTIVO = "menu.activo";
+    private static final String PROPIEDAD_ICONO = "menu.icono";
 
-    private static final int ANCHO_MODULO = 195;
-    private static final int ALTO_MODULO = 43;
-    private static final int ESPACIO_MODULOS = 3;
-    private static final int ANCHO_OPCION = 176;
-    private static final int ALTO_OPCION = 28;
+    private static final int ANCHO_MODULO = 215;
+    private static final int ALTO_MODULO = 46;
+    private static final int ESPACIO_MODULOS = 2;
+    private static final int TAMANO_ICONO = 22;
+    private static final int ANCHO_OPCION = 210;
+    private static final int ALTO_OPCION = 38;
     private static final int ANCHO_MINIATURA = 60;
     private static final int ALTO_MINIATURA = 50;
-    private static final int ESPACIO_MINIATURAS = 6;
+    private static final int ESPACIO_MINIATURAS = 4;
+
+    private JButton miniaturaAbrirCaja;
 
     private static final String ULTIMO_CIERRE_MENU = "ultimoCierreMenu";
 
@@ -232,6 +251,7 @@ public class VistaMenu extends javax.swing.JFrame {
     public VistaMenu() {
         initComponents();
         Utilidades.IconoAplicacion.aplicar(this);
+        aplicarDisenoMenu();
         construirMenuAccesos();
         construirMenuOpciones();
 
@@ -686,54 +706,248 @@ public class VistaMenu extends javax.swing.JFrame {
             pnlMiniaturas.add(Box.createRigidArea(new Dimension(0, ESPACIO_MINIATURAS)));
         }
 
+        pnlModulos.add(crearSeparadorModulos());
+        pnlModulos.add(prepararBotonHerramienta(btnVerificar, "CONSULTAR PRECIOS", IconoMenu.Tipo.CONSULTAR_PRECIOS));
+        pnlModulos.add(Box.createRigidArea(new Dimension(0, ESPACIO_MODULOS)));
+        pnlModulos.add(prepararBotonHerramienta(btnAbrirCaja, "ABRIR CAJA", IconoMenu.Tipo.ABRIR_CAJA));
+
+        pnlMiniaturas.add(crearMiniatura(IconoMenu.Tipo.CONSULTAR_PRECIOS, "Consultar precios", e -> btnVerificarActionPerformed(null)));
+        pnlMiniaturas.add(Box.createRigidArea(new Dimension(0, ESPACIO_MINIATURAS)));
+        miniaturaAbrirCaja = crearMiniatura(IconoMenu.Tipo.ABRIR_CAJA, "Abrir caja", e -> btnAbrirCajaActionPerformed(null));
+        miniaturaAbrirCaja.setVisible(btnAbrirCaja.isVisible());
+        pnlMiniaturas.add(miniaturaAbrirCaja);
+
         refrescar(pnlModulos);
         refrescar(pnlMiniaturas);
     }
 
-    private JButton crearBotonModulo(ModuloMenu modulo) {
-        JButton boton = new JButton(" " + modulo.getTexto());
-        boton.setFont(new Font("Arial", Font.PLAIN, 15));
+    private JButton prepararBotonHerramienta(JButton boton, String texto, IconoMenu.Tipo icono) {
+        boton.setText(texto);
+        boton.putClientProperty(PROPIEDAD_ICONO, icono);
+        boton.setIcon(new IconoMenu(icono, COLOR_TEXTO_LATERAL, TAMANO_ICONO));
+        fijarTamano(boton, ANCHO_MODULO, ALTO_MODULO);
+        return boton;
+    }
+
+    private void aplicarDisenoMenu() {
+        pnlContenedor.setBackground(COLOR_FONDO_MENU);
+        pnlMenu.setBackground(COLOR_FONDO_MENU);
+        lbLogo.setBackground(COLOR_FONDO_MENU);
+        for (JComponent panel : new JComponent[]{pnlPrincipal, jPanel4, pnlModulos, pnlMiniaturas}) {
+            panel.setBackground(COLOR_LATERAL);
+        }
+        for (JComponent panel : new JComponent[]{jPanelsSliding1, jPanel3}) {
+            panel.setBackground(COLOR_PANEL_OPCIONES);
+        }
+        pnlContenedor.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, COLOR_BORDE_MENU));
+        pnlMiniaturas.setBorder(BorderFactory.createEmptyBorder(8, 0, 0, 0));
+        dkpFormularios.setBackground(Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
+
+        getContentPane().setBackground(COLOR_LATERAL);
+        lbLogo.setVisible(false);
+
+        pnlModulos.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+        jPanel4.removeAll();
+        jPanel4.setLayout(new BorderLayout());
+        jPanel4.add(pnlModulos, BorderLayout.NORTH);
+        jPanel4.setPreferredSize(new Dimension(ANCHO_MODULO, 10));
+
+        jPanelsSliding1.setBorder(null);
+        jPanel3.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        jPanel3.setPreferredSize(new Dimension(ANCHO_OPCION, 504));
+
+        pnlPrincipal.removeAll();
+        pnlPrincipal.setLayout(new BorderLayout());
+        pnlPrincipal.add(jPanel4, BorderLayout.WEST);
+        pnlPrincipal.add(jPanelsSliding1, BorderLayout.CENTER);
+
+        pnlMenu.removeAll();
+        pnlMenu.setLayout(new BorderLayout());
+        pnlMenu.add(pnlPrincipal, BorderLayout.CENTER);
+        pnlMenu.setPreferredSize(new Dimension(ANCHO_MODULO + ANCHO_OPCION, 600));
+
+        btnOcultar.setBackground(Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
+        btnOcultar.setContentAreaFilled(false);
+        btnOcultar.setOpaque(true);
+        btnOcultar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, COLOR_BORDE_MENU));
+        btnOcultar.setFocusPainted(false);
+        btnOcultar.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        instalarHover(btnOcultar, Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
+
+        pnlNavbar.setBackground(COLOR_NAVBAR);
+        lbTitulo.setFont(new Font("Century Gothic", Font.BOLD, 20));
+        sep3.setForeground(COLOR_NAVBAR_HOVER);
+        for (JButton boton : new JButton[]{btnAccesos, btnOpciones}) {
+            boton.setBackground(COLOR_NAVBAR);
+            boton.setContentAreaFilled(false);
+            boton.setOpaque(true);
+            instalarHover(boton, COLOR_NAVBAR, COLOR_NAVBAR_HOVER);
+        }
+
+        for (JButton boton : new JButton[]{btnAbrirCaja, btnVerificar}) {
+            estilizarBotonMenu(boton);
+        }
+    }
+
+    private void estilizarBotonMenu(JButton boton) {
+        boton.setFont(new Font("Century Gothic", Font.PLAIN, 13));
+        boton.setForeground(COLOR_TEXTO_LATERAL);
         boton.setBackground(COLOR_BOTON_MENU);
-        boton.setIcon(new ImageIcon(getClass().getResource(modulo.getIconoInactivo())));
-        boton.setBorder(null);
-        boton.setMargin(new Insets(0, 0, 0, 0));
+        boton.setContentAreaFilled(false);
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
+        boton.setBorder(bordeModulo(false));
+        boton.setHorizontalAlignment(SwingConstants.LEFT);
         boton.setHorizontalTextPosition(SwingConstants.RIGHT);
+        boton.setIconTextGap(14);
+        boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        instalarHover(boton, COLOR_BOTON_MENU, COLOR_LATERAL_HOVER);
+    }
+
+    private javax.swing.border.Border bordeModulo(boolean activo) {
+        if (!activo) {
+            return BorderFactory.createEmptyBorder(0, 18, 0, 8);
+        }
+        return BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 4, 0, 0, COLOR_ACENTO),
+                BorderFactory.createEmptyBorder(0, 14, 0, 8));
+    }
+
+    private void instalarHover(JButton boton, Color normal) {
+        instalarHover(boton, normal, COLOR_BOTON_HOVER);
+    }
+
+    private void instalarHover(JButton boton, Color normal, Color hover) {
+        boton.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent e) {
+                if (!Boolean.TRUE.equals(boton.getClientProperty(PROPIEDAD_ACTIVO))) {
+                    boton.setBackground(hover);
+                }
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent e) {
+                if (!Boolean.TRUE.equals(boton.getClientProperty(PROPIEDAD_ACTIVO))) {
+                    boton.setBackground(normal);
+                }
+            }
+        });
+    }
+
+    private JButton crearBotonModulo(ModuloMenu modulo) {
+        JButton boton = new JButton(modulo.getTexto());
+        IconoMenu.Tipo icono = IconoMenu.paraModulo(modulo);
+        boton.putClientProperty(PROPIEDAD_ICONO, icono);
+        boton.setIcon(new IconoMenu(icono, COLOR_TEXTO_LATERAL, TAMANO_ICONO));
+        estilizarBotonMenu(boton);
         fijarTamano(boton, ANCHO_MODULO, ALTO_MODULO);
         boton.addActionListener(e -> seleccionarModulo(modulo));
         return boton;
     }
 
     private JButton crearMiniatura(ModuloMenu modulo) {
-        JButton boton = new JButton(new ImageIcon(getClass().getResource(modulo.getIconoInactivo())));
-        boton.setBackground(COLOR_FONDO_MENU);
+        return crearMiniatura(IconoMenu.paraModulo(modulo), modulo.getTexto(), e -> abrirModuloDesdeMiniatura(modulo));
+    }
+
+    private void abrirModuloDesdeMiniatura(ModuloMenu modulo) {
+        if (!getSeVeElMenu()) {
+            expandirMenu();
+            btnOcultar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/menu/izquierda.png")));
+        }
+        seleccionarModulo(modulo);
+    }
+
+    private JButton crearMiniatura(IconoMenu.Tipo icono, String texto, ActionListener accion) {
+        JButton boton = new JButton(new IconoMenu(icono, COLOR_TEXTO_LATERAL, 24));
+        boton.setBackground(COLOR_LATERAL);
+        boton.setContentAreaFilled(false);
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
         boton.setBorder(null);
         boton.setMargin(new Insets(0, 0, 0, 0));
-        boton.setToolTipText(modulo.getTexto());
+        boton.setToolTipText(texto);
+        boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        instalarHover(boton, COLOR_LATERAL, COLOR_LATERAL_HOVER);
         fijarTamano(boton, ANCHO_MINIATURA, ALTO_MINIATURA);
-        boton.addActionListener(e -> seleccionarModulo(modulo));
+        boton.addActionListener(accion);
         return boton;
     }
 
     private JButton crearBotonOpcion(OpcionMenu opcion, int indice) {
-        JButton boton = new JButton(opcion.getTexto(), iconoOpcion);
+        JButton boton = new JButton(opcion.getTexto(), new IconoChevron(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO));
         boton.setFont(new Font("Arial", Font.PLAIN, 14));
-        boton.setBackground(COLOR_BOTON_MENU);
-        boton.setBorderPainted(false);
+        boton.setForeground(COLOR_TEXTO_MENU);
+        boton.setBackground(COLOR_OPCION);
+        boton.setContentAreaFilled(false);
+        boton.setOpaque(true);
+        boton.setFocusPainted(false);
+        boton.setBorder(bordeOpcion(false));
         boton.setHorizontalAlignment(SwingConstants.LEFT);
-        boton.setMargin(new Insets(2, 0, 2, 0));
+        boton.setIconTextGap(12);
+        boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
         boton.setToolTipText(indice < 10 ? opcion.getTitulo() + " (Ctrl+" + ((indice + 1) % 10) + ")" : opcion.getTitulo());
+        instalarHover(boton, COLOR_OPCION, COLOR_OPCION_HOVER);
         fijarTamano(boton, ANCHO_OPCION, ALTO_OPCION);
         boton.addActionListener(e -> seleccionarOpcion(indice));
         return boton;
     }
 
+    private javax.swing.border.Border bordeOpcion(boolean activo) {
+        if (!activo) {
+            return BorderFactory.createEmptyBorder(0, 18, 0, 8);
+        }
+        return BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 3, 0, 0, COLOR_ACENTO),
+                BorderFactory.createEmptyBorder(0, 15, 0, 8));
+    }
+
+    private JComponent crearEncabezadoOpciones(String titulo) {
+        javax.swing.JLabel etiqueta = new javax.swing.JLabel(titulo);
+        etiqueta.setFont(new Font("Century Gothic", Font.BOLD, 12));
+        etiqueta.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
+        etiqueta.setBorder(BorderFactory.createEmptyBorder(16, 18, 8, 8));
+        fijarTamano(etiqueta, ANCHO_OPCION, 42);
+        return etiqueta;
+    }
+
+    private static class IconoChevron implements Icon {
+
+        private final Color color;
+
+        IconoChevron(Color color) {
+            this.color = color;
+        }
+
+        @Override
+        public void paintIcon(java.awt.Component c, java.awt.Graphics g, int x, int y) {
+            java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+            g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(color);
+            g2.setStroke(new java.awt.BasicStroke(1.8f, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND));
+            g2.drawPolyline(new int[]{x + 2, x + 6, x + 2}, new int[]{y + 1, y + 5, y + 9}, 3);
+            g2.dispose();
+        }
+
+        @Override
+        public int getIconWidth() {
+            return 8;
+        }
+
+        @Override
+        public int getIconHeight() {
+            return 10;
+        }
+    }
+
     private JPanel crearSeparadorModulos() {
         JSeparator separador = new JSeparator();
-        separador.setForeground(Color.black);
+        separador.setForeground(COLOR_LATERAL_SEPARADOR);
+        separador.setBackground(COLOR_LATERAL);
 
         JPanel contenedor = new JPanel(new BorderLayout());
         contenedor.setOpaque(false);
-        contenedor.setBorder(BorderFactory.createEmptyBorder(5, 0, 3, 0));
+        contenedor.setBorder(BorderFactory.createEmptyBorder(4, 16, 4, 16));
         contenedor.add(separador, BorderLayout.CENTER);
         fijarTamano(contenedor, ANCHO_MODULO, 10);
         return contenedor;
@@ -761,9 +975,12 @@ public class VistaMenu extends javax.swing.JFrame {
             ModuloMenu modulo = entrada.getKey();
             JButton boton = entrada.getValue();
             boolean esActivo = modulo == activo;
-            boton.setBackground(esActivo ? Color.black : COLOR_BOTON_MENU);
-            boton.setForeground(esActivo ? Color.white : Color.black);
-            boton.setIcon(new ImageIcon(getClass().getResource(esActivo ? modulo.getIconoActivo() : modulo.getIconoInactivo())));
+            boton.putClientProperty(PROPIEDAD_ACTIVO, esActivo);
+            boton.setBackground(esActivo ? COLOR_LATERAL_ACTIVO : COLOR_BOTON_MENU);
+            boton.setForeground(esActivo ? Color.WHITE : COLOR_TEXTO_LATERAL);
+            boton.setFont(boton.getFont().deriveFont(esActivo ? Font.BOLD : Font.PLAIN));
+            boton.setBorder(bordeModulo(esActivo));
+            boton.setIcon(new IconoMenu(IconoMenu.paraModulo(modulo), esActivo ? Color.WHITE : COLOR_TEXTO_LATERAL, TAMANO_ICONO));
         }
         resaltarOpcion(null);
     }
@@ -771,9 +988,12 @@ public class VistaMenu extends javax.swing.JFrame {
     private void resaltarOpcion(JButton seleccionado) {
         for (JButton boton : botonesOpcion) {
             boolean esActivo = boton == seleccionado;
-            boton.setForeground(esActivo ? COLOR_OPCION_ACTIVA : Color.black);
-            boton.setBackground(esActivo ? Color.black : COLOR_BOTON_MENU);
-            boton.setIcon(esActivo ? iconoOpcionActiva : iconoOpcion);
+            boton.putClientProperty(PROPIEDAD_ACTIVO, esActivo);
+            boton.setForeground(esActivo ? COLOR_OPCION_ACTIVA : COLOR_TEXTO_MENU);
+            boton.setBackground(esActivo ? COLOR_OPCION_ACTIVA_FONDO : COLOR_OPCION);
+            boton.setFont(boton.getFont().deriveFont(esActivo ? Font.BOLD : Font.PLAIN));
+            boton.setBorder(bordeOpcion(esActivo));
+            boton.setIcon(new IconoChevron(esActivo ? COLOR_OPCION_ACTIVA : Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO));
         }
     }
 
@@ -787,6 +1007,10 @@ public class VistaMenu extends javax.swing.JFrame {
 
         botonesOpcion.clear();
         jPanel3.removeAll();
+        ModuloMenu modulo = ModuloMenu.desdeClave(opc);
+        if (modulo != null) {
+            jPanel3.add(crearEncabezadoOpciones(modulo.getTexto()));
+        }
         for (int i = 0; i < opcionesActuales.size(); i++) {
             JButton boton = crearBotonOpcion(opcionesActuales.get(i), i);
             botonesOpcion.add(boton);
@@ -1061,7 +1285,7 @@ public class VistaMenu extends javax.swing.JFrame {
             if (instancias.getUsuarioLog().getUsuario().equals("ADMIN")) {
                 instancias.getMaestra().actualizarDocumentosElectronicosDisponibles();
                 instancias.getMaestra().setSelected(true);
-                instancias.getMenu().cambiarTitulo("CONFIGURACIÓNES");
+                instancias.getMenu().cambiarTitulo("CONFIGURACIONES");
             } else {
                 ControladorAlertas.alert("Función solo disponible para el usuario administrador.");
 
@@ -1076,22 +1300,8 @@ public class VistaMenu extends javax.swing.JFrame {
         detenerFuncionSolicitudes();
         this.dispose();
 
-        if (!instancias.getUsuario().equals("ADMIN")) {
-            if (DatosMaestra.isSoloMesas()) {
-                Object[][] vendedores = instancias.getSql().getVendedores1();
-
-                for (int i = 0; i < vendedores.length; i++) {
-                    String asociado = "";
-                    try {
-                        asociado = vendedores[i][1].toString();
-                    } catch (Exception e) {
-                    }
-
-                    if (instancias.getUsuario().equals(asociado)) {
-                        soloMesas();
-                    }
-                }
-            }
+        if (PermisosMesero.soloVeMesas()) {
+            soloMesas();
         }
     }
 
@@ -1155,13 +1365,7 @@ public class VistaMenu extends javax.swing.JFrame {
 
         instancias.getMaestra().actualizarVariables();
 
-        String nombre = "";
-        try {
-            nombre = instancias.getSql().getNombreEmpleadoUsuario(instancias.getUsuarioLog().getUsuario());
-        } catch (Exception e) {
-        }
-
-        instancias.getMaestra().llenarVendedores(nombre);
+        instancias.getMaestra().recargarListadosEmpleados();
         instancias.getReporte().setFirma();
 
         activarBotonAbrirCaja();
@@ -1177,41 +1381,19 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void activarFuncionSoloMesasParaRestaurante() {
-        Boolean vendedorActivo = false;
-        if (!instancias.getUsuario().equals("ADMIN")) {
+        if (!PermisosMesero.soloVeMesas()) {
+            return;
+        }
 
-            if (instancias.getConfiguraciones().isRestaurante()) {
-
-                if (DatosMaestra.isSoloMesas()) {
-                    Object[][] vendedores = instancias.getSql().getVendedores1();
-
-                    for (int i = 0; i < vendedores.length; i++) {
-                        String asociado = "";
-                        try {
-                            asociado = vendedores[i][1].toString();
-                        } catch (Exception e) {
-                        }
-
-                        if (instancias.getUsuario().equals(asociado)) {
-                            soloMesas();
-
-                            try {
-                                VistaMesas interno14 = new VistaMesas();
-                                dkpFormularios.add(interno14);
-                                if (!vendedorActivo) {
-                                    interno14.show();
-                                }
-                                interno14.setMaximum(true);
-                                instancias.setMesas(interno14);
-                            } catch (PropertyVetoException ex) {
-                                Logger.getLogger(VistaMenu.class.getName()).log(Level.SEVERE, null, ex);
-                            }
-
-                            vendedorActivo = true;
-                        }
-                    }
-                }
-            }
+        soloMesas();
+        try {
+            VistaMesas mesas = EstiloPantalla.aplicar(new VistaMesas());
+            dkpFormularios.add(mesas);
+            mesas.show();
+            mesas.setMaximum(true);
+            instancias.setMesas(mesas);
+        } catch (PropertyVetoException ex) {
+            Logger.getLogger(VistaMenu.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
@@ -1269,6 +1451,7 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private <T extends JInternalFrame> T agregarFormulario(T formulario, Consumer<? super T> registrar, boolean permiso) {
+        EstiloPantalla.aplicar(formulario);
         dkpFormularios.add(formulario);
         registrar.accept(formulario);
         if (permiso) {
@@ -1321,7 +1504,7 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void cargarModulosVentas() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new creditos(), instancias::setFacturaCreditos, usuario.isCreditos());
         agregarFormulario(new VistaReportesModulo("Reportes de ventas", ReportesVentas.entradas()), instancias::setReportesVentas);
@@ -1341,7 +1524,7 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void cargarModulosProductos() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new VistaProductos(), instancias::setProductos, usuario.isCreacionProductos());
         agregarFormulario(new VistaInventarioInicial(), instancias::setInventarioInicial, usuario.isInventarioInicial());
@@ -1355,14 +1538,14 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void cargarModulosTerceros() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new VistaContactos(""), instancias::setClientes, usuario.isCrearClientes());
         agregarFormularioSeleccionado(new VistaReportesModulo("Reportes de terceros", ReportesTerceros.entradas()), instancias::setReportesTerceros);
     }
 
     private void cargarModulosTesoreria() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new VistaEgresos(), instancias::setEgresos, usuario.isEgresos());
         agregarFormulario(new VistaCuadreCaja(), instancias::setCaja, usuario.isCuadreCaja());
@@ -1387,7 +1570,7 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void cargarModulosCartera() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormularioSeleccionado(new VistaReportesModulo("Reportes de cartera", ReportesCartera.entradas()), instancias::setReportesCartera);
         agregarFormularioSeleccionado(new VistaAbonos(), instancias::setAbonos, usuario.isAbonosCxC());
@@ -1395,14 +1578,14 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void cargarModulosAgenda() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new infAgendaConsulta(), instancias::setAgendaConsulta, usuario.isRegistrarAgenda());
         agregarFormulario(new infRepAgenda(""), instancias::setRepAgenda, usuario.isReportesAgenda());
     }
 
     private void cargarModulosVeterinaria() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new infAlertasProximas(), instancias::setAlertasProximas, usuario.isAlertas());
         agregarFormulario(new infFormatos(), instancias::setFormatos, usuario.isFormatos());
@@ -1472,7 +1655,7 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void cargarModulosMedico() {
-        ndUsuario usuario = instancias.getUsuarioLog();
+        ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormulario(new infReportesMedico(), instancias::setReportesMedicos);
         agregarFormulario(new VistaContactos("paciente"), instancias::setPaciente, usuario.isCrearClientes());
@@ -1524,6 +1707,9 @@ public class VistaMenu extends javax.swing.JFrame {
 
     public void activarBotonAbrirCaja() {
         btnAbrirCaja.setVisible(DatosMaestra.getTipoImpresionPredeterminado().equals("pos"));
+        if (miniaturaAbrirCaja != null) {
+            miniaturaAbrirCaja.setVisible(btnAbrirCaja.isVisible());
+        }
     }
 
     public void llamarRecordatorio() {
@@ -1557,35 +1743,12 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     public void expandirMenu() {
-        if (esVendedorSoloMesas()) {
+        if (PermisosMesero.soloVeMesas()) {
             soloMesas();
             return;
         }
 
         mostrarMenuCompleto();
-    }
-
-    private boolean esVendedorSoloMesas() {
-        if (instancias.getUsuario().equals("ADMIN")) {
-            return false;
-        }
-        if (!instancias.getConfiguraciones().isRestaurante()) {
-            return false;
-        }
-        if (!DatosMaestra.isSoloMesas()) {
-            return false;
-        }
-
-        String usuario = instancias.getUsuario();
-        for (Object[] vendedor : instancias.getSql().getVendedores1()) {
-            try {
-                if (usuario.equals(vendedor[1].toString())) {
-                    return true;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return false;
     }
 
     public void activarBoton() {

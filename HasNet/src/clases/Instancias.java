@@ -1,5 +1,7 @@
 package clases;
 
+import Modelo.Usuarios.ModeloUsuarioSesion;
+
 import Vista.Contactos.VistaBuscadorContactos;
 import formularios.terceros.buscBodegas;
 import Vista.Reportes.VistaReportesModulo;
@@ -155,7 +157,7 @@ public class Instancias {
     //REPORTES SIN METODOS ESPECIALES 
     private JInternalFrame repMascotas, invBodegas, repBodegas;
 
-    private ndUsuario usuarioLog;
+    private ModeloUsuarioSesion usuarioLog;
     private VistaDiseno costeo;
     private String tFactura;
     private infProcesos procesos;
@@ -1822,11 +1824,11 @@ public class Instancias {
         this.procesos = procesos;
     }
 
-    public ndUsuario getUsuarioLog() {
+    public ModeloUsuarioSesion getUsuarioLog() {
         return usuarioLog;
     }
 
-    public void setUsuarioLog(ndUsuario usuarioLog) {
+    public void setUsuarioLog(ModeloUsuarioSesion usuarioLog) {
         this.usuarioLog = usuarioLog;
     }
 

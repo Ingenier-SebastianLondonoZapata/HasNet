@@ -23,24 +23,21 @@ public class dlgTipoEgreso extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        btnLocal = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-        btnGeneral = new javax.swing.JButton();
-        btnLocal1 = new javax.swing.JButton();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnLocal = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        btnGeneral = new Vista.Estilos.Componentes.BotonAccion();
+        btnLocal1 = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jPanel1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jPanel1KeyReleased(evt);
             }
         });
 
-        btnLocal.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnLocal.setText("LOCAL");
         btnLocal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -52,7 +49,6 @@ public class dlgTipoEgreso extends javax.swing.JDialog {
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("¿Generar egreso?");
 
-        btnGeneral.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnGeneral.setText("GENERAL");
         btnGeneral.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -60,8 +56,6 @@ public class dlgTipoEgreso extends javax.swing.JDialog {
             }
         });
 
-        btnLocal1.setBackground(new java.awt.Color(241, 148, 138));
-        btnLocal1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnLocal1.setText("NO GENERAR EGRESO");
         btnLocal1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -182,10 +176,10 @@ public class dlgTipoEgreso extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnGeneral;
-    private javax.swing.JButton btnLocal;
-    private javax.swing.JButton btnLocal1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.BotonAccion btnGeneral;
+    private Vista.Estilos.Componentes.BotonAccion btnLocal;
+    private Vista.Estilos.Componentes.BotonAccion btnLocal1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     // End of variables declaration//GEN-END:variables
 }

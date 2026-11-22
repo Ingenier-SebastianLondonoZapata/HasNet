@@ -45,7 +45,7 @@ public class SelectorComprobanteFacturacion {
 
         String error = servicio.validarComprobanteParaClientes(indexSeleccionado, nitsClientes);
         if (error != null) {
-            JOptionPane.showMessageDialog(padre, error, "Facturación electrónica no permitida", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(padre, error, "Comprobante no permitido", JOptionPane.WARNING_MESSAGE);
             return -1;
         }
 

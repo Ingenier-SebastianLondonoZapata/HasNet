@@ -72,6 +72,10 @@ public class SquemaDatosContacto extends javax.swing.JPanel {
                 errores.add("Debe ingresar el correo electrónico");
             }
 
+            if (estaVacio(datos.getDireccion())) {
+                errores.add("Debe ingresar la dirección");
+            }
+
             if (estaVacio(datos.getCodigoPostal())) {
                 errores.add("Debe seleccionar el código postal");
             }

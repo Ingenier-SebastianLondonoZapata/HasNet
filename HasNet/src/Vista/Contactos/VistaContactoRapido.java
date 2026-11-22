@@ -324,33 +324,33 @@ public class VistaContactoRapido extends javax.swing.JDialog {
     private void initComponents() {
 
         pnlContenido = new javax.swing.JPanel();
-        lbTipoContacto = new javax.swing.JLabel();
-        cmbTipoContacto = new javax.swing.JComboBox();
-        lbTipoIdentificacion = new javax.swing.JLabel();
-        cmbTipoIdentificacion = new javax.swing.JComboBox();
-        lbIdentificacion = new javax.swing.JLabel();
-        txtIdentificacion = new javax.swing.JTextField();
-        btnConsultarApi = new javax.swing.JButton();
-        lbNombre = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        lbTelefono = new javax.swing.JLabel();
-        txtTelefono = new javax.swing.JTextField();
-        lbCorreo = new javax.swing.JLabel();
-        txtCorreo = new javax.swing.JTextField();
-        lbDepartamento = new javax.swing.JLabel();
-        cmbDepartamento = new javax.swing.JComboBox();
-        lbCiudad = new javax.swing.JLabel();
-        cmbCiudad = new javax.swing.JComboBox();
-        lbCodigoPostal = new javax.swing.JLabel();
-        cmbCodigoPostal = new javax.swing.JComboBox();
-        btnCancelar = new javax.swing.JButton();
-        btnAceptar = new javax.swing.JButton();
+        lbTipoContacto = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoContacto = new Vista.Estilos.Componentes.CampoLista();
+        lbTipoIdentificacion = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoIdentificacion = new Vista.Estilos.Componentes.CampoLista();
+        lbIdentificacion = new Vista.Estilos.Componentes.Etiqueta();
+        txtIdentificacion = new Vista.Estilos.Componentes.CampoTexto();
+        btnConsultarApi = new Vista.Estilos.Componentes.BotonAccion();
+        lbNombre = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
+        lbTelefono = new Vista.Estilos.Componentes.Etiqueta();
+        txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
+        lbCorreo = new Vista.Estilos.Componentes.Etiqueta();
+        txtCorreo = new Vista.Estilos.Componentes.CampoTexto();
+        lbDepartamento = new Vista.Estilos.Componentes.Etiqueta();
+        cmbDepartamento = new Vista.Estilos.Componentes.CampoLista();
+        lbCiudad = new Vista.Estilos.Componentes.Etiqueta();
+        cmbCiudad = new Vista.Estilos.Componentes.CampoLista();
+        lbCodigoPostal = new Vista.Estilos.Componentes.Etiqueta();
+        cmbCodigoPostal = new Vista.Estilos.Componentes.CampoLista();
+        btnCancelar = new Vista.Estilos.Componentes.BotonAccion();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Nuevo contacto");
         setResizable(false);
 
-        pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
         lbTipoContacto.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTipoContacto.setText("Tipo de contacto:");
@@ -369,11 +369,8 @@ public class VistaContactoRapido extends javax.swing.JDialog {
 
         txtIdentificacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        btnConsultarApi.setBackground(new java.awt.Color(255, 255, 255));
-        btnConsultarApi.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         btnConsultarApi.setText("Consultar datos");
         btnConsultarApi.setToolTipText("Consulta el nombre y el correo de la persona en el servicio de facturación electrónica");
-        btnConsultarApi.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnConsultarApi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnConsultarApiActionPerformed(evt);
@@ -420,20 +417,14 @@ public class VistaContactoRapido extends javax.swing.JDialog {
 
         cmbCodigoPostal.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnCancelar.setText("Cancelar");
-        btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCancelarActionPerformed(evt);
             }
         });
 
-        btnAceptar.setBackground(new java.awt.Color(46, 204, 113));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnAceptar.setText("Guardar");
-        btnAceptar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarActionPerformed(evt);
@@ -564,27 +555,27 @@ public class VistaContactoRapido extends javax.swing.JDialog {
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JButton btnConsultarApi;
-    private javax.swing.JComboBox cmbCiudad;
-    private javax.swing.JComboBox cmbCodigoPostal;
-    private javax.swing.JComboBox cmbDepartamento;
-    private javax.swing.JComboBox cmbTipoContacto;
-    private javax.swing.JComboBox cmbTipoIdentificacion;
-    private javax.swing.JLabel lbCiudad;
-    private javax.swing.JLabel lbCodigoPostal;
-    private javax.swing.JLabel lbCorreo;
-    private javax.swing.JLabel lbDepartamento;
-    private javax.swing.JLabel lbIdentificacion;
-    private javax.swing.JLabel lbNombre;
-    private javax.swing.JLabel lbTelefono;
-    private javax.swing.JLabel lbTipoContacto;
-    private javax.swing.JLabel lbTipoIdentificacion;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vista.Estilos.Componentes.BotonAccion btnConsultarApi;
+    private Vista.Estilos.Componentes.CampoLista cmbCiudad;
+    private Vista.Estilos.Componentes.CampoLista cmbCodigoPostal;
+    private Vista.Estilos.Componentes.CampoLista cmbDepartamento;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoContacto;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoIdentificacion;
+    private Vista.Estilos.Componentes.Etiqueta lbCiudad;
+    private Vista.Estilos.Componentes.Etiqueta lbCodigoPostal;
+    private Vista.Estilos.Componentes.Etiqueta lbCorreo;
+    private Vista.Estilos.Componentes.Etiqueta lbDepartamento;
+    private Vista.Estilos.Componentes.Etiqueta lbIdentificacion;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono;
+    private Vista.Estilos.Componentes.Etiqueta lbTipoContacto;
+    private Vista.Estilos.Componentes.Etiqueta lbTipoIdentificacion;
     private javax.swing.JPanel pnlContenido;
-    private javax.swing.JTextField txtCorreo;
-    private javax.swing.JTextField txtIdentificacion;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtTelefono;
+    private Vista.Estilos.Componentes.CampoTexto txtCorreo;
+    private Vista.Estilos.Componentes.CampoTexto txtIdentificacion;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtTelefono;
     // End of variables declaration//GEN-END:variables
 }

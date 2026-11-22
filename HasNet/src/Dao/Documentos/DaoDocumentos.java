@@ -33,7 +33,7 @@ public class DaoDocumentos {
             + "tarjetaCredito, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, impoconsumoGeneral, totalPropina, porcPropina, "
             + "devuelta, rtIva, rtIca, rtFuente, otros, copago, comprobante, cotizacion, credito, cxc, usuario, observacion, terminal, "
             + "estadoGeneral, estado2, resolucion, anulada, anula, fechaAnulacion, cuadreAnulacion, usuarioAnula, notaAnulacion, placa, "
-            + "garantia, diasGarantia, terminos, conseMesa, turno, congelada, bodega, modeloContable, "
+            + "garantia, diasGarantia, terminos, conseMesa, turno, congelada, bodega, tipoComprobante, "
             + "mesFacturado, idCosteo, sisteCredito, periodicidad, inicio, "
             + "hasta, cantIncremento, fechaUltimoPago, cantFacturados";
 
@@ -153,7 +153,7 @@ public class DaoDocumentos {
             f.setTarjetaCredito(decimal(rs, "tarjetaCredito"));
             f.setTotalPropina(decimal(rs, "totalPropina"));
             f.setPorcentajePropina(texto(rs, "porcPropina"));
-            f.setTipoComprobante(texto(rs, "modeloContable"));
+            f.setTipoComprobante(texto(rs, "tipoComprobante"));
             f.setCongelada(texto(rs, "congelada"));
             f.setMesFacturado(texto(rs, "mesFacturado"));
             f.setIdCosteo(texto(rs, "idCosteo"));

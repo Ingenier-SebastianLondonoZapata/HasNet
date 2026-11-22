@@ -43,9 +43,9 @@ public class dlgPedirContrasena extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lbTelefono3 = new javax.swing.JLabel();
+        lbTelefono3 = new Vista.Estilos.Componentes.Etiqueta();
         jPasswordField1 = new javax.swing.JPasswordField();
-        jButton1 = new javax.swing.JButton();
+        jButton1 = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -115,8 +115,8 @@ public class dlgPedirContrasena extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_jButton1ActionPerformed
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private Vista.Estilos.Componentes.BotonAccion jButton1;
     private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JLabel lbTelefono3;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono3;
     // End of variables declaration//GEN-END:variables
 }

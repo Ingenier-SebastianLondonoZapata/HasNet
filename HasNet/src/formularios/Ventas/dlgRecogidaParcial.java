@@ -40,18 +40,16 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel3 = new javax.swing.JPanel();
-        lbValor = new javax.swing.JLabel();
-        txtTotal = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        lbTitulo = new javax.swing.JLabel();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbValor = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotal = new Vista.Estilos.Componentes.CampoTexto();
+        jButton1 = new Vista.Estilos.Componentes.BotonAccion();
+        jButton2 = new Vista.Estilos.Componentes.BotonAccion();
+        lbTitulo = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
         lbValor.setFont(new java.awt.Font("Century Gothic", 0, 28)); // NOI18N
         lbValor.setText("VALOR BASE:");
@@ -66,8 +64,6 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
             }
         });
 
-        jButton1.setBackground(new java.awt.Color(46, 204, 113));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         jButton1.setText("ACEPTAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -75,8 +71,6 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
             }
         });
 
-        jButton2.setBackground(new java.awt.Color(255, 178, 2));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         jButton2.setText("SALIR SIN GUARDAR");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -96,7 +90,7 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
                 .addContainerGap(73, Short.MAX_VALUE)
                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(85, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
@@ -177,11 +171,11 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JLabel lbTitulo;
-    private javax.swing.JLabel lbValor;
-    private javax.swing.JTextField txtTotal;
+    private Vista.Estilos.Componentes.BotonAccion jButton1;
+    private Vista.Estilos.Componentes.BotonAccion jButton2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
+    private Vista.Estilos.Componentes.Etiqueta lbTitulo;
+    private Vista.Estilos.Componentes.Etiqueta lbValor;
+    private Vista.Estilos.Componentes.CampoTexto txtTotal;
     // End of variables declaration//GEN-END:variables
 }

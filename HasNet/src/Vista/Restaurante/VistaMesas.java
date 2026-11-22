@@ -1,6 +1,7 @@
 package Vista.Restaurante;
 
 import Controlador.Alertas.ControladorAlertas;
+import Utilidades.Restaurante.PermisosMesero;
 
 import Vista.Restaurante.PanelMesas;
 import Modelo.Ventas.ModeloMesa;
@@ -54,6 +55,8 @@ public final class VistaMesas extends javax.swing.JInternalFrame {
             panelMesas.setTipo(PanelMesas.TipoPanel.SUPERMERCADO);
         }
 
+        EstiloBotonDomicilio.aplicar(btnOcultar);
+        btnOcultar.setVisible(PermisosMesero.puedeRealizarDomicilios());
         cargarDimensiones();
         cargarRegistrosMesas();
         cargarRegistros();
@@ -64,6 +67,7 @@ public final class VistaMesas extends javax.swing.JInternalFrame {
         try {
             super.setSelected(selected);
             if (selected) {
+                btnOcultar.setVisible(PermisosMesero.puedeRealizarDomicilios());
                 cargarRegistrosMesas();
                 cargarRegistros();
             }
@@ -134,8 +138,7 @@ public final class VistaMesas extends javax.swing.JInternalFrame {
         jScrollPane11.setViewportView(tblMesas);
 
         btnOcultar.setBackground(new java.awt.Color(255, 255, 255));
-        btnOcultar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/ESTAERA.jpg"))); // NOI18N
-        btnOcultar.setToolTipText("");
+        btnOcultar.setToolTipText("Crear un nuevo domicilio");
         btnOcultar.setBorder(null);
         btnOcultar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -199,6 +202,10 @@ public final class VistaMesas extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void btnOcultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOcultarActionPerformed
+        if (!PermisosMesero.puedeRealizarDomicilios()) {
+            ControladorAlertas.alertFail("No tiene permiso para realizar domicilios");
+            return;
+        }
         instancias.getMenu().ocultarMenu("preparacion");
         instancias.getMenu().cambiarTitulo("DOMICILIO");
         instancias.getMesa().setSelected(true);
