@@ -154,6 +154,7 @@ public class ServicioImportacionProductos {
         BigDecimal precio;
         BigDecimal inventario = BigDecimal.ZERO;
         BigDecimal costo = BigDecimal.ZERO;
+        BigDecimal minimo = BigDecimal.ONE;
         BigDecimal inventarioOmitido;
     }
 
@@ -182,6 +183,9 @@ public class ServicioImportacionProductos {
                 Constantes.TARIFAS_IVAS_PERMITIDOS, motivos);
         datos.impoconsumo = porcentaje(fila.getValor(ColumnaPlantillaProductos.IMPOCONSUMO), ColumnaPlantillaProductos.IMPOCONSUMO.getEncabezado(),
                 Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS, motivos);
+        if (datos.iva > 0 && datos.impoconsumo > 0) {
+            motivos.add("Un producto solo puede tener un impuesto: IVA o impoconsumo, no ambos");
+        }
 
         BigDecimal precio = numero(fila.getValor(ColumnaPlantillaProductos.LISTA_PRECIO), ColumnaPlantillaProductos.LISTA_PRECIO.getEncabezado(), motivos);
         if (precio != null && precio.signum() <= 0) {
@@ -190,8 +194,39 @@ public class ServicioImportacionProductos {
             datos.precio = precio;
         }
 
+        validarCosto(fila, conInventario, datos, motivos);
+        validarMinimo(fila, datos, motivos);
+
         if (conInventario) {
             validarInventario(fila, datos, motivos);
+        }
+    }
+
+    private void validarCosto(FilaPlantillaProductos fila, boolean conInventario, DatosProducto datos, List<String> motivos) {
+        Object valor = fila.getValor(ColumnaPlantillaProductos.COSTO);
+        if (valor == null && !conInventario) {
+            return;
+        }
+
+        BigDecimal costo = numero(valor, ColumnaPlantillaProductos.COSTO.getEncabezado(), motivos);
+        if (costo != null && costo.signum() < 0) {
+            motivos.add("El costo no puede ser negativo");
+        } else if (costo != null) {
+            datos.costo = costo;
+        }
+    }
+
+    private void validarMinimo(FilaPlantillaProductos fila, DatosProducto datos, List<String> motivos) {
+        Object valor = fila.getValor(ColumnaPlantillaProductos.PUNTO_MINIMO);
+        if (valor == null) {
+            return;
+        }
+
+        BigDecimal minimo = numero(valor, ColumnaPlantillaProductos.PUNTO_MINIMO.getEncabezado(), motivos);
+        if (minimo != null && minimo.signum() < 0) {
+            motivos.add("El punto mínimo no puede ser negativo");
+        } else if (minimo != null && minimo.signum() > 0) {
+            datos.minimo = minimo;
         }
     }
 
@@ -247,18 +282,12 @@ public class ServicioImportacionProductos {
     private void validarInventario(FilaPlantillaProductos fila, DatosProducto datos, List<String> motivos) {
         BigDecimal inventario = numero(fila.getValor(ColumnaPlantillaProductos.INVENTARIO_INICIAL),
                 ColumnaPlantillaProductos.INVENTARIO_INICIAL.getEncabezado(), motivos);
-        BigDecimal costo = numero(fila.getValor(ColumnaPlantillaProductos.COSTO), ColumnaPlantillaProductos.COSTO.getEncabezado(), motivos);
+        BigDecimal costo = fila.getValor(ColumnaPlantillaProductos.COSTO) == null ? null : datos.costo;
 
         if (inventario != null && inventario.signum() < 0) {
             motivos.add("El inventario inicial no puede ser negativo");
         } else if (inventario != null) {
             datos.inventario = inventario;
-        }
-
-        if (costo != null && costo.signum() < 0) {
-            motivos.add("El costo no puede ser negativo");
-        } else if (costo != null) {
-            datos.costo = costo;
         }
 
         if (inventario != null && costo != null && inventario.signum() > 0 && costo.signum() == 0) {
@@ -328,7 +357,7 @@ public class ServicioImportacionProductos {
         producto.setIva(String.valueOf(datos.iva));
         producto.setImpoconsumoVenta(String.valueOf(datos.impoconsumo));
         producto.setCosto(datos.costo.toPlainString());
-        producto.setMinimo("0");
+        producto.setMinimo(datos.minimo.stripTrailingZeros().toPlainString());
         producto.setMinima("20");
         producto.setMaxima("30");
 

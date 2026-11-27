@@ -60,11 +60,25 @@ public class VistaContactoRapido extends javax.swing.JDialog {
 
         lbCorreo.setText(facturaElectronica ? "Correo electrónico:" : "Correo (opcional):");
         txtCorreo.setBackground(facturaElectronica ? COLOR_OBLIGATORIO : Color.WHITE);
+        txtDireccion.setBackground(COLOR_OBLIGATORIO);
 
         precargarBusqueda(busqueda == null ? "" : busqueda.trim());
-
-        pack();
+        actualizarCampoDireccion();
         setLocationRelativeTo(null);
+    }
+
+    private boolean requiereDireccion() {
+        return facturaElectronica && TipoContacto.desdeValor(seleccion(cmbTipoContacto)) == TipoContacto.TERCERO;
+    }
+
+    private void actualizarCampoDireccion() {
+        boolean visible = requiereDireccion();
+        lbDireccion.setVisible(visible);
+        txtDireccion.setVisible(visible);
+        if (!visible) {
+            txtDireccion.setText("");
+        }
+        pack();
     }
 
     public boolean isAceptado() {
@@ -148,6 +162,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         txtNombre.setText(esIdentificacion ? "" : busqueda.toUpperCase());
         txtTelefono.setText("");
         txtCorreo.setText("");
+        txtDireccion.setText("");
         cmbTipoIdentificacion.setSelectedItem(busqueda.contains("-") ? TIPO_IDENTIFICACION_NIT : TIPO_IDENTIFICACION_PREDETERMINADO);
 
         if (esIdentificacion) {
@@ -159,18 +174,18 @@ public class VistaContactoRapido extends javax.swing.JDialog {
 
     private void configurarNavegacion() {
         Component[] orden = {cmbTipoContacto, cmbTipoIdentificacion, txtIdentificacion, txtNombre, txtTelefono, txtCorreo,
-            cmbDepartamento, cmbCiudad, cmbCodigoPostal};
+            txtDireccion, cmbDepartamento, cmbCiudad, cmbCodigoPostal};
 
         for (int i = 0; i < orden.length; i++) {
-            final Component siguiente = i + 1 < orden.length ? orden[i + 1] : btnAceptar;
-            final boolean esUltimo = i + 1 == orden.length;
+            final int posicion = i;
             orden[i].addKeyListener(new KeyAdapter() {
                 @Override
                 public void keyReleased(KeyEvent evt) {
                     if (evt.getKeyCode() != KeyEvent.VK_ENTER) {
                         return;
                     }
-                    if (esUltimo) {
+                    Component siguiente = siguienteVisible(orden, posicion);
+                    if (siguiente == null) {
                         guardar();
                     } else {
                         siguiente.requestFocus();
@@ -189,11 +204,26 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         });
     }
 
+    private Component siguienteVisible(Component[] orden, int posicion) {
+        for (int i = posicion + 1; i < orden.length; i++) {
+            if (orden[i].isVisible()) {
+                return orden[i];
+            }
+        }
+        return null;
+    }
+
     private void guardar() {
         ModeloContacto capturado = leerFormulario();
         ModeloContacto existente = buscarExistente();
 
         if (!validaciones.validarContacto(capturado, facturaElectronica, existente)) {
+            return;
+        }
+
+        if (requiereDireccion() && capturado.getDireccion().isEmpty()) {
+            ControladorAlertas.alert("Debe ingresar la dirección del contacto");
+            txtDireccion.requestFocus();
             return;
         }
 
@@ -230,7 +260,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
 
         datos.setTelefono(txtTelefono.getText().trim());
         datos.setCelular("");
-        datos.setDireccion("");
+        datos.setDireccion(txtDireccion.getText().trim().toUpperCase());
         datos.setEmail(txtCorreo.getText().trim());
         datos.setDepartamento(seleccion(cmbDepartamento));
         datos.setCiudad(seleccion(cmbCiudad));
@@ -337,6 +367,8 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
         lbCorreo = new Vista.Estilos.Componentes.Etiqueta();
         txtCorreo = new Vista.Estilos.Componentes.CampoTexto();
+        lbDireccion = new Vista.Estilos.Componentes.Etiqueta();
+        txtDireccion = new Vista.Estilos.Componentes.CampoTexto();
         lbDepartamento = new Vista.Estilos.Componentes.Etiqueta();
         cmbDepartamento = new Vista.Estilos.Componentes.CampoLista();
         lbCiudad = new Vista.Estilos.Componentes.Etiqueta();
@@ -357,6 +389,11 @@ public class VistaContactoRapido extends javax.swing.JDialog {
 
         cmbTipoContacto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbTipoContacto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TERCERO", "PROVEEDOR", "EMPLEADO" }));
+        cmbTipoContacto.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbTipoContactoItemStateChanged(evt);
+            }
+        });
 
         lbTipoIdentificacion.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTipoIdentificacion.setText("Tipo de identificación:");
@@ -391,6 +428,11 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         lbCorreo.setText("Correo electrónico:");
 
         txtCorreo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+
+        lbDireccion.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbDireccion.setText("Dirección:");
+
+        txtDireccion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         lbDepartamento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDepartamento.setText("Departamento:");
@@ -446,6 +488,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
                             .addComponent(lbNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbCorreo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbDepartamento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbCiudad, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbCodigoPostal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -460,6 +503,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
                             .addComponent(txtNombre)
                             .addComponent(txtTelefono)
                             .addComponent(txtCorreo)
+                            .addComponent(txtDireccion)
                             .addComponent(cmbDepartamento, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(cmbCiudad, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(cmbCodigoPostal, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
@@ -497,6 +541,10 @@ public class VistaContactoRapido extends javax.swing.JDialog {
                 .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbCorreo)
                     .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(5, 5, 5)
+                .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbDireccion)
+                    .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(5, 5, 5)
                 .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbDepartamento)
@@ -542,6 +590,12 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbCiudadItemStateChanged
 
+    private void cmbTipoContactoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbTipoContactoItemStateChanged
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            actualizarCampoDireccion();
+        }
+    }//GEN-LAST:event_cmbTipoContactoItemStateChanged
+
     private void btnConsultarApiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarApiActionPerformed
         consultarEnApi();
     }//GEN-LAST:event_btnConsultarApiActionPerformed
@@ -567,6 +621,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
     private Vista.Estilos.Componentes.Etiqueta lbCodigoPostal;
     private Vista.Estilos.Componentes.Etiqueta lbCorreo;
     private Vista.Estilos.Componentes.Etiqueta lbDepartamento;
+    private Vista.Estilos.Componentes.Etiqueta lbDireccion;
     private Vista.Estilos.Componentes.Etiqueta lbIdentificacion;
     private Vista.Estilos.Componentes.Etiqueta lbNombre;
     private Vista.Estilos.Componentes.Etiqueta lbTelefono;
@@ -574,6 +629,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
     private Vista.Estilos.Componentes.Etiqueta lbTipoIdentificacion;
     private javax.swing.JPanel pnlContenido;
     private Vista.Estilos.Componentes.CampoTexto txtCorreo;
+    private Vista.Estilos.Componentes.CampoTexto txtDireccion;
     private Vista.Estilos.Componentes.CampoTexto txtIdentificacion;
     private Vista.Estilos.Componentes.CampoTexto txtNombre;
     private Vista.Estilos.Componentes.CampoTexto txtTelefono;

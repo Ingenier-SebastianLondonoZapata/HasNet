@@ -56,7 +56,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
     private void initComponents() {
 
         jTextField1 = new javax.swing.JTextField();
-        jDateChooser2 = new com.toedter.calendar.JDateChooser();
+        jDateChooser2 = new Utilidades.SelectorFechaAdaptable();
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();

@@ -22,8 +22,9 @@ public class Option extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
 
+        AjustadorTextoAlerta.ajustarCompleto(lbAsk, ask, 560, 54, 18);
+        pack();
         this.setLocationRelativeTo(null);
-        AjustadorTextoAlerta.ajustar(lbAsk, ask, 560, 54);
     }
 
     /**
@@ -112,7 +113,7 @@ public class Option extends javax.swing.JDialog {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(31, 31, 31)
-                .addComponent(lbAsk, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbAsk)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(37, Short.MAX_VALUE))

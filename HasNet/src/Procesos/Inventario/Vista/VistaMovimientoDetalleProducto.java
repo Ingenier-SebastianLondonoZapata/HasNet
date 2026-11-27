@@ -19,6 +19,7 @@ import Vista.Productos.VistaIngreso;
 import Vista.Productos.VistaInventarioInicial;
 import Vista.Ventas.VistaFactura;
 import clases.Instancias;
+import Utilidades.SelectorFechaAdaptable;
 import Utilidades.Utilidades;
 import clases.big;
 import clases.metodosGenerales;
@@ -205,6 +206,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
      */
     private void configurarSalida(String tipoProd, String producto, DefaultTableModel modelo) {
         Object[][] existencias = instancias.getSql().obtenerProductosDetallePorProducto(producto, Bodegas.predeterminada());
+        if (!DetalleTipoProducto.esSerialOImei(tipoProd)) {
+            existencias = descontarCargadoEnDocumento(existencias);
+        }
 
         pnlColor.setVisible(false);
         pnlFechaLote.setVisible(false);
@@ -294,6 +298,29 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 modelo.addRow(new Object[]{reg[4], reg[5], reg[6], Utilidades.formatearCantidadVista(reg[2].toString()), false, "", reg[8]});
             }
         }
+    }
+
+    private Object[][] descontarCargadoEnDocumento(Object[][] existencias) {
+        List<Object[]> restantes = new ArrayList<>();
+        for (Object[] reg : existencias) {
+            BigDecimal disponible = Utilidades.convertirBigDecimal(reg[2].toString())
+                    .subtract(cantidadYaCargada(String.valueOf(reg[8])));
+            if (disponible.signum() > 0) {
+                Object[] copia = reg.clone();
+                copia[2] = disponible.toPlainString();
+                restantes.add(copia);
+            }
+        }
+        return restantes.toArray(new Object[0][]);
+    }
+
+    private BigDecimal cantidadYaCargada(String idDetalle) {
+        VistaFactura vistaDocumento = obtenerVistaDocumento();
+        if (vistaDocumento != null) {
+            return vistaDocumento.cantidadCargadaDetalle(idDetalle);
+        }
+        ReceptorProductoSalida receptor = obtenerReceptorSalida();
+        return receptor == null ? BigDecimal.ZERO : receptor.cantidadCargadaDetalle(idDetalle);
     }
 
     private List<Object[]> apilarExistencias(Object[][] existencias) {
@@ -442,7 +469,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         txtTemp = new Vista.Estilos.Componentes.CampoTexto();
         jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
         txtCant1 = new Vista.Estilos.Componentes.CampoTexto();
-        dtFVence = new com.toedter.calendar.JDateChooser();
+        dtFVence = new SelectorFechaAdaptable();
 
         popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
@@ -468,7 +495,6 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        tblDetalle.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -493,6 +519,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
         tblDetalle.setComponentPopupMenu(jPopupMenu1);
+        tblDetalle.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         tblDetalle.setRowHeight(30);
         tblDetalle.getTableHeader().setReorderingAllowed(false);
         tblDetalle.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -516,9 +543,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             tblDetalle.getColumnModel().getColumn(6).setMaxWidth(0);
         }
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("DETALLADO DEL PRODUCTO:");
+        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
 
         btnCargarRegistros.setText("Cargar");
         btnCargarRegistros.addActionListener(new java.awt.event.ActionListener() {
@@ -529,11 +556,11 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
 
         pnlImei.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbImei.setText("Imei:");
+        lbImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
-        txtImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtImei.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtImei.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtImeiKeyReleased(evt);
@@ -547,11 +574,11 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        lbColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbColor1.setText("Color:");
+        lbColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
-        txtColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtColor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtColor.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtColorKeyReleased(evt);
@@ -568,9 +595,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtImei, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20)
-                .addComponent(lbColor1)
+                .addComponent(lbColor1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtColor)
+                .addComponent(txtColor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnCargarImei, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -582,17 +609,17 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGroup(pnlImeiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(btnCargarImei, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(pnlImeiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lbImei, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtImei, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lbColor1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtColor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lbImei, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtImei, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lbColor1, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
+                        .addComponent(txtColor, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(5, 5, 5))
         );
 
         pnlBuscadorColorTalla.setTitulo("Buscador");
 
-        lbFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbFiltro1.setText("Filtro 1:");
+        lbFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
         txtFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtFiltro1.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -601,8 +628,8 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        lbFiltro2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbFiltro2.setText("Filtro 2:");
+        lbFiltro2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
         txtFiltro2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtFiltro2.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -611,8 +638,8 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        lbFiltro3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbFiltro3.setText("Filtro 3:");
+        lbFiltro3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
         txtFiltro3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtFiltro3.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -627,17 +654,17 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             pnlBuscadorColorTallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBuscadorColorTallaLayout.createSequentialGroup()
                 .addGap(5, 5, 5)
-                .addComponent(lbFiltro1)
+                .addComponent(lbFiltro1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtFiltro1)
+                .addComponent(txtFiltro1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(22, 22, 22)
-                .addComponent(lbFiltro2)
+                .addComponent(lbFiltro2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtFiltro2)
+                .addComponent(txtFiltro2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(21, 21, 21)
-                .addComponent(lbFiltro3)
+                .addComponent(lbFiltro3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtFiltro3)
+                .addComponent(txtFiltro3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlBuscadorColorTallaLayout.setVerticalGroup(
@@ -645,12 +672,12 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             .addGroup(pnlBuscadorColorTallaLayout.createSequentialGroup()
                 .addGap(3, 3, 3)
                 .addGroup(pnlBuscadorColorTallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtFiltro3, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbFiltro3)
-                    .addComponent(txtFiltro2, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbFiltro2)
-                    .addComponent(txtFiltro1, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbFiltro1))
+                    .addComponent(txtFiltro3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbFiltro3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFiltro2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbFiltro2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFiltro1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbFiltro1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(5, 5, 5))
         );
 
@@ -658,11 +685,11 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
 
         pnlColor.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbColor.setText("Color:");
+        lbColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
-        txtColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtColor1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtColor1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtColor1ActionPerformed(evt);
@@ -681,31 +708,31 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCant.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtCantKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtCantKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtCantKeyReleased(evt);
+            }
         });
 
+        jLabel6.setText("Cantidad:");
         jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        jLabel6.setText("Cant:");
 
-        lbTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbTalla.setText("Talla:");
+        lbTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
 
-        txtTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtTalla.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtTalla.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtTallaKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtTallaKeyTyped(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTallaKeyReleased(evt);
             }
         });
 
@@ -717,15 +744,15 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGap(0, 0, 0)
                 .addComponent(lbColor, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtColor1)
+                .addComponent(txtColor1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lbTalla)
+                .addComponent(lbTalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtTalla, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel6)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtCant, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtCant, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnCargarColor, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -734,29 +761,28 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             pnlColorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlColorLayout.createSequentialGroup()
                 .addGap(4, 4, 4)
-                .addGroup(pnlColorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnCargarColor, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlColorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(pnlColorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtColor1)
-                            .addComponent(txtCant, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtTalla)
-                            .addComponent(lbTalla, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addComponent(lbColor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGroup(pnlColorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(pnlColorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(txtColor1, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
+                        .addComponent(txtCant, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtTalla, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
+                        .addComponent(lbTalla, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
+                    .addComponent(lbColor, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
+                    .addComponent(btnCargarColor, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addGap(4, 4, 4))
         );
 
         pnlFechaLote.setBackground(new java.awt.Color(251, 252, 253));
 
+        jLabel1.setText("Fecha de vencimiento:");
         jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        jLabel1.setText("F. Vence:");
 
+        jLabel2.setText("Número lote:");
         jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        jLabel2.setText("Lote:");
 
-        txtLote.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtLote.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtLote.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtLote.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtLoteKeyReleased(evt);
@@ -770,22 +796,22 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
 
+        jLabel3.setText("Cantidad:");
         jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        jLabel3.setText("Cant:");
 
-        txtTemp.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtTemp.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtTemp.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtTemp.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtTempKeyReleased(evt);
             }
         });
 
+        jLabel4.setText("Temperatura:");
         jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        jLabel4.setText("Temp°:");
 
-        txtCant1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCant1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtCant1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCant1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCant1KeyReleased(evt);
@@ -804,14 +830,14 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(dtFVence, javax.swing.GroupLayout.DEFAULT_SIZE, 117, Short.MAX_VALUE)
-                    .addComponent(txtLote))
+                    .addComponent(txtLote, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
+                .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtTemp)
+                    .addComponent(txtTemp, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtCant1, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(btnCargarFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -822,20 +848,22 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             .addGroup(pnlFechaLoteLayout.createSequentialGroup()
                 .addGap(3, 3, 3)
                 .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnCargarFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlFechaLoteLayout.createSequentialGroup()
                         .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtCant1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(dtFVence, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCant1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dtFVence, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(3, 3, 3)
                         .addGroup(pnlFechaLoteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtTemp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtLote, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(3, 3, 3))
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtTemp, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtLote, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(5, 5, 5))
+                    .addGroup(pnlFechaLoteLayout.createSequentialGroup()
+                        .addComponent(btnCargarFecha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -852,7 +880,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                     .addComponent(jSeparator1)
                     .addComponent(lbTitulo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlBuscadorColorTalla, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 506, Short.MAX_VALUE)
                     .addComponent(pnlImei, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlColor, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlFechaLote, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -866,7 +894,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGap(5, 5, 5)
                 .addComponent(pnlBuscadorColorTalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 353, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
                 .addGap(2, 2, 2)
                 .addComponent(pnlFechaLote, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
@@ -876,7 +904,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
                 .addGap(2, 2, 2)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnCargarRegistros)
+                .addComponent(btnCargarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14))
         );
 

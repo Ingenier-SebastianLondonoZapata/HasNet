@@ -37,6 +37,29 @@ final class AjustadorTextoAlerta {
         etiqueta.setToolTipText("<html><body style='width:400px'>" + escapar(mensaje) + "</body></html>");
     }
 
+    static void ajustarCompleto(JLabel etiqueta, String texto, int ancho, int altoPreferido, int tamanoMinimo) {
+        String mensaje = texto == null ? "" : texto.trim();
+        Font base = etiqueta.getFont();
+        int minimo = Math.min(tamanoMinimo, base.getSize());
+
+        Font elegida = base.deriveFont((float) minimo);
+        List<String> lineas = partir(mensaje, etiqueta.getFontMetrics(elegida), ancho);
+        for (int tamano = base.getSize(); tamano > minimo; tamano--) {
+            Font fuente = base.deriveFont((float) tamano);
+            FontMetrics metricas = etiqueta.getFontMetrics(fuente);
+            List<String> candidatas = partir(mensaje, metricas, ancho);
+            if (candidatas.size() * metricas.getHeight() <= altoPreferido) {
+                elegida = fuente;
+                lineas = candidatas;
+                break;
+            }
+        }
+
+        etiqueta.setFont(elegida);
+        etiqueta.setText(aHtml(lineas));
+        etiqueta.setToolTipText(null);
+    }
+
     private static List<String> partir(String texto, FontMetrics metricas, int ancho) {
         List<String> lineas = new ArrayList<>();
 

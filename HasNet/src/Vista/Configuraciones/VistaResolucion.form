@@ -60,6 +60,7 @@
                               <Component id="lbFechaFinal" alignment="0" min="-2" max="-2" attributes="0"/>
                               <Component id="lbNumeracionDel" alignment="0" min="-2" max="-2" attributes="0"/>
                               <Component id="lbNumeracionHasta" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="lbConsecutivo" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -72,6 +73,7 @@
                               <Component id="dtFechaFinal" max="32767" attributes="0"/>
                               <Component id="txtNumeracionDel" max="32767" attributes="0"/>
                               <Component id="txtNumeracionHasta" max="32767" attributes="0"/>
+                              <Component id="txtConsecutivo" max="32767" attributes="0"/>
                           </Group>
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
@@ -133,6 +135,11 @@
                   <Group type="103" groupAlignment="2" attributes="0">
                       <Component id="lbNumeracionHasta" alignment="2" min="-2" max="-2" attributes="0"/>
                       <Component id="txtNumeracionHasta" alignment="2" min="-2" pref="28" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="2" attributes="0">
+                      <Component id="lbConsecutivo" alignment="2" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtConsecutivo" alignment="2" min="-2" pref="28" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
@@ -252,6 +259,9 @@
               <Font name="Arial" size="14" style="0"/>
             </Property>
           </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+          </AuxValues>
         </Component>
         <Component class="javax.swing.JLabel" name="lbFechaFinal">
           <Properties>
@@ -268,6 +278,9 @@
               <Font name="Arial" size="14" style="0"/>
             </Property>
           </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+          </AuxValues>
         </Component>
         <Component class="javax.swing.JLabel" name="lbNumeracionDel">
           <Properties>
@@ -297,6 +310,22 @@
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Arial" size="14" style="0"/>
             </Property>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="lbConsecutivo">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Arial" size="16" style="0"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="N&#xfa;mero actual:"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="txtConsecutivo">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Arial" size="14" style="0"/>
+            </Property>
+            <Property name="toolTipText" type="java.lang.String" value="N&#xfa;mero que tomar&#xe1; el pr&#xf3;ximo documento. Solo se puede aumentar; los n&#xfa;meros que se salten no se usar&#xe1;n."/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="btnCancelar">

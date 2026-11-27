@@ -72,7 +72,7 @@ public class DaoInventario extends AbstractDao {
         return "DATE_FORMAT(u.fecha, '%d/%m/%Y')";
     }
 
-    private static String estado() {
+    public static String estado() {
         String fisico = "COALESCE(i.fisicoInventario, 0)";
 
         return "IF(" + fisico + " <= 0, '" + FiltroReporteInventario.ESTADO_SIN_INVENTARIO + "', "

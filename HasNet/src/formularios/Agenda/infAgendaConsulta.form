@@ -453,6 +453,9 @@
                     <EventHandler event="mouseWheelMoved" listener="java.awt.event.MouseWheelListener" parameters="java.awt.event.MouseWheelEvent" handler="dtFechaMouseWheelMoved"/>
                     <EventHandler event="propertyChange" listener="java.beans.PropertyChangeListener" parameters="java.beans.PropertyChangeEvent" handler="dtFechaPropertyChange"/>
                   </Events>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+                  </AuxValues>
                 </Component>
                 <Component class="javax.swing.JLabel" name="lbTitulo4">
                   <Properties>

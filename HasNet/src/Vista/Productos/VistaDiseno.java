@@ -1496,9 +1496,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
                 if (txtImpoconsumo.getText().equals("")) {
                     txtImpoconsumo.setText("0");
                 }
-                if (txtPuntoMinimo.getText().equals("")) {
-                    txtPuntoMinimo.setText("0");
-                }
+                txtPuntoMinimo.setText(DaoProducto.minimoParaGuardar(txtPuntoMinimo.getText()));
 
                 Boolean manejaInv = false;
                 String tipo = "";

@@ -1,0 +1,3 @@
+ALTER TABLE bdClientes
+    ADD COLUMN multiempresa TINYINT(1) NOT NULL DEFAULT 0,
+    ADD COLUMN numeroEmpresas INT NOT NULL DEFAULT 0;

@@ -3,6 +3,7 @@ package Enums;
 public enum Reportes {
 
     AJUSTES_INVENTARIO("ajustes"),
+    AJUSTES_INVENTARIO_MEDIA_CARTA("ajustesMediaCarta"),
     AJUSTES_INVENTARIO_POS("posAjustes"),
     AJUSTES_INVENTARIO_DETALLE("ajustesDetalle");
 

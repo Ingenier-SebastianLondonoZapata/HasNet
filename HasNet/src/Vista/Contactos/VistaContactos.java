@@ -263,7 +263,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        jDateChooser1 = new Utilidades.SelectorFechaAdaptable();
         jMonthChooser1 = new com.toedter.calendar.JMonthChooser();
         grupoResidencia = new javax.swing.ButtonGroup();
         jPopupMenu1 = new javax.swing.JPopupMenu();
@@ -307,9 +307,9 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         lbCupo2 = new Vista.Estilos.Componentes.Etiqueta();
         txtSalario = new Vista.Estilos.Componentes.CampoTexto();
         lbFecha3 = new Vista.Estilos.Componentes.Etiqueta();
-        dtFechaIngreso = new com.toedter.calendar.JDateChooser();
+        dtFechaIngreso = new Utilidades.SelectorFechaAdaptable();
         lbFecha4 = new Vista.Estilos.Componentes.Etiqueta();
-        dtFechaRetiro = new com.toedter.calendar.JDateChooser();
+        dtFechaRetiro = new Utilidades.SelectorFechaAdaptable();
         lbPlazo7 = new Vista.Estilos.Componentes.Etiqueta();
         cmbUsuarios = new Vista.Estilos.Componentes.CampoLista();
         jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
@@ -351,7 +351,7 @@ public class VistaContactos extends javax.swing.JInternalFrame {
         lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
         txtTipoCliente = new Vista.Estilos.Componentes.CampoTexto();
         lbFecha = new Vista.Estilos.Componentes.Etiqueta();
-        dtFechaNacimiento = new com.toedter.calendar.JDateChooser();
+        dtFechaNacimiento = new Utilidades.SelectorFechaAdaptable();
         lbFecha1 = new Vista.Estilos.Componentes.Etiqueta();
         txtLugarNacimiento = new Vista.Estilos.Componentes.CampoTexto();
         lbNit2 = new Vista.Estilos.Componentes.Etiqueta();

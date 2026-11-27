@@ -87,8 +87,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         initComponents();
         configurarListasPrecio();
         configurarBotonesPlantilla();
-        Vista.Estilos.EstiloFormulario.alinearFila(30, txtCodUnificar, txtDescripcionUnificar, btnUnificar);
-        ocultarColumnaIdSistema();
+        Vista.Estilos.EstiloFormulario.alinearFila(30, txtCodUnificar, btnUnificar);
 
         pnlInvisible.setVisible(false);
 
@@ -291,7 +290,6 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblProductosUnificados = new Vista.Estilos.Componentes.TablaEstilo();
         btnUnificar = new Vista.Estilos.Componentes.BotonAccion();
-        txtDescripcionUnificar = new Vista.Estilos.Componentes.CampoTexto();
         txtCodUnificar = new Vista.Estilos.Componentes.CampoTexto();
         lbCiudad8 = new Vista.Estilos.Componentes.Etiqueta();
         pnlInvisible = new javax.swing.JPanel();
@@ -1264,16 +1262,27 @@ public class VistaProductos extends javax.swing.JInternalFrame {
 
             },
             new String [] {
-                "idSistema", "Codigo", "Descripcion"
+                "Código relacionado", "Registrado por", "Fecha"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tblProductosUnificados.setComponentPopupMenu(jPopupMenu1);
         tblProductosUnificados.setRowHeight(24);
         jScrollPane1.setViewportView(tblProductosUnificados);
         if (tblProductosUnificados.getColumnModel().getColumnCount() > 0) {
-            tblProductosUnificados.getColumnModel().getColumn(1).setMinWidth(150);
-            tblProductosUnificados.getColumnModel().getColumn(1).setPreferredWidth(200);
-            tblProductosUnificados.getColumnModel().getColumn(1).setMaxWidth(300);
+            tblProductosUnificados.getColumnModel().getColumn(1).setMinWidth(120);
+            tblProductosUnificados.getColumnModel().getColumn(1).setPreferredWidth(160);
+            tblProductosUnificados.getColumnModel().getColumn(1).setMaxWidth(220);
+            tblProductosUnificados.getColumnModel().getColumn(2).setMinWidth(100);
+            tblProductosUnificados.getColumnModel().getColumn(2).setPreferredWidth(110);
+            tblProductosUnificados.getColumnModel().getColumn(2).setMaxWidth(140);
         }
 
         btnUnificar.setText("AGREGAR");
@@ -1284,18 +1293,10 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtDescripcionUnificar.setEditable(false);
-        txtDescripcionUnificar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtDescripcionUnificar.setName("Descripción"); // NOI18N
-        txtDescripcionUnificar.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtDescripcionUnificarKeyReleased(evt);
-            }
-        });
-
         txtCodUnificar.setEditable(false);
         txtCodUnificar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCodUnificar.setName("Codigo"); // NOI18N
+        txtCodUnificar.setToolTipText("Escriba un código que no pertenezca a ningún producto y presione Enter o AGREGAR");
         txtCodUnificar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCodUnificarKeyReleased(evt);
@@ -1320,9 +1321,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
                     .addGroup(jPanel7Layout.createSequentialGroup()
                         .addComponent(lbCiudad8)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCodUnificar, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDescripcionUnificar)
+                        .addComponent(txtCodUnificar, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnUnificar, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(5, 5, 5))
@@ -1335,7 +1334,6 @@ public class VistaProductos extends javax.swing.JInternalFrame {
                     .addComponent(lbCiudad8, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(txtCodUnificar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtDescripcionUnificar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnUnificar)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 261, Short.MAX_VALUE)
@@ -1599,6 +1597,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         cmbClaseBuscador.setSelectedIndex(0);
         txtMinima.setText("20");
         txtMaximo.setText("30");
+        txtMinimo.setText("1");
 
         if (instancias.getConfiguraciones().isRestaurante()) {
             txtImpoconsumoCompra.setText("0");
@@ -1642,7 +1641,14 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             return;
         }
 
+        if (!validarCodigosNoRelacionados()) {
+            return;
+        }
+
         normalizarValores();
+        if (!validarUnSoloImpuesto()) {
+            return;
+        }
         ModeloProducto producto = armarProducto(existente, idSistema, grupo, existente.getUsuario(), tipoProducto, costo);
 
         if (!daoProducto.modificarProducto(producto)) {
@@ -1856,27 +1862,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
 
     private void txtCodUnificarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCodUnificarKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-
-            String codigo = txtCodUnificar.getText().replace("'", "//");
-            ModeloProducto nodo = null;
-
-            String CodigoProd = "";
-            if (codigo.equals("")) {
-                CodigoProd = "";
-            } else {
-                nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
-                if (nodo.getIdSistema() != null) {
-                    CodigoProd = nodo.getIdSistema();
-                }
-            }
-
-            if (!CodigoProd.equals("")) {
-                txtDescripcionUnificar.setText(nodo.getDescripcion());
-                btnUnificarActionPerformed(null);
-
-            } else {
-                ventanaProductosUnificar(txtCodUnificar.getText().replace("'", "//"));
-            }
+            agregarCodigoRelacionado();
         }
     }//GEN-LAST:event_txtCodUnificarKeyReleased
 
@@ -1884,21 +1870,25 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtCodUnificarKeyTyped
 
-    private void txtDescripcionUnificarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDescripcionUnificarKeyReleased
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDescripcionUnificarKeyReleased
-
     private void popBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popBorrarActionPerformed
-        if (tblProductosUnificados.getSelectedRow() > -1) {
-            int fila = tblProductosUnificados.getSelectedRow();
-            String codigo = (String) tblProductosUnificados.getValueAt(fila, 0);
+        int filaVista = tblProductosUnificados.getSelectedRow();
+        if (filaVista < 0) {
+            ControladorAlertas.alert("Seleccione un código relacionado");
+            return;
+        }
 
-            instancias.getSql().eliminarProductoUnificado(txtIdSistema.getText(), codigo);
+        int fila = tblProductosUnificados.convertRowIndexToModel(filaVista);
+        String codigo = String.valueOf(tblProductosUnificados.getModel().getValueAt(fila, 0));
+        if (!ControladorAlertas.option("¿Desea eliminar el código relacionado " + codigo + "?")) {
+            return;
+        }
 
-            DefaultTableModel modelo = (DefaultTableModel) tblProductosUnificados.getModel();
-            modelo.removeRow(fila);
-        } else {
-            ControladorAlertas.alert("Seleccione un producto");
+        try {
+            daoProducto.eliminarCodigoRelacionado(txtIdSistema.getText(), codigo);
+            ((DefaultTableModel) tblProductosUnificados.getModel()).removeRow(fila);
+        } catch (SQLException ex) {
+            Logger.getLogger(VistaProductos.class.getName()).log(Level.SEVERE, null, ex);
+            ControladorAlertas.alertFail("No se pudo eliminar el código relacionado");
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
@@ -2103,7 +2093,14 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             return;
         }
 
+        if (!validarCodigosNoRelacionados()) {
+            return;
+        }
+
         normalizarValores();
+        if (!validarUnSoloImpuesto()) {
+            return;
+        }
         ModeloProducto producto = armarProducto(null, PREFIJO_PRODUCTO + siguienteConsecutivo(), grupo, USUARIO_CREACION, tipoProducto, costo);
 
         if (!daoProducto.agregarProducto(producto)) {
@@ -2128,8 +2125,12 @@ public class VistaProductos extends javax.swing.JInternalFrame {
 
     private void lbImpoCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lbImpoCompraActionPerformed
         if (lbImpoCompra.isSelected()) {
+            lbIvaCompra.setSelected(false);
+            txtIvaCompra.setEnabled(false);
+            txtIvaCompra.setText("0");
             txtImpoconsumoCompra.setEnabled(true);
             txtImpoconsumoCompra.setText("0");
+            utilidad();
         } else {
             txtImpoconsumoCompra.setEnabled(false);
             txtImpoconsumoCompra.setText("0");
@@ -2138,6 +2139,9 @@ public class VistaProductos extends javax.swing.JInternalFrame {
 
     private void lbIvaCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lbIvaCompraActionPerformed
         if (lbIvaCompra.isSelected()) {
+            lbImpoCompra.setSelected(false);
+            txtImpoconsumoCompra.setEnabled(false);
+            txtImpoconsumoCompra.setText("0");
             txtIvaCompra.setEnabled(true);
             txtIvaCompra.setText("0");
         } else {
@@ -2192,16 +2196,92 @@ public class VistaProductos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtMinimaKeyTyped
 
     private void btnUnificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnificarActionPerformed
-        if (txtDescripcionUnificar.getText().equals("")) {
-            ControladorAlertas.alertFail("No a cargado un producto para unificar");
+        agregarCodigoRelacionado();
+    }//GEN-LAST:event_btnUnificarActionPerformed
+
+    private void agregarCodigoRelacionado() {
+        if (productoCargado == null || productoCargado.getIdSistema() == null) {
+            ControladorAlertas.alert("Primero guarde o consulte el producto para agregarle códigos relacionados");
             return;
         }
 
-        cargarProductoTabla(txtIdSistema.getText(), txtCodUnificar.getText());
+        String codigo = txtCodUnificar.getText().trim();
+        if (codigo.isEmpty()) {
+            ControladorAlertas.alert("Escriba el código relacionado");
+            txtCodUnificar.requestFocus();
+            return;
+        }
 
+        String motivo = motivoCodigoNoDisponible(codigo);
+        if (motivo != null) {
+            ControladorAlertas.alert(motivo);
+            txtCodUnificar.selectAll();
+            txtCodUnificar.requestFocus();
+            return;
+        }
+
+        try {
+            daoProducto.agregarCodigoRelacionado(productoCargado.getIdSistema(), codigo, instancias.getUsuario());
+        } catch (SQLException ex) {
+            Logger.getLogger(VistaProductos.class.getName()).log(Level.SEVERE, null, ex);
+            ControladorAlertas.alertFail("No se pudo guardar el código relacionado. Verifique que no esté registrado");
+            return;
+        }
+
+        cargarCodigosRelacionados(productoCargado.getIdSistema());
         txtCodUnificar.setText("");
-        txtDescripcionUnificar.setText("");
-    }//GEN-LAST:event_btnUnificarActionPerformed
+        txtCodUnificar.requestFocus();
+    }
+
+    private String motivoCodigoNoDisponible(String codigo) {
+        ModeloProducto existente = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
+        if (existente.getIdSistema() == null) {
+            return null;
+        }
+        String descripcion = existente.getDescripcion() == null ? existente.getIdSistema() : existente.getDescripcion();
+        if (existente.getIdSistema().equals(productoCargado.getIdSistema())) {
+            return "El código " + codigo + " ya pertenece a este producto";
+        }
+        return "El código " + codigo + " ya pertenece al producto " + descripcion + ". Solo se pueden relacionar códigos que no estén asociados a ningún producto";
+    }
+
+    private void cargarCodigosRelacionados(String idSistema) {
+        DefaultTableModel modelo = (DefaultTableModel) tblProductosUnificados.getModel();
+        modelo.setRowCount(0);
+        try {
+            for (Object[] fila : daoProducto.obtenerCodigosRelacionados(idSistema)) {
+                modelo.addRow(fila);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(VistaProductos.class.getName()).log(Level.SEVERE, null, ex);
+            ControladorAlertas.alertFail("No se pudieron consultar los códigos relacionados");
+        }
+    }
+
+    private boolean validarCodigosNoRelacionados() {
+        String repetido = codigoYaRelacionado(txtCodigo.getText(), txtCodigoBarras.getText());
+        if (repetido == null) {
+            return true;
+        }
+        ControladorAlertas.alert("El código " + repetido + " ya está registrado como código relacionado de un producto. Use otro código");
+        return false;
+    }
+
+    private String codigoYaRelacionado(String... codigos) {
+        for (String codigo : codigos) {
+            if (codigo == null || codigo.trim().isEmpty()) {
+                continue;
+            }
+            try {
+                if (daoProducto.productoDelCodigoRelacionado(codigo.trim()) != null) {
+                    return codigo.trim();
+                }
+            } catch (SQLException ex) {
+                Logger.getLogger(VistaProductos.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return null;
+    }
 
     private void txtDescripcionLargaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDescripcionLargaKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
@@ -2331,14 +2411,6 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         txtMarca.requestFocus();
         buscar.noEncontrado(nit);
         buscar.show();
-    }
-
-    public void cargarProductoTabla(String cod1, String cod2) {
-        ModeloProducto nodo = daoProducto.obtenerDatosProducto(cod2, Bodegas.predeterminada());
-        instancias.getSql().agregarProductosUnificados(new Object[]{cod1, nodo.getIdSistema(), instancias.getUsuario()});
-
-        ((DefaultTableModel) tblProductosUnificados.getModel()).addRow(
-                new Object[]{nodo.getIdSistema(), nodo.getCodigo(), nodo.getDescripcion()});
     }
 
     public void cargarProveedor(String nit) {
@@ -2539,10 +2611,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
                 txtCodUnificar.setEditable(true);
                 btnUnificar.setEnabled(true);
 
-                Object[][] datos = daoProducto.obtenerProductosUnificados(nodo.getIdSistema());
-                for (int i = 0; i < datos.length; i++) {
-                    ((DefaultTableModel) tblProductosUnificados.getModel()).addRow(new Object[]{datos[i][0], datos[i][6], datos[i][1]});
-                }
+                cargarCodigosRelacionados(nodo.getIdSistema());
 
                 txtDescripcion.setText(nodo.getDescripcion());
 
@@ -2552,38 +2621,12 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         }
     }
 
-    private void ocultarColumnaIdSistema() {
-        javax.swing.table.TableColumn columna = tblProductosUnificados.getColumnModel().getColumn(0);
-        columna.setMinWidth(0);
-        columna.setPreferredWidth(0);
-        columna.setMaxWidth(0);
-        columna.setResizable(false);
-    }
-
-    public void cargarProductos(Object[][] productos) {
-        for (int i = 0; i < productos.length; i++) {
-            String codigo = productos[i][0].toString();
-            cargarProductoTabla(txtCodigo.getText(), codigo);
-        }
-    }
-
     public void ventanaProductos(String codigo) {
         VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, true, true, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtCodigo);
         txtCodigo.requestFocus();
-        buscar.noEncontrado(codigo.replace("'", "//"));
-        buscar.show();
-    }
-
-    public void ventanaProductosUnificar(String codigo) {
-        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, rootPaneCheckingEnabled, false, "");
-        buscar.setLocationRelativeTo(null);
-        buscar.setOpc("producto");
-        instancias.setBusProductos(buscar);
-        instancias.setCampoActual(txtCodUnificar);
-        txtCodUnificar.requestFocus();
         buscar.noEncontrado(codigo.replace("'", "//"));
         buscar.show();
     }
@@ -2800,9 +2843,18 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         if (txtImpoconsumoCompra.getText().trim().isEmpty()) {
             txtImpoconsumoCompra.setText("0");
         }
-        if (txtMinimo.getText().trim().isEmpty()) {
-            txtMinimo.setText("0");
+        if (Utilidades.Utilidades.convertirBigDecimal(txtMinimo.getText()).signum() <= 0) {
+            txtMinimo.setText("1");
         }
+    }
+
+    private boolean validarUnSoloImpuesto() {
+        if (Utilidades.Utilidades.convertirBigDecimal(txtIvaCompra.getText()).signum() > 0
+                && Utilidades.Utilidades.convertirBigDecimal(txtImpoconsumoCompra.getText()).signum() > 0) {
+            ControladorAlertas.alertFail("Un producto solo puede tener un impuesto: IVA o impoconsumo, no ambos");
+            return false;
+        }
+        return true;
     }
 
     private int numeroConsecutivo() {
@@ -2908,7 +2960,6 @@ public class VistaProductos extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.CampoTexto txtCosto1;
     private Vista.Estilos.Componentes.CampoTexto txtDescripcion;
     private javax.swing.JTextArea txtDescripcionLarga;
-    private Vista.Estilos.Componentes.CampoTexto txtDescripcionUnificar;
     private Vista.Estilos.Componentes.CampoTexto txtFCompra;
     private Vista.Estilos.Componentes.CampoLista txtGrupo;
     private Vista.Estilos.Componentes.CampoTexto txtIdSistema;

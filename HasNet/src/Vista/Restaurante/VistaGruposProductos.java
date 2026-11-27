@@ -4,7 +4,9 @@ import Utilidades.DatosMaestra;
 import Dao.Productos.DaoProducto;
 
 import Controlador.Alertas.ControladorAlertas;
+import Enums.DetalleTipoProducto;
 import Enums.TipoDocumento;
+import Modelo.Productos.ModeloProducto;
 import Utilidades.Utilidades;
 import clases.Instancias;
 import clases.big;
@@ -305,11 +307,26 @@ public class VistaGruposProductos extends JDialog {
         txtBuscar.requestFocus();
     }
 
+    private boolean esProductoDetallado(String codigo) {
+        if (!instancias.getConfiguraciones().isProductosDetallados() || TipoDocumento.COTIZACION.getValor().equals(this.tipoProceso)) {
+            return false;
+        }
+        ModeloProducto producto = daoProducto.buscarPorCodigo(codigo);
+        return producto != null && producto.getTipoProducto() != null
+                && !DetalleTipoProducto.obtenerTipoProducto(producto.getTipoProducto()).isEmpty();
+    }
+
     private void aumentar(int viewRow) {
         int modelRow = tblProductos.convertRowIndexToModel(viewRow);
         String codigo = modeloProductos.getValueAt(modelRow, 0).toString();
         String desc = modeloProductos.getValueAt(modelRow, 1).toString();
         String valor = modeloProductos.getValueAt(modelRow, 2).toString();
+
+        if (esProductoDetallado(codigo)) {
+            tblProductos.clearSelection();
+            cargarEnDocumento(codigo, BigDecimal.ONE);
+            return;
+        }
 
         int cant;
         Object actual = modeloProductos.getValueAt(modelRow, 3);

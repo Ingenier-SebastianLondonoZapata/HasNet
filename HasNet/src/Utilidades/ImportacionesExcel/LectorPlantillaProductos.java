@@ -25,7 +25,7 @@ public final class LectorPlantillaProductos {
             PlantillaProductos plantilla = new PlantillaProductos(columnas.containsKey(ColumnaPlantillaProductos.INVENTARIO_INICIAL));
 
             for (int fila = 1; fila < hoja.filas(); fila++) {
-                Object[] valores = leerFila(hoja, fila, columnas, plantilla.isConInventario());
+                Object[] valores = leerFila(hoja, fila, columnas);
                 if (!vacia(valores)) {
                     plantilla.getFilas().add(new FilaPlantillaProductos(fila + 1, valores));
                 }
@@ -52,9 +52,8 @@ public final class LectorPlantillaProductos {
             }
         }
 
-        if (columnas.containsKey(ColumnaPlantillaProductos.INVENTARIO_INICIAL) != columnas.containsKey(ColumnaPlantillaProductos.COSTO)) {
-            faltantes.add(columnas.containsKey(ColumnaPlantillaProductos.INVENTARIO_INICIAL)
-                    ? ColumnaPlantillaProductos.COSTO.getEncabezado() : ColumnaPlantillaProductos.INVENTARIO_INICIAL.getEncabezado());
+        if (columnas.containsKey(ColumnaPlantillaProductos.INVENTARIO_INICIAL) && !columnas.containsKey(ColumnaPlantillaProductos.COSTO)) {
+            faltantes.add(ColumnaPlantillaProductos.COSTO.getEncabezado());
         }
 
         if (!faltantes.isEmpty()) {
@@ -64,8 +63,8 @@ public final class LectorPlantillaProductos {
         return columnas;
     }
 
-    private static Object[] leerFila(HojaExcel hoja, int fila, Map<ColumnaPlantillaProductos, Integer> columnas, boolean conInventario) {
-        Object[] valores = new Object[ColumnaPlantillaProductos.cantidad(conInventario)];
+    private static Object[] leerFila(HojaExcel hoja, int fila, Map<ColumnaPlantillaProductos, Integer> columnas) {
+        Object[] valores = new Object[ColumnaPlantillaProductos.values().length];
         for (ColumnaPlantillaProductos columna : ColumnaPlantillaProductos.values()) {
             Integer indice = columnas.get(columna);
             if (indice == null) {

@@ -26,9 +26,13 @@ public class GeneradorReporteIngreso extends GeneradorReporteBase {
         parametros.put("factura", factura.replace(esIngreso ? "ING-" : "ORDENCOMPRA-", ""));
         parametros.put("numFactura", factura);
         parametros.put("tipoCompra", esIngreso ? "Ingreso" : "Orden Compra");
+        parametros.put("info", instancias.getInformacionEmpresa());
+        parametros.put("urlImagen", logo());
+        parametros.put("informacionLegalHasNet", instancias.getReporte().getInformacionLegalHasNet());
         parametros.put("simbolo", instancias.getSimbolo());
         parametros.put("cadenaDecimales", instancias.getCadenaDecimales());
         parametros.put("mostrarCodigo", DatosMaestra.isImprimirCodigo());
+        parametros.put("mostrarImpuestos", instancias.getRegimen().isEmpty());
         return parametros;
     }
 }

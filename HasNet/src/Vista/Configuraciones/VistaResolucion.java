@@ -80,7 +80,10 @@ public class VistaResolucion extends javax.swing.JDialog {
             dtFechaFinal.setDate(fecha(datos.getFechaFinal()));
             txtNumeracionDel.setText(numero(datos.getNumeracionDel()));
             txtNumeracionHasta.setText(numero(datos.getNumeracionHasta()));
+            txtConsecutivo.setText(String.valueOf(datos.getConsecutivo()));
         }
+        lbConsecutivo.setVisible(datos != null);
+        txtConsecutivo.setVisible(datos != null);
         sincronizarFechaFinal();
         txtDescripcion.requestFocus();
     }
@@ -131,6 +134,15 @@ public class VistaResolucion extends javax.swing.JDialog {
             return;
         }
 
+        int consecutivo = 0;
+        if (resolucion != null) {
+            Integer nuevoConsecutivo = validarConsecutivo(Integer.parseInt(numeracionDel), Integer.parseInt(numeracionHasta));
+            if (nuevoConsecutivo == null) {
+                return;
+            }
+            consecutivo = nuevoConsecutivo;
+        }
+
         int idResolucion = resolucion == null ? 0 : resolucion.getIdResolucion();
 
         ModeloResolucion capturada = new ModeloResolucion(idResolucion, descripcion, tipo, disenho, numeroResolucion, prefijo,
@@ -138,12 +150,52 @@ public class VistaResolucion extends javax.swing.JDialog {
                 Integer.parseInt(numeracionDel), Integer.parseInt(numeracionHasta));
 
         if (resolucion != null) {
-            capturada.setConsecutivo(resolucion.getConsecutivo());
+            capturada.setConsecutivo(consecutivo);
         }
 
         resolucion = capturada;
         aceptado = true;
         dispose();
+    }
+
+    private Integer validarConsecutivo(int numeracionDel, int numeracionHasta) {
+        int actual = resolucion.getConsecutivo();
+        int nuevo;
+        try {
+            nuevo = Integer.parseInt(txtConsecutivo.getText().trim());
+        } catch (NumberFormatException e) {
+            Controlador.Alertas.ControladorAlertas.alert("El número actual debe ser un número entero");
+            txtConsecutivo.requestFocus();
+            return null;
+        }
+
+        if (nuevo == actual) {
+            return actual;
+        }
+
+        if (nuevo < actual) {
+            Controlador.Alertas.ControladorAlertas.alert("El número actual solo se puede aumentar. No puede ser menor a " + actual);
+            txtConsecutivo.setText(String.valueOf(actual));
+            txtConsecutivo.requestFocus();
+            return null;
+        }
+
+        if (nuevo < numeracionDel || nuevo > numeracionHasta) {
+            Controlador.Alertas.ControladorAlertas.alert("El número actual debe estar dentro de la numeración autorizada ("
+                    + numeracionDel + " a " + numeracionHasta + ")");
+            txtConsecutivo.requestFocus();
+            return null;
+        }
+
+        String mensaje = "Va a cambiar el número actual de la resolución de " + actual + " a " + nuevo + ".\n"
+                + "El próximo documento saldrá con el número " + nuevo + " y los números del " + actual + " al " + (nuevo - 1)
+                + " no se usarán.\nEste cambio no se puede deshacer.\n\n"
+                + "¿Asume la responsabilidad de este cambio?";
+        if (!Controlador.Alertas.ControladorAlertas.option(mensaje)) {
+            txtConsecutivo.setText(String.valueOf(actual));
+            return null;
+        }
+        return nuevo;
     }
 
     private void cancelar() {
@@ -168,13 +220,15 @@ public class VistaResolucion extends javax.swing.JDialog {
         lbPrefijo = new javax.swing.JLabel();
         txtPrefijo = new javax.swing.JTextField();
         lbFechaInicio = new javax.swing.JLabel();
-        dtFechaInicio = new com.toedter.calendar.JDateChooser();
+        dtFechaInicio = new Utilidades.SelectorFechaAdaptable();
         lbFechaFinal = new javax.swing.JLabel();
-        dtFechaFinal = new com.toedter.calendar.JDateChooser();
+        dtFechaFinal = new Utilidades.SelectorFechaAdaptable();
         lbNumeracionDel = new javax.swing.JLabel();
         txtNumeracionDel = new javax.swing.JTextField();
         lbNumeracionHasta = new javax.swing.JLabel();
         txtNumeracionHasta = new javax.swing.JTextField();
+        lbConsecutivo = new javax.swing.JLabel();
+        txtConsecutivo = new javax.swing.JTextField();
         btnCancelar = new javax.swing.JButton();
         btnAceptar = new javax.swing.JButton();
 
@@ -235,6 +289,12 @@ public class VistaResolucion extends javax.swing.JDialog {
 
         txtNumeracionHasta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
+        lbConsecutivo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbConsecutivo.setText("Número actual:");
+
+        txtConsecutivo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtConsecutivo.setToolTipText("Número que tomará el próximo documento. Solo se puede aumentar; los números que se salten no se usarán.");
+
         btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
         btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         btnCancelar.setText("Cancelar");
@@ -273,7 +333,8 @@ public class VistaResolucion extends javax.swing.JDialog {
                             .addComponent(lbFechaInicio)
                             .addComponent(lbFechaFinal)
                             .addComponent(lbNumeracionDel)
-                            .addComponent(lbNumeracionHasta))
+                            .addComponent(lbNumeracionHasta)
+                            .addComponent(lbConsecutivo))
                         .addGap(10, 10, 10)
                         .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtDescripcion, javax.swing.GroupLayout.DEFAULT_SIZE, 320, Short.MAX_VALUE)
@@ -284,7 +345,8 @@ public class VistaResolucion extends javax.swing.JDialog {
                             .addComponent(dtFechaInicio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(dtFechaFinal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtNumeracionDel)
-                            .addComponent(txtNumeracionHasta)))
+                            .addComponent(txtNumeracionHasta)
+                            .addComponent(txtConsecutivo)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlContenidoLayout.createSequentialGroup()
                         .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(5, 5, 5)
@@ -332,6 +394,10 @@ public class VistaResolucion extends javax.swing.JDialog {
                 .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(lbNumeracionHasta)
                     .addComponent(txtNumeracionHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(5, 5, 5)
+                .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lbConsecutivo)
+                    .addComponent(txtConsecutivo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20)
                 .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -365,6 +431,7 @@ public class VistaResolucion extends javax.swing.JDialog {
     private javax.swing.JButton btnAceptar;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JComboBox cmbTipoComprobante;
+    private javax.swing.JLabel lbConsecutivo;
     private com.toedter.calendar.JDateChooser dtFechaFinal;
     private com.toedter.calendar.JDateChooser dtFechaInicio;
     private javax.swing.JLabel lbDescripcion;
@@ -378,6 +445,7 @@ public class VistaResolucion extends javax.swing.JDialog {
     private javax.swing.JLabel lbTipoComprobante;
     private javax.swing.JLabel lbTitulo;
     private javax.swing.JPanel pnlContenido;
+    private javax.swing.JTextField txtConsecutivo;
     private javax.swing.JTextField txtDescripcion;
     private javax.swing.JTextField txtDisenho;
     private javax.swing.JTextField txtNumeracionDel;

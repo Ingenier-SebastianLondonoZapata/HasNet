@@ -39,6 +39,11 @@ public class SquemaProductoRapido {
             errores.add("Debe seleccionar la unidad de medida");
         }
 
+        if (Utilidades.Utilidades.convertirBigDecimal(datos.getIva()).signum() > 0
+                && Utilidades.Utilidades.convertirBigDecimal(datos.getImpoconsumoVenta()).signum() > 0) {
+            errores.add("Un producto solo puede tener un impuesto: IVA o impoconsumo, no ambos");
+        }
+
         if (!errores.isEmpty()) {
             ControladorAlertas.alertaGrandeListado("Se presentaron los siguientes errores...", errores, false);
             return false;

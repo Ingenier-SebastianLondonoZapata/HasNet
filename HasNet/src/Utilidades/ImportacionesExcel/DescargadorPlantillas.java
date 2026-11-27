@@ -75,8 +75,36 @@ public final class DescargadorPlantillas {
             }
         }
 
+        try {
+            dejarVisibleSoloPrimeraHoja(destino);
+        } catch (IOException | RuntimeException ex) {
+            LOGGER.log(Level.WARNING, "No se pudieron ocultar las hojas auxiliares de la plantilla", ex);
+        }
+
         ControladorAlertas.alertSuccess("Plantilla guardada en " + destino.getPath());
         abrir(destino);
+    }
+
+    static void dejarVisibleSoloPrimeraHoja(File archivo) throws IOException {
+        org.apache.poi.hssf.usermodel.HSSFWorkbook libro;
+        try (InputStream entrada = new java.io.FileInputStream(archivo)) {
+            libro = new org.apache.poi.hssf.usermodel.HSSFWorkbook(entrada);
+        }
+
+        if (libro.getNumberOfSheets() <= 1) {
+            return;
+        }
+
+        libro.setActiveSheet(0);
+        libro.setFirstVisibleTab(0);
+        for (int i = 0; i < libro.getNumberOfSheets(); i++) {
+            libro.getSheetAt(i).setSelected(i == 0);
+            libro.setSheetHidden(i, i != 0);
+        }
+
+        try (java.io.OutputStream salida = new java.io.FileOutputStream(archivo)) {
+            libro.write(salida);
+        }
     }
 
     private static void abrir(File archivo) {

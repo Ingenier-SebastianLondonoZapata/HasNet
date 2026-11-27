@@ -130,6 +130,7 @@ public class CreadorEmpresa {
         EsquemaEmpresa.copiarDatos(conexion, origen, destino, "bdproductos", null);
         EsquemaEmpresa.copiarDatos(conexion, origen, destino, "bdproductoslistas", null);
         EsquemaEmpresa.copiarDatos(conexion, origen, destino, "bdproductosunificados", null);
+        EsquemaEmpresa.copiarDatos(conexion, origen, destino, "bdcodigosrelacionados", null);
 
         try (PreparedStatement costos = conexion.prepareStatement("INSERT INTO " + EsquemaEmpresa.tabla(destino, "bdultimoponderado")
                 + " (producto, ultimoCosto, ponderadoAntiguo, cantidadAntigua, cantidadEntrante, nuevoPonderado, nuevaCantidad, ingreso, usuario, fecha) "

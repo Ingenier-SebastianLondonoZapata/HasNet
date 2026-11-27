@@ -5320,14 +5320,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean modificarCompra(ndCompra nodo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCompra set ingreso=?, producto=?, cantidad=?, porIva=?,descripcion=?, plu=?, cant2=?, bodega=?, usuario=?, valor=?,"
-                + " descuento=?, total=?, iva=?, subtotal=?, valorPlu=?, impoconsumo=? where producto ='" + nodo.getProducto() + "';";
-        ok = Agregar_Registro(metodos.pasarDatosCompra(nodo), metodos.pasarValoresCompra(nodo), instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarNc(ndNc nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdNc(Id, cliente, factura, anulada, usuario, fecha, vendedor,terminal, resolucion, "

@@ -7,6 +7,7 @@ import Modelo.Inventario.DetalleProducto;
 import Modelo.Inventario.FiltroReporteInventario;
 import Utilidades.BaseDatos.FiltrosSql;
 import Utilidades.Constantes;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -31,7 +32,8 @@ public class DaoDetalleProducto extends AbstractDao {
                 + "DATE_FORMAT(d.fechaVencimiento, '%d/%m/%Y') AS fechaVencimiento, "
                 + "d.temperatura AS temperatura, d.estado AS estado, d.bodega AS bodega, p.Proveedor AS Proveedor "
                 + "FROM " + Tablas.DETALLE_PRODUCTO.getNombre() + " d "
-                + "INNER JOIN " + Tablas.PRODUCTOS.getNombre() + " p ON p.idSistema = d.producto"
+                + "INNER JOIN " + Tablas.PRODUCTOS.getNombre() + " p ON p.idSistema = d.producto "
+                + "LEFT JOIN " + Tablas.INVENTARIO.getNombre() + " i ON i.idSistema = p.idSistema AND i.idBodega = d.bodega"
                 + condicionesDetalle(filtro) + ") AS inventarioDetallado";
     }
 
@@ -40,6 +42,12 @@ public class DaoDetalleProducto extends AbstractDao {
         condiciones.add("d.estado IN (" + FiltrosSql.literal(EstadosDetalleProducto.DISPONIBLE.getNombre())
                 + ", " + FiltrosSql.literal(EstadosDetalleProducto.EN_PEDIDO.getNombre()) + ")");
         condiciones.add("d.bodega = " + FiltrosSql.literal(filtro.getBodega()));
+
+        FiltrosSql.agregarEn(condiciones, DaoInventario.estado(), filtro.getEstados());
+        if (filtro.tieneRangoInventario()) {
+            condiciones.add("(COALESCE(i.inventario, 0) >= " + filtro.getInventarioDesde().toPlainString()
+                    + " AND COALESCE(i.inventario, 0) <= " + filtro.getInventarioHasta().toPlainString() + ")");
+        }
 
         FiltrosSql.agregarEn(condiciones, "d.imei", filtro.getImeis());
         FiltrosSql.agregarEn(condiciones, "d.color", filtro.getColores());
@@ -50,8 +58,30 @@ public class DaoDetalleProducto extends AbstractDao {
         return FiltrosSql.donde(condiciones);
     }
 
+    private static final String ESTADOS_ACTIVOS = "'" + EstadosDetalleProducto.DISPONIBLE.getNombre() + "', '"
+            + EstadosDetalleProducto.EN_PEDIDO.getNombre() + "', '"
+            + EstadosDetalleProducto.EN_PLAN_SEPARE.getNombre() + "', '"
+            + EstadosDetalleProducto.EN_MESA.getNombre() + "', '"
+            + EstadosDetalleProducto.EN_TRANSITO.getNombre() + "'";
+
+    public BigDecimal cantidadDisponible(String idDetalle) {
+        String sql = "SELECT cantidadDisponible FROM " + Tablas.DETALLE_PRODUCTO.getNombre()
+                + " WHERE Id = ? AND estado = '" + EstadosDetalleProducto.DISPONIBLE.getNombre() + "'";
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, idDetalle);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next() && rs.getBigDecimal(1) != null) {
+                    return rs.getBigDecimal(1);
+                }
+            }
+        } catch (SQLException ex) {
+            java.util.logging.Logger.getLogger(DaoDetalleProducto.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        return BigDecimal.ZERO;
+    }
+
     public boolean existeImeiOSerialEnInventario(String imeiOSerial) throws SQLException {
-        String sql = "SELECT 1 FROM " + Tablas.DETALLE_PRODUCTO.getNombre() + " WHERE imei = ? AND (estado = 'DISPONIBLE' OR estado = 'PRESTADO') LIMIT 1";
+        String sql = "SELECT 1 FROM " + Tablas.DETALLE_PRODUCTO.getNombre() + " WHERE imei = ? AND estado IN (" + ESTADOS_ACTIVOS + ") LIMIT 1";
 
         try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
             ps.setString(1, imeiOSerial);
@@ -59,6 +89,67 @@ public class DaoDetalleProducto extends AbstractDao {
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
+        }
+    }
+
+    public List<String> obtenerImeisRegistrados(List<String> imeis, String documentoExcluido) throws SQLException {
+        List<String> registrados = new ArrayList<>();
+        if (imeis.isEmpty()) {
+            return registrados;
+        }
+
+        StringBuilder marcadores = new StringBuilder();
+        for (int i = 0; i < imeis.size(); i++) {
+            marcadores.append(i == 0 ? "?" : ", ?");
+        }
+
+        String sql = "SELECT DISTINCT imei FROM " + Tablas.DETALLE_PRODUCTO.getNombre()
+                + " WHERE imei IN (" + marcadores + ") AND estado IN (" + ESTADOS_ACTIVOS + ")"
+                + " AND (? IS NULL OR numIngreso IS NULL OR numIngreso <> ?)";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            int indice = 1;
+            for (String imei : imeis) {
+                ps.setString(indice++, imei);
+            }
+            ps.setString(indice++, documentoExcluido);
+            ps.setString(indice, documentoExcluido);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    registrados.add(rs.getString("imei"));
+                }
+            }
+        }
+        return registrados;
+    }
+
+    public void eliminarDetallesEnTransito(String documento) throws SQLException {
+        String sql = "DELETE FROM " + Tablas.DETALLE_PRODUCTO.getNombre() + " WHERE numIngreso = ? AND estado = ?";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, documento);
+            ps.setString(2, EstadosDetalleProducto.EN_TRANSITO.getNombre());
+            ps.executeUpdate();
+        }
+    }
+
+    public void anularDetallesEnTransito(String documento) throws SQLException {
+        anularDetallesPorEstado(documento, EstadosDetalleProducto.EN_TRANSITO);
+    }
+
+    public void anularDetallesDisponibles(String documento) throws SQLException {
+        anularDetallesPorEstado(documento, EstadosDetalleProducto.DISPONIBLE);
+    }
+
+    private void anularDetallesPorEstado(String documento, EstadosDetalleProducto estado) throws SQLException {
+        String sql = "UPDATE " + Tablas.DETALLE_PRODUCTO.getNombre() + " SET estado = ? WHERE numIngreso = ? AND estado = ?";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, EstadosDetalleProducto.ANULADO.getNombre());
+            ps.setString(2, documento);
+            ps.setString(3, estado.getNombre());
+            ps.executeUpdate();
         }
     }
 

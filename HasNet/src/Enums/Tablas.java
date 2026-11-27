@@ -10,6 +10,7 @@ public enum Tablas {
     PRECARGAR_DETALLE("bdPreCompraDetalle"),
     PRODUCTOS("bdProductos"),
     PRODUCTO_LISTAS("bdProductosListas"),
+    CODIGOS_RELACIONADOS("bdCodigosRelacionados"),
     BODEGAS("bdBodegas"),
     INVENTARIO("bdinventario"),
     INVENTARIO_INICIAL("bdInventarioInicial"),

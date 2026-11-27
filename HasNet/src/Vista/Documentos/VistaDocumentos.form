@@ -161,7 +161,7 @@
                             <Column editable="false" title="TERMINAL" type="java.lang.Object" />
                             <Column editable="false" title="CONSE. MANUAL" type="java.lang.Object" />
                             <Column editable="false" title="TIPO_FACTURA" type="java.lang.Object" />
-                            <Column editable="true" title="FACTURAR" type="java.lang.Boolean" />
+                            <Column editable="true" title="SELECCIONAR" type="java.lang.Boolean" />
                             <Column editable="false" title="ESTADO" type="java.lang.Object" />
                           </Table>
                         </Property>
@@ -609,7 +609,7 @@
                 </Container>
                 <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnFacturar">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="FACTURAR" />
+                    <Property name="text" type="java.lang.String" value="PASAR A FACTURA" />
                     <Property name="toolTipText" type="java.lang.String" value="Ctrl+G" />
                   </Properties>
                   <Events>

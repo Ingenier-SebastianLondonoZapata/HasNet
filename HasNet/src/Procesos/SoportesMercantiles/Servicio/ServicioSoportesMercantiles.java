@@ -6,6 +6,9 @@ import Enums.EventoMercantil;
 import Modelo.SoportesMercantiles.DocumentoMercantil;
 import Modelo.SoportesMercantiles.RegistroSoporteMercantil;
 import Modelo.SoportesMercantiles.ResultadoEventoMercantil;
+import Utilidades.Constantes;
+import clases.Instancias;
+import clases.metodosGenerales;
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
@@ -55,6 +58,8 @@ public class ServicioSoportesMercantiles {
         }
     }
 
+    private static final String SIN_DOCUMENTOS = "No tiene documentos electrónicos disponibles, comuníquese con el proveedor";
+
     private final ConsumidorEventosMercantiles consumidor = new ConsumidorEventosMercantiles();
     private final DaoSoportesMercantiles dao = new DaoSoportesMercantiles();
     private final String usuario;
@@ -93,6 +98,12 @@ public class ServicioSoportesMercantiles {
     private String procesarDocumento(DocumentoMercantil documento, Resumen resumen, int indice, int total, Seguimiento seguimiento) {
         Set<String> completados = eventosCompletados(documento.getCufe());
         boolean enviado = false;
+        boolean huboEventoNuevo = false;
+
+        if (tieneEventosPendientes(completados) && documentosDisponibles() <= 0) {
+            resumen.motivoDetencion = SIN_DOCUMENTOS;
+            return "ERROR - " + SIN_DOCUMENTOS;
+        }
 
         for (EventoMercantil evento : SECUENCIA) {
             if (completados.contains(evento.name())) {
@@ -102,6 +113,9 @@ public class ServicioSoportesMercantiles {
             seguimiento.avance(indice, total, documento.getIdentificador() + ": enviando " + evento.getDescripcion().toLowerCase() + "...");
             ResultadoEventoMercantil resultado = consumidor.enviarEvento(documento, evento);
             enviado = true;
+            if (ResultadoEventoMercantil.EXITOSO.equals(resultado.getEstado())) {
+                huboEventoNuevo = true;
+            }
 
             if (resultado.detieneProceso()) {
                 resumen.motivoDetencion = resultado.getDescripcion();
@@ -124,8 +138,39 @@ public class ServicioSoportesMercantiles {
             resumen.yaCompletos++;
             return "ya era soporte mercantil, no se reenvió";
         }
+        if (huboEventoNuevo) {
+            consumirDocumento(documento);
+        }
         resumen.completos++;
         return "soporte mercantil completo";
+    }
+
+    private boolean tieneEventosPendientes(Set<String> completados) {
+        for (EventoMercantil evento : SECUENCIA) {
+            if (!completados.contains(evento.name())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int documentosDisponibles() {
+        try {
+            return Integer.parseInt(String.valueOf(Instancias.getInstancias().getSqlPagos()
+                    .obtenerNumeroConsecutivo(Constantes.leerIdentificadorCliente())[0]));
+        } catch (RuntimeException ex) {
+            System.err.println("No se pudo consultar los documentos electrónicos disponibles: " + ex.getMessage());
+            return 0;
+        }
+    }
+
+    private void consumirDocumento(DocumentoMercantil documento) {
+        String identificadorCliente = Constantes.leerIdentificadorCliente();
+        Instancias.getInstancias().getSqlPagos().agregarRegistroFactura(identificadorCliente,
+                "SM-" + documento.getIdentificador(), metodosGenerales.fechaHora());
+        if (!Instancias.getInstancias().getSqlPagos().consumirDocumentoElectronico(identificadorCliente)) {
+            System.err.println("No se pudo descontar el documento electrónico del soporte mercantil " + documento.getIdentificador());
+        }
     }
 
     private Set<String> eventosCompletados(String cufe) {

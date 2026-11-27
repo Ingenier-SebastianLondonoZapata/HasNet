@@ -148,8 +148,7 @@ WHERE d.factura = $P{numFactura}
         OR ($P{grupo} = '' AND bdproductos.grupo IS NULL)
         OR bdproductos.grupo = $P{grupo})
 GROUP BY IF($P{agrupar},
-        CONCAT_WS('|', d.factura, dd.producto, dd.lista, dd.descuento,
-                  dd.plu, dd.porcIva, dd.porcImpo),
+        CONCAT_WS('|', d.factura, dd.producto, dd.descripcion, COALESCE(dd.detalle, ''), dd.lista, ROUND(dd.subtotal / NULLIF(dd.cantidad, 0), 2), dd.porcDescuento, dd.plu, dd.porcIva, dd.porcImpo),
         dd.idDetalle)
 ORDER BY MIN(dd.idDetalle)]]>
 	</queryString>

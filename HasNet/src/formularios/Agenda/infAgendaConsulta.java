@@ -102,7 +102,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
         jSeparator2 = new javax.swing.JSeparator();
         lbFecha1 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
-        dtFecha = new com.toedter.calendar.JDateChooser();
+        dtFecha = new Utilidades.SelectorFechaAdaptable();
         lbTitulo4 = new javax.swing.JLabel();
 
         setTitle("Factura");

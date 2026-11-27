@@ -1,5 +1,7 @@
 package Vista.Ventas;
 
+import Utilidades.Ventas.CombinadorDetalleElectronico;
+import Utilidades.DetalleProducto.DescripcionDetalle;
 import Impresiones.Documentos.ServicioImpresionDocumentos;
 import Impresiones.Documentos.TipoDocumentoImpresion;
 import Impresiones.ImpresionesFacturas.DatosImpresionFactura;
@@ -149,6 +151,8 @@ public final class VistaFactura extends javax.swing.JPanel {
     private final DaoResoluciones daoResoluciones = new DaoResoluciones();
     private final DaoInicioSesion daoInicioSesion = new DaoInicioSesion();
     private final DaoFactura daoFactura = new DaoFactura();
+    private final Procesos.Inventario.Dao.DaoDetalleProducto daoDetalleProducto = new Procesos.Inventario.Dao.DaoDetalleProducto();
+    private boolean validandoCantidadDetalle;
     private final DaoOrdenServicio daoOrdenServicio = new DaoOrdenServicio();
     private final DaoCotizacion daoCotizacion = new DaoCotizacion();
     private final DaoPedido daoPedido = new DaoPedido();
@@ -244,6 +248,7 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         modeloPro = (DefaultTableModel) tblProductos.getModel();
         modeloPro.addTableModelListener(e -> actualizarBotonesMesa());
+        modeloPro.addTableModelListener(this::validarCantidadDetalleEditada);
         instalarRecalculoAlTerminarEdicion();
         cmbVendedor.addItemListener(e -> actualizarBotonesMesa());
         txtObservaciones.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
@@ -4255,8 +4260,8 @@ public final class VistaFactura extends javax.swing.JPanel {
                 return;
             }
 
-            if (columna == 3 && esProductoDetallado(nodo)) {
-                ControladorAlertas.alert("La cantidad no se puede modificar");
+            if (columna == 3 && esProductoDetallado(nodo) && esFilaSerialOImei(fila)) {
+                ControladorAlertas.alert("La cantidad de un producto con IMEI o serial siempre es 1");
                 return;
             }
         }
@@ -4272,6 +4277,111 @@ public final class VistaFactura extends javax.swing.JPanel {
         instancias.getPreparacion().cargarDatos(obtenerValorTabla(fila, 32), obtenerValorTabla(fila, 21), mesaCongelada,
                 String.valueOf(fila), this.tipoProceso);
         instancias.getPreparacion().mostrar();
+    }
+
+    private boolean esFilaSerialOImei(int fila) {
+        if (obtenerValorTabla(fila, 29).isEmpty()) {
+            return false;
+        }
+        ModeloProducto nodo = daoProducto.obtenerDatosProducto(obtenerValorTabla(fila, 32), Bodegas.predeterminada());
+        return nodo.getTipoProducto() != null && DetalleTipoProducto.esSerialOImei(nodo.getTipoProducto());
+    }
+
+    public BigDecimal cantidadCargadaDetalle(String idDetalle) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (int i = 0; i < tblProductos.getRowCount(); i++) {
+            if (idDetalle.equals(obtenerValorTabla(i, 29))) {
+                total = total.add(Utilidades.convertirBigDecimal(obtenerValorTabla(i, 3)));
+            }
+        }
+        return total.subtract(cantidadReservadaDocumento(idDetalle)).max(BigDecimal.ZERO);
+    }
+
+    private BigDecimal cantidadReservadaDocumento(String idDetalle) {
+        BigDecimal reservada = BigDecimal.ZERO;
+        for (LineaProducto linea : lineasOriginales) {
+            if (idDetalle.equals(linea.getIdProd())) {
+                reservada = reservada.add(Utilidades.convertirBigDecimal(linea.getCantidad()));
+            }
+        }
+        return reservada;
+    }
+
+    private BigDecimal disponibleDetalle(String idDetalle) {
+        return daoDetalleProducto.cantidadDisponible(idDetalle).add(cantidadReservadaDocumento(idDetalle));
+    }
+
+    private boolean combinarDetalleExistente(String idDetalle, BigDecimal cantidad) {
+        for (int i = 0; i < tblProductos.getRowCount(); i++) {
+            if (!idDetalle.equals(obtenerValorTabla(i, 29))) {
+                continue;
+            }
+
+            BigDecimal cantidadActual = Utilidades.convertirBigDecimal(obtenerValorTabla(i, 3));
+            BigDecimal cantidadFinal = cantidadActual.add(cantidad);
+            BigDecimal disponible = disponibleDetalle(idDetalle);
+            if (cantidadFinal.compareTo(disponible) > 0) {
+                ControladorAlertas.alert("No hay existencias suficientes de este detalle. Disponible: "
+                        + Utilidades.formatearCantidadVista(disponible) + ", ya cargado: " + Utilidades.formatearCantidadVista(cantidadActual));
+                return true;
+            }
+
+            validandoCantidadDetalle = true;
+            try {
+                tblProductos.setValueAt(Utilidades.formatearCantidadVista(cantidadFinal), i, 3);
+            } finally {
+                validandoCantidadDetalle = false;
+            }
+            calcularTabla(i, false);
+            txtCodigoProducto.setText("");
+            tblProductos.setColumnSelectionInterval(0, 0);
+            tblProductos.setRowSelectionInterval(i, i);
+            txtCodigoProducto.requestFocus();
+            return true;
+        }
+        return false;
+    }
+
+    private void validarCantidadDetalleEditada(javax.swing.event.TableModelEvent evento) {
+        if (validandoCantidadDetalle || evento.getType() != javax.swing.event.TableModelEvent.UPDATE || evento.getColumn() != 3
+                || !tblProductos.isEditing() || tblProductos.getEditingColumn() != 3) {
+            return;
+        }
+
+        int fila = evento.getFirstRow();
+        String idDetalle = obtenerValorTabla(fila, 29);
+        if (fila < 0 || idDetalle.isEmpty()) {
+            return;
+        }
+
+        BigDecimal cantidad = Utilidades.convertirBigDecimal(obtenerValorTabla(fila, 3));
+        String correccion = null;
+        String mensaje = null;
+        if (esFilaSerialOImei(fila)) {
+            if (cantidad.compareTo(BigDecimal.ONE) != 0) {
+                correccion = "1";
+                mensaje = "La cantidad de un producto con IMEI o serial siempre es 1";
+            }
+        } else {
+            BigDecimal disponible = disponibleDetalle(idDetalle);
+            if (cantidad.compareTo(disponible) > 0) {
+                correccion = Utilidades.formatearCantidadVista(disponible);
+                mensaje = "No hay existencias suficientes de este detalle. Disponible: " + correccion;
+            }
+        }
+
+        if (correccion == null) {
+            return;
+        }
+
+        validandoCantidadDetalle = true;
+        try {
+            modeloPro.setValueAt(correccion, fila, 3);
+        } finally {
+            validandoCantidadDetalle = false;
+        }
+        final String aviso = mensaje;
+        SwingUtilities.invokeLater(() -> ControladorAlertas.alert(aviso));
     }
 
     private boolean esProductoDetallado(ModeloProducto nodo) {
@@ -4293,8 +4403,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                         tblProductos.transferFocus();
                         break;
                     case 2:
-                        String idProductoDetalle = obtenerValorTabla(filaSeleccionada, 29);
-                        if (idProductoDetalle.isEmpty()) {
+                        if (!esFilaSerialOImei(filaSeleccionada)) {
                             tblProductos.editCellAt(filaSeleccionada, 3);
                             tblProductos.setColumnSelectionInterval(3, 3);
                             tblProductos.transferFocus();
@@ -6629,49 +6738,13 @@ public final class VistaFactura extends javax.swing.JPanel {
         return false;
     }
 
-    private String construirDetalle(String imei, String color, String talla, String lote, String fechaVence, String detalleMensualidad) {
-        String detalle = "";
-        if (!imei.equals("")) {
-            detalle = imei;
-        }
-
-        if (!color.equals("")) {
-            if (detalle.equals("")) {
-                detalle = color;
-            } else {
-                detalle = detalle + "-" + color;
-            }
-        }
-
-        if (!talla.equals("")) {
-            if (detalle.equals("")) {
-                detalle = talla;
-            } else {
-                detalle = detalle + "-" + talla;
-            }
-        }
-
-        if (!lote.equals("")) {
-            detalle = lote;
-        }
-
-        if (!fechaVence.equals("")) {
-            if (detalle.equals("")) {
-                detalle = fechaVence;
-            } else {
-                detalle = detalle + "-" + fechaVence;
-            }
-        }
-
-        if (!detalleMensualidad.equals("")) {
-            detalle = detalleMensualidad;
-        }
-
-        return detalle;
-    }
-
     public void cargarProducto(String codigo, BigDecimal cantidad, int pluProducto, String imei, String lote, String idProductoDetallado, Boolean agrupar, String talla, String color,
             String temp, String fechaVence, String detalleMensualidad) {
+
+        if (instancias.getConfiguraciones().isProductosDetallados() && !idProductoDetallado.isEmpty() && imei.isEmpty()
+                && combinarDetalleExistente(idProductoDetallado, cantidad)) {
+            return;
+        }
 
         if (!validacionesAlCargarProducto(idProductoDetallado, imei, lote)) {
             return;
@@ -6762,7 +6835,9 @@ public final class VistaFactura extends javax.swing.JPanel {
                 grupo = nodo.getGrupo();
             }
 
-            String detalle = construirDetalle(imei, color, talla, lote, fechaVence, detalleMensualidad);
+            String detalle = detalleMensualidad.isEmpty()
+                    ? DescripcionDetalle.describir(tipoProducto, imei, lote, talla, color, temp, fechaVence)
+                    : detalleMensualidad;
             String preparacion = "";
 
             if (TipoProducto.PRODUCTO_DISENADO.getValue().equals(nodo.getUsuario())) {
@@ -6822,7 +6897,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             return;
         }
 
-        boolean cantidadEditable = obtenerValorTabla(ultimaFila, 29).isEmpty();
+        boolean cantidadEditable = !esFilaSerialOImei(ultimaFila);
         boolean focoEnValor = DatosMaestra.getFocoDespuesDeCargarProducto().equals("Valor");
         if (DatosMaestra.isUsarLector() || (!focoEnValor && !cantidadEditable)) {
             tblProductos.setRowSelectionInterval(ultimaFila, ultimaFila);
@@ -7110,6 +7185,16 @@ public final class VistaFactura extends javax.swing.JPanel {
         }
     }
 
+    private String descripcionPlu(ModeloProducto nodo, int fila) {
+        int plu = ModeloListaPrecio.LISTA_PRINCIPAL;
+        try {
+            plu = Integer.parseInt(String.valueOf(tblProductos.getValueAt(fila, 12)).trim());
+        } catch (NumberFormatException e) {
+            plu = ModeloListaPrecio.LISTA_PRINCIPAL;
+        }
+        return daoProducto.obtenerDatosPluProducto(nodo, plu).getDescripcion();
+    }
+
     private void calcularTabla(int fila, boolean mostrarAlerta) {
 
         String idBodega = Bodegas.predeterminada();
@@ -7132,7 +7217,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         }
 
         if (!DatosMaestra.isModificarNombre()) {
-            tblProductos.setValueAt(nodo.getDescripcion(), fila, 1);
+            tblProductos.setValueAt(descripcionPlu(nodo, fila), fila, 1);
         }
 
         BigDecimal descuento = validarDescuentoTabla(fila, subtotal, mostrarAlerta);
@@ -7332,8 +7417,7 @@ public final class VistaFactura extends javax.swing.JPanel {
 
     private ModeloDetalleProductos[] obtenerDetalleProductos(String factura) {
 
-        int cantidadTotal = instancias.getTotalPropina().compareTo(BigDecimal.ZERO) > 0 ? tblProductos.getRowCount() + 1 : tblProductos.getRowCount();
-        ModeloDetalleProductos[] detalladoProductos = new ModeloDetalleProductos[cantidadTotal];
+        List<ModeloDetalleProductos> lineas = new ArrayList<>();
 
         for (int i = 0; i < tblProductos.getRowCount(); i++) {
             ModeloDetalleProductos modeloIndividual = new ModeloDetalleProductos();
@@ -7370,14 +7454,18 @@ public final class VistaFactura extends javax.swing.JPanel {
             Object[][] impuestosProducto = obtenerImpuestosPorProducto(modeloIndividual, i);
             modeloIndividual.setImpuestosProducto(impuestosProducto);
 
-            detalladoProductos[i] = modeloIndividual;
+            lineas.add(modeloIndividual);
+        }
+
+        if (instancias.getConfiguraciones().isRestaurante() || DatosMaestra.isCombinarProductos()) {
+            lineas = CombinadorDetalleElectronico.combinar(lineas);
         }
 
         if (instancias.getTotalPropina().compareTo(BigDecimal.ZERO) > 0) {
-            detalladoProductos[tblProductos.getRowCount()] = obtenerProductoPropina(factura);
+            lineas.add(obtenerProductoPropina(factura));
         }
 
-        return detalladoProductos;
+        return lineas.toArray(new ModeloDetalleProductos[0]);
     }
 
     private ModeloDetalleProductos obtenerProductoPropina(String factura) {

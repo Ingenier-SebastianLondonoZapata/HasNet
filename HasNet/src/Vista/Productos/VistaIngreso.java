@@ -1379,6 +1379,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             return;
         }
 
+        if (!validarImeisSinRepetir(ordenCompraAModificar != null ? ordenCompraAModificar : ordenCompraOrigen)) {
+            return;
+        }
+
         cancelarCompra = false;
 
         boolean contado = false;
@@ -1398,11 +1402,17 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 return;
             }
 
-            ingreso = "ING-" + consecutivoResolucion;
+            ingreso = "ING-" + prefijoResolucionSeleccionada() + consecutivoResolucion;
         } else if (ordenCompraAModificar != null) {
             ingreso = ordenCompraAModificar;
         } else {
             ingreso = PREFIJO_ORDEN_COMPRA + instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0];
+        }
+
+        if (ordenCompraAModificar == null && instancias.getSql().existe("bdIngreso", "id", ingreso)) {
+            ControladorAlertas.alertFail("Ya existe un documento con el número " + ingreso
+                    + ". El consecutivo está atrasado; actualice el número actual antes de guardar");
+            return;
         }
 
         String tipoComprobanteCompra = obtenerTipoComprobanteCompra();
@@ -1453,7 +1463,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         Object[] vector = {ingreso, DATOS_CLIENTE_CARGADO.getIdSistema(), fechaFactura, fechaVencimiento, big.getMoneda(txtTotal.getText()), big.getMoneda(txtTotalDescuentos.getText()),
             big.getMoneda(txtTotalIva.getText()), big.getMoneda(txtSubTotal.getText()), cmbTipo.getSelectedItem(), txtNumero.getText(),
-            !txtFechaFactura.getText().equals(txtVencimiento.getText()), "", instancias.getUsuario(), instancias.getTerminal(),
+            !fechaFactura.equals(fechaVencimiento), "", instancias.getUsuario(), instancias.getTerminal(),
             big.getMoneda(txtRiva.getText()), big.getMoneda(txtRtf.getText()), por, txtObservaciones.getText(), metodosGenerales.hora(),
             big.getMoneda(txtTotalImpoconsumo.getText()), "PENDIENTE", big.getMoneda("0"), big.getMoneda("0"), big.getMoneda("0"),
             big.getMoneda("0"), big.getMoneda("0"), big.getMoneda("0"), "", tipoComprobanteCompra};
@@ -1468,15 +1478,20 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
             new ServicioAnulacionCompras(instancias).devolverCantidadesDocumento(ingreso, TipoDocumento.ANULAR_ORDEN_COMPRA);
             instancias.getSql().eliminarCompra(ingreso);
-        } else if (!instancias.getSql().agregarIngreso(nodo)) {
-            boolean noPuedaGuardar = false;
-            instancias.getSql().eliminarIngreso(ingreso);
-            while (!noPuedaGuardar) {
-                noPuedaGuardar = instancias.getSql().eliminarCompra(ingreso);
+            try {
+                daoDetalleProducto.eliminarDetallesEnTransito(ingreso);
+            } catch (SQLException ex) {
+                Logger.getLogger(VistaIngreso.class.getName()).log(Level.SEVERE, null, ex);
+                ControladorAlertas.alertFail("No se pudo actualizar el detallado de la orden de compra");
+                return;
             }
-
+        } else if (!instancias.getSql().agregarIngreso(nodo)) {
             ControladorAlertas.alertFail("Hubo un problema al guardar la compra");
             return;
+        } else if (tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
+            aumentarConsecutivoResolucion();
+        } else if (!instancias.getSql().aumentarConsecutivo("ORDENCOMPRA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0]) + 1)) {
+            ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del la compra");
         }
 
         //PROCESO GUARDAR COMPRA
@@ -1529,12 +1544,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             ndCompra nodoComp = metodos.llenarCompra(vectCompra);
 
             if (!instancias.getSql().agregarCompra(nodoComp)) {
-                boolean noPuedaGuardar = false;
-
+                instancias.getSql().eliminarCompra(ingreso);
                 instancias.getSql().eliminarIngreso(ingreso);
-                while (!noPuedaGuardar) {
-                    noPuedaGuardar = instancias.getSql().eliminarCompra(ingreso);
-                }
 
                 if (ordenCompraAModificar != null) {
                     preguntaLimpiar = false;
@@ -1550,6 +1561,11 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         if (ordenCompraOrigen != null) {
             instancias.getSql().cambiarEstadoGeneral(ESTADO_ORDEN_REALIZADA, ordenCompraOrigen, "bdIngreso");
             new ServicioAnulacionCompras(instancias).devolverCantidadesDocumento(ordenCompraOrigen, TipoDocumento.ANULAR_ORDEN_COMPRA);
+            try {
+                daoDetalleProducto.anularDetallesEnTransito(ordenCompraOrigen);
+            } catch (SQLException ex) {
+                Logger.getLogger(VistaIngreso.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
 
         if (tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
@@ -1596,13 +1612,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         //CAMBIAR CONSECUTIVO INGRESO
         if (tipoProceso.equals("ingreso")) {
-            aumentarConsecutivoResolucion();
             actualizarTablaResoluciones();
             actualizarConsecutivo(0);
         } else if (ordenCompraAModificar == null) {
-            if (!instancias.getSql().aumentarConsecutivo("ORDENCOMPRA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0]) + 1)) {
-                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del la compra");
-            }
             lbNoFactura.setText((String) instancias.getSql().getNumConsecutivo("ORDENCOMPRA")[0]);
         }
 
@@ -1654,7 +1666,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         txtTelefono.setText("");
         txtDiasPlazo.setText("");
         txtFechaFactura.setSelectedDate(metodos.haciaDate2(metodosGenerales.fecha()));
-        txtVencimiento.setText(txtFechaFactura.getText());
+        actualizarVencimiento();
         cmbTipo.setSelectedIndex(0);
         txtNumero.setText("");
         txtCargarCompra.setText("");
@@ -1767,11 +1779,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }//GEN-LAST:event_txtDiasPlazoActionPerformed
 
     private void txtDiasPlazoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiasPlazoKeyReleased
-        try {
-            txtVencimiento.setSelectedDate(metodos.haciaDate2(metodos.sumarFecha(txtFechaFactura.getText(), Integer.parseInt(txtDiasPlazo.getText()))));
-        } catch (Exception e) {
-            txtVencimiento.setSelectedDate(metodos.haciaDate2(metodos.sumarFecha(txtFechaFactura.getText(), 0)));
-        }
+        actualizarVencimiento();
 
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             txtCodigoProducto.requestFocus();
@@ -1862,12 +1870,29 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }//GEN-LAST:event_txtPorcentajeKeyReleased
 
     private void txtFechaFacturaOnCommit(datechooser.events.CommitEvent evt) {//GEN-FIRST:event_txtFechaFacturaOnCommit
-        try {
-            txtVencimiento.setText(metodos.sumarFecha(txtFechaFactura.getText(), Integer.parseInt(txtDiasPlazo.getText())));
-        } catch (NumberFormatException exep) {
-            txtVencimiento.setText(metodos.sumarFecha(txtFechaFactura.getText(), 0));
-        }
+        actualizarVencimiento();
     }//GEN-LAST:event_txtFechaFacturaOnCommit
+
+    private void actualizarVencimiento() {
+        java.util.Calendar fechaCompra = txtFechaFactura.getSelectedDate();
+        if (fechaCompra == null) {
+            fechaCompra = txtFechaFactura.getCurrent();
+        }
+        if (fechaCompra == null) {
+            return;
+        }
+
+        int diasPlazo = 0;
+        try {
+            diasPlazo = Integer.parseInt(txtDiasPlazo.getText().trim());
+        } catch (NumberFormatException e) {
+            diasPlazo = 0;
+        }
+
+        java.util.Calendar vencimiento = (java.util.Calendar) fechaCompra.clone();
+        vencimiento.add(java.util.Calendar.DATE, diasPlazo);
+        txtVencimiento.setSelectedDate(vencimiento);
+    }
 
     private void txtCargarCompraKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCargarCompraKeyReleased
         if (evt.getKeyCode() != KeyEvent.VK_ENTER) {
@@ -1973,6 +1998,69 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             return;
         }
 
+        boolean compraAnulada = new ServicioAnulacionCompras(instancias).estaAnulado(consecutivo);
+        java.util.Set<String> productosConSerial = new java.util.HashSet<>();
+        List<String> omitidos = new ArrayList<>();
+        List<Object[]> permitidos = new ArrayList<>();
+        for (Object[] reg : productos) {
+            String idProducto = reg[0].toString();
+            ModeloProducto producto = daoProducto.buscarPorCodigo(idProducto);
+            if (!compraAnulada && producto.getTipoProducto() != null && Enums.DetalleTipoProducto.esSerialOImei(producto.getTipoProducto())) {
+                productosConSerial.add(idProducto);
+                if (!omitidos.contains(producto.getDescripcion())) {
+                    omitidos.add(producto.getDescripcion());
+                }
+                continue;
+            }
+            permitidos.add(reg);
+        }
+
+        List<DetalleProducto> detallesDocumento = daoDetalleProducto.obtenerDetalleProductosDocumento(consecutivo);
+        List<String> imeisExistentes = new ArrayList<>();
+        if (compraAnulada) {
+            List<String> imeis = new ArrayList<>();
+            for (DetalleProducto detalle : detallesDocumento) {
+                if (detalle.getImei() != null && !detalle.getImei().trim().isEmpty()) {
+                    imeis.add(detalle.getImei().trim());
+                }
+            }
+            try {
+                imeisExistentes = daoDetalleProducto.obtenerImeisRegistrados(imeis, null);
+            } catch (SQLException ex) {
+                Logger.getLogger(VistaIngreso.class.getName()).log(Level.SEVERE, null, ex);
+                ControladorAlertas.alertFail("No se pudieron validar los IMEI o seriales de la compra");
+                txtCargarCompra.setText("");
+                return;
+            }
+            java.util.Map<String, Integer> quitarPorProducto = new java.util.HashMap<>();
+            for (DetalleProducto detalle : detallesDocumento) {
+                if (detalle.getImei() != null && imeisExistentes.contains(detalle.getImei().trim())) {
+                    quitarPorProducto.merge(detalle.getProducto(), 1, Integer::sum);
+                }
+            }
+            ajustarCantidadesSinImeisExistentes(permitidos, quitarPorProducto, omitidos);
+        }
+
+        if (permitidos.isEmpty()) {
+            if (compraAnulada) {
+                ControladorAlertas.alert("No se puede cargar la compra: los IMEI o seriales ya existen en el inventario: "
+                        + String.join(", ", imeisExistentes));
+            } else {
+                ControladorAlertas.alert("La compra solo tiene productos con IMEI o serial, que no se pueden volver a cargar");
+            }
+            txtCargarCompra.setText("");
+            return;
+        }
+
+        List<DetalleProducto> detalles = new ArrayList<>();
+        for (DetalleProducto detalle : detallesDocumento) {
+            boolean tieneSerial = detalle.getImei() != null && !detalle.getImei().trim().isEmpty();
+            boolean imeiExistente = tieneSerial && imeisExistentes.contains(detalle.getImei().trim());
+            if ((compraAnulada ? !imeiExistente : !tieneSerial) && !productosConSerial.contains(detalle.getProducto())) {
+                detalles.add(detalle);
+            }
+        }
+
         ndIngreso nodo = instancias.getSql().getDatosIngreso(consecutivo);
 
         preguntaLimpiar = false;
@@ -1980,9 +2068,92 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         txtNit.setText(nodo.getProveedor());
         cargarCliente(nodo.getProveedor());
-        cargarDetallesEnTabla(daoDetalleProducto.obtenerDetalleProductosDocumento(consecutivo));
-        cargarProductosDocumento(productos);
+        cargarDetallesEnTabla(detalles);
+        cargarProductosDocumento(permitidos.toArray(new Object[0][]));
         tblProductos.removeEditor();
+
+        if (compraAnulada && !imeisExistentes.isEmpty()) {
+            ControladorAlertas.alert("La compra " + consecutivo + " está anulada y se cargó como una compra nueva, sin relación con la anterior. "
+                    + "Se quitaron estos IMEI o seriales porque ya existen en el inventario: " + String.join(", ", imeisExistentes)
+                    + ". Se ajustó la cantidad de: " + String.join(", ", omitidos));
+        } else if (compraAnulada) {
+            ControladorAlertas.alert("La compra " + consecutivo + " está anulada. Se cargó como una compra nueva, sin relación con la anterior, y se puede volver a guardar");
+        } else if (!omitidos.isEmpty()) {
+            ControladorAlertas.alert("No se cargaron los productos con IMEI o serial, porque esos números ya están registrados: "
+                    + String.join(", ", omitidos));
+        }
+    }
+
+    private void ajustarCantidadesSinImeisExistentes(List<Object[]> filas, java.util.Map<String, Integer> quitarPorProducto, List<String> ajustados) {
+        java.util.ListIterator<Object[]> iterador = filas.listIterator(filas.size());
+        while (iterador.hasPrevious()) {
+            Object[] reg = iterador.previous();
+            String producto = reg[0].toString();
+            int quitar = quitarPorProducto.getOrDefault(producto, 0);
+            if (quitar == 0) {
+                continue;
+            }
+
+            String descripcion = reg[2] == null ? producto : reg[2].toString();
+            if (!ajustados.contains(descripcion)) {
+                ajustados.add(descripcion);
+            }
+
+            BigDecimal cantidad = Utilidades.convertirBigDecimal(reg[4].toString());
+            BigDecimal quitada = cantidad.min(BigDecimal.valueOf(quitar));
+            BigDecimal restante = cantidad.subtract(quitada);
+            quitarPorProducto.put(producto, quitar - quitada.intValue());
+
+            if (restante.signum() <= 0) {
+                iterador.remove();
+                continue;
+            }
+
+            BigDecimal proporcion = restante.divide(cantidad, 10, RoundingMode.HALF_UP);
+            BigDecimal cantidadOriginal = Utilidades.convertirBigDecimal(reg[1].toString());
+            reg[1] = cantidadOriginal.multiply(proporcion).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+            reg[4] = restante.stripTrailingZeros().toPlainString();
+            reg[6] = Utilidades.convertirBigDecimal(reg[6].toString()).multiply(proporcion).setScale(2, RoundingMode.HALF_UP).toPlainString();
+            reg[7] = Utilidades.convertirBigDecimal(reg[7].toString()).multiply(proporcion).setScale(2, RoundingMode.HALF_UP).toPlainString();
+        }
+    }
+
+    private boolean validarImeisSinRepetir(String documentoExcluido) {
+        List<String> imeis = new ArrayList<>();
+        java.util.Set<String> repetidosEnTabla = new java.util.LinkedHashSet<>();
+        for (int i = 0; i < tblDetalle.getRowCount(); i++) {
+            Object valor = tblDetalle.getValueAt(i, 1);
+            String imei = valor == null ? "" : valor.toString().trim();
+            if (imei.isEmpty()) {
+                continue;
+            }
+            if (imeis.contains(imei)) {
+                repetidosEnTabla.add(imei);
+            } else {
+                imeis.add(imei);
+            }
+        }
+
+        if (!repetidosEnTabla.isEmpty()) {
+            ControladorAlertas.alertFail("Estos IMEI o seriales están repetidos en el documento: " + String.join(", ", repetidosEnTabla));
+            return false;
+        }
+
+        List<String> registrados;
+        try {
+            registrados = daoDetalleProducto.obtenerImeisRegistrados(imeis, documentoExcluido);
+        } catch (SQLException ex) {
+            Logger.getLogger(VistaIngreso.class.getName()).log(Level.SEVERE, null, ex);
+            ControladorAlertas.alertFail("No se pudieron validar los IMEI o seriales");
+            return false;
+        }
+
+        if (!registrados.isEmpty()) {
+            ControladorAlertas.alertFail("Estos IMEI o seriales ya están registrados en el inventario y no se pueden volver a ingresar: "
+                    + String.join(", ", registrados));
+            return false;
+        }
+        return true;
     }
 
     public boolean cargarOrdenCompraEnCompra(String ordenCompra) {
@@ -2022,6 +2193,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             java.util.Calendar fecha = metodos.haciaDate(nodo.getFechaFactura());
             if (fecha != null) {
                 txtFechaFactura.setSelectedDate(fecha);
+                actualizarVencimiento();
             }
         } else {
             ordenCompraOrigen = consecutivo;
@@ -2133,6 +2305,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }//GEN-LAST:event_cmbTipoImpresionActionPerformed
 
     private void tblProductosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblProductosMouseClicked
+        if (tblProductos.getSelectedRow() <= -1) {
+            return;
+        }
+
         switch (tblProductos.getSelectedColumn()) {
             case 3:
                 ModeloProducto nodo = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(tblProductos.getSelectedRow(), 24).toString(), Bodegas.predeterminada());
@@ -2644,7 +2820,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private String obtenerConsecutivoResolucion() {
         for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
             if (Boolean.TRUE.equals(tblComprobantes.getValueAt(i, 2))) {
-                
+
                 String idResolucion = tblComprobantes.getValueAt(i, 0).toString();
                 if (idResolucion == null || idResolucion.trim().isEmpty()) {
                     ControladorAlertas.alert("Resolución sin id, verifique para continuar");
@@ -2660,13 +2836,23 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     ControladorAlertas.alertFail("Error al obtener el consecutivo");
                     return null;
                 }
-                
+
                 return consecutivoResolucion.toString();
             }
         }
 
         ControladorAlertas.alert("Seleccione una resolución para continuar");
         return null;
+    }
+
+    private String prefijoResolucionSeleccionada() {
+        for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
+            if (Boolean.TRUE.equals(tblComprobantes.getValueAt(i, 2))) {
+                Object prefijo = tblComprobantes.getValueAt(i, 8);
+                return prefijo == null ? "" : prefijo.toString().trim();
+            }
+        }
+        return "";
     }
 
     private void aumentarConsecutivoResolucion() {
@@ -2702,12 +2888,21 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     public void cargarProductoDesdeDetalleProducto(String codigo, BigDecimal cantidad, BigDecimal valorPonderadoDigitado) {
         cargarProducto(codigo, cantidad, 1, "DetalleProducto");
 
-        ModeloProducto producto = daoProducto.buscarPorCodigo(codigo);
-        BigDecimal utilidad = big.getBigDecimal(producto.getL1()).subtract(valorPonderadoDigitado);
+        int ultimaFila = tblProductos.getRowCount() - 1;
+        if (ultimaFila < 0 || !codigo.equals(obtenerValorTabla(ultimaFila, 24, tblProductos))) {
+            return;
+        }
 
-        tblProductos.setValueAt(big.setNumero(utilidad), tblProductos.getRowCount() - 1, 17);
-        tblProductos.setValueAt(big.setNumero(valorPonderadoDigitado), tblProductos.getRowCount() - 1, 2);
-        tblProductos.setValueAt(big.setNumero(valorPonderadoDigitado), tblProductos.getRowCount() - 1, 15);
+        if (valorPonderadoDigitado != null && valorPonderadoDigitado.compareTo(BigDecimal.ZERO) > 0) {
+            ModeloProducto producto = daoProducto.buscarPorCodigo(codigo);
+            BigDecimal utilidad = big.getBigDecimal(producto.getL1()).subtract(valorPonderadoDigitado);
+
+            tblProductos.setValueAt(big.setMoneda(utilidad), ultimaFila, 17);
+            tblProductos.setValueAt(big.setMoneda(valorPonderadoDigitado), ultimaFila, 2);
+            tblProductos.setValueAt(big.setMoneda(valorPonderadoDigitado), ultimaFila, 15);
+        }
+
+        calcularTabla(ultimaFila);
         marcarFocoTabla(false);
     }
 
@@ -3304,8 +3499,13 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         ModeloDocumentoSoporte modeloDocumentoSoporte = new ModeloDocumentoSoporte();
 
-        modeloDocumentoSoporte.setDsPrefijo("");
-        modeloDocumentoSoporte.setDsNumeroFactura(factura.replace("ING-", ""));
+        String prefijo = prefijoResolucionSeleccionada();
+        String numero = factura.replace("ING-", "");
+        if (!prefijo.isEmpty() && numero.startsWith(prefijo)) {
+            numero = numero.substring(prefijo.length());
+        }
+        modeloDocumentoSoporte.setDsPrefijo(prefijo);
+        modeloDocumentoSoporte.setDsNumeroFactura(numero);
 
         String tipoOperacion = cmbTipoImpresion.getSelectedItem().equals("POS") ? "POS" : "ESTANDAR";
         modeloDocumentoSoporte.setTipoOperacion(tipoOperacion);

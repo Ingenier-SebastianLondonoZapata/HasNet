@@ -22,31 +22,31 @@ public final class EscritorProductosRechazados {
     }
 
     public static void escribir(File destino, boolean conInventario, List<FilaImportacionRechazada> filas) throws IOException {
-        int columnas = ColumnaPlantillaProductos.cantidad(conInventario);
+        List<ColumnaPlantillaProductos> columnas = ColumnaPlantillaProductos.columnas(conInventario);
 
         WritableWorkbook libro = Workbook.createWorkbook(destino);
         try {
             WritableSheet hoja = libro.createSheet("Hoja1", 0);
             WritableCellFormat negrita = new WritableCellFormat(new WritableFont(WritableFont.ARIAL, 10, WritableFont.BOLD));
 
-            for (int c = 0; c < columnas; c++) {
-                hoja.addCell(new Label(c, 0, ColumnaPlantillaProductos.values()[c].getEncabezado(), negrita));
-                hoja.setColumnView(c, c == ColumnaPlantillaProductos.DESCRIPCION.ordinal() ? 40 : 18);
+            for (int c = 0; c < columnas.size(); c++) {
+                hoja.addCell(new Label(c, 0, columnas.get(c).getEncabezado(), negrita));
+                hoja.setColumnView(c, columnas.get(c) == ColumnaPlantillaProductos.DESCRIPCION ? 40 : 18);
             }
-            hoja.addCell(new Label(columnas, 0, COLUMNA_MOTIVO, negrita));
-            hoja.setColumnView(columnas, 70);
+            hoja.addCell(new Label(columnas.size(), 0, COLUMNA_MOTIVO, negrita));
+            hoja.setColumnView(columnas.size(), 70);
 
             int fila = 1;
             for (FilaImportacionRechazada rechazada : filas) {
-                Object[] valores = rechazada.getFila().getValores();
-                for (int c = 0; c < columnas && c < valores.length; c++) {
-                    if (valores[c] instanceof Double) {
-                        hoja.addCell(new Number(c, fila, (Double) valores[c]));
-                    } else if (valores[c] != null) {
-                        hoja.addCell(new Label(c, fila, valores[c].toString()));
+                for (int c = 0; c < columnas.size(); c++) {
+                    Object valor = rechazada.getFila().getValor(columnas.get(c));
+                    if (valor instanceof Double) {
+                        hoja.addCell(new Number(c, fila, (Double) valor));
+                    } else if (valor != null) {
+                        hoja.addCell(new Label(c, fila, valor.toString()));
                     }
                 }
-                hoja.addCell(new Label(columnas, fila, "Fila " + rechazada.getFila().getNumeroFila() + ": " + rechazada.getMotivo()));
+                hoja.addCell(new Label(columnas.size(), fila, "Fila " + rechazada.getFila().getNumeroFila() + ": " + rechazada.getMotivo()));
                 fila++;
             }
 

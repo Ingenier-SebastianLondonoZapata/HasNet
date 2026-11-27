@@ -15,18 +15,15 @@ import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.KeyStroke;
 import jbarcodebean.JBarcodeBean;
-import net.sourceforge.jbarcodebean.model.Interleaved25;
+import net.sourceforge.jbarcodebean.model.Code128;
 
 public class dlgConsultarCodigos extends javax.swing.JDialog {
     private final DaoProducto daoProducto = new DaoProducto();
@@ -82,8 +79,8 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
     }
 
     public void limpiar() {
-        lblNombre.setText(" ");
-        lblValor.setText("");
+        lblNombre.setText("ESCANEE UN PRODUCTO");
+        lblValor.setText(this.simbolo + " 0");
         lblTotal.setText(this.simbolo + " 0");
         lblArticulos.setText("0");
         jLabel1.setIcon(null);
@@ -98,91 +95,96 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        btnBuscTerceros = new Vista.Estilos.Componentes.BotonAccion();
         txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        lblLimpiaEn = new Vista.Estilos.Componentes.Etiqueta();
         lblTiempo = new Vista.Estilos.Componentes.Etiqueta();
-        jLabel8 = new Vista.Estilos.Componentes.Etiqueta();
-        jPanel4 = new javax.swing.JPanel();
-        lblValor = new Vista.Estilos.Componentes.Etiqueta();
-        jLabel9 = new Vista.Estilos.Componentes.Etiqueta();
-        jLabel10 = new Vista.Estilos.Componentes.Etiqueta();
-        jPanel5 = new javax.swing.JPanel();
-        lblTotal = new Vista.Estilos.Componentes.Etiqueta();
-        jPanel3 = new javax.swing.JPanel();
-        lblArticulos = new Vista.Estilos.Componentes.CampoTexto();
         lblNombre = new Vista.Estilos.Componentes.Etiqueta();
         jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
-        btnBuscTerceros = new Vista.Estilos.Componentes.BotonAccion();
+        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel10 = new Vista.Estilos.Componentes.Etiqueta();
+        lblValor = new Vista.Estilos.Componentes.Etiqueta();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel9 = new Vista.Estilos.Componentes.Etiqueta();
+        lblArticulos = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel5 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel8 = new Vista.Estilos.Componentes.Etiqueta();
+        lblTotal = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Verificador de precios...");
+        setTitle("Verificador de precios");
+        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
+        btnBuscTerceros.setToolTipText("Buscar producto");
+        btnBuscTerceros.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscTercerosActionPerformed(evt);
+            }
+        });
+
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        txtCodigo.setToolTipText("Escanee o digite el código del producto y presione Enter");
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCodigoKeyReleased(evt);
             }
         });
 
-        lblTiempo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        lblLimpiaEn.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblLimpiaEn.setForeground(new java.awt.Color(120, 130, 140));
+        lblLimpiaEn.setText("Se limpia en");
+
+        lblTiempo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lblTiempo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblTiempo.setText("5");
+        lblTiempo.setText("10");
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
-        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel8.setText("TOTALIZADO");
+        lblNombre.setFont(new java.awt.Font("Century Gothic", 1, 22)); // NOI18N
+        lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNombre.setText("NOMBRE");
 
-        jPanel4.setBackground(new java.awt.Color(251, 252, 253));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        lblValor.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(120, 130, 140));
+        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel10.setText("VALOR UNITARIO");
+
+        lblValor.setFont(new java.awt.Font("Century Gothic", 1, 26)); // NOI18N
         lblValor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblValor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblValor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(8, 8, 8))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(2, 2, 2)
-                .addComponent(lblValor, javax.swing.GroupLayout.DEFAULT_SIZE, 23, Short.MAX_VALUE)
-                .addGap(2, 2, 2))
+                .addGap(8, 8, 8)
+                .addComponent(jLabel10)
+                .addGap(4, 4, 4)
+                .addComponent(lblValor, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(8, 8, 8))
         );
 
-        jLabel9.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(120, 130, 140));
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setText("Cant");
+        jLabel9.setText("CANTIDAD");
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setText("VALOR UNITARIO");
-
-        jPanel5.setBackground(new java.awt.Color(251, 252, 253));
-
-        lblTotal.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(2, 2, 2)
-                .addComponent(lblTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 23, Short.MAX_VALUE)
-                .addGap(2, 2, 2))
-        );
-
-        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
-
-        lblArticulos.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        lblArticulos.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblArticulos.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         lblArticulos.setText("0");
+        lblArticulos.setToolTipText("Cambie la cantidad y presione Enter para recalcular el total");
         lblArticulos.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lblArticulosKeyReleased(evt);
@@ -194,30 +196,51 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblArticulos, javax.swing.GroupLayout.DEFAULT_SIZE, 86, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(8, 8, 8)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblArticulos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(8, 8, 8))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblArticulos)
-                .addContainerGap())
+                .addGap(8, 8, 8)
+                .addComponent(jLabel9)
+                .addGap(4, 4, 4)
+                .addComponent(lblArticulos, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(8, 8, 8))
         );
 
-        lblNombre.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
-        lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblNombre.setText("NOMBRE");
+        jLabel8.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(120, 130, 140));
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel8.setText("TOTAL");
 
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTotal.setFont(new java.awt.Font("Century Gothic", 1, 26)); // NOI18N
+        lblTotal.setForeground(new java.awt.Color(39, 174, 96));
+        lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
-        btnBuscTerceros.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBuscTercerosActionPerformed(evt);
-            }
-        });
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(8, 8, 8))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(jLabel8)
+                .addGap(4, 4, 4)
+                .addComponent(lblTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(8, 8, 8))
+        );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -225,52 +248,43 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(3, 3, 3)
-                        .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 474, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblTiempo, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(4, 4, 4)
+                        .addComponent(txtCodigo, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
+                        .addGap(12, 12, 12)
+                        .addComponent(lblLimpiaEn)
+                        .addGap(4, 4, 4)
+                        .addComponent(lblTiempo, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(lblNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                        .addGap(10, 10, 10)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)))
                 .addGap(20, 20, 20))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, 0)
-                .addComponent(lblNombre)
-                .addGap(3, 3, 3)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel9)
-                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 0, 0)
+                .addGap(16, 16, 16)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblLimpiaEn)
+                    .addComponent(lblTiempo))
+                .addGap(14, 14, 14)
+                .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(4, 4, 4)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel8)
-                        .addGap(0, 0, 0)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtCodigo)
-                    .addComponent(lblTiempo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnBuscTerceros, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(20, 20, 20))
         );
 
@@ -278,7 +292,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -340,27 +354,20 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
     }
 
     private void ponerImagen(String codigo) {
+        jLabel1.setIcon(null);
+        if (codigo == null || codigo.trim().isEmpty() || jLabel1.getWidth() <= 0 || jLabel1.getHeight() <= 0) {
+            return;
+        }
+
         try {
-            // nuestro tipo de codigo de barra
-            barcode.setCodeType(new Interleaved25());
-
-            // nuestro valor a codificar y algunas configuraciones mas
-            barcode.setCode(codigo);
-            barcode.setCheckDigit(true);
-            barcode.setBackground(new Color(251, 238, 152));
-            BufferedImage bufferedImage = barcode.draw(new BufferedImage(jLabel1.getWidth(), jLabel1.getHeight(), BufferedImage.TYPE_INT_RGB));
-
-            ImageIcon icon = new ImageIcon(bufferedImage);
-
-            // guardar en disco como png
-            File file = new File("imagenes/codigoBarra.png");
-            ImageIO.write(bufferedImage, "png", file);
-            String ruta = System.getProperty("user.dir") + "\\imagenes\\codigoBarra.png";
-//            jLabel1.setIcon(new javax.swing.ImageIcon(ruta));
-            jLabel1.setIcon(icon);
-            this.repaint();
-        } catch (IOException ex) {
-            Logger.getLogger(dlgConsultarCodigos.class.getName()).log(Level.SEVERE, null, ex);
+            barcode.setCodeType(new Code128());
+            barcode.setCode(codigo.trim());
+            barcode.setCheckDigit(false);
+            barcode.setBackground(Color.WHITE);
+            BufferedImage imagen = barcode.draw(new BufferedImage(jLabel1.getWidth(), jLabel1.getHeight(), BufferedImage.TYPE_INT_RGB));
+            jLabel1.setIcon(new ImageIcon(imagen));
+        } catch (RuntimeException ex) {
+            Logger.getLogger(dlgConsultarCodigos.class.getName()).log(Level.WARNING, null, ex);
         }
     }
 
@@ -401,10 +408,11 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
     private Vista.Estilos.Componentes.Etiqueta jLabel8;
     private Vista.Estilos.Componentes.Etiqueta jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel5;
     private Vista.Estilos.Componentes.CampoTexto lblArticulos;
+    private Vista.Estilos.Componentes.Etiqueta lblLimpiaEn;
     private Vista.Estilos.Componentes.Etiqueta lblNombre;
     private Vista.Estilos.Componentes.Etiqueta lblTiempo;
     private Vista.Estilos.Componentes.Etiqueta lblTotal;

@@ -64,40 +64,19 @@ public class DaoProducto extends AbstractDao {
             return new ModeloProducto();
         }
 
-        return obtenerDatosProducto(obtenerCodigoPadre(codigo), Bodegas.predeterminada());
-    }
-
-    private String obtenerCodigoPadre(String codigo) {
-        String sql = "SELECT u.productoPadre FROM bdProductosUnificados u "
-                + "INNER JOIN bdProductos c ON c.idSistema = u.productoUnificado "
-                + "WHERE u.productoUnificado = ? OR c.Codigo = ? OR c.codigoBarras = ? LIMIT 1";
-
-        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
-            for (int i = 1; i <= 3; i++) {
-                ps.setString(i, codigo);
-            }
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getString(1);
-                }
-            }
-        } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error al resolver el producto unificado del código " + codigo, e);
-        }
-
-        return codigo;
+        return obtenerDatosProducto(codigo, Bodegas.predeterminada());
     }
 
     public ModeloProducto obtenerDatosProducto(String codigo, String idBodega) {
         String tabla = ValidadorTabla.validar(Tablas.PRODUCTOS.getNombre());
         String sql = "SELECT " + COLUMNAS + " FROM " + tabla + " p WHERE " + CONDICION_BUSQUEDA
-                + " UNION SELECT " + COLUMNAS + " FROM " + tabla + " p INNER JOIN " + Tablas.PRODUCTO_LISTAS.getNombre() + " l ON l.idSistema = p.idSistema WHERE l.codigo = ?";
+                + " UNION SELECT " + COLUMNAS + " FROM " + tabla + " p INNER JOIN " + Tablas.PRODUCTO_LISTAS.getNombre() + " l ON l.idSistema = p.idSistema WHERE l.codigo = ?"
+                + " UNION SELECT " + COLUMNAS + " FROM " + tabla + " p INNER JOIN " + Tablas.CODIGOS_RELACIONADOS.getNombre() + " r ON r.producto = p.idSistema WHERE r.codigo = ?";
 
         ModeloProducto producto = new ModeloProducto();
 
         try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
-            for (int i = 1; i <= COLUMNAS_BUSQUEDA.length + 1; i++) {
+            for (int i = 1; i <= COLUMNAS_BUSQUEDA.length + 2; i++) {
                 ps.setString(i, codigo);
             }
 
@@ -115,29 +94,52 @@ public class DaoProducto extends AbstractDao {
         return producto;
     }
 
-    public Object[][] obtenerProductosUnificados(String idProductoPadre) {
-        List<String> unificados = new ArrayList<>();
+    public List<Object[]> obtenerCodigosRelacionados(String idSistema) throws SQLException {
+        List<Object[]> codigos = new ArrayList<>();
+        String sql = "SELECT codigo, usuario, DATE_FORMAT(fecha, '%d/%m/%Y') AS fecha FROM " + Tablas.CODIGOS_RELACIONADOS.getNombre()
+                + " WHERE producto = ? ORDER BY Id";
 
-        try (PreparedStatement ps = getConnection().prepareStatement("SELECT productoUnificado FROM bdProductosUnificados WHERE productoPadre = ?")) {
-            ps.setString(1, idProductoPadre);
-
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, idSistema);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    unificados.add(rs.getString("productoUnificado"));
+                    codigos.add(new Object[]{rs.getString("codigo"), rs.getString("usuario"), rs.getString("fecha")});
                 }
             }
-        } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Error al consultar los productos unificados de " + idProductoPadre, e);
         }
+        return codigos;
+    }
 
-        Object[][] filas = new Object[unificados.size()][7];
-        for (int i = 0; i < unificados.size(); i++) {
-            ModeloProducto unificado = obtenerDatosProducto(unificados.get(i), Bodegas.predeterminada());
-            filas[i] = new Object[]{unificados.get(i), unificado.getDescripcion(), unificado.getReferencia(), unificado.getL1(),
-                Utilidades.formatearCantidad(unificado.getInventario()), unificado.getUbicacion1(), unificado.getCodigo()};
+    public void agregarCodigoRelacionado(String idSistema, String codigo, String usuario) throws SQLException {
+        String sql = "INSERT INTO " + Tablas.CODIGOS_RELACIONADOS.getNombre() + " (producto, codigo, usuario, fecha) VALUES (?, ?, ?, NOW())";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, idSistema);
+            ps.setString(2, codigo);
+            ps.setString(3, usuario);
+            ps.executeUpdate();
         }
+    }
 
-        return filas;
+    public boolean eliminarCodigoRelacionado(String idSistema, String codigo) throws SQLException {
+        String sql = "DELETE FROM " + Tablas.CODIGOS_RELACIONADOS.getNombre() + " WHERE producto = ? AND codigo = ?";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, idSistema);
+            ps.setString(2, codigo);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public String productoDelCodigoRelacionado(String codigo) throws SQLException {
+        String sql = "SELECT producto FROM " + Tablas.CODIGOS_RELACIONADOS.getNombre() + " WHERE codigo = ? LIMIT 1";
+
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString("producto") : null;
+            }
+        }
     }
 
     public List<String> obtenerNombresUnidadesMedida() throws SQLException {
@@ -181,7 +183,13 @@ public class DaoProducto extends AbstractDao {
         return filas.toArray(new Object[0][]);
     }
 
+    public static String minimoParaGuardar(String minimo) {
+        BigDecimal valor = Utilidades.convertirBigDecimal(minimo);
+        return valor.signum() <= 0 ? "1" : valor.stripTrailingZeros().toPlainString();
+    }
+
     public boolean agregarProducto(ModeloProducto producto) {
+        producto.setMinimo(minimoParaGuardar(producto.getMinimo()));
         List<String> columnas = new ArrayList<>();
         columnas.add("idSistema");
         columnas.addAll(Arrays.asList(COLUMNAS_ESCRITURA));

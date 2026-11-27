@@ -757,10 +757,6 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
                     this.dispose();
                     instancias.getCosteo().cargarProductos(cantidad);
                     break;
-                case "producto":
-                    this.dispose();
-                    instancias.getProductos().cargarProductos(cantidad);
-                    break;
                 case "inventarioInicial":
                     this.dispose();
                     instancias.getInventarioInicial().cargarProductos(cantidad);

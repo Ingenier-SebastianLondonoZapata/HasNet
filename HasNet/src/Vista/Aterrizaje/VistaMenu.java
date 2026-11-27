@@ -1111,6 +1111,7 @@ public class VistaMenu extends javax.swing.JFrame {
             instancias.getReimpresion().setSelected(true);
             instancias.getReimpresion().setDetectarClicABoton(true);
             instancias.getReimpresion().actualizarTablaDocumentos();
+            instancias.getReimpresion().actualizarTituloListado();
 
             if (getSeVeElMenu()) {
                 ocultarMenu("");

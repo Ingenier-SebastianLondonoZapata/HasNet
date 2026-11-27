@@ -1,8 +1,13 @@
 package Vista.Estilos.Componentes;
 
 import Vista.Estilos.EstiloFormulario;
+import java.awt.Component;
 import java.awt.Container;
 import java.awt.Font;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.event.MouseEvent;
+import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JViewport;
@@ -51,6 +56,28 @@ public class TablaEstilo extends JTable {
                 setFillsViewportHeight(false);
             }
         }
+    }
+
+    @Override
+    public String getToolTipText(MouseEvent evento) {
+        Point punto = evento.getPoint();
+        int fila = rowAtPoint(punto);
+        int columna = columnAtPoint(punto);
+        if (fila < 0 || columna < 0) {
+            return super.getToolTipText(evento);
+        }
+
+        Component celda = prepareRenderer(getCellRenderer(fila, columna), fila, columna);
+        String texto = celda instanceof JLabel ? ((JLabel) celda).getText() : String.valueOf(getValueAt(fila, columna));
+        if (texto == null || texto.trim().isEmpty() || "null".equals(texto)) {
+            return super.getToolTipText(evento);
+        }
+
+        Rectangle area = getCellRect(fila, columna, false);
+        if (celda.getPreferredSize().width > area.width) {
+            return texto;
+        }
+        return super.getToolTipText(evento);
     }
 
     private boolean usaRenderizadorEstandar() {

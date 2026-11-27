@@ -274,6 +274,23 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         chkSoloFacturasElectronicas.setText(titulos.textoFiltroElectronico());
         chkSoloFacturasElectronicas.setVisible(instancias.getConfiguraciones().isFacturaElectronica() && titulos.tieneFiltroElectronico());
+        actualizarTituloListado();
+    }
+
+    public void actualizarTituloListado() {
+        if (!isSelected() || tapPanel.getSelectedIndex() != 0 || instancias.getMenu() == null) {
+            return;
+        }
+
+        Object tipo = cmbTipoDocumento.getSelectedItem();
+        String titulo = "HISTORIAL DE MOVIMIENTOS";
+        if (tipo != null && !tipo.toString().trim().isEmpty()) {
+            titulo += " - " + tipo;
+            if (esEstadoPendiente()) {
+                titulo += " PENDIENTES";
+            }
+        }
+        instancias.getMenu().cambiarTitulo(titulo);
     }
 
     private boolean filtraSoloDocumentosSoporte() {
@@ -432,7 +449,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         }
 
         GeneradorReporteProducto reportes = new GeneradorReporteProducto(instancias);
-        reportes.verAjusteInventario(documento);
+        String formato = pos.isSelected() ? GeneradorReporteProducto.FORMATO_POS
+                : mediaCarta.isSelected() ? GeneradorReporteProducto.FORMATO_MEDIA_CARTA : GeneradorReporteProducto.FORMATO_CARTA;
+        reportes.verAjusteInventario(documento, formato);
         if (instancias.getConfiguraciones().isProductosDetallados() && ajuste.esEntrada()) {
             reportes.verIngresoDetalle(documento);
         }
@@ -886,7 +905,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
             },
             new String [] {
-                "FACTURA", "FACTURA", "FECHA", "NIT CLIENTE", "CLIENTE", "VENDEDOR", "TOTAL", "TERMINAL", "CONSE. MANUAL", "TIPO_FACTURA", "FACTURAR", "ESTADO"
+                "FACTURA", "FACTURA", "FECHA", "NIT CLIENTE", "CLIENTE", "VENDEDOR", "TOTAL", "TERMINAL", "CONSE. MANUAL", "TIPO_FACTURA", "SELECCIONAR", "ESTADO"
             }
         ) {
             Class[] types = new Class [] {
@@ -1170,7 +1189,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5))
         );
 
-        btnFacturar.setText("FACTURAR");
+        btnFacturar.setText("PASAR A FACTURA");
         btnFacturar.setToolTipText("Ctrl+G");
         btnFacturar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1965,7 +1984,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             return;
         }
 
-        btnFacturar.setText("FACTURAR");
+        btnFacturar.setText("PASAR A FACTURA");
         if (tipo == null || "PLAN SEPARE".equals(tipo.toString()) || esCompraSeleccionada() || esMovimientoSeleccionado()) {
             mostrarOInactivarCamposDocumentosFactura(false);
         } else {
@@ -2012,7 +2031,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
     private void btnBuscTerceros1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscTerceros1ActionPerformed
         tapPanel.setSelectedIndex(0);
-        instancias.getMenu().cambiarTitulo("REIMPRESIÓN DE FACTURAS");
+        actualizarTituloListado();
     }//GEN-LAST:event_btnBuscTerceros1ActionPerformed
 
     private void txtDiasPlazo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiasPlazo1ActionPerformed
@@ -2255,13 +2274,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
     private void mostrarOInactivarCamposDocumentosFactura(boolean esVisible) {
         if (esVisible) {
-            tblDocumentos.getColumnModel().getColumn(10).setMinWidth(70);
-            tblDocumentos.getColumnModel().getColumn(10).setPreferredWidth(80);
-            tblDocumentos.getColumnModel().getColumn(10).setMaxWidth(100);
+            fijarAnchoColumnaDocumentos(10, 120, 120, 140);
         } else {
-            tblDocumentos.getColumnModel().getColumn(10).setMinWidth(0);
-            tblDocumentos.getColumnModel().getColumn(10).setPreferredWidth(0);
-            tblDocumentos.getColumnModel().getColumn(10).setMaxWidth(0);
+            fijarAnchoColumnaDocumentos(10, 0, 0, 0);
         }
 
         btnFacturar.setVisible(esVisible);

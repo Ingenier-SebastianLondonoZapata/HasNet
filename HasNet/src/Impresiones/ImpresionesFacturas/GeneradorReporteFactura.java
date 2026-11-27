@@ -59,7 +59,7 @@ public class GeneradorReporteFactura extends GeneradorReporteBase {
         parametros.put("tipoDocumento", datos.getTipoDocumento().getValor());
         parametros.put("factura", consecutivo);
         parametros.put("numFactura", facturaTerm);
-        parametros.put("agrupar", instancias.getConfiguraciones().isRestaurante());
+        parametros.put("agrupar", instancias.getConfiguraciones().isRestaurante() || DatosMaestra.isCombinarProductos());
         parametros.put("grupo", grupo);
         parametros.put("simbolo", instancias.getSimbolo());
         parametros.put("cadenaDecimales", instancias.getCadenaDecimales());

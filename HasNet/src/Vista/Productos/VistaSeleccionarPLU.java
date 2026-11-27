@@ -4,8 +4,6 @@ import Dao.Productos.DaoProducto;
 
 import Utilidades.Utilidades;
 import clases.Instancias;
-import clases.big;
-import clases.cambiarColorTabla;
 import clases.metodosGenerales;
 import Modelo.Productos.ModeloListaPrecio;
 import Modelo.Productos.ModeloProducto;
@@ -15,7 +13,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.KeyStroke;
@@ -42,7 +39,8 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
         initComponents();
         this.setLocationRelativeTo(null);
         baseUtilizada = base;
-        tblRegistros.setDefaultRenderer(Object.class, new cambiarColorTabla(1, 0));
+        tblRegistros.setDefaultRenderer(Object.class, new RenderizadorPlu());
+        configurarEditorIngresar();
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
     }
 
@@ -86,9 +84,17 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
 
             },
             new String [] {
-                "Código PLU", "Descripción", "Referencia", "Ubicación", "Cantidad unidades", "Inventario", "Cantidad a ingresar"
+                "PLU", "Descripción", "Referencia", "Ubicación", "Unidades", "Inventario", "Ingresar", "plu"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, true, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tblRegistros.setRowHeight(24);
         tblRegistros.setSelectionBackground(new java.awt.Color(0, 0, 0));
         tblRegistros.getTableHeader().setReorderingAllowed(false);
@@ -99,9 +105,28 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
         if (tblRegistros.getColumnModel().getColumnCount() > 0) {
-            tblRegistros.getColumnModel().getColumn(0).setMinWidth(100);
-            tblRegistros.getColumnModel().getColumn(0).setPreferredWidth(120);
-            tblRegistros.getColumnModel().getColumn(0).setMaxWidth(150);
+            tblRegistros.getColumnModel().getColumn(0).setMinWidth(110);
+            tblRegistros.getColumnModel().getColumn(0).setPreferredWidth(130);
+            tblRegistros.getColumnModel().getColumn(0).setMaxWidth(180);
+            tblRegistros.getColumnModel().getColumn(2).setMinWidth(100);
+            tblRegistros.getColumnModel().getColumn(2).setPreferredWidth(120);
+            tblRegistros.getColumnModel().getColumn(2).setMaxWidth(170);
+            tblRegistros.getColumnModel().getColumn(3).setMinWidth(100);
+            tblRegistros.getColumnModel().getColumn(3).setPreferredWidth(110);
+            tblRegistros.getColumnModel().getColumn(3).setMaxWidth(160);
+            tblRegistros.getColumnModel().getColumn(4).setMinWidth(95);
+            tblRegistros.getColumnModel().getColumn(4).setPreferredWidth(100);
+            tblRegistros.getColumnModel().getColumn(4).setMaxWidth(120);
+            tblRegistros.getColumnModel().getColumn(5).setMinWidth(105);
+            tblRegistros.getColumnModel().getColumn(5).setPreferredWidth(115);
+            tblRegistros.getColumnModel().getColumn(5).setMaxWidth(140);
+            tblRegistros.getColumnModel().getColumn(6).setMinWidth(95);
+            tblRegistros.getColumnModel().getColumn(6).setPreferredWidth(105);
+            tblRegistros.getColumnModel().getColumn(6).setMaxWidth(130);
+            tblRegistros.getColumnModel().getColumn(7).setMinWidth(0);
+            tblRegistros.getColumnModel().getColumn(7).setPreferredWidth(0);
+            tblRegistros.getColumnModel().getColumn(7).setMaxWidth(0);
+            tblRegistros.getColumnModel().getColumn(7).setResizable(false);
         }
 
         btnIngresar.setText("Ingresar");
@@ -129,7 +154,7 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnIngresar)
                 .addGap(10, 10, 10))
@@ -194,78 +219,75 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
         this.codigo = cod;
 
         ModeloProducto producto = daoProducto.obtenerDatosProducto(codigo, baseUtilizada);
+        BigDecimal fisico = producto.getFisicoInventario() == null ? BigDecimal.ZERO : producto.getFisicoInventario();
 
-        String inv = Utilidades.formatearCantidad(producto.getFisicoInventario());
+        DefaultTableModel modelo = (DefaultTableModel) tblRegistros.getModel();
+        modelo.setRowCount(0);
+        modelo.addRow(new Object[]{producto.getCodigo() + "-1", producto.getDescripcion(), producto.getReferencia(),
+            producto.getUbicacion1(), Utilidades.formatearCantidadVista(BigDecimal.ONE), Utilidades.formatearCantidadVista(fisico),
+            "0", ModeloListaPrecio.LISTA_PRINCIPAL});
 
-        List<ModeloListaPrecio> plus = producto.getListasPlu();
-
-        Object[][] data = new Object[plus.size() + 1][8];
-        Object[] columnNames = {"PLU", "Descripción", "Referencia", "Ubicación", "Cant", "Inv", "Ingresar", "plu"};
-        int cant = 0;
-        data[cant][0] = producto.getCodigo() + "-1";
-        data[cant][1] = producto.getDescripcion();
-        data[cant][3] = producto.getUbicacion1();
-        data[cant][4] = 1;
-        data[cant][5] = inv;
-        data[cant][6] = 0;
-        data[cant][7] = ModeloListaPrecio.LISTA_PRINCIPAL;
-        cant++;
-
-        for (ModeloListaPrecio lista : plus) {
-            data[cant][0] = lista.getCodigo();
-            data[cant][1] = lista.getDescripcion();
-            data[cant][3] = lista.getUbicacion();
-            data[cant][4] = lista.getCantidad().stripTrailingZeros().toPlainString();
-            data[cant][5] = big.getMoneda(inv).divide(lista.getCantidad(), 2, RoundingMode.HALF_DOWN);
-            data[cant][6] = 0;
-            data[cant][7] = lista.getNumeroLista();
-            cant++;
+        for (ModeloListaPrecio lista : producto.getListasPlu()) {
+            BigDecimal unidades = lista.getCantidad() == null ? BigDecimal.ZERO : lista.getCantidad();
+            BigDecimal inventarioPlu = unidades.signum() == 0 ? BigDecimal.ZERO : fisico.divide(unidades, 2, RoundingMode.HALF_DOWN);
+            modelo.addRow(new Object[]{lista.getCodigo(), lista.getDescripcion(), producto.getReferencia(), lista.getUbicacion(),
+                Utilidades.formatearCantidadVista(unidades), Utilidades.formatearCantidadVista(inventarioPlu), "0", lista.getNumeroLista()});
         }
+    }
 
-        for (Object[] fila : data) {
-            fila[2] = producto.getReferencia();
-        }
-
-        tblRegistros.setModel(new DefaultTableModel(data, columnNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 6) {
-                    return true;
-                }
-                return false;
-            }
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
+    private void configurarEditorIngresar() {
+        final javax.swing.JTextField campo = new javax.swing.JTextField();
+        campo.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        campo.setFont(tblRegistros.getFont());
+        campo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 204, 113)));
+        tblRegistros.getColumnModel().getColumn(6).setCellEditor(new javax.swing.DefaultCellEditor(campo) {
+            @Override
+            public java.awt.Component getTableCellEditorComponent(javax.swing.JTable tabla, Object valor, boolean seleccionado, int fila, int columna) {
+                super.getTableCellEditorComponent(tabla, valor, seleccionado, fila, columna);
+                BigDecimal numero = Utilidades.convertirBigDecimal(valor == null ? "" : valor.toString());
+                campo.setText(numero.signum() == 0 ? "" : Utilidades.formatearCantidad(numero));
+                return campo;
             }
         });
+    }
 
-        if (tblRegistros.getColumnModel().getColumnCount() > 0) {
+    private static class RenderizadorPlu extends javax.swing.table.DefaultTableCellRenderer {
 
-            tblRegistros.getColumnModel().getColumn(0).setMinWidth(100);
-            tblRegistros.getColumnModel().getColumn(0).setPreferredWidth(120);
-            tblRegistros.getColumnModel().getColumn(0).setMaxWidth(150);
+        private static final java.awt.Color TEXTO_ROJO = new java.awt.Color(156, 0, 6);
+        private static final java.awt.Color FONDO_ROJO = new java.awt.Color(255, 199, 206);
+        private static final java.awt.Color TEXTO_AMARILLO = new java.awt.Color(146, 137, 77);
+        private static final java.awt.Color FONDO_AMARILLO = new java.awt.Color(251, 238, 152);
+        private static final java.awt.Color TEXTO_VERDE = new java.awt.Color(98, 146, 77);
+        private static final java.awt.Color FONDO_VERDE = new java.awt.Color(161, 243, 158);
 
-//            tblRegistros.getColumnModel().getColumn(1).setMinWidth(200);
-            tblRegistros.getColumnModel().getColumn(1).setPreferredWidth(200);
-//            tblRegistros.getColumnModel().getColumn(1).setMaxWidth(200);
+        @Override
+        public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tabla, Object valor, boolean seleccionado,
+                boolean foco, int fila, int columna) {
+            super.getTableCellRendererComponent(tabla, valor, seleccionado, foco, fila, columna);
+            boolean numerica = columna >= 4 && columna <= 6;
+            setHorizontalAlignment(numerica ? javax.swing.SwingConstants.RIGHT : javax.swing.SwingConstants.LEFT);
+            setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 6, 0, 6));
 
-            tblRegistros.getColumnModel().getColumn(4).setPreferredWidth(60);
-            tblRegistros.getColumnModel().getColumn(4).setMaxWidth(60);
+            BigDecimal numero = Utilidades.convertirBigDecimal(valor == null ? "" : valor.toString());
+            if (numerica) {
+                setText(Utilidades.formatearCantidadVista(numero));
+            }
+            if (columna == 5 && numero.compareTo(BigDecimal.ONE) < 0) {
+                colorear(TEXTO_ROJO, FONDO_ROJO);
+            } else if (columna == 6) {
+                colorear(numero.signum() > 0 ? TEXTO_VERDE : TEXTO_AMARILLO, numero.signum() > 0 ? FONDO_VERDE : FONDO_AMARILLO);
+            } else if (seleccionado) {
+                colorear(tabla.getSelectionForeground(), tabla.getSelectionBackground());
+            } else {
+                colorear(java.awt.Color.BLACK, java.awt.Color.WHITE);
+            }
+            return this;
+        }
 
-            tblRegistros.getColumnModel().getColumn(5).setMinWidth(60);
-            tblRegistros.getColumnModel().getColumn(5).setPreferredWidth(80);
-            tblRegistros.getColumnModel().getColumn(5).setMaxWidth(100);
-
-            tblRegistros.getColumnModel().getColumn(5).setMinWidth(64);
-            tblRegistros.getColumnModel().getColumn(6).setPreferredWidth(64);
-            tblRegistros.getColumnModel().getColumn(6).setMaxWidth(64);
-
-            tblRegistros.getColumnModel().getColumn(7).setMinWidth(0);
-            tblRegistros.getColumnModel().getColumn(7).setPreferredWidth(0);
-            tblRegistros.getColumnModel().getColumn(7).setMaxWidth(0);
+        private void colorear(java.awt.Color texto, java.awt.Color fondo) {
+            setOpaque(true);
+            setForeground(texto);
+            setBackground(fondo);
         }
     }
 

@@ -3,6 +3,9 @@
 <Form version="1.9" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JInternalFrameFormInfo">
   <NonVisualComponents>
     <Component class="com.toedter.calendar.JDateChooser" name="jDateChooser1">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+      </AuxValues>
     </Component>
     <Component class="com.toedter.calendar.JMonthChooser" name="jMonthChooser1">
     </Component>
@@ -811,6 +814,9 @@
                               <Font name="Century Gothic" size="14" style="0" />
                             </Property>
                           </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+                          </AuxValues>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFecha4">
                           <Properties>
@@ -827,6 +833,9 @@
                               <Font name="Century Gothic" size="14" style="0" />
                             </Property>
                           </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+                          </AuxValues>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbPlazo7">
                           <Properties>
@@ -1632,6 +1641,9 @@
                           <Events>
                             <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="dtFechaNacimientoKeyReleased" />
                           </Events>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new Utilidades.SelectorFechaAdaptable()"/>
+                          </AuxValues>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFecha1">
                           <Properties>

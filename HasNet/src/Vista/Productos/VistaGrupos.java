@@ -7,7 +7,6 @@ import Controlador.Alertas.ControladorAlertas;
 
 import clases.Instancias;
 import clases.metodosGenerales;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.event.ActionEvent;
@@ -539,26 +538,32 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
 
             }
         } else {
-            Object[] campos = {txtNombre};
-            String faltantes = metodos.camposVacios(campos);
-
-            if (!faltantes.equals("")) {
-                ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
+            String nombre = txtNombreSubGrupo.getText().trim();
+            if (nombre.isEmpty()) {
+                ControladorAlertas.alert("Debe ingresar el nombre del subgrupo");
+                txtNombreSubGrupo.requestFocus();
                 return;
             }
-            if (ControladorAlertas.option("¿Desea modificar el subgrupo?")) {
 
-                if (txtNombreSubGrupo.getText().equals("")) {
-                    ControladorAlertas.alert("Debe ingresar un nombre");
+            for (int i = 0; i < tblSubGrupos.getModel().getRowCount(); i++) {
+                String codigoFila = String.valueOf(tblSubGrupos.getModel().getValueAt(i, 0));
+                String nombreFila = String.valueOf(tblSubGrupos.getModel().getValueAt(i, 1));
+                if (!codigoFila.equals(txtCodigoSubGrupo.getText()) && nombreFila.equalsIgnoreCase(nombre)) {
+                    ControladorAlertas.alert("Ya existe otro subgrupo con ese nombre.");
+                    txtNombreSubGrupo.requestFocus();
                     return;
                 }
-                if (instancias.getSql().modificarSubGrupo(txtCodigoSubGrupo.getText(), txtNombreSubGrupo.getText(), txtCodigo.getText())) {
-                    ControladorAlertas.alertSuccess("Subgrupo modificado con exito");
+            }
 
-                } else {
-                    ControladorAlertas.alertFail("Error al modificar el subgrupo");
-                    return;
-                }
+            if (!ControladorAlertas.option("¿Desea guardar los cambios del subgrupo?")) {
+                return;
+            }
+
+            if (instancias.getSql().modificarSubGrupo(txtCodigoSubGrupo.getText(), nombre, txtCodigo.getText())) {
+                ControladorAlertas.alertSuccess("Subgrupo modificado con éxito");
+            } else {
+                ControladorAlertas.alertFail("Error al modificar el subgrupo");
+                return;
             }
         }
 
@@ -603,15 +608,19 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void tblSubGruposMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblSubGruposMouseClicked
-        if (evt.getClickCount() == 2) {
-            txtCodigoSubGrupo.setText(tblSubGrupos.getValueAt(tblSubGrupos.getSelectedRow(), 0).toString());
-            txtNombreSubGrupo.setText(tblSubGrupos.getValueAt(tblSubGrupos.getSelectedRow(), 1).toString());
+        int filaVista = tblSubGrupos.getSelectedRow();
+        if (evt.getClickCount() == 2 && filaVista >= 0) {
+            int fila = tblSubGrupos.convertRowIndexToModel(filaVista);
+            txtCodigoSubGrupo.setText(String.valueOf(tblSubGrupos.getModel().getValueAt(fila, 0)));
+            txtNombreSubGrupo.setText(String.valueOf(tblSubGrupos.getModel().getValueAt(fila, 1)));
             estado = "modificar";
-//            btnGuardarSubGrupo.setBackground(Color.white);
             btnGuardarSubGrupo.setEnabled(true);
+            btnLimpiarSubgrupo.setEnabled(true);
             btnGuardarSubGrupo.setText("MODIFICAR");
-            btnGuardarSubGrupo.setBackground(new Color(93, 173, 226));
+            btnGuardarSubGrupo.setBackground(new java.awt.Color(93, 173, 226));
             btnGuardarSubGrupo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png")));
+            txtNombreSubGrupo.requestFocus();
+            txtNombreSubGrupo.selectAll();
         }
     }//GEN-LAST:event_tblSubGruposMouseClicked
 
@@ -654,7 +663,9 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtCodigoKeyReleased
 
     private void btnLimpiarSubgrupoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarSubgrupoActionPerformed
-        // TODO add your handling code here:
+        nuevoSubgrupo();
+        tblSubGrupos.clearSelection();
+        txtNombreSubGrupo.requestFocus();
     }//GEN-LAST:event_btnLimpiarSubgrupoActionPerformed
 
     public void ventanaGrupos(String codigo) {

@@ -228,7 +228,13 @@ public class ServicioImportacionInventarioInicial {
             return;
         }
 
-        if (existeEnInventario(identificador)) {
+        Boolean existe = existeEnInventario(identificador);
+        if (existe == null) {
+            resultado.getErrores().add("Fila " + numero + ": no se pudo verificar si el " + etiqueta + " " + identificador
+                    + " ya existe en el inventario. Intente de nuevo");
+            return;
+        }
+        if (existe) {
             resultado.getErrores().add("Fila " + numero + ": el " + etiqueta + " " + identificador + " ya existe en el inventario");
             return;
         }
@@ -341,11 +347,12 @@ public class ServicioImportacionInventarioInicial {
         }
     }
 
-    private boolean existeEnInventario(String imeiOSerial) {
+    private Boolean existeEnInventario(String imeiOSerial) {
         try {
             return daoDetalleProducto.existeImeiOSerialEnInventario(imeiOSerial);
         } catch (SQLException e) {
-            return false;
+            System.err.println("No se pudo verificar el imei o serial " + imeiOSerial + ": " + e.getMessage());
+            return null;
         }
     }
 

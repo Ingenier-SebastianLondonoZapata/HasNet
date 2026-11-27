@@ -24,8 +24,8 @@ public class PlantillaCreacionProductos implements DescargadorPlantillas.Persona
     private static final int COLUMNA_GRUPO = 3;
     private static final int COLUMNA_SUBGRUPO = 4;
     private static final int COLUMNA_UNIDAD = 5;
-    private static final int COLUMNA_IVA = 7;
-    private static final int COLUMNA_IMPOCONSUMO = 8;
+    private static final int COLUMNA_IVA = 8;
+    private static final int COLUMNA_IMPOCONSUMO = 9;
     private static final int OPCIONES_IVA = 1;
     private static final int OPCIONES_IMPOCONSUMO = 2;
     private static final int FILAS_OPCIONES_A_LIMPIAR = 50;

@@ -147,6 +147,7 @@ public class DaoResoluciones {
         String sqlModificar = "UPDATE bdResoluciones SET descripcionResolucion = ?, tipoResolucion = ?, disenho = ?, numeroResolucion = ?, "
                 + "prefijo = ?, fechaInicio = ?, fechaFinal = ?, numeracionDel = ?, numeracionHasta = ? WHERE idResolucion = ?";
         String sqlEstado = "UPDATE bdResoluciones SET estado = ? WHERE idResolucion = ?";
+        String sqlConsecutivo = "UPDATE bdResoluciones SET consecutivo = ? WHERE idResolucion = ? AND consecutivo < ?";
 
         boolean autoCommitPrevio = true;
         try {
@@ -155,7 +156,8 @@ public class DaoResoluciones {
 
             try (PreparedStatement insertar = conexion().prepareStatement(sqlInsertar);
                     PreparedStatement modificar = conexion().prepareStatement(sqlModificar);
-                    PreparedStatement estado = conexion().prepareStatement(sqlEstado)) {
+                    PreparedStatement estado = conexion().prepareStatement(sqlEstado);
+                    PreparedStatement consecutivo = conexion().prepareStatement(sqlConsecutivo)) {
 
                 for (ModeloResolucion resolucion : pendientes) {
                     boolean nueva = resolucion.getIdResolucion() < 0;
@@ -176,6 +178,13 @@ public class DaoResoluciones {
                         stmt.setInt(10, resolucion.getIdResolucion());
                     }
                     stmt.executeUpdate();
+
+                    if (!nueva) {
+                        consecutivo.setInt(1, resolucion.getConsecutivo());
+                        consecutivo.setInt(2, resolucion.getIdResolucion());
+                        consecutivo.setInt(3, resolucion.getConsecutivo());
+                        consecutivo.executeUpdate();
+                    }
                 }
 
                 // Los estados de las nuevas ya se guardaron en el INSERT

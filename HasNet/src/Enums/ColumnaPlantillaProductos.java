@@ -1,5 +1,8 @@
 package Enums;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public enum ColumnaPlantillaProductos {
 
     CODIGO("Codigo"),
@@ -9,6 +12,7 @@ public enum ColumnaPlantillaProductos {
     SUBGRUPO("Subgrupo"),
     UNIDAD_MEDIDA("Unidad medida"),
     TIPO_PRODUCTO("Tipo de producto"),
+    PUNTO_MINIMO("Punto minimo"),
     IVA("% Iva"),
     IMPOCONSUMO("% Impoconsumo"),
     LISTA_PRECIO("Lista de precio"),
@@ -26,14 +30,20 @@ public enum ColumnaPlantillaProductos {
     }
 
     public boolean esDeInventario() {
-        return this == INVENTARIO_INICIAL || this == COSTO;
+        return this == INVENTARIO_INICIAL;
     }
 
     public boolean esObligatoriaEnArchivo() {
-        return !esDeInventario() && this != GRUPO && this != SUBGRUPO;
+        return !esDeInventario() && this != GRUPO && this != SUBGRUPO && this != COSTO && this != PUNTO_MINIMO;
     }
 
-    public static int cantidad(boolean conInventario) {
-        return conInventario ? values().length : values().length - 2;
+    public static List<ColumnaPlantillaProductos> columnas(boolean conInventario) {
+        List<ColumnaPlantillaProductos> columnas = new ArrayList<>();
+        for (ColumnaPlantillaProductos columna : values()) {
+            if (conInventario || !columna.esDeInventario()) {
+                columnas.add(columna);
+            }
+        }
+        return columnas;
     }
 }

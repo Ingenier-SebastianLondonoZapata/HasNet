@@ -6,9 +6,10 @@
 	<parameter name="imprimir" class="java.lang.String"/>
 	<parameter name="simbolo" class="java.lang.String"/>
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
-	<queryString><![CDATA[select * from repIngresosTotalizado $P!{cliente} 
-ORDER BY id
- ASC;]]></queryString>
+	<queryString><![CDATA[select * from repIngresosTotalizado $P!{cliente}
+ORDER BY REGEXP_REPLACE(SUBSTR(id, 5), '[0-9]', '') ASC,
+CAST(REGEXP_REPLACE(SUBSTR(id, 5), '[^0-9]', '') AS SIGNED) ASC,
+id ASC;]]></queryString>
 	<field name="id" class="java.lang.String"/>
 	<field name="tipo" class="java.lang.String"/>
 	<field name="concepto" class="java.lang.String"/>

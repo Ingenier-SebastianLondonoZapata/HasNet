@@ -1,10 +1,16 @@
 package formularios.productos;
 
+import Procesos.Inventario.Dao.DaoMovimientosSerial;
+import Procesos.Inventario.Dao.DaoMovimientosSerial.Movimiento;
 import clases.Instancias;
 import clases.big;
 import clases.metodosGenerales;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import javax.swing.JTable;
 import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -17,9 +23,31 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
     DefaultTableModel modelo;
     TableRowSorter modeloOrdenado;
 
-    Object[][] ventas = new Object[0][0], compras = new Object[0][0], anulas = new Object[0][0], ajustesEntrada = new Object[0][0],
-            ajustesSalida = new Object[0][0], prestado = new Object[0][0], congelada = new Object[0][0], separes = new Object[0][0],
-            notasCredito = new Object[0][0];
+    private static final Movimiento[] ENTRADAS = {Movimiento.INVENTARIO_INICIAL, Movimiento.COMPRAS, Movimiento.AJUSTES_ENTRADA,
+        Movimiento.ANULADAS, Movimiento.NOTAS_CREDITO};
+    private static final Movimiento[] SALIDAS = {Movimiento.VENTAS, Movimiento.AJUSTES_SALIDA};
+    private static final Movimiento[] SEPARES = {Movimiento.PLAN_SEPARE, Movimiento.CONGELADAS, Movimiento.PEDIDOS};
+
+    private Movimiento[] FILAS_ENTRADAS = ENTRADAS;
+    private Movimiento[] FILAS_SALIDAS = SALIDAS;
+    private Movimiento[] FILAS_SEPARES = SEPARES;
+    private static final Map<Movimiento, String> TITULOS = new EnumMap<>(Movimiento.class);
+
+    static {
+        TITULOS.put(Movimiento.INVENTARIO_INICIAL, "INVENTARIO INICIAL");
+        TITULOS.put(Movimiento.COMPRAS, "COMPRAS");
+        TITULOS.put(Movimiento.AJUSTES_ENTRADA, "AJUSTES DE ENTRADA");
+        TITULOS.put(Movimiento.ANULADAS, "ANULADAS");
+        TITULOS.put(Movimiento.NOTAS_CREDITO, "NOTAS CREDITO");
+        TITULOS.put(Movimiento.VENTAS, "VENTAS");
+        TITULOS.put(Movimiento.AJUSTES_SALIDA, "AJUSTES DE SALIDA");
+        TITULOS.put(Movimiento.PLAN_SEPARE, "PLAN SEPARES");
+        TITULOS.put(Movimiento.CONGELADAS, "CONGELADAS");
+        TITULOS.put(Movimiento.PEDIDOS, "PEDIDOS");
+    }
+
+    private final DaoMovimientosSerial daoMovimientosSerial = new DaoMovimientosSerial();
+    private Map<Movimiento, List<Object[]>> movimientos = new EnumMap<>(Movimiento.class);
 
     private Dimension dimBarra = null;
 
@@ -31,6 +59,39 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
         modeloOrdenado = new TableRowSorter<>(modelo);
         tblResultados.setRowSorter(modeloOrdenado);
         simbolo = instancias.getSimbolo();
+
+        FILAS_ENTRADAS = mostrarSoloActivas(tblEntradas, ENTRADAS);
+        FILAS_SALIDAS = mostrarSoloActivas(tblSalidas, SALIDAS);
+        FILAS_SEPARES = mostrarSoloActivas(tblSepares, SEPARES);
+        lbNit14.setVisible(FILAS_SEPARES.length > 0);
+        jScrollPane5.setVisible(FILAS_SEPARES.length > 0);
+    }
+
+    private boolean estaActivo(Movimiento movimiento) {
+        Modelo.Maestra.ConfiguracionSistema configuracion = instancias.getConfiguraciones();
+        switch (movimiento) {
+            case PLAN_SEPARE:
+                return configuracion.isSepare();
+            case CONGELADAS:
+                return configuracion.isCongeladas() || configuracion.isRestaurante();
+            case PEDIDOS:
+                return configuracion.isPedido();
+            default:
+                return true;
+        }
+    }
+
+    private Movimiento[] mostrarSoloActivas(JTable tabla, Movimiento[] filas) {
+        DefaultTableModel modeloTabla = (DefaultTableModel) tabla.getModel();
+        List<Movimiento> activas = new java.util.ArrayList<>();
+        for (int i = filas.length - 1; i >= 0; i--) {
+            if (estaActivo(filas[i])) {
+                activas.add(0, filas[i]);
+            } else {
+                modeloTabla.removeRow(i);
+            }
+        }
+        return activas.toArray(new Movimiento[0]);
     }
 
     @SuppressWarnings("unchecked")
@@ -45,6 +106,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
         lbNit = new Vista.Estilos.Componentes.Etiqueta();
         txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
         btnBuscar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
         jSeparator1 = new javax.swing.JSeparator();
         jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
         jPanel16 = new javax.swing.JPanel();
@@ -98,6 +160,15 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             }
         });
 
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
+        btnLimpiar.setText("LIMPIAR");
+        btnLimpiar.setToolTipText("Limpia el serial y los movimientos consultados");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -113,6 +184,8 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                         .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, 0)
                         .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(5, 5, 5)
+                        .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -123,7 +196,8 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtCodigo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnBuscar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLimpiar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -133,6 +207,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
         tblEntradas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         tblEntradas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
+                {"Inv. Inicial", null, " VER DETALLES"},
                 {"Compras", null, " VER DETALLES"},
                 {"Ajustes. E", null, " VER DETALLES"},
                 {"Anuladas", null, " VER DETALLES"},
@@ -213,7 +288,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             new Object [][] {
                 {"P. Separe", null, " VER DETALLES"},
                 {"Congeladas", null, " VER DETALLES"},
-                {"Prestados", null, " VER DETALLES"}
+                {"Pedidos", null, " VER DETALLES"}
             },
             new String [] {
                 "Tipo", "Cant.", "Detalle"
@@ -487,24 +562,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
                 cargarProducto(txtCodigo.getText());
             }
         } else {
-            tblEntradas.setValueAt("", 0, 1);
-            tblEntradas.setValueAt("", 1, 1);
-            tblEntradas.setValueAt("", 2, 1);
-            tblEntradas.setValueAt("", 3, 1);
-
-            tblSalidas.setValueAt("", 0, 1);
-            tblSalidas.setValueAt("", 1, 1);
-
-            tblSepares.setValueAt("", 0, 1);
-            tblSepares.setValueAt("", 1, 1);
-            tblSepares.setValueAt("", 2, 1);
-
-            DefaultTableModel modelo1 = (DefaultTableModel) tblResultados.getModel();
-            while (tblResultados.getRowCount() > 0) {
-                modelo1.removeRow(0);
-            }
-
-            lbTitulo.setText("");
+            limpiarResultados();
         }
     }//GEN-LAST:event_txtCodigoKeyReleased
 
@@ -517,246 +575,97 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     private void tblEntradasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblEntradasMouseClicked
-        if (!txtCodigo.getText().equals("")) {
-
-            DefaultTableModel modelo = (DefaultTableModel) tblResultados.getModel();
-
-            Object[][] resultados;
-           
-
-            if (tblEntradas.getSelectedColumn() == 2 && tblEntradas.getSelectedRow() == 0) {
-                if (!lbTitulo.getText().equals("COMPRAS")) {
-                    lbTitulo.setText("COMPRAS");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < compras.length; i++) {
-                        resultados = instancias.getSql().getComprasMovimientos(compras[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getBigDecimal(resultados[0][4])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][5])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][6])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][7])),
-                            resultados[0][8]
-                        });
-                    }
-                    System.out.println(modelo);    
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            } else if (tblEntradas.getSelectedColumn() == 2 && tblEntradas.getSelectedRow() == 1) {
-                if (!lbTitulo.getText().equals("AJUSTES DE ENTRADA")) {
-                    lbTitulo.setText("AJUSTES DE ENTRADA");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < ajustesEntrada.length; i++) {
-                        resultados = instancias.getSql().getAjustesMovimientos(ajustesEntrada[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getMoneda(resultados[0][4].toString())),
-                            this.simbolo + " 0", this.simbolo + " 0", big.setMoneda(big.getMoneda(resultados[0][4].toString())), resultados[0][5]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            } else if (tblEntradas.getSelectedColumn() == 2 && tblEntradas.getSelectedRow() == 2) {
-                if (!lbTitulo.getText().equals("ANULADAS")) {
-                    lbTitulo.setText("ANULADAS");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < anulas.length; i++) {
-                        resultados = instancias.getSql().getVentasMovimientos(anulas[i][0].toString(), true);
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getBigDecimal(resultados[0][4])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][5])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][6])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][7])),
-                            resultados[0][8], resultados[0][9]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(150);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(300);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(500);
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(150);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(300);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(500);
-                }
-            } else if (tblEntradas.getSelectedColumn() == 2 && tblEntradas.getSelectedRow() == 3) {
-                if (!lbTitulo.getText().equals("NOTAS CREDITO")) {
-                    lbTitulo.setText("NOTAS CREDITO");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < notasCredito.length; i++) {
-                        resultados = instancias.getSql().getNotasCreditoMovimientos(notasCredito[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getBigDecimal(resultados[0][4])),
-                            this.simbolo + " 0", this.simbolo + " 0", this.simbolo + " 0", resultados[0][5]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            }
-        }
+        mostrarSeleccion(tblEntradas, FILAS_ENTRADAS);
     }//GEN-LAST:event_tblEntradasMouseClicked
 
     private void tblSalidasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblSalidasMouseClicked
-        if (!txtCodigo.getText().equals("")) {
-
-            DefaultTableModel modelo = (DefaultTableModel) tblResultados.getModel();
-
-            Object[][] resultados;
-
-            if (tblSalidas.getSelectedColumn() == 2 && tblSalidas.getSelectedRow() == 0) {
-                if (!lbTitulo.getText().equals("VENTAS")) {
-                    lbTitulo.setText("VENTAS");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < ventas.length; i++) {
-                        resultados = instancias.getSql().getVentasMovimientos(ventas[i][0].toString(), true);
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getBigDecimal(resultados[0][4])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][5])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][6])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][7])),
-                            resultados[0][8]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            } else if (tblSalidas.getSelectedColumn() == 2 && tblSalidas.getSelectedRow() == 1) {
-                if (!lbTitulo.getText().equals("AJUSTES DE SALIDA")) {
-                    lbTitulo.setText("AJUSTES DE SALIDA");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < ajustesSalida.length; i++) {
-                        resultados = instancias.getSql().getAjustesMovimientos(ajustesSalida[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getMoneda(resultados[0][4].toString())),
-                            this.simbolo + " 0", this.simbolo + " 0", big.setMoneda(big.getMoneda(resultados[0][4].toString())), resultados[0][5]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            }
-        }
+        mostrarSeleccion(tblSalidas, FILAS_SALIDAS);
     }//GEN-LAST:event_tblSalidasMouseClicked
 
     private void tblSeparesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblSeparesMouseClicked
-        if (!txtCodigo.getText().equals("")) {
-
-            DefaultTableModel modelo = (DefaultTableModel) tblResultados.getModel();
-
-            Object[][] resultados;
-
-            if (tblSepares.getSelectedColumn() == 2 && tblSepares.getSelectedRow() == 0) {
-                if (!lbTitulo.getText().equals("PLAN SEPARES")) {
-                    lbTitulo.setText("PLAN SEPARES");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < separes.length; i++) {
-                        resultados = instancias.getSql().getSeparesMovimientos(separes[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getBigDecimal(resultados[0][4])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][5])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][6])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][7])),
-                            resultados[0][8]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            } else if (tblSepares.getSelectedColumn() == 2 && tblSepares.getSelectedRow() == 1) {
-                if (!lbTitulo.getText().equals("CONGELADAS")) {
-                    lbTitulo.setText("CONGELADAS");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < congelada.length; i++) {
-                        resultados = instancias.getSql().getCongeladasMovimientos(congelada[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getBigDecimal(resultados[0][4])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][5])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][6])),
-                            big.setMoneda(big.getBigDecimal(resultados[0][7])),
-                            resultados[0][8]
-                        });
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            } else if (tblSepares.getSelectedColumn() == 2 && tblSepares.getSelectedRow() == 2) {
-                if (!lbTitulo.getText().equals("PRESTADOS")) {
-                    lbTitulo.setText("PRESTADOS");
-
-                    while (tblResultados.getRowCount() > 0) {
-                        modelo.removeRow(0);
-                    }
-
-                    for (int i = 0; i < prestado.length; i++) {
-/*                        resultados = instancias.getSql().getPrestamosMovimientos(prestado[i][0].toString());
-                        modelo.addRow(new Object[]{resultados[0][0], resultados[0][1], resultados[0][2],
-                            metodos.fecha(resultados[0][3].toString()),
-                            big.setMoneda(big.getMoneda(resultados[0][4].toString())),
-                            this.simbolo + " 0", this.simbolo + " 0", big.setMoneda(big.getMoneda(resultados[0][4].toString())), resultados[0][5]
-                        });*/
-                    }
-
-                    tblResultados.getColumnModel().getColumn(9).setMinWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setPreferredWidth(0);
-                    tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
-                }
-            }
-        }
+        mostrarSeleccion(tblSepares, FILAS_SEPARES);
     }//GEN-LAST:event_tblSeparesMouseClicked
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        txtCodigo.setText("");
+        txtDocumento.setText("");
+        txtNit.setText("");
+        txtNombre.setText("");
+        txtFecha.setText("");
+        modeloOrdenado.setRowFilter(null);
+        limpiarResultados();
+        txtCodigo.requestFocus();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void limpiarResultados() {
+        limpiarConteos();
+        movimientos = new EnumMap<>(Movimiento.class);
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        lbTitulo.setText("");
+    }
+
+    private void mostrarSeleccion(JTable tabla, Movimiento[] filas) {
+        int fila = tabla.getSelectedRow();
+        if (txtCodigo.getText().trim().isEmpty() || tabla.getSelectedColumn() != 2 || fila < 0 || fila >= filas.length) {
+            return;
+        }
+        mostrarMovimientos(filas[fila]);
+    }
+
+    private void mostrarMovimientos(Movimiento movimiento) {
+        String titulo = TITULOS.get(movimiento);
+        if (lbTitulo.getText().equals(titulo)) {
+            return;
+        }
+        lbTitulo.setText(titulo);
+
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+
+        boolean conNota = false;
+        for (Object[] fila : movimientosDe(movimiento)) {
+            String nota = texto(fila[9]);
+            conNota = conNota || !nota.isEmpty();
+            modelo.addRow(new Object[]{texto(fila[0]), texto(fila[1]), texto(fila[2]), texto(fila[3]),
+                big.setMoneda(big.getBigDecimal(fila[4])), big.setMoneda(big.getBigDecimal(fila[5])),
+                big.setMoneda(big.getBigDecimal(fila[6])), big.setMoneda(big.getBigDecimal(fila[7])),
+                texto(fila[8]), nota});
+        }
+
+        tblResultados.getColumnModel().getColumn(9).setMinWidth(conNota ? 150 : 0);
+        tblResultados.getColumnModel().getColumn(9).setMaxWidth(conNota ? 500 : 0);
+        tblResultados.getColumnModel().getColumn(9).setPreferredWidth(conNota ? 300 : 0);
+    }
+
+    private List<Object[]> movimientosDe(Movimiento movimiento) {
+        List<Object[]> filas = movimientos.get(movimiento);
+        return filas == null ? java.util.Collections.<Object[]>emptyList() : filas;
+    }
+
+    private String texto(Object valor) {
+        return valor == null ? "" : valor.toString();
+    }
+
+    private void limpiarConteos() {
+        for (int i = 0; i < FILAS_ENTRADAS.length; i++) {
+            tblEntradas.setValueAt("", i, 1);
+        }
+        for (int i = 0; i < FILAS_SALIDAS.length; i++) {
+            tblSalidas.setValueAt("", i, 1);
+        }
+        for (int i = 0; i < FILAS_SEPARES.length; i++) {
+            tblSepares.setValueAt("", i, 1);
+        }
+    }
+
+    private void mostrarConteos(JTable tabla, Movimiento[] filas) {
+        for (int i = 0; i < filas.length; i++) {
+            tabla.setValueAt(movimientosDe(filas[i]).size(), i, 1);
+        }
+    }
 
     private void txtDocumentoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDocumentoKeyReleased
         modeloOrdenado.setRowFilter(RowFilter.regexFilter("(?i)" + txtDocumento.getText(), 0));
@@ -799,36 +708,26 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
     }
 
     public void cargarProducto(String cod) {
-
-        //INVENTARIO INICIAL
-        if (!cod.equals("")) {
-            ventas = instancias.getSql().getProductosVentasImei(cod);
-            congelada = instancias.getSql().getProductosCongeladaImei(cod);
-            compras = instancias.getSql().getProductosComprasImei(cod);
-            separes = instancias.getSql().getProductosSeparesImei(cod);
-            notasCredito = instancias.getSql().getProductosNotasCreditoImei(cod);
-            anulas = instancias.getSql().getProductosVentasAnuladasImei(cod);
-            ajustesSalida = instancias.getSql().getProductosAjustes(cod, "Ajuste Salida");
-            ajustesEntrada = instancias.getSql().getProductosAjustes(cod, "Ajustes Entrada");
-            prestado = new Object[0][0];
-
-            tblEntradas.setValueAt(compras.length, 0, 1);
-            tblEntradas.setValueAt(ajustesEntrada.length, 1, 1);
-            tblEntradas.setValueAt(anulas.length, 2, 1);
-            tblEntradas.setValueAt(notasCredito.length, 3, 1);
-            tblSalidas.setValueAt(ventas.length, 0, 1);
-            tblSalidas.setValueAt(ajustesSalida.length, 1, 1);
-            tblSepares.setValueAt(separes.length, 0, 1);
-            tblSepares.setValueAt(congelada.length, 1, 1);
-            tblSepares.setValueAt(prestado.length, 2, 1);
-        } else {
+        if (cod.trim().isEmpty()) {
             ventanaProductos(cod);
+            return;
         }
+
+        movimientos = daoMovimientosSerial.consultar(cod);
+        lbTitulo.setText("");
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+
+        mostrarConteos(tblEntradas, FILAS_ENTRADAS);
+        mostrarConteos(tblSalidas, FILAS_SALIDAS);
+        mostrarConteos(tblSepares, FILAS_SEPARES);
     }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private Vista.Estilos.Componentes.BotonAccion btnBuscar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
     private javax.swing.ButtonGroup grupoTipo;
     private Vista.Estilos.Componentes.Etiqueta jLabel1;
     private Vista.Estilos.Componentes.Etiqueta jLabel2;

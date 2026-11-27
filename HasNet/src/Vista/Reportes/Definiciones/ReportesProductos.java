@@ -135,6 +135,7 @@ public final class ReportesProductos {
                 .en("proveedor", s.valores(FiltrosComunes.PROVEEDOR))
                 .en("producto", s.valores(FiltrosComunes.PRODUCTO))
                 .en("Grupo", s.valores(FiltrosComunes.GRUPO))
+                .en("bodega", s.valores(FiltrosComunes.BODEGA))
                 .en("tipo", s.valores(TIPO_INGRESO))
                 .entreFechas("fechaFactura", s.getFechaInicial(), s.getFechaFinal()), s)
                 .where(), encabezadoConGrupos(s, encabezado(s, "Ingresos"))));

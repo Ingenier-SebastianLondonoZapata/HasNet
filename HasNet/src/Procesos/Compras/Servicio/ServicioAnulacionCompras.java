@@ -6,6 +6,7 @@ import Enums.TipoDocumento;
 import Modelo.Inventario.DetalleProducto;
 import Modelo.Inventario.MovimientoInventario;
 import Modelo.Productos.ModeloProducto;
+import Procesos.Inventario.Dao.DaoDetalleProducto;
 import Procesos.Inventario.Dao.DaoPonderado;
 import Procesos.Inventario.Servicio.ServicioInventario;
 import Utilidades.Contactos.Bodegas;
@@ -90,6 +91,14 @@ public class ServicioAnulacionCompras {
             return false;
         }
 
+        try {
+            new DaoDetalleProducto().anularDetallesDisponibles(consecutivo);
+        } catch (SQLException ex) {
+            Logger.getLogger(ServicioAnulacionCompras.class.getName()).log(Level.SEVERE, null, ex);
+            ControladorAlertas.alertFail("La compra se anuló, pero no se pudo anular su inventario detallado");
+            return false;
+        }
+
         if (!instancias.getSql().modificarRegistroCxp(consecutivo, "ANULADA")) {
             ControladorAlertas.alertFail("Hubo un problema al anular la Cxp");
             return false;
@@ -112,6 +121,11 @@ public class ServicioAnulacionCompras {
         }
 
         devolverCantidadesDocumento(consecutivo, TipoDocumento.ANULAR_ORDEN_COMPRA);
+        try {
+            new DaoDetalleProducto().anularDetallesEnTransito(consecutivo);
+        } catch (SQLException ex) {
+            Logger.getLogger(ServicioAnulacionCompras.class.getName()).log(Level.SEVERE, null, ex);
+        }
         ControladorAlertas.alertSuccess("Orden de compra anulada con éxito");
         return true;
     }
