@@ -216,7 +216,7 @@
 			</staticText>
 			<staticText>
 				<reportElement x="224" y="79" width="224" height="20" uuid="237dbdc4-3b3a-467d-b890-58a8ef9337ea">
-					<printWhenExpression><![CDATA[$F{tipo}.equalsIgnoreCase("DEVOLUCIÓN")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[$F{tipo}.equalsIgnoreCase("DEVOLUCI\u00d3N")]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
@@ -427,7 +427,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial"/>
 				</textElement>
-				<textFieldExpression><![CDATA["OBSERVACIÓN:" + $F{observacion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["OBSERVACI\u00d3N:" + $F{observacion}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="17">

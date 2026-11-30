@@ -89,8 +89,35 @@ public class ServicioProcesadorComandas {
         } else {
             opciones1.setLength(0);
         }
-        
+
+        String cambios = procesarCambios(opciones, idBodega);
+        if (!cambios.isEmpty()) {
+            if (opciones1.length() > 0) {
+                opciones1.append("\n");
+            }
+            opciones1.append(cambios);
+        }
+
         return opciones1.toString();
+    }
+
+    private String procesarCambios(String opciones, String idBodega) {
+        StringBuilder cambios = new StringBuilder();
+        for (OpcionPreparacion opcion : ParserPreparacion.opcionesDeSegmento(opciones)) {
+            String principal = opcion.getPrincipal() == null ? "" : opcion.getPrincipal().trim();
+            if (opcion.esAdicion() || principal.isEmpty() || principal.equals(opcion.getCodigo()) || !opcion.activa()) {
+                continue;
+            }
+
+            ModeloProducto original = cargadorProducto.cargar(principal, idBodega);
+            ModeloProducto nuevo = cargadorProducto.cargar(opcion.getCodigo(), idBodega);
+            String descripcionOriginal = original != null && original.getDescripcion() != null ? original.getDescripcion() : principal;
+            String descripcionNueva = nuevo != null && nuevo.getDescripcion() != null ? nuevo.getDescripcion() : opcion.getCodigo();
+
+            cambios.append(cambios.length() == 0 ? "Cambios: " : ", ")
+                    .append(descripcionOriginal).append(" por ").append(descripcionNueva);
+        }
+        return cambios.toString();
     }
     
     private String construirLineaOpcion(OpcionPreparacion opcion, ModeloProducto producto) {
@@ -114,7 +141,7 @@ public class ServicioProcesadorComandas {
             Boolean esAdicion = opcion.esAdicion();
             String estado = opcion.getEstado().trim();
             
-            if (!esAdicion && (principal == null || principal.isEmpty() || principal.equals(" "))) {
+            if (!esAdicion) {
                 if (estado.equals("false")) {
                     ModeloProducto datosProducto = daoProducto.obtenerDatosProducto(opcion.getCodigo(), Bodegas.predeterminada());
                     ingredientes.append(datosProducto.getDescripcion()).append(", ");

@@ -309,7 +309,7 @@
 				<textElement markup="styled">
 					<font fontName="Arial"/>
 				</textElement>
-				<textFieldExpression><![CDATA["<b>Descripción:</b> "+$F{descripcion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["<b>Descripci\u00f3n:</b> "+$F{descripcion}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement stretchType="RelativeToBandHeight" x="1" y="0" width="1" height="16" uuid="d39525b5-2f04-4b0b-b817-520e116a14a8"/>

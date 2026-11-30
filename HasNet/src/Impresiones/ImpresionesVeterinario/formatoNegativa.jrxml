@@ -16,7 +16,7 @@
 	<parameter name="reproductivo" class="java.lang.String"/>
 	<parameter name="raza" class="java.lang.String"/>
 	<parameter name="cedula" class="java.lang.String"/>
-	<parameter name="nombreDueño" class="java.lang.String"/>
+	<parameter name="nombreDueno" class="java.lang.String"/>
 	<parameter name="telefono" class="java.lang.String"/>
 	<parameter name="direccion" class="java.lang.String"/>
 	<parameter name="proximoControl" class="java.lang.String"/>
@@ -159,7 +159,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{nombreDueño}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{nombreDueno}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="118" y="148" width="132" height="14" uuid="ad10761f-6643-4371-9ffd-16195a4a9da2"/>

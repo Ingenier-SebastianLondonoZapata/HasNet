@@ -452,7 +452,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{edad} + " años"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{edad} + " a\u00f1os"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="128" y="36" width="261" height="14" uuid="ee28ec45-da6e-47de-bc7f-8a3bad746dba"/>

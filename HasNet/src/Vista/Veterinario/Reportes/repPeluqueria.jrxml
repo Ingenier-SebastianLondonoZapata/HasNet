@@ -29,7 +29,7 @@ ORDER BY fecha ASC, aCargo;]]></queryString>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE PELUQUERÍA"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE PELUQUER\u00cdA"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="1210" height="14" uuid="7735e12b-b202-403a-9e98-537b6514872f"/>
@@ -321,7 +321,7 @@ ORDER BY fecha ASC, aCargo;]]></queryString>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
@@ -350,7 +350,7 @@ ORDER BY fecha ASC, aCargo;]]></queryString>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE PELUQUERÍA"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE PELUQUER\u00cdA"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="1210" height="14" uuid="bed072ce-5215-4c89-9e5c-e0a66c7d64d4"/>

@@ -21,7 +21,6 @@ import formularios.Agenda.infRepAgenda;
 
 import Vista.Cartera.VistaAbonos;
 import Vista.Cartera.notaDebito;
-import Vista.Cartera.VistaPagos;
 
 import Vista.Tesoreria.VistaEgresos;
 import formularios.Labotario.infAcidoUrico;
@@ -1574,8 +1573,7 @@ public class VistaMenu extends javax.swing.JFrame {
         ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
         agregarFormularioSeleccionado(new VistaReportesModulo("Reportes de cartera", ReportesCartera.entradas()), instancias::setReportesCartera);
-        agregarFormularioSeleccionado(new VistaAbonos(), instancias::setAbonos, usuario.isAbonosCxC());
-        agregarFormulario(new VistaPagos(), instancias::setPagos, usuario.isAbonosCxP());
+        agregarFormularioSeleccionado(new VistaAbonos(), instancias::setAbonos, usuario.isAbonosCxC() || usuario.isAbonosCxP());
     }
 
     private void cargarModulosAgenda() {

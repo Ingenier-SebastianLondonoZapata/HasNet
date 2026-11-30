@@ -1175,6 +1175,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         if (tipoDocumento.equals(TipoDocumento.PEDIDO.getValor())) {
             return instancias.getPedido();
         }
+        if (tipoDocumento.equals(TipoDocumento.COTIZACION.getValor())) {
+            return instancias.getCotiza();
+        }
         return null;
     }
 

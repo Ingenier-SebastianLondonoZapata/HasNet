@@ -5,5 +5,7 @@ public enum TipoDocumentoImpresion {
     ORDEN_SERVICIO,
     COTIZACION,
     PLAN_SEPARE,
-    PEDIDO
+    PEDIDO,
+    COMANDA,
+    PREFACTURA
 }

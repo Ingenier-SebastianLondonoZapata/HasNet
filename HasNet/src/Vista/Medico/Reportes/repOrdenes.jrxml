@@ -69,7 +69,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE ÓRDENES MÉDICAS"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE \u00d3RDENES M\u00c9DICAS"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="3895" height="14" uuid="7d58cadf-ce05-4360-a783-a461fb26f698"/>
@@ -1044,7 +1044,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
@@ -1061,7 +1061,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + " órdenes)"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + " \u00f3rdenes)"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="1740" y="0" width="90" height="17" uuid="f02b13c5-56b2-4efd-99bb-0ac3ce065a98" mode="Opaque" backcolor="#F2F2F2"/>
@@ -1143,7 +1143,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE ÓRDENES MÉDICAS"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE \u00d3RDENES M\u00c9DICAS"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="3895" height="14" uuid="f5524c52-b13b-4712-9426-f1f39e46a449"/>

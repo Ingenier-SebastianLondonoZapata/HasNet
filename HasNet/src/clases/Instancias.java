@@ -7,7 +7,6 @@ import formularios.terceros.buscBodegas;
 import Vista.Reportes.VistaReportesModulo;
 
 import Vista.Cartera.VistaAbonos;
-import Vista.Cartera.VistaPagos;
 import Vista.Productos.VistaBuscadorProductos;
 import Vista.Tesoreria.VistaCuadreCaja;
 import Vista.Productos.VistaGrupos;
@@ -174,7 +173,6 @@ public class Instancias {
 
 
     private BigDecimal devuelta = BigDecimal.ZERO;
-    private String informacionEmpresa;
 
 
 
@@ -183,8 +181,7 @@ public class Instancias {
 
 
     public String resolucion;
-    private String informacionEmpresaCompleto;
-    private String informacionEmpresaReimpresion;
+    private String informacionResolucionEmpresa = "";
 
 
 
@@ -225,7 +222,7 @@ public class Instancias {
 
     /* OPCIONES DE MAESTRA */
 
-    private String porcPropina = "", pie, legal;
+    private String porcPropina = "";
 
     /* PREFIJOS DOCUMENTOS */
     private String idAbono, idEgreso, idNC, idND;
@@ -361,7 +358,6 @@ public class Instancias {
     private String[] vendedores = new String[0];
     private VistaNotaCredito nc;
     private notaDebito nd;
-    private VistaPagos pagos;
     private VistaAbonos abonos;
 
     /* INICIO AGENDA */
@@ -1557,19 +1553,23 @@ public class Instancias {
     }
 
     public String getInformacionEmpresaReimpresion() {
-        return informacionEmpresaReimpresion;
-    }
-
-    public void setInformacionEmpresaReimpresion(String informacionEmpresaReimpresion) {
-        this.informacionEmpresaReimpresion = informacionEmpresaReimpresion;
+        return datosBaseEmpresa();
     }
 
     public String getInformacionEmpresaCompleto() {
-        return informacionEmpresaCompleto;
+        return metodosGenerales.convertToMultiline(datosBaseEmpresa() + informacionResolucionEmpresa);
     }
 
-    public void setInformacionEmpresaCompleto(String informacionEmpresaCompleto) {
-        this.informacionEmpresaCompleto = informacionEmpresaCompleto;
+    public void setInformacionResolucionEmpresa(String informacionResolucionEmpresa) {
+        this.informacionResolucionEmpresa = informacionResolucionEmpresa == null ? "" : informacionResolucionEmpresa;
+    }
+
+    private String datosBaseEmpresa() {
+        return Utilidades.DatosMaestra.getNitEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getNombreEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getRegimenEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getDireccionEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getTelefonoEmpresa();
     }
 
     public String getResolucion() {
@@ -1645,27 +1645,15 @@ public class Instancias {
     }
 
     public String getPie() {
-        return pie;
-    }
-
-    public void setPie(String pie) {
-        this.pie = pie;
+        return Utilidades.DatosMaestra.getPiePagina();
     }
 
     public String getLegal() {
-        return legal;
-    }
-
-    public void setLegal(String legal) {
-        this.legal = legal;
+        return Utilidades.DatosMaestra.getInformacionLegal();
     }
 
     public String getInformacionEmpresa() {
-        return informacionEmpresa;
-    }
-
-    public void setInfomacionEmpresa(String infomacionEmpresa) {
-        this.informacionEmpresa = infomacionEmpresa;
+        return metodosGenerales.convertToMultiline(datosBaseEmpresa());
     }
 
     public BigDecimal getDevuelta() {
@@ -1692,21 +1680,7 @@ public class Instancias {
         this.regimen = regimen;
     }
 
-    public VistaPagos getPagos() {
-        return pagos;
-    }
 
-    public void setPagos(VistaPagos pagos) {
-        this.pagos = pagos;
-    }
-
-    public void setDatosEmpresa(String dato, String legal, String pie, String datosCompletos, String datosReimpresion) {
-        this.informacionEmpresa = dato;
-        this.pie = pie;
-        this.legal = legal;
-        this.informacionEmpresaCompleto = datosCompletos;
-        this.informacionEmpresaReimpresion = datosReimpresion;
-    }
 
     public VistaMesas getMesas() {
         return mesas;

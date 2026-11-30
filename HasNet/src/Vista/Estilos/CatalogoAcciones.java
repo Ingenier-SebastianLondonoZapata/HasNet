@@ -50,6 +50,7 @@ public final class CatalogoAcciones {
 
     private static List<Regla> construirReglasTexto() {
         List<Regla> reglas = new ArrayList<>();
+        reglas.add(new Regla("NO\\s+\\w", null, EstiloFormulario.Variante.SECUNDARIO));
         reglas.add(new Regla("ANULAR|ELIMINAR|BORRAR|QUITAR|REMOVER", IconoAccion.Tipo.LIMPIAR, EstiloFormulario.Variante.PELIGRO));
         reglas.add(new Regla("INACTIVAR|DESACTIVAR|BLOQUEAR", IconoAccion.Tipo.BLOQUEAR, EstiloFormulario.Variante.PELIGRO));
         reglas.add(new Regla("ACTIVAR|HABILITAR|DESBLOQUEAR", IconoAccion.Tipo.GUARDAR, EstiloFormulario.Variante.PRIMARIO));
@@ -64,9 +65,10 @@ public final class CatalogoAcciones {
         reglas.add(new Regla("LIMPIAR|NUEVO", IconoAccion.Tipo.LIMPIAR, EstiloFormulario.Variante.SECUNDARIO));
         reglas.add(new Regla("LISTADO|LISTA\\b|HISTORIAL", IconoAccion.Tipo.LISTA, EstiloFormulario.Variante.CONTORNO));
         reglas.add(new Regla("BUSCAR|CONSULTAR|FILTRAR", IconoAccion.Tipo.BUSCAR, EstiloFormulario.Variante.CONTORNO));
-        reglas.add(new Regla("INFORMACION|DETALLE|REPORTE|CERTIFICADO|ESTADO DE CUENTA|VER\\b", IconoAccion.Tipo.DOCUMENTO, EstiloFormulario.Variante.CONTORNO));
+        reglas.add(new Regla("INFORMACION|DETALLE|REPORTE|CERTIFICADO|ESTADO (DE )?CUENTA|VER\\b", IconoAccion.Tipo.DOCUMENTO, EstiloFormulario.Variante.CONTORNO));
         reglas.add(new Regla("AGREGAR|ANADIR", IconoAccion.Tipo.AGREGAR, EstiloFormulario.Variante.CONTORNO));
-        reglas.add(new Regla("CANCELAR|REGRESAR|VOLVER|CERRAR|SALIR", null, EstiloFormulario.Variante.SECUNDARIO));
+        reglas.add(new Regla("REGRESAR|VOLVER", IconoAccion.Tipo.ANTERIOR, EstiloFormulario.Variante.SECUNDARIO));
+        reglas.add(new Regla("CANCELAR|CERRAR|SALIR", null, EstiloFormulario.Variante.SECUNDARIO));
         return Collections.unmodifiableList(reglas);
     }
 
@@ -85,6 +87,12 @@ public final class CatalogoAcciones {
 
     private static final Pattern ACCION_PRINCIPAL = Pattern.compile(
             "(NUEVO|LIMPIAR|GUARDAR|FACTURAR|MODIFICAR|ACTUALIZAR|LISTADO|INACTIVAR|ACTIVAR|ANULAR|ELIMINAR|REIMPRIMIR|IMPRIMIR|SELECCIONAR|REGISTRAR|ACEPTAR|CANCELAR)");
+
+    private static final Pattern ACCION_VOLVER = Pattern.compile("(VOLVER|REGRESAR)");
+
+    public static boolean esAccionVolver(AbstractButton boton) {
+        return ACCION_VOLVER.matcher(normalizar(boton.getText())).matches();
+    }
 
     public static boolean esAccionPrincipal(AbstractButton boton) {
         return ACCION_PRINCIPAL.matcher(normalizar(boton.getText())).matches();

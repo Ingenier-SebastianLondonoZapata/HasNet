@@ -329,6 +329,7 @@ public final class EstiloFormulario {
 
     public static final int ALTO_MINIMO_BOTON = 38;
     public static final int ANCHO_ACCION_PRINCIPAL = 140;
+    public static final int MARGEN_EXTRA_VOLVER = 50;
 
     public static void alinearFila(int alto, JComponent... componentes) {
         for (JComponent componente : componentes) {
@@ -368,6 +369,10 @@ public final class EstiloFormulario {
         boolean principal = CatalogoAcciones.esAccionPrincipal(boton);
         int ancho = principal ? Math.max(natural.width, ANCHO_ACCION_PRINCIPAL) : natural.width;
         int anchoMinimo = principal ? Math.max(minimo.width, ANCHO_ACCION_PRINCIPAL) : minimo.width;
+        if (CatalogoAcciones.esAccionVolver(boton)) {
+            ancho = natural.width + MARGEN_EXTRA_VOLVER;
+            anchoMinimo = ancho;
+        }
         boton.setPreferredSize(new java.awt.Dimension(ancho, alto));
         boton.setMinimumSize(new java.awt.Dimension(anchoMinimo, alto));
     }

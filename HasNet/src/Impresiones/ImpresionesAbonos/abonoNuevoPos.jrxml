@@ -1,402 +1,251 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="230" pageHeight="7300" columnWidth="190" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b3edc0ce-95ff-4aa0-8b24-583015a3d3e1">
-	<property name="ireport.zoom" value="2.415765000000021"/>
-	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="448"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="abonoNuevoPos" pageWidth="240" pageHeight="7200" columnWidth="190" leftMargin="20" rightMargin="30" topMargin="5" bottomMargin="0" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e01">
+	<style name="Base" isDefault="true" forecolor="#000000" fontName="Arial" fontSize="8"/>
+	<style name="Etiqueta" vAlign="Middle" fontName="Arial" fontSize="7" isBold="true"/>
+	<style name="Valor" vAlign="Middle" fontName="Arial" fontSize="8"/>
 	<parameter name="abono" class="java.lang.String"/>
 	<parameter name="tipo" class="java.lang.String"/>
 	<parameter name="info" class="java.lang.String"/>
 	<parameter name="urlImagen" class="java.io.InputStream"/>
-	<parameter name="anulada" class="java.lang.String"/>
 	<parameter name="simbolo" class="java.lang.String"/>
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
+	<parameter name="informacionLegalHasNet" class="java.lang.String"/>
+	<parameter name="formato" class="java.text.DecimalFormat" isForPrompting="false">
+		<defaultValueExpression><![CDATA[new java.text.DecimalFormat(($P{simbolo} == null ? "$" : $P{simbolo}) + " #,##0")]]></defaultValueExpression>
+	</parameter>
 	<queryString>
-		<![CDATA[SELECT ab.id AS id, ab.fecha AS fecha, t.nombre AS nombre, t.id AS cliente, ab.numFactura AS numFactura, ab.totalFactura AS totalFactura, ab.comprobante AS comprobante, ab.abonoActual AS abonoActual, ab.abonoLetras AS abonoLetras, ab.abonosAnteriores AS abonosAnteriores, pa.cheque AS cheque, pa.targeta AS targeta, pa.efectivo AS efectivo, pa.nc AS nc, pa.rtIva AS rtIva, pa.rtIca AS rtIca, pa.rtFuente AS rtFuente, pa.otros AS otros, pa.descuentos AS descuentos, bg.AbonoGeneral AS abonoGeneral, bg.saldoTotal AS saldoTotalGeneral, bg.valor AS valorGeneral, bg.enLetra AS enLetra, IF((SELECT SUM(a.valor) FROM bdcxc a WHERE a.factura2 = bg.AbonoGeneral AND a.tipo = 'ABONO' AND a.estado = 'ABONO-REALIZADO') IS NULL, 0, bg.saldoTotal - (SELECT SUM(a.valor) FROM bdcxc a WHERE a.factura2 = bg.AbonoGeneral AND a.tipo = 'ABONO' AND a.estado = 'ABONO-REALIZADO')) AS saldoFaltante, ab.abono AS abono, SUBSTR(ab.abono, 7) AS abono2 FROM bdabono ab LEFT JOIN bdabonos pa ON pa.factura = ab.abono LEFT JOIN bdterceros t ON t.idSistema = ab.cliente LEFT JOIN bdabonogeneral bg ON bg.abono = ab.abono WHERE ab.abono = $P{abono} GROUP BY ab.fecha, t.nombre, t.id, ab.numFactura, ab.totalFactura, ab.comprobante, ab.abonoActual, ab.abonoLetras, ab.abonosAnteriores, pa.cheque, pa.targeta, pa.efectivo, pa.nc, pa.rtIva, pa.rtIca, pa.rtFuente, pa.otros, pa.descuentos, bg.AbonoGeneral, bg.saldoTotal, bg.valor, saldoFaltante, ab.abono, abono2]]>
+		<![CDATA[SELECT ab.abono, SUBSTR(ab.abono, 7) AS numeroRecibo, ab.fecha, t.nombre, t.id AS cliente, ab.comprobante,
+    ab.abonoActual, ab.abonoLetras,
+    IFNULL(pa.efectivo, 0) AS efectivo, IFNULL(pa.targeta, 0) AS tarjeta, IFNULL(pa.cheque, 0) AS cheque, IFNULL(pa.nc, 0) AS nc,
+    IFNULL(pa.rtIva, 0) AS rtIva, IFNULL(pa.rtIca, 0) AS rtIca, IFNULL(pa.rtFuente, 0) AS rtFuente, IFNULL(pa.otros, 0) AS otros,
+    IFNULL(pa.descuentos, 0) AS descuentos,
+    c.factura2 AS factura, c.valor AS esteAbono,
+    (SELECT x.valor FROM bdcxc x WHERE x.factura = c.factura2 AND x.tipo <> 'ABONO' ORDER BY x.Id LIMIT 1) AS valorFactura,
+    (SELECT IFNULL(SUM(y.valor), 0) FROM bdcxc y WHERE y.factura2 = c.factura2 AND y.tipo = 'ABONO' AND y.Id < c.Id AND y.estado <> 'ANULADA') AS abonadoAntes
+FROM bdabono ab
+LEFT JOIN bdterceros t ON t.idSistema = ab.cliente
+LEFT JOIN bdabonos pa ON pa.factura = ab.abono
+LEFT JOIN bdcxc c ON c.recibo = ab.abono AND c.tipo = 'ABONO'
+WHERE ab.abono = $P{abono}
+ORDER BY c.Id]]>
 	</queryString>
-	<field name="id" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="fecha" class="java.sql.Date">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="nombre" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
+	<field name="abono" class="java.lang.String"/>
+	<field name="numeroRecibo" class="java.lang.String"/>
+	<field name="fecha" class="java.sql.Date"/>
+	<field name="nombre" class="java.lang.String"/>
 	<field name="cliente" class="java.lang.String"/>
-	<field name="numFactura" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="totalFactura" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="comprobante" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="abonoActual" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="abonoLetras" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="abonosAnteriores" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="cheque" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="targeta" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="efectivo" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="nc" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="rtIva" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="rtIca" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="rtFuente" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="otros" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="descuentos" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="abonoGeneral" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="saldoTotalGeneral" class="java.lang.Integer"/>
-	<field name="valorGeneral" class="java.lang.String"/>
-	<field name="enLetra" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="saldoFaltante" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="abono" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="abono2" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<variable name="abonoActual" class="java.math.BigDecimal" calculation="DistinctCount">
-		<variableExpression><![CDATA[$F{saldoTotalGeneral} - $F{saldoFaltante}]]></variableExpression>
-	</variable>
-	<variable name="abonoActual1" class="java.math.BigDecimal">
-		<variableExpression><![CDATA[$F{saldoTotalGeneral} - $F{saldoFaltante}]]></variableExpression>
-	</variable>
+	<field name="comprobante" class="java.lang.String"/>
+	<field name="abonoActual" class="java.math.BigDecimal"/>
+	<field name="abonoLetras" class="java.lang.String"/>
+	<field name="efectivo" class="java.math.BigDecimal"/>
+	<field name="tarjeta" class="java.math.BigDecimal"/>
+	<field name="cheque" class="java.math.BigDecimal"/>
+	<field name="nc" class="java.math.BigDecimal"/>
+	<field name="rtIva" class="java.math.BigDecimal"/>
+	<field name="rtIca" class="java.math.BigDecimal"/>
+	<field name="rtFuente" class="java.math.BigDecimal"/>
+	<field name="otros" class="java.math.BigDecimal"/>
+	<field name="descuentos" class="java.math.BigDecimal"/>
+	<field name="factura" class="java.lang.String"/>
+	<field name="esteAbono" class="java.math.BigDecimal"/>
+	<field name="valorFactura" class="java.math.BigDecimal"/>
+	<field name="abonadoAntes" class="java.math.BigDecimal"/>
 	<title>
-		<band height="295">
-			<frame>
-<reportElement positionType="Float" x="6" y="0" width="182" height="49" uuid="da876b30-4246-4d66-8add-141998f3e28b"/>
-<image>
-				<reportElement positionType="Float" x="0" y="0" width="97" height="49" uuid="5f386beb-fe19-407f-b0a8-185e5dbc3c49"/>
+		<band height="236" splitType="Stretch">
+			<image hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement x="45" y="0" width="100" height="45" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e02">
+					<printWhenExpression><![CDATA[Boolean.valueOf($P{urlImagen} != null)]]></printWhenExpression>
+				</reportElement>
 				<imageExpression><![CDATA[$P{urlImagen}]]></imageExpression>
 			</image>
-<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="100" y="20" width="82" height="14" forecolor="#000000" backcolor="#FFFFFF" uuid="adc6116e-cd00-4109-b252-b47a59b292f0"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[RECIBO DE CAJA]]></text>
-			</staticText>
-<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="100" y="35" width="82" height="14" forecolor="#FF0000" uuid="475cfe86-f6bb-4ea6-a758-996d9084130d"/>
-				<textElement textAlignment="Center">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{abono}]]></textFieldExpression>
-			</textField>
-<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="100" y="0" width="82" height="14" uuid="3534efff-cfea-4d1b-bbb2-505a55e40e2b"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{tipo}]]></textFieldExpression>
-			</textField>
-</frame>
-<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="1" y="50" width="189" height="52" uuid="5debfabc-5486-493f-b54e-a4c3c9ae13e0"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="48" width="190" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e03"/>
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
-					<font fontName="Arial" size="10" isBold="true"/>
+					<font size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{info}]]></textFieldExpression>
 			</textField>
-<staticText>
-				<reportElement positionType="Float" x="2" y="105" width="188" height="13" uuid="c6ed3847-1186-473d-9c1a-ef69f3c39f86"/>
-				<textElement textAlignment="Center">
-					<font fontName="Arial" size="10" isBold="true"/>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="66" width="190" height="16" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e04"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
 				</textElement>
-				<text><![CDATA[DATOS FACTURA]]></text>
+				<text><![CDATA[RECIBO DE CAJA]]></text>
 			</staticText>
-<frame>
-<reportElement positionType="Float" x="6" y="194" width="174" height="12" uuid="a36654ec-19f4-4926-9e8c-f5ddb80dc56b"/>
-<textField pattern="" isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="79" y="0" width="95" height="12" uuid="942ae0f0-390f-4be3-b138-754143904e68"/>
-				<textElement>
-					<font fontName="Arial" size="9"/>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="82" width="190" height="13" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e05"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalFactura})]]></textFieldExpression>
+				<textFieldExpression><![CDATA["No. " + $F{numeroRecibo} + ($P{tipo} == null ? "" : "  -  " + $P{tipo})]]></textFieldExpression>
 			</textField>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="79" height="12" uuid="bf41ec19-25b2-44a6-8fe3-47fc52a4a0a1"/>
-				<textElement>
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Valor facturas:]]></text>
-			</staticText>
-</frame>
-<frame>
-<reportElement positionType="Float" x="6" y="206" width="174" height="12" uuid="f9c22acd-f749-4ad8-88d7-49adc71aa1d2"/>
-<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="79" y="0" width="95" height="12" uuid="39eeb3c4-7112-46b1-a695-319753357300"/>
-				<textElement>
-					<font fontName="Arial" size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{comprobante}]]></textFieldExpression>
-			</textField>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="79" height="12" uuid="280aa0a5-006b-4321-b14b-d1a4a4e1a3d4"/>
-				<textElement>
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[No.Comprobante:]]></text>
-			</staticText>
-</frame>
-<frame>
-<reportElement positionType="Float" x="6" y="120" width="165" height="12" uuid="d4bf25e8-88d4-4ff4-9d25-fbc4a2156afc"/>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="46" height="12" uuid="e439bb43-d6bf-4e17-9ff4-040af574ded5"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
+			<line>
+				<reportElement positionType="Float" x="0" y="99" width="190" height="1" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e06"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="0" y="103" width="50" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e07"/>
 				<text><![CDATA[Fecha:]]></text>
 			</staticText>
-<textField pattern="dd/MM/yyyy" isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="46" y="0" width="119" height="12" uuid="5a14df93-1142-4d43-b010-02eb9058e226"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="9"/>
-				</textElement>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="50" y="103" width="140" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e08"/>
 				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
 			</textField>
-</frame>
-<frame>
-<reportElement positionType="Float" x="6" y="132" width="165" height="12" uuid="0b5632b8-f567-4963-aaa5-89a29dd4024a"/>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="46" height="12" uuid="2799652b-7f6f-4e97-a0a9-b545d38f10a2"/>
-				<textElement>
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="0" y="115" width="50" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e09"/>
 				<text><![CDATA[CC/NIT:]]></text>
 			</staticText>
-<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="46" y="0" width="119" height="12" uuid="1bd1f381-bd96-4d5d-8f4f-29e711829799"/>
-				<textElement>
-					<font fontName="Arial" size="9"/>
-				</textElement>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="50" y="115" width="140" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e10"/>
 				<textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression>
 			</textField>
-</frame>
-<frame>
-<reportElement positionType="Float" x="6" y="144" width="174" height="12" uuid="fa80f841-24b3-4bbd-a45c-2f93251cb081"/>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="46" height="12" uuid="ab817ed2-c8a7-4b7c-b9a6-faab3c018ffd"/>
-				<textElement>
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Nombre:]]></text>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="0" y="127" width="50" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e11"/>
+				<text><![CDATA[Cliente:]]></text>
 			</staticText>
-<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="46" y="0" width="128" height="12" uuid="577eb57e-946c-41b6-8ac7-755d99edb35e"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="9"/>
-				</textElement>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="50" y="127" width="140" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e12"/>
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
-</frame>
-<staticText>
-				<reportElement positionType="Float" x="6" y="158" width="174" height="12" uuid="a15c5c31-d9fa-4ef3-8e55-9b0628d18705"/>
-				<textElement>
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[NÚMEROS DE FACTURAS]]></text>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="0" y="139" width="50" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e13">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{comprobante} != null && !$F{comprobante}.trim().isEmpty() && !$F{comprobante}.trim().equals("0"))]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Comprob.:]]></text>
 			</staticText>
-<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="6" y="170" width="174" height="24" uuid="9dee172b-54c2-4d23-861d-3626dc774634"/>
-				<textElement>
-					<font fontName="Arial" size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{numFactura}]]></textFieldExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="50" y="139" width="140" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e14"/>
+				<textFieldExpression><![CDATA[$F{comprobante} == null || $F{comprobante}.trim().equals("0") ? "" : $F{comprobante}]]></textFieldExpression>
 			</textField>
-<frame>
-<reportElement positionType="Float" x="6" y="223" width="174" height="16" uuid="f1d2d238-4659-4d10-927a-d04f21ed2ec2"/>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="92" height="16" uuid="1065f6ed-c130-4bda-acda-79e48379ce97"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[VALOR ABONO:]]></text>
-			</staticText>
-<textField pattern="#,##0.00" isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="92" y="0" width="82" height="16" uuid="c8dd0d1d-6c72-4117-b8a9-5fc89f9891b2"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="11"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{abonoActual})]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " "]]></patternExpression>
-			</textField>
-</frame>
-<frame>
-<reportElement positionType="Float" x="6" y="279" width="182" height="13" uuid="5a19b916-09cf-4782-9cf1-99e6254861d4"/>
-<staticText>
-				<reportElement positionType="Float" x="0" y="0" width="117" height="13" uuid="f44667c4-09c2-4a57-972a-812f8454f5cb"/>
-				<textElement>
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Total abonos anteriores:]]></text>
-			</staticText>
-<textField pattern="#,##0.00" isBlankWhenNull="true" isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="117" y="0" width="65" height="13" uuid="2d2f3e6b-5bb8-4774-b88f-5f21fae08e16"/>
-				<textElement>
-					<font fontName="Arial" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{abonosAnteriores})]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " "]]></patternExpression>
-			</textField>
-</frame>
-<staticText>
-				<reportElement positionType="Float" x="6" y="241" width="60" height="13" uuid="2a0ee4b0-d5fe-4093-b45f-31f1f26ef032"/>
-				<textElement>
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[En letras:]]></text>
-			</staticText>
-<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="6" y="254" width="174" height="25" uuid="c17601f9-4142-444a-b1c3-def41699e48a"/>
-				<textElement>
-					<font fontName="Arial" size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{abonoLetras}]]></textFieldExpression>
-			</textField>
-<line>
-				<reportElement positionType="Float" x="0" y="220" width="190" height="1" uuid="5d01b275-4764-4aaf-87fe-6fc056f6c23b"/>
+			<line>
+				<reportElement positionType="Float" x="0" y="155" width="190" height="1" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e15"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
 			</line>
-<line>
-				<reportElement positionType="Float" x="0" y="294" width="190" height="1" uuid="a27b759e-5997-481d-95a1-e8af39031593"/>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="0" y="159" width="190" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e16"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[VALOR DEL ABONO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="0" y="171" width="190" height="18" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e17"/>
+				<textElement textAlignment="Center">
+					<font size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{abonoActual} == null ? "" : $P{formato}.format($F{abonoActual})]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="0" y="189" width="190" height="11" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e18"/>
+				<textElement textAlignment="Center">
+					<font size="7" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{abonoLetras} == null ? "" : "Son: " + $F{abonoLetras}.trim()]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" style="Valor" x="0" y="204" width="190" height="11" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e19"/>
+				<textElement verticalAlignment="Top">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(($F{efectivo}.signum() > 0 ? "Efectivo: " + $P{formato}.format($F{efectivo}) + "\n" : "")
++ ($F{tarjeta}.signum() > 0 ? "Tarjeta: " + $P{formato}.format($F{tarjeta}) + "\n" : "")
++ ($F{cheque}.signum() > 0 ? "Cheque: " + $P{formato}.format($F{cheque}) + "\n" : "")
++ ($F{nc}.signum() > 0 ? "Nota cr\u00e9dito: " + $P{formato}.format($F{nc}) + "\n" : "")
++ ($F{rtIva}.signum() > 0 ? "Rete IVA: " + $P{formato}.format($F{rtIva}) + "\n" : "")
++ ($F{rtIca}.signum() > 0 ? "Rete ICA: " + $P{formato}.format($F{rtIca}) + "\n" : "")
++ ($F{rtFuente}.signum() > 0 ? "Rete fuente: " + $P{formato}.format($F{rtFuente}) + "\n" : "")
++ ($F{otros}.signum() > 0 ? "Otros: " + $P{formato}.format($F{otros}) + "\n" : "")
++ ($F{descuentos}.signum() > 0 ? "Descuentos: " + $P{formato}.format($F{descuentos}) + "\n" : "")).trim()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement positionType="Float" x="0" y="219" width="190" height="1" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e20"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
 			</line>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="0" y="222" width="70" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e21"/>
+				<text><![CDATA[Factura]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="70" y="222" width="60" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e22"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Abono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" style="Etiqueta" x="130" y="222" width="60" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e23"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Saldo]]></text>
+			</staticText>
 		</band>
 	</title>
 	<detail>
-		<band height="84">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="0" y="14" width="64" height="14" uuid="ed033bc0-9c42-432e-9b48-47ffc17bbfed"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[Boolean.valueOf($F{factura} != null)]]></printWhenExpression>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Valor" x="0" y="0" width="70" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e30"/>
+				<textElement>
+					<font size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{abonoGeneral}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{factura}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="#,##0" isBlankWhenNull="true">
-				<reportElement x="64" y="14" width="64" height="14" uuid="81d8eb99-c50a-4378-8ea8-9e3c54319701"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Valor" x="70" y="0" width="60" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e31"/>
+				<textElement textAlignment="Right">
+					<font size="7" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{saldoTotalGeneral})]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " "]]></patternExpression>
+				<textFieldExpression><![CDATA[$F{esteAbono} == null ? "" : $P{formato}.format($F{esteAbono})]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="6" y="65" width="183" height="15" uuid="e6c56661-5290-460a-bc90-e44ccd141425"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="7"/>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Valor" x="130" y="0" width="60" height="12" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e32"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{enLetra}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{valorFactura} == null ? "" : $P{formato}.format($F{valorFactura}.subtract($F{abonadoAntes}).subtract($F{esteAbono}).max(java.math.BigDecimal.ZERO))]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="#,##0" isBlankWhenNull="true">
-				<reportElement x="128" y="14" width="62" height="14" uuid="c29a32d3-572d-4c46-b5ba-e9c6f21166fe"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{saldoFaltante})]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " "]]></patternExpression>
-			</textField>
-			<textField pattern="#,##0" isBlankWhenNull="true">
-				<reportElement x="81" y="30" width="96" height="15" uuid="5c0fdc3d-60e4-4d02-bc10-3406d2a708bc"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="9"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{abonoActual1})]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " "]]></patternExpression>
-			</textField>
-			<staticText>
-				<reportElement mode="Opaque" x="6" y="31" width="75" height="14" backcolor="#FFFFFF" uuid="a45708a3-1397-4a07-a1ef-6294f992156e"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[ABONO TOTAL:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="2" y="51" width="187" height="14" backcolor="#FFFFFF" uuid="c4eaabec-325e-4cec-b9a9-12ecb3410b5f"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[ABONO EN LETRAS]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="64" height="16" backcolor="#FFFFFF" uuid="8a634ed3-573a-4043-ad4c-fb592965a968"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[FACTURA]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="64" y="0" width="64" height="16" backcolor="#FFFFFF" uuid="906d0bcf-e31b-431e-988b-7653748b7866"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[VALOR TOTAL]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Opaque" x="128" y="0" width="62" height="16" backcolor="#FFFFFF" uuid="25d6148d-2b3e-43d5-8ca0-4e953a69025c"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
-				</textElement>
-				<text><![CDATA[SALDO]]></text>
-			</staticText>
 		</band>
 	</detail>
-	<columnFooter>
-		<band splitType="Stretch"/>
-	</columnFooter>
 	<summary>
-		<band height="61">
+		<band height="96" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="3" width="190" height="1" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e40"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
 			<staticText>
-				<reportElement x="0" y="30" width="94" height="14" uuid="51f29e45-f59b-4fe0-a1f1-de02c0c1aa54"/>
-				<textElement textAlignment="Center">
-					<font fontName="Arial" size="9" isBold="true"/>
+				<reportElement x="0" y="7" width="100" height="14" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e41"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[FIRMA ENTREGA]]></text>
+				<text><![CDATA[TOTAL ABONO]]></text>
 			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="100" y="7" width="90" height="14" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e42"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{abonoActual} == null ? "" : $P{formato}.format($F{abonoActual})]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="20" y="56" width="150" height="1" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e43"/>
+			</line>
 			<staticText>
-				<reportElement x="98" y="30" width="92" height="14" uuid="93a3fb2a-8ffc-4053-8897-1ebade811311"/>
+				<reportElement x="0" y="57" width="190" height="11" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e44"/>
 				<textElement textAlignment="Center">
-					<font fontName="Arial" size="9" isBold="true"/>
+					<font size="7"/>
 				</textElement>
-				<text><![CDATA[FIRMA RECIBIDO]]></text>
+				<text><![CDATA[Firma del cliente]]></text>
 			</staticText>
-			<line>
-				<reportElement x="98" y="29" width="92" height="1" uuid="a653e817-6870-4576-9b5b-683b5b3a54af"/>
-			</line>
-			<line>
-				<reportElement x="0" y="29" width="94" height="1" uuid="95717ad0-27a0-4bfb-9f07-d5c984c3fc23"/>
-			</line>
-			<line>
-				<reportElement positionType="Float" x="0" y="60" width="190" height="1" uuid="f34f15af-e240-4630-8679-559a66494db7"/>
-			</line>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="76" width="190" height="11" uuid="9c3e7a55-af4b-4d8c-be66-4a1b8c9d0e45"/>
+				<textElement textAlignment="Center">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{informacionLegalHasNet}]]></textFieldExpression>
+			</textField>
 		</band>
 	</summary>
 </jasperReport>

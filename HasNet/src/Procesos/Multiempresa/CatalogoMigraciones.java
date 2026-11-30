@@ -46,7 +46,9 @@ public final class CatalogoMigraciones {
             new Migracion("2026.11.26-reporte-compras-detallado-compras-sin-lineas",
                     "CREATE OR REPLACE VIEW repIngresosDetallado AS " + Consultas.REPORTE_COMPRAS_DETALLADO),
             new Migracion("2026.11.26-reporte-compras-detallado-numero-con-prefijo",
-                    "CREATE OR REPLACE VIEW repIngresosDetallado AS " + Consultas.REPORTE_COMPRAS_DETALLADO)
+                    "CREATE OR REPLACE VIEW repIngresosDetallado AS " + Consultas.REPORTE_COMPRAS_DETALLADO),
+            new Migracion("2026.11.29-eliminar-vista-estado-cuotas-creditos",
+                    "DROP VIEW IF EXISTS estadoCuotasCreditos")
     ));
 
     public static final class Consultas {

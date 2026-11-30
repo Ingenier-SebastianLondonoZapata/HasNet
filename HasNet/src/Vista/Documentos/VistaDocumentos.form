@@ -417,11 +417,12 @@
                           <Font name="Century Gothic" size="14" style="0" />
                         </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                          <StringArray count="4">
+                          <StringArray count="5">
                             <StringItem index="0" value="VENTAS" />
                             <StringItem index="1" value="COMPRAS" />
                             <StringItem index="2" value="INVENTARIO" />
                             <StringItem index="3" value="TESORERÍA" />
+                            <StringItem index="4" value="CARTERA" />
                           </StringArray>
                         </Property>
                       </Properties>
@@ -927,39 +928,26 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="102" attributes="0">
-                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                          <Component id="lbSubtotal1" pref="112" max="32767" attributes="0" />
-                                          <Component id="lbSubtotal2" max="32767" attributes="0" />
-                                      </Group>
-                                      <EmptySpace min="-2" pref="35" max="-2" attributes="0" />
-                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                          <Component id="txtVencimiento" max="32767" attributes="0" />
-                                          <Component id="txtFechaFactura" pref="128" max="32767" attributes="0" />
-                                      </Group>
-                                  </Group>
-                                  <Group type="102" attributes="0">
-                                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                          <Component id="lbSubtotal" alignment="0" max="32767" attributes="0" />
-                                          <Component id="etiqTotal" alignment="1" max="32767" attributes="0" />
-                                          <Component id="txtIva" alignment="1" max="32767" attributes="0" />
-                                          <Component id="lbTotalDescuento" alignment="1" pref="124" max="32767" attributes="0" />
-                                          <Component id="txtIva1" alignment="1" max="32767" attributes="0" />
-                                          <Component id="txtDiasPlazo1" alignment="1" max="32767" attributes="0" />
-                                      </Group>
-                                      <EmptySpace min="23" pref="23" max="-2" attributes="0" />
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="txtTotalImpo" alignment="0" pref="128" max="32767" attributes="0" />
-                                              <Component id="txtTotalIva" alignment="0" max="32767" attributes="0" />
-                                              <Component id="txtSubTotal" alignment="0" max="32767" attributes="0" />
-                                              <Component id="txtTotalDescuentos" alignment="0" max="32767" attributes="0" />
-                                              <Component id="txtTotal" max="32767" attributes="0" />
-                                          </Group>
-                                          <Component id="txtDiasPlazo" alignment="0" min="-2" pref="128" max="-2" attributes="0" />
-                                      </Group>
-                                  </Group>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="lbSubtotal1" pref="124" max="32767" attributes="0" />
+                                  <Component id="lbSubtotal2" max="32767" attributes="0" />
+                                  <Component id="txtDiasPlazo1" max="32767" attributes="0" />
+                                  <Component id="lbSubtotal" max="32767" attributes="0" />
+                                  <Component id="lbTotalDescuento" max="32767" attributes="0" />
+                                  <Component id="txtIva" max="32767" attributes="0" />
+                                  <Component id="txtIva1" max="32767" attributes="0" />
+                                  <Component id="etiqTotal" max="32767" attributes="0" />
+                              </Group>
+                              <EmptySpace min="23" pref="23" max="-2" attributes="0" />
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="txtFechaFactura" pref="128" max="32767" attributes="0" />
+                                  <Component id="txtVencimiento" max="32767" attributes="0" />
+                                  <Component id="txtDiasPlazo" max="32767" attributes="0" />
+                                  <Component id="txtSubTotal" max="32767" attributes="0" />
+                                  <Component id="txtTotalDescuentos" max="32767" attributes="0" />
+                                  <Component id="txtTotalIva" max="32767" attributes="0" />
+                                  <Component id="txtTotalImpo" max="32767" attributes="0" />
+                                  <Component id="txtTotal" max="32767" attributes="0" />
                               </Group>
                               <EmptySpace min="-2" pref="5" max="-2" attributes="0" />
                           </Group>
@@ -973,22 +961,22 @@
                                   <Component id="lbSubtotal1" pref="25" max="32767" attributes="0" />
                                   <Component id="txtFechaFactura" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="1" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="lbSubtotal2" pref="25" max="32767" attributes="0" />
-                                  <Component id="txtVencimiento" pref="25" max="32767" attributes="0" />
+                                  <Component id="txtVencimiento" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="2" max="-2" attributes="0" />
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="txtDiasPlazo1" min="-2" pref="24" max="-2" attributes="0" />
-                                  <Component id="txtDiasPlazo" min="-2" pref="24" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="1" max="-2" attributes="0" />
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="txtDiasPlazo1" pref="25" max="32767" attributes="0" />
+                                  <Component id="txtDiasPlazo" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="2" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="1" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="lbSubtotal" max="32767" attributes="0" />
                                   <Component id="txtSubTotal" max="32767" attributes="0" />
                               </Group>
-                              <EmptySpace min="-2" pref="3" max="-2" attributes="0" />
+                              <EmptySpace min="-2" pref="1" max="-2" attributes="0" />
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="txtTotalDescuentos" alignment="0" max="32767" attributes="0" />
                                   <Component id="lbTotalDescuento" alignment="0" min="-2" pref="25" max="-2" attributes="0" />
@@ -1038,30 +1026,19 @@
                         <Property name="text" type="java.lang.String" value="Subtotal sin IVA:" />
                       </Properties>
                     </Component>
-                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="txtFechaFactura">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFechaFactura">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="14" style="0" />
-                        </Property>
-                        <Property name="horizontalAlignment" type="int" value="0" />
-                        <Property name="text" type="java.lang.String" value=" " />
-                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                            <LineBorder />
-                          </Border>
                         </Property>
                       </Properties>
                     </Component>
-                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="txtVencimiento">
+                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtVencimiento">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="14" style="0" />
-                        </Property>
-                        <Property name="horizontalAlignment" type="int" value="0" />
-                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
-                          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-                            <LineBorder />
-                          </Border>
                         </Property>
                       </Properties>
                     </Component>
@@ -1157,21 +1134,13 @@
                         </Property>
                       </Properties>
                     </Component>
-                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtDiasPlazo1">
+                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="txtDiasPlazo1">
                       <Properties>
-                        <Property name="editable" type="boolean" value="false" />
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="16" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="2" />
-                        <Property name="text" type="java.lang.String" value="Dias de plazo:" />
-                        <Property name="name" type="java.lang.String" value="Plazo" noResource="true" />
+                        <Property name="text" type="java.lang.String" value="Días de plazo:" />
                       </Properties>
-                      <Events>
-                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtDiasPlazo1ActionPerformed" />
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDiasPlazo1KeyReleased" />
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDiasPlazo1KeyTyped" />
-                      </Events>
                     </Component>
                     <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtDiasPlazo">
                       <Properties>
@@ -1179,7 +1148,6 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="14" style="0" />
                         </Property>
-                        <Property name="horizontalAlignment" type="int" value="0" />
                         <Property name="name" type="java.lang.String" value="Plazo" noResource="true" />
                       </Properties>
                       <Events>

@@ -1,6 +1,7 @@
 package Vista.Aterrizaje.Menu;
 
 import java.beans.PropertyVetoException;
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import javax.swing.JInternalFrame;
 
@@ -20,6 +21,7 @@ public class OpcionMenu {
     private String titulo;
     private AccionMenu antesDeAbrir = SIN_ACCION;
     private AccionMenu despuesDeAbrir = SIN_ACCION;
+    private BooleanSupplier permiso = () -> true;
 
     private OpcionMenu(String texto, Supplier<? extends JInternalFrame> formulario) {
         this.texto = texto;
@@ -38,6 +40,11 @@ public class OpcionMenu {
 
     public OpcionMenu antesDeAbrir(AccionMenu accion) {
         this.antesDeAbrir = accion;
+        return this;
+    }
+
+    public OpcionMenu permiso(BooleanSupplier permiso) {
+        this.permiso = permiso;
         return this;
     }
 
@@ -60,7 +67,7 @@ public class OpcionMenu {
 
     public boolean tienePermiso() {
         JInternalFrame frame = getFormulario();
-        return frame != null && frame.isVisible();
+        return frame != null && frame.isVisible() && permiso.getAsBoolean();
     }
 
     public AccionMenu getAntesDeAbrir() {

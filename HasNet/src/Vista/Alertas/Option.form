@@ -41,7 +41,9 @@
         </Property>
         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
           <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
-            <LineBorder/>
+            <LineBorder thickness="2">
+            <Color PropertyName="color" blue="db" green="98" red="34" type="rgb"/>
+          </LineBorder>
           </Border>
         </Property>
       </Properties>
@@ -77,6 +79,9 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="lbAsk">
           <Properties>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="50" green="3e" red="2c" type="rgb"/>
+            </Property>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Arial" size="30" style="1"/>
             </Property>
@@ -117,28 +122,18 @@
             </DimensionLayout>
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JButton" name="btnAcept">
+            <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnAcept">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="47" green="e1" red="83" type="rgb"/>
-                </Property>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="14" style="0"/>
-                </Property>
+                <Property name="variante" type="java.lang.String" value="PRIMARIO"/>
                 <Property name="text" type="java.lang.String" value="SI"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAceptActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="btnReject">
+            <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnReject">
               <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="99" green="99" red="ff" type="rgb"/>
-                </Property>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="14" style="0"/>
-                </Property>
+                <Property name="variante" type="java.lang.String" value="SECUNDARIO"/>
                 <Property name="text" type="java.lang.String" value="NO"/>
               </Properties>
               <Events>

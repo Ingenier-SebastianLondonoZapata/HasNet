@@ -106,6 +106,8 @@ public class Constantes {
         prefijos.put("AJUSTE DE INVENTARIO", "TRAS-");
         prefijos.put("ARMADO", "CST-");
         prefijos.put("EGRESO", "EGR-");
+        prefijos.put("ABONO", "ABONO-");
+        prefijos.put("PAGO", "PAGO-");
         return prefijos;
     }
 }

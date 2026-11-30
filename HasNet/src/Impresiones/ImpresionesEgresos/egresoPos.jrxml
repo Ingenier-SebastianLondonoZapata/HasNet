@@ -207,7 +207,7 @@
 				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA["DESCRIPCIÓN: " + $F{descripcion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["DESCRIPCI\u00d3N: " + $F{descripcion}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement x="128" y="0" width="66" height="11" uuid="aed38aba-ac67-4d2e-8985-cc5f887e361c"/>

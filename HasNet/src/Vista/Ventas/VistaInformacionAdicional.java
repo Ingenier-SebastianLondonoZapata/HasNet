@@ -26,6 +26,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     private String tituloPago;
     private javax.swing.JTextField txtDiasPlazo;
     private BooleanSupplier validacionAntesDePagar;
+    private boolean aceptado;
     Instancias instancias = Instancias.getInstancias();
     metodosGenerales metodos = new metodosGenerales();
 
@@ -39,6 +40,10 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
 
     public void setValidacionAntesDePagar(BooleanSupplier validacionAntesDePagar) {
         this.validacionAntesDePagar = validacionAntesDePagar;
+    }
+
+    public boolean isAceptado() {
+        return aceptado;
     }
 
     public BigDecimal getNC() {
@@ -834,6 +839,10 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (soloInformacion) {
+            if (validacionAntesDePagar != null && !validacionAntesDePagar.getAsBoolean()) {
+                return;
+            }
+            aceptado = true;
             this.dispose();
             return;
         }
@@ -1025,7 +1034,10 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     }//GEN-LAST:event_txtTotalGeneralKeyTyped
 
     private void btnPagarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarTodoActionPerformed
-        txtValor.setText(big.setMoneda(big.getMoneda(txtEfectivo.getText()).add(big.getMoneda(txtTotalPropina.getText()))));
+        BigDecimal otrosPagos = big.getMoneda(txtNC.getText()).add(big.getMoneda(txtCheque.getText()))
+                .add(big.getMoneda(txtTarjetaCredito.getText())).add(big.getMoneda(txtTarjetaDebito.getText()));
+        BigDecimal pendiente = valorTotal.add(big.getMoneda(txtTotalPropina.getText())).subtract(otrosPagos).max(BigDecimal.ZERO);
+        txtValor.setText(big.setMoneda(pendiente));
         calcularEfectivo();
     }//GEN-LAST:event_btnPagarTodoActionPerformed
 

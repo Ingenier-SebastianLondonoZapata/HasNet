@@ -47,17 +47,43 @@ public class squemaFacturacion extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     public boolean validaciones_facturacion(ModeloValidacionFactura datos) {
-
         List<Object> errores = new ArrayList<>();
         List<Object> alertas = new ArrayList<>();
+        recolectarValidacionesGenerales(datos, errores, alertas);
+        return mostrarResultado(errores, alertas);
+    }
 
+    public boolean validacionesCompletas(ModeloValidacionFactura datos, JTable tablaProductos, String tipoComprobante,
+            ResultadoValidacionInventario inventario, boolean facturarSinInventario) {
+        List<Object> errores = new ArrayList<>();
+        List<Object> alertas = new ArrayList<>();
+        recolectarValidacionesGenerales(datos, errores, alertas);
+        recolectarValidacionesDetalle(tablaProductos, tipoComprobante, datos.getTipoProceso(), inventario, facturarSinInventario,
+                datos.isSaltarPasos(), errores, alertas);
+        return mostrarResultado(errores, alertas);
+    }
+
+    private boolean mostrarResultado(List<Object> errores, List<Object> alertas) {
+        if (!errores.isEmpty()) {
+            ControladorAlertas.alertaGrandeListado("Se presentaron los siguientes errores...", errores, false);
+            return false;
+        }
+
+        if (!alertas.isEmpty()) {
+            return ControladorAlertas.alertaGrandeListado("Se presentaron las siguientes alertas...", alertas, true);
+        }
+
+        return true;
+    }
+
+    private void recolectarValidacionesGenerales(ModeloValidacionFactura datos, List<Object> errores, List<Object> alertas) {
         if (datos.isValidarCliente() && !clienteCargado(datos.getDatosCliente())) {
             errores.add(MENSAJE_CLIENTE_NO_CARGADO);
         }
 
         if (TipoDocumento.MESA.getValor().equals(datos.getTipoProceso()) && "DOMICILIO".equals(datos.getTitulo())) {
             if (datos.getNit().isEmpty() || datos.getNit().equals(USUARIO_POR_DEFECTO)) {
-                errores.add("¡Debe asociar un cliente!");
+                errores.add("Debe asociar un cliente");
             }
             if (datos.getVendedor().trim().isEmpty()) {
                 errores.add("Debe seleccionar el domiciliario");
@@ -66,7 +92,7 @@ public class squemaFacturacion extends javax.swing.JPanel {
 
         if (TipoDocumento.CUENTA_COBRO.getValor().equals(datos.getTipoProceso())) {
             if (datos.getNit().isEmpty() || datos.getNit().equals(USUARIO_POR_DEFECTO)) {
-                errores.add("¡Debe asociar un cliente!");
+                errores.add("Debe asociar un cliente");
             }
 
             if (datos.getCantIncremento().isEmpty()) {
@@ -76,18 +102,16 @@ public class squemaFacturacion extends javax.swing.JPanel {
 
         if (!datos.isSaltarPasos() && datos.isCheckCupo() && TipoDocumento.FACTURACION.getValor().equals(datos.getTipoProceso())
                 && !datos.getDiasPlazo().equals("0") && !datos.getDiasPlazo().isEmpty()) {
-            if (big.getMoneda(datos.getCupo()).compareTo(BigDecimal.ZERO) <= 0) {
+            if (valorMoneda(datos.getCupo()).compareTo(BigDecimal.ZERO) <= 0) {
                 alertas.add("No tiene cupo de credito");
             }
         }
 
         if (TipoDocumento.PLAN_SEPARE.getValor().equals(datos.getTipoProceso())) {
-            if (datos.getDiasPlazo().equals("0") || datos.getDiasPlazo().isEmpty()) {
-                errores.add("No ha ingresado días de plazo");
-            }
+            agregarErroresPlanSepare(errores, datos.getNit(), datos.getDiasPlazo());
         }
 
-        if (datos.isFacturaCredito() && !datos.getInteres().isEmpty() && Integer.parseInt(datos.getInteres()) == 0) {
+        if (datos.isFacturaCredito() && valorMoneda(datos.getInteres()).signum() == 0) {
             alertas.add("Interés del 0%");
         }
 
@@ -96,36 +120,50 @@ public class squemaFacturacion extends javax.swing.JPanel {
         }
 
         if (datos.isFacturaCredito()) {
-            if (datos.getCuotas().equals("0") || datos.getCuotas().isEmpty()) {
+            String nitCliente = datos.getNit() != null ? datos.getNit().trim() : "";
+            if (nitCliente.equals(USUARIO_POR_DEFECTO) || nitCliente.startsWith(USUARIO_POR_DEFECTO + "-")) {
+                errores.add("El crédito requiere un cliente diferente a ventas de contado (1010)");
+            }
+            boolean sinCuotas = datos.getCuotas().equals("0") || datos.getCuotas().isEmpty();
+            if (sinCuotas) {
                 errores.add("No ha ingresado el número de cuotas");
             }
             if (datos.getTipoPlazoIndex() == 0) {
                 errores.add("No ha seleccionado el tipo de plazo");
             }
             if (datos.getFechaDesenvolso().equals(metodosGenerales.fecha())) {
-                errores.add("Seleccione la fecha de pago");
+                errores.add("La fecha del primer pago debe ser posterior a hoy");
             }
-            if (datos.getFilasTablaCuotas() <= 0) {
-                errores.add("No ha ingresado cuotas");
-            }
-        }
-
-        if (!errores.isEmpty()) {
-            ControladorAlertas.alertaGrandeListado("Se presentaron los siguientes errores...", errores, false);
-            return false;
-        }
-
-        if (!alertas.isEmpty()) {
-            boolean respuesta = ControladorAlertas.alertaGrandeListado("Se presentaron las siguientes alertas...", alertas, true);
-            if (!respuesta) {
-                return false;
+            if (!sinCuotas && datos.getTipoPlazoIndex() != 0 && datos.getFilasTablaCuotas() <= 0) {
+                errores.add("El valor a financiar debe ser mayor a cero (revise la cuota inicial)");
             }
         }
-
-        return true;
     }
     private static final String USUARIO_POR_DEFECTO = "1010";
     private static final String MENSAJE_CLIENTE_NO_CARGADO = "No ha cargado ningún cliente";
+
+    private BigDecimal valorMoneda(String texto) {
+        String valor = texto != null ? texto.trim() : "";
+        if (valor.isEmpty() || valor.equals(simboloMoneda)) {
+            return BigDecimal.ZERO;
+        }
+        try {
+            return big.getMoneda(valor);
+        } catch (RuntimeException e) {
+            return BigDecimal.ZERO;
+        }
+    }
+
+    private void agregarErroresPlanSepare(List<Object> errores, String nit, String diasPlazo) {
+        String nitCliente = nit != null ? nit.trim() : "";
+        if (nitCliente.equals(USUARIO_POR_DEFECTO) || nitCliente.startsWith(USUARIO_POR_DEFECTO + "-")) {
+            errores.add("El plan separe requiere un cliente diferente a ventas de contado (1010)");
+        }
+        String plazo = diasPlazo != null ? diasPlazo.trim() : "";
+        if (plazo.isEmpty() || plazo.equals("0")) {
+            errores.add("No ha ingresado días de plazo");
+        }
+    }
 
     private boolean clienteCargado(ModeloContacto datosCliente) {
         return null != datosCliente && null != datosCliente.getIdSistema();
@@ -185,9 +223,16 @@ public class squemaFacturacion extends javax.swing.JPanel {
 
     public boolean validaciones_detalle_facturacion(JTable tablaProductos, String tipoComprobante, String tipoProceso,
             ResultadoValidacionInventario inventario, boolean facturarSinInventario, boolean saltarPasosFactura) {
+        List<Object> errores = new ArrayList<>();
+        List<Object> alertas = new ArrayList<>();
+        recolectarValidacionesDetalle(tablaProductos, tipoComprobante, tipoProceso, inventario, facturarSinInventario,
+                saltarPasosFactura, errores, alertas);
+        return mostrarResultado(errores, alertas);
+    }
 
-        List<Object> errores_validacion = new ArrayList<>();
-        List<Object> alertas_validacion = new ArrayList<>();
+    private void recolectarValidacionesDetalle(JTable tablaProductos, String tipoComprobante, String tipoProceso,
+            ResultadoValidacionInventario inventario, boolean facturarSinInventario, boolean saltarPasosFactura,
+            List<Object> errores_validacion, List<Object> alertas_validacion) {
         boolean esNotaCredito = tipoProceso.equals(TipoDocumento.NOTA_CREDITO.getValor());
 
         if (tablaProductos.getRowCount() == 0 && !tipoProceso.equals(TipoDocumento.NOTA_CREDITO.getValor())) {
@@ -273,20 +318,6 @@ public class squemaFacturacion extends javax.swing.JPanel {
         }
 
         agregarMensajesInventario(inventario, tipoProceso, facturarSinInventario, errores_validacion, alertas_validacion);
-
-        if (errores_validacion.size() > 0) {
-            ControladorAlertas.alertaGrandeListado("Se presentaron los siguientes errores...", errores_validacion, false);
-            return false;
-        }
-
-        if (alertas_validacion.size() > 0) {
-            boolean respuesta = ControladorAlertas.alertaGrandeListado("Se presentaron las siguientes alertas...", alertas_validacion, true);
-            if (!respuesta) {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     private void agregarMensajesInventario(ResultadoValidacionInventario inventario, String tipoProceso,

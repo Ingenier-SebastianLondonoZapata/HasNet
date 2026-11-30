@@ -51,7 +51,7 @@ Habiéndome explicado las opciones y el destino del cadáver, considero que este
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Mi consentimiento es voluntario, libre de toda presión de terceros, médicos veterinarios y demás personal del "+$P{nombre}+ ". Declaro que acepto las condiciones del presente documento y exonero de toda responsabilidad civil, contractual y extracontractual en virtud del servicio que prestan al animal."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Mi consentimiento es voluntario, libre de toda presi\u00f3n de terceros, m\u00e9dicos veterinarios y dem\u00e1s personal del "+$P{nombre}+ ". Declaro que acepto las condiciones del presente documento y exonero de toda responsabilidad civil, contractual y extracontractual en virtud del servicio que prestan al animal."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="36" y="479" width="487" height="21" uuid="365b2998-96de-4124-9245-1a65ae3e2c95"/>
@@ -65,7 +65,7 @@ Habiéndome explicado las opciones y el destino del cadáver, considero que este
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Cédula de ciudadanía: ___________________________"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["C\u00e9dula de ciudadan\u00eda: ___________________________"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="57" y="243" width="466" height="70" uuid="dd2e51f9-3201-4e22-94a3-06e745560a4c"/>
@@ -83,7 +83,7 @@ Habiéndome explicado las opciones y el destino del cadáver, considero que este
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Firmado el _______ del mes ______________ del año ______________."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Firmado el _______ del mes ______________ del a\u00f1o ______________."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="36" y="456" width="487" height="21" uuid="78568d78-d814-4d4c-b8e1-112bbc13e34c"/>

@@ -44,14 +44,14 @@
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Después de leer y entender las recomendaciones realizadas por el personal asistencial de la "+$P{nombre}+ ", y de haber tenido plena oportunidad de discutir con ellos lo relacionado con el tratamiento o intervención propuesta, y luego de recibir un informe completo de la naturaleza de la enfermedad de mi mascota y entender plenamente en que consiste su padecimiento, he decidido de manera libre y voluntaria NO ACEPTAR la realización del procedimiento propuesto y explicado, aun conociendo los riesgos e implicaciones posibles para el estado de salud y/o para la evolución de la enfermedad de mi mascota."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Despu\u00e9s de leer y entender las recomendaciones realizadas por el personal asistencial de la "+$P{nombre}+ ", y de haber tenido plena oportunidad de discutir con ellos lo relacionado con el tratamiento o intervenci\u00f3n propuesta, y luego de recibir un informe completo de la naturaleza de la enfermedad de mi mascota y entender plenamente en que consiste su padecimiento, he decidido de manera libre y voluntaria NO ACEPTAR la realizaci\u00f3n del procedimiento propuesto y explicado, aun conociendo los riesgos e implicaciones posibles para el estado de salud y/o para la evoluci\u00f3n de la enfermedad de mi mascota."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="36" y="440" width="487" height="45" uuid="d1a69736-0377-48c2-879e-f5bd4b7546b5"/>
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Como testigos (Personal Asistencial Profesional) declaramos que el propietario esta en sano juicio, y que ha tomado la decisión de no someter a su mascota al tratamiento propuesto y explicado de forma libre, voluntaria y con el debido análisis."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Como testigos (Personal Asistencial Profesional) declaramos que el propietario esta en sano juicio, y que ha tomado la decisi\u00f3n de no someter a su mascota al tratamiento propuesto y explicado de forma libre, voluntaria y con el debido an\u00e1lisis."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="36" y="288" width="487" height="16" uuid="a4692aa0-82bd-4def-afc6-ef119775723b"/>
@@ -72,7 +72,7 @@
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Cédula de ciudadanía: ___________________________"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["C\u00e9dula de ciudadan\u00eda: ___________________________"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="36" y="512" width="487" height="21" uuid="5d05665c-f6b4-4e4e-8c74-43ee66ae2bcc"/>
@@ -86,7 +86,7 @@
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Cédula de ciudadanía: ___________________________"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["C\u00e9dula de ciudadan\u00eda: ___________________________"]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

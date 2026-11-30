@@ -366,7 +366,7 @@
 				<textElement>
 					<font fontName="Arial" size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA["OBSERVACIÓN: " + $F{observacion2}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["OBSERVACI\u00d3N: " + $F{observacion2}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement positionType="Float" x="53" y="66" width="128" height="1" uuid="a7c6abd1-4a60-4b8c-817a-cd7d5e810bc8"/>

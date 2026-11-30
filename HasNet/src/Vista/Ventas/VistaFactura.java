@@ -960,12 +960,12 @@ public final class VistaFactura extends javax.swing.JPanel {
 
             case "pedido":
                 imprimirDocumento(TipoDocumentoImpresion.PEDIDO, datosDocumento(TipoDocumento.PEDIDO, factura,
-                        instancias.getInformacionEmpresaCompleto(), observaciones, legal, pie));
+                        instancias.getInformacionEmpresa(), observaciones, legal, pie));
                 break;
 
             case "separe":
                 imprimirDocumento(TipoDocumentoImpresion.PLAN_SEPARE, datosDocumento(TipoDocumento.PLAN_SEPARE, factura,
-                        instancias.getInformacionEmpresaCompleto(), observaciones, legal, pie));
+                        instancias.getInformacionEmpresa(), observaciones, legal, pie));
                 break;
         }
     }
@@ -1473,6 +1473,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
+        btnPasarACongelada.setAltoFijo(34);
         btnPasarACongelada.setText("Pasar a congelada");
         btnPasarACongelada.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1480,6 +1481,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
+        btnCambiarMesa.setAltoFijo(34);
         btnCambiarMesa.setText("Cambiar de mesa");
         btnCambiarMesa.setToolTipText("Ctrl+M");
         btnCambiarMesa.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -1564,8 +1566,8 @@ public final class VistaFactura extends javax.swing.JPanel {
                     .addComponent(lbProducto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtCodigoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPasarACongelada, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnCambiarMesa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnPasarACongelada, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCambiarMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbProducto1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbCargarDocumento, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtCargar)
@@ -1603,9 +1605,9 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         pnlCredito.setTitulo("Información del crédito");
 
-        lbVendedor8.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbVendedor8.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         lbVendedor8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbVendedor8.setText("Tipo de plazo:");
+        lbVendedor8.setText("Tipo de plazo *");
 
         cmbTipoPlazo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         cmbTipoPlazo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Días", "Semanal", "Quincenal", "Mensual" }));
@@ -1620,9 +1622,9 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbTelefono3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbTelefono3.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         lbTelefono3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbTelefono3.setText("Num. Cuotas: *");
+        lbTelefono3.setText("Número de cuotas *");
 
         txtCuotas.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtCuotas.setText("0");
@@ -1641,7 +1643,7 @@ public final class VistaFactura extends javax.swing.JPanel {
 
             },
             new String [] {
-                "No.Cuota", "Fecha", "Abono a capital", "Abono a intereses", "Total", "Saldo", "Saldo Total"
+                "Cuota", "Fecha de pago", "Capital", "Interés", "Valor cuota", "Saldo capital", "Saldo por pagar"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -1666,9 +1668,9 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbDireccion3.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         lbDireccion3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbDireccion3.setText("Porcentaje interés: *");
+        lbDireccion3.setText("Interés por cuota (%) *");
 
         txtTotalIntereses.setEditable(false);
         txtTotalIntereses.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
@@ -1679,8 +1681,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        lbDireccion4.setText("Total intereses:");
+        lbDireccion4.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbDireccion4.setText("Total intereses");
 
         txtValorCredito.setEditable(false);
         txtValorCredito.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
@@ -1691,8 +1693,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion5.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        lbDireccion5.setText("Valor Credito:");
+        lbDireccion5.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbDireccion5.setText("Valor financiado");
 
         dtFechaDesenvolso.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
         dtFechaDesenvolso.addCommitListener(new datechooser.events.CommitListener() {
@@ -1701,13 +1703,13 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbCelular1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbCelular1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         lbCelular1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbCelular1.setText("Primer Pago: *");
+        lbCelular1.setText("Fecha primer pago *");
 
-        lbDireccion6.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbDireccion6.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
         lbDireccion6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbDireccion6.setText("Cuota Inicial:");
+        lbDireccion6.setText("Cuota inicial");
 
         txtCuotaInicial.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtCuotaInicial.setText("0");
@@ -1730,11 +1732,11 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion7.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        lbDireccion7.setText("Total Credito:");
+        lbDireccion7.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbDireccion7.setText("Total a pagar");
 
-        lbDireccion8.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        lbDireccion8.setText("Valor Venta:");
+        lbDireccion8.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbDireccion8.setText("Valor venta");
         lbDireccion8.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbDireccion8MouseClicked(evt);
@@ -1755,84 +1757,73 @@ public final class VistaFactura extends javax.swing.JPanel {
         pnlCredito.setLayout(pnlCreditoLayout);
         pnlCreditoLayout.setHorizontalGroup(
             pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlCreditoLayout.createSequentialGroup()
+            .addGroup(pnlCreditoLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane3)
                     .addGroup(pnlCreditoLayout.createSequentialGroup()
                         .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlCreditoLayout.createSequentialGroup()
-                                .addComponent(lbDireccion8, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(4, 4, 4)
-                                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtValorVenta, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtCuotaInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(253, 253, 253)
-                                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(pnlCreditoLayout.createSequentialGroup()
-                                        .addComponent(lbTelefono3, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtCuotas, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(72, 72, 72)
-                                        .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(lbDireccion7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                            .addComponent(lbDireccion3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                                    .addGroup(pnlCreditoLayout.createSequentialGroup()
-                                        .addComponent(lbDireccion4, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtTotalIntereses, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                            .addGroup(pnlCreditoLayout.createSequentialGroup()
-                                .addComponent(lbDireccion6, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(116, 116, 116)
-                                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addGroup(pnlCreditoLayout.createSequentialGroup()
-                                        .addComponent(lbDireccion5, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtValorCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(pnlCreditoLayout.createSequentialGroup()
-                                        .addComponent(lbVendedor8, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(cmbTipoPlazo, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(lbDireccion6, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCuotaInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbDireccion8, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtValorVenta, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
                         .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtTotalCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(21, 21, 21)
-                        .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(dtFechaDesenvolso, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                            .addComponent(lbCelular1, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lbVendedor8, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbTipoPlazo, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbDireccion5, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtValorCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lbTelefono3, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtCuotas, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbDireccion4, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtTotalIntereses, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lbDireccion3, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbDireccion7, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtTotalCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lbCelular1, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dtFechaDesenvolso, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         pnlCreditoLayout.setVerticalGroup(
             pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlCreditoLayout.createSequentialGroup()
-                .addGap(3, 3, 3)
-                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lbDireccion6, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCuotaInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbVendedor8, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbTipoPlazo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbTelefono3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCuotas, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbDireccion3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbCelular1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
+                .addGap(6, 6, 6)
                 .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lbDireccion8, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtValorVenta, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lbDireccion5, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtValorCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lbDireccion4, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtTotalIntereses, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lbDireccion7, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtTotalCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(dtFechaDesenvolso, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(5, 5, 5)
+                    .addComponent(lbDireccion6, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbVendedor8, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbTelefono3, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbDireccion3, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbCelular1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(2, 2, 2)
+                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtCuotaInicial, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbTipoPlazo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCuotas, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtInteres, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(dtFechaDesenvolso, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbDireccion8, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbDireccion5, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbDireccion4, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbDireccion7, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(2, 2, 2)
+                .addGroup(pnlCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtValorVenta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtValorCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalIntereses, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 203, Short.MAX_VALUE)
-                .addGap(5, 5, 5))
+                .addGap(8, 8, 8))
         );
 
         tapControl.addTab("Datos Créditos", pnlCredito);
@@ -2506,7 +2497,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                                 .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDatosAdicionalesLayout.createSequentialGroup()
                                         .addComponent(txtPlaca)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGap(0, 0, 0)
                                         .addComponent(btnBuscarPlaca, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDatosAdicionalesLayout.createSequentialGroup()
                                         .addComponent(txtNit)
@@ -3182,6 +3173,10 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         }
 
+        if (!validarDetallesSeleccionados()) {
+            return false;
+        }
+
         if (!squemaFacturacion.validaciones_detalle_facturacion(tblProductos, tipoComprobante, tipoProceso, null, false, this.saltarPasosFactura)) {
             return false;
         }
@@ -3230,16 +3225,11 @@ public final class VistaFactura extends javax.swing.JPanel {
         datosValidacion.setValidarCliente(!seMostraraPanelDePago());
         datosValidacion.setVendedor(vendedorSeleccionado());
 
-        if (!squemaFacturacion.validaciones_facturacion(datosValidacion)) {
+        if (!squemaFacturacion.validacionesCompletas(datosValidacion, tblProductos, tipoComprobante, inventario, facturarSinInventario)) {
             return false;
         }
 
-        if (!squemaFacturacion.validaciones_detalle_facturacion(tblProductos, tipoComprobante, this.tipoProceso,
-                inventario, facturarSinInventario, this.saltarPasosFactura)) {
-            return false;
-        }
-
-        return true;
+        return validarDetallesSeleccionados();
     }
 
     private String validacionInicialFactura() {
@@ -3260,10 +3250,14 @@ public final class VistaFactura extends javax.swing.JPanel {
         ModeloContacto datosCliente = obtenerDatosClienteCargado();
 
         tipoComprobanteValidado = obtenerTipoComprobante();
-        if (!validacionesGeneralesDeFacturacion(datosCliente, resultadoValidacion, DatosMaestra.isFacturarSinInventario())) {
+        boolean validado = (esPlanSepare() || esFacturaCredito || esDomicilio()) && !saltarPasosFactura && !facturacionDesdeDocumentos
+                ? solicitarDatosYValidar(resultadoValidacion)
+                : validacionesGeneralesDeFacturacion(datosCliente, resultadoValidacion, DatosMaestra.isFacturarSinInventario());
+        if (!validado) {
             borrarAdiciones();
             return "";
         }
+        datosCliente = obtenerDatosClienteCargado();
 
         if (tipoProceso.equals(TipoDocumento.MESA.getValor()) && lbTitulo.getText().equals("DOMICILIO")) {
             txtDiasPlazo.setText("1");
@@ -3543,8 +3537,31 @@ public final class VistaFactura extends javax.swing.JPanel {
     }
 
     public void cargar1010() {
+        if (esPlanSepare() || esFacturaCredito) {
+            return;
+        }
         txtNit.setText("1010");
         cargarCliente("1010");
+    }
+
+    private boolean llevaResolucion() {
+        return !(TipoDocumento.COTIZACION.getValor().equals(this.tipoProceso)
+                || TipoDocumento.PEDIDO.getValor().equals(this.tipoProceso)
+                || TipoDocumento.PLAN_SEPARE.getValor().equals(this.tipoProceso)
+                || TipoDocumento.ORDER_SERVICIO.getValor().equals(this.tipoProceso));
+    }
+
+    private boolean esPlanSepare() {
+        return TipoDocumento.PLAN_SEPARE.getValor().equals(this.tipoProceso);
+    }
+
+    private boolean solicitarDatosYValidar(ResultadoValidacionInventario inventario) {
+        VistaInformacionAdicional modal = new VistaInformacionAdicional(instancias.getMenu(), obtenerPanelInformacionAdicional(),
+                lbTitulo.getText(), lbNumeroDocumento, lbNoFactura);
+        modal.setValidacionAntesDePagar(() -> validacionesGeneralesDeFacturacion(obtenerDatosClienteCargado(), inventario,
+                DatosMaestra.isFacturarSinInventario()));
+        modal.setVisible(true);
+        return modal.isAceptado();
     }
 
     public void cambiarListaCliente() {
@@ -3774,7 +3791,11 @@ public final class VistaFactura extends javax.swing.JPanel {
         } else if (!txtNombre.getText().equals("")) {
             limpiarPlacaAlCambiarCliente();
             reiniciarClienteCargado();
-            txtDiasPlazo.setText("0");
+            if (esFacturaCredito) {
+                calcularCuotasCredito();
+            } else {
+                txtDiasPlazo.setText("0");
+            }
             chkSisteCredito.setEnabled(false);
             chkSisteCredito.setSelected(false);
             txtNombre.setText("");
@@ -3842,25 +3863,16 @@ public final class VistaFactura extends javax.swing.JPanel {
     }//GEN-LAST:event_txtPlacaKeyReleased
 
     private void cmbTipoPlazoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbTipoPlazoItemStateChanged
-        // TODO add your handling code here:
+        if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+            calcularCuotasCredito();
+        }
     }//GEN-LAST:event_cmbTipoPlazoItemStateChanged
 
     private void cmbTipoPlazoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_cmbTipoPlazoKeyReleased
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            validarClienteParaCredito();
-            calcularCuotasCredito();
-        }
     }//GEN-LAST:event_cmbTipoPlazoKeyReleased
 
     private void txtCuotasKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCuotasKeyReleased
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-
-            ModeloContacto nodo = instancias.getSql().getDatosTercero(txtNit.getText());
-
-//            this.setNit(txtNit.getText(), nodo.getCupo(), nodo.getPlazo());
-            validarClienteParaCredito();
-            calcularCuotasCredito();
-        }
+        calcularCuotasCredito();
     }//GEN-LAST:event_txtCuotasKeyReleased
 
     private void txtCuotasKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCuotasKeyTyped
@@ -3868,11 +3880,10 @@ public final class VistaFactura extends javax.swing.JPanel {
     }//GEN-LAST:event_txtCuotasKeyTyped
 
     private void txtInteresKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtInteresKeyReleased
-        txtInteres.setText(txtInteres.getText().replace(".", ","));
-        //txtInteres.setText(big.setNumero2(big.getMoneda(txtInteres.getText())));
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            calcularCuotasCredito();
+        if (txtInteres.getText().contains(".")) {
+            txtInteres.setText(txtInteres.getText().replace(".", ","));
         }
+        calcularCuotasCredito();
     }//GEN-LAST:event_txtInteresKeyReleased
 
     private void txtInteresKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtInteresKeyTyped
@@ -3892,16 +3903,8 @@ public final class VistaFactura extends javax.swing.JPanel {
     }//GEN-LAST:event_dtFechaDesenvolsoOnCommit
 
     private void txtCuotaInicialKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCuotaInicialKeyReleased
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-
-            ModeloContacto nodo = instancias.getSql().getDatosTercero(txtNit.getText());
-//            this.setNit(txtNit.getText(), nodo.getCupo(), nodo.getPlazo());
-
-            validarClienteParaCredito();
-            calcularCuotasCredito();
-        } else {
-            txtCuotaInicial.setText(big.setMoneda(big.getMoneda(txtCuotaInicial.getText())));
-        }
+        txtCuotaInicial.setText(big.setMonedaExacta(big.getMoneda(textoMoneda(txtCuotaInicial.getText()))));
+        calcularCuotasCredito();
     }//GEN-LAST:event_txtCuotaInicialKeyReleased
 
     private void txtCuotaInicialKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCuotaInicialKeyTyped
@@ -3925,78 +3928,52 @@ public final class VistaFactura extends javax.swing.JPanel {
     }//GEN-LAST:event_lbNoFacturaKeyTyped
 
     private void btnReImprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReImprimirActionPerformed
-        String legal = "";
-
-        try {
-            legal = instancias.getLegal();
-        } catch (Exception e) {
+        if (!TipoDocumento.MESA.getValor().equals(tipoProceso)) {
+            return;
         }
 
-        if (tipoProceso.equals("mesa")) {
+        boolean imprimirComanda = instancias.getConfiguraciones().isRestaurante()
+                && ControladorAlertas.option("¿Quiere imprimir la comanda?");
+        boolean imprimirPrefactura = ControladorAlertas.option("¿Quiere imprimir la pre-factura?");
 
-            Boolean comanda1 = false;
-            Boolean prefactura1 = false;
+        if (imprimirComanda) {
+            reimprimirComandaMesa();
+        }
 
-            if (instancias.getConfiguraciones().isRestaurante()) {
-                if (ControladorAlertas.option("¿Quiere imprimir COMANDA?")) {
-                    comanda1 = true;
-                }
-            }
-
-            if (ControladorAlertas.option("¿Quiere imprimir PREFACTURA?")) {
-                prefactura1 = true;
-            }
-
-            if (comanda1) {
-                VistaImpresionComanda comanda = new VistaImpresionComanda(null, true, txtObservaciones.getText(), vendedorSeleccionado());
-                comanda.setInstancias(instancias, lbNoFactura.getText(), true, null);
-                comanda.setLocationRelativeTo(null);
-                comanda.setVisible(true);
-            }
-
-            if (prefactura1) {
-                BigDecimal totalNeto = big.getMoneda(txtSubTotal.getText());
-                BigDecimal porcPropina = BigDecimal.ZERO, totalPropina = BigDecimal.ZERO;
-
-                try {
-                    porcPropina = big.getBigDecimal(DatosMaestra.getPorcentajePropina());
-                } catch (Exception e) {
-                }
-
-                totalPropina = totalNeto.multiply(porcPropina).divide(big.getBigDecimal("100"));
-
-                if (!ControladorAlertas.option("¿Desea incluir propina?")) {
-                    totalPropina = BigDecimal.ZERO;
-                }
-
-                String impresoraPrefactura = "";
-                try {
-                    impresoraPrefactura = DatosMaestra.getImpresoraPrefactura();
-                } catch (Exception e) {
-                }
-
-                new GeneradorReporteFactura(instancias).ver_PrefacturaVenta("CONGELADA-" + lbNoFactura.getText(), lbNoFactura.getText(),
-                        txtObservaciones.getText(), lbNoFactura.getText(), "", instancias.getInformacionEmpresa(), totalPropina, DatosMaestra.isPrevisualizarPrefactura(), impresoraPrefactura);
-
-                String copias = "";
-                try {
-                    copias = DatosMaestra.getNumeroCopiasPrefactura();
-                } catch (Exception e) {
-                }
-
-                try {
-                    if (copias != null || !copias.equals("")) {
-                        for (int i = 0; i < Integer.parseInt(copias); i++) {
-                            new GeneradorReporteFactura(instancias).ver_PrefacturaVenta("CONGELADA-" + lbNoFactura.getText(), lbNoFactura.getText(),
-                                    txtObservaciones.getText(), lbNoFactura.getText(), "", instancias.getInformacionEmpresa(), totalPropina, DatosMaestra.isPrevisualizarPrefactura(),
-                                    impresoraPrefactura);
-                        }
-                    }
-                } catch (Exception e) {
-                }
-            }
+        if (imprimirPrefactura) {
+            reimprimirPrefacturaMesa();
         }
     }//GEN-LAST:event_btnReImprimirActionPerformed
+
+    private void reimprimirComandaMesa() {
+        VistaImpresionComanda comanda = new VistaImpresionComanda(null, true, txtObservaciones.getText(), vendedorSeleccionado());
+        comanda.setInstancias(instancias, lbNoFactura.getText(), true, null);
+        comanda.setLocationRelativeTo(null);
+        comanda.setVisible(true);
+    }
+
+    private void reimprimirPrefacturaMesa() {
+        BigDecimal porcentaje = porcentajePropinaPrefactura();
+        BigDecimal propina = ControladorAlertas.option("¿Desea incluir propina?")
+                ? big.getMoneda(txtSubTotal.getText()).multiply(porcentaje).divide(CIEN)
+                : BigDecimal.ZERO;
+
+        String numero = lbNoFactura.getText();
+        String observaciones = txtObservaciones.getText();
+        String informacionEmpresa = instancias.getInformacionEmpresa();
+        String impresora = DatosMaestra.getImpresoraPrefactura();
+        String porcentajeTexto = porcentaje.stripTrailingZeros().toPlainString();
+        GeneradorReporteFactura generador = new GeneradorReporteFactura(instancias);
+
+        new ServicioImpresionDocumentos().imprimir(TipoDocumentoImpresion.PREFACTURA,
+                (copia, imprimirDirecto) -> generador.ver_PrefacturaVenta(TipoDocumento.MESA.getPrefijoGeneral() + "-" + numero, numero,
+                        observaciones, numero, "", informacionEmpresa, propina, !imprimirDirecto, impresora, porcentajeTexto));
+    }
+
+    private BigDecimal porcentajePropinaPrefactura() {
+        BigDecimal porcentaje = Utilidades.convertirBigDecimal(DatosMaestra.getPorcentajePropina());
+        return porcentaje.signum() > 0 ? porcentaje : PORCENTAJE_PROPINA_SUGERIDA;
+    }
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         switch (this.tipoProceso) {
@@ -4902,36 +4879,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         }
 
-        String resolucion = "", numeracion = "", infoResolucion = "", infoEmpresa = "";
-
-        if (DatosMaestra.getNitEmpresa() != null) {
-            infoEmpresa = infoEmpresa + "" + DatosMaestra.getNitEmpresa() + "";
-        }
-
-        if (DatosMaestra.getNombreEmpresa() != null) {
-            infoEmpresa = infoEmpresa + "\n" + DatosMaestra.getNombreEmpresa();
-        }
-
-        if (DatosMaestra.getRegimenEmpresa() != null) {
-            infoEmpresa = infoEmpresa + "\n" + DatosMaestra.getRegimenEmpresa();
-        }
-
-        if (DatosMaestra.getDireccionEmpresa() != null) {
-            infoEmpresa = infoEmpresa + "\n" + DatosMaestra.getDireccionEmpresa();
-        }
-
-        if (DatosMaestra.getTelefonoEmpresa() != null) {
-            infoEmpresa = infoEmpresa + "\n" + DatosMaestra.getTelefonoEmpresa();
-        }
-
-        String dato1 = "", dato2 = "";
-        if (DatosMaestra.getInformacionLegal() != null) {
-            dato1 = DatosMaestra.getInformacionLegal();
-        }
-
-        if (DatosMaestra.getPiePagina() != null) {
-            dato2 = DatosMaestra.getPiePagina();
-        }
+        String resolucion = "", numeracion = "";
 
         if (instancias.getRegimen().equals("")) {
             String resol = "", desde = "", hasta = "", fecha = "";
@@ -4961,25 +4909,12 @@ public final class VistaFactura extends javax.swing.JPanel {
                 numeracion = "NUMERACION DESDE " + desde + " HASTA " + hasta;
             }
 
-            infoResolucion = infoResolucion + "\n" + resolucion + "\n" + numeracion;
-
             actualizarConsecutivo(fila);
-            String datosEmpresa = metodosGenerales.convertToMultiline(infoEmpresa);
-            String datosEmpresaReimpresion = infoEmpresa;
-            String datosEmpresaCompleto = metodosGenerales.convertToMultiline(infoEmpresa + "" + infoResolucion);
-
-            instancias.setInformacionEmpresaCompleto(datosEmpresaCompleto);
-            instancias.setDatosEmpresa(datosEmpresa, dato1, dato2, datosEmpresaCompleto, datosEmpresaReimpresion);
-            instancias.setResolucion(resolucion + "\n" + numeracion);
+            instancias.setInformacionResolucionEmpresa("\n" + resolucion + "\n" + numeracion);
         } else {
-            // Sin resolución seleccionada no se agrega información de resolución
-            String datosEmpresa = metodosGenerales.convertToMultiline(infoEmpresa);
-            String datosEmpresaReimpresion = infoEmpresa;
-            String datosEmpresaCompleto = metodosGenerales.convertToMultiline(infoEmpresa + "" + infoResolucion);
-            instancias.setDatosEmpresa(datosEmpresa, dato1, dato2, datosEmpresaCompleto, datosEmpresaReimpresion);
-            instancias.setInformacionEmpresaCompleto(datosEmpresaCompleto);
-            instancias.setResolucion(resolucion + "\n" + numeracion);
+            instancias.setInformacionResolucionEmpresa("");
         }
+        instancias.setResolucion(resolucion + "\n" + numeracion);
 
         //        if (null != instancias.getDiasAlertaResolucion()) {
         //            long aux = metodos.restarFecha(metodosGenerales.fecha(), metodos.sumarFecha(metodos.fecha(informacion[1].toString()),
@@ -5281,17 +5216,205 @@ public final class VistaFactura extends javax.swing.JPanel {
     }
 
     private void cargarLineasCotizacion(List<LineaProducto> lineas) {
-        for (int i = 0; i < lineas.size(); i++) {
-            LineaProducto linea = lineas.get(i);
-            cargarProducto(linea.getCodigo(), Utilidades.convertirBigDecimal(linea.getCantidad()), linea.getPlu(), "", "", "", false, "", "", "", "", "");
-            tblProductos.setValueAt(linea.getRango(), i, 31);
-            tblProductos.setValueAt(linea.getDescripcion(), i, 1);
-            tblProductos.setValueAt(big.setMonedaExacta(big.getBigDecimal(linea.getPrecio())), i, 2);
-            tblProductos.setValueAt(big.getBigDecimal(linea.getPorcDescuento()), i, 5);
-            tblProductos.setColumnSelectionInterval(0, 0);
-            tblProductos.setRowSelectionInterval(i, i);
-            tblProductosKeyReleased(new KeyEvent(this, WIDTH, WIDTH, WIDTH, KeyEvent.VK_ENTER));
+        boolean seleccionarDetalle = instancias.getConfiguraciones().isProductosDetallados()
+                && !TipoDocumento.COTIZACION.getValor().equals(this.tipoProceso);
+        List<String> diferencias = new ArrayList<>();
+
+        for (LineaProducto linea : lineas) {
+            BigDecimal cantidadCotizada = Utilidades.convertirBigDecimal(linea.getCantidad());
+            boolean detallado = seleccionarDetalle && esProductoDetallado(daoProducto.buscarPorCodigo(linea.getCodigo()));
+            if (detallado) {
+                ControladorAlertas.alert("Seleccione el detalle de '" + linea.getDescripcion() + "'. Cantidad cotizada: "
+                        + Utilidades.formatearCantidadVista(cantidadCotizada));
+            }
+
+            int filaInicial = tblProductos.getRowCount();
+            cargarProducto(linea.getCodigo(), cantidadCotizada, linea.getPlu(), "", "", "", false, "", "", "", "", "");
+
+            BigDecimal cantidadCargada = BigDecimal.ZERO;
+            for (int fila = filaInicial; fila < tblProductos.getRowCount(); fila++) {
+                aplicarDatosCotizacion(fila, linea);
+                cantidadCargada = cantidadCargada.add(Utilidades.convertirBigDecimal(obtenerValorTabla(fila, 3)));
+            }
+
+            if (detallado && cantidadCargada.compareTo(cantidadCotizada) != 0) {
+                diferencias.add(linea.getDescripcion() + ": cotizadas " + Utilidades.formatearCantidadVista(cantidadCotizada)
+                        + ", cargadas " + Utilidades.formatearCantidadVista(cantidadCargada));
+            }
         }
+
+        if (!diferencias.isEmpty()) {
+            ControladorAlertas.alert("Las cantidades de estos productos detallados no coinciden con la cotización: "
+                    + String.join("; ", diferencias));
+        }
+    }
+
+    private void aplicarDatosCotizacion(int fila, LineaProducto linea) {
+        tblProductos.setValueAt(linea.getRango(), fila, 31);
+        tblProductos.setValueAt(linea.getDescripcion(), fila, 1);
+        tblProductos.setValueAt(big.setMonedaExacta(big.getBigDecimal(linea.getPrecio())), fila, 2);
+        tblProductos.setValueAt(big.getBigDecimal(linea.getPorcDescuento()), fila, 5);
+        tblProductos.setColumnSelectionInterval(0, 0);
+        tblProductos.setRowSelectionInterval(fila, fila);
+        tblProductosKeyReleased(new KeyEvent(this, WIDTH, WIDTH, WIDTH, KeyEvent.VK_ENTER));
+    }
+
+    public boolean seleccionarDetallesPendientes() {
+        if (!instancias.getConfiguraciones().isProductosDetallados()) {
+            return true;
+        }
+
+        java.util.Map<String, Object[]> pendientesAgrupados = new java.util.LinkedHashMap<>();
+        for (int i = tblProductos.getRowCount() - 1; i >= 0; i--) {
+            if (!obtenerValorTabla(i, 29).isEmpty()) {
+                continue;
+            }
+            ModeloProducto producto = daoProducto.obtenerDatosProducto(obtenerValorTabla(i, 32), Bodegas.predeterminada());
+            if (!esProductoDetallado(producto)) {
+                continue;
+            }
+            String clave = String.join("|", obtenerValorTabla(i, 32), obtenerValorTabla(i, 1),
+                    Utilidades.convertirBigDecimal(obtenerValorTabla(i, 2)).stripTrailingZeros().toPlainString(),
+                    Utilidades.convertirBigDecimal(obtenerValorTabla(i, 5)).stripTrailingZeros().toPlainString(),
+                    obtenerValorTabla(i, 21), obtenerValorTabla(i, 31));
+            BigDecimal cantidad = Utilidades.convertirBigDecimal(obtenerValorTabla(i, 3));
+            Object[] existente = pendientesAgrupados.get(clave);
+            if (existente == null) {
+                pendientesAgrupados.put(clave, new Object[]{producto, obtenerValorTabla(i, 1), obtenerValorTabla(i, 2), cantidad,
+                    obtenerValorTabla(i, 5), obtenerValorTabla(i, 21), obtenerValorTabla(i, 31)});
+            } else {
+                existente[3] = ((BigDecimal) existente[3]).add(cantidad);
+            }
+            modeloPro.removeRow(i);
+        }
+        List<Object[]> pendientes = new ArrayList<>(pendientesAgrupados.values());
+        java.util.Collections.reverse(pendientes);
+
+        List<String> sinDetalle = new ArrayList<>();
+        List<String> diferencias = new ArrayList<>();
+        for (Object[] pendiente : pendientes) {
+            ModeloProducto producto = (ModeloProducto) pendiente[0];
+            String descripcion = (String) pendiente[1];
+            BigDecimal cantidadCotizada = (BigDecimal) pendiente[3];
+
+            ControladorAlertas.alert("Seleccione el detalle de '" + descripcion + "'. Cantidad cotizada: "
+                    + Utilidades.formatearCantidadVista(cantidadCotizada));
+
+            int filaInicial = tblProductos.getRowCount();
+            BigDecimal cantidadAntes = cantidadEnFactura(producto.getIdSistema());
+            VistaMovimientoDetalleProducto seleccion = new VistaMovimientoDetalleProducto(null, true, producto, null, "Salida",
+                    this.tipoProceso, BigDecimal.ZERO);
+            seleccion.setLocationRelativeTo(null);
+            seleccion.setVisible(true);
+
+            for (int fila = filaInicial; fila < tblProductos.getRowCount(); fila++) {
+                tblProductos.setValueAt(descripcion, fila, 1);
+                tblProductos.setValueAt(pendiente[2], fila, 2);
+                tblProductos.setValueAt(pendiente[4], fila, 5);
+                tblProductos.setValueAt(pendiente[5], fila, 21);
+                tblProductos.setValueAt(pendiente[6], fila, 31);
+                calcularTabla(fila, false);
+            }
+            BigDecimal cantidadCargada = cantidadEnFactura(producto.getIdSistema()).subtract(cantidadAntes);
+
+            if (cantidadCargada.signum() == 0) {
+                sinDetalle.add(descripcion);
+            } else if (cantidadCargada.compareTo(cantidadCotizada) != 0) {
+                diferencias.add(descripcion + ": cotizadas " + Utilidades.formatearCantidadVista(cantidadCotizada)
+                        + ", seleccionadas " + Utilidades.formatearCantidadVista(cantidadCargada));
+            }
+        }
+
+        if (!sinDetalle.isEmpty()) {
+            ControladorAlertas.alertFail("No se facturó: no se seleccionó el detalle de " + String.join(", ", sinDetalle));
+            return false;
+        }
+
+        if (!diferencias.isEmpty()) {
+            return ControladorAlertas.option("Las cantidades no coinciden con la cotización (" + String.join("; ", diferencias)
+                    + "). ¿Desea facturar con las cantidades seleccionadas?");
+        }
+
+        return true;
+    }
+
+    private BigDecimal cantidadEnFactura(String idSistema) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (int i = 0; i < tblProductos.getRowCount(); i++) {
+            if (idSistema.equals(obtenerValorTabla(i, 32))) {
+                total = total.add(Utilidades.convertirBigDecimal(obtenerValorTabla(i, 3)));
+            }
+        }
+        return total;
+    }
+
+    public void combinarLineasIguales() {
+        for (int i = 0; i < tblProductos.getRowCount(); i++) {
+            String clave = claveCombinacion(i);
+            BigDecimal cantidad = Utilidades.convertirBigDecimal(obtenerValorTabla(i, Constantes.COLUMNA_CANTIDAD));
+            boolean combino = false;
+
+            for (int j = tblProductos.getRowCount() - 1; j > i; j--) {
+                if (!clave.equals(claveCombinacion(j))) {
+                    continue;
+                }
+                cantidad = cantidad.add(Utilidades.convertirBigDecimal(obtenerValorTabla(j, Constantes.COLUMNA_CANTIDAD)));
+                modeloPro.removeRow(j);
+                combino = true;
+            }
+
+            if (combino) {
+                validandoCantidadDetalle = true;
+                try {
+                    tblProductos.setValueAt(Utilidades.formatearCantidadVista(cantidad), i, Constantes.COLUMNA_CANTIDAD);
+                } finally {
+                    validandoCantidadDetalle = false;
+                }
+                calcularTabla(i, false);
+            }
+        }
+    }
+
+    private String claveCombinacion(int fila) {
+        return String.join("|",
+                obtenerValorTabla(fila, Constantes.COLUMNA_ID_SISTEMA),
+                obtenerValorTabla(fila, 12),
+                obtenerValorTabla(fila, Constantes.COLUMNA_DESCRIPCION_PRODUCTO),
+                obtenerValorTabla(fila, 29),
+                obtenerValorTabla(fila, 27),
+                Utilidades.convertirBigDecimal(obtenerValorTabla(fila, Constantes.COLUMNA_VALOR_PRODUCTO)).stripTrailingZeros().toPlainString(),
+                Utilidades.convertirBigDecimal(obtenerValorTabla(fila, Constantes.COLUMNA_DESCUENTO_PORCENTAJE)).stripTrailingZeros().toPlainString(),
+                obtenerValorTabla(fila, Constantes.COLUMNA_PORCENTAJE_IVA),
+                obtenerValorTabla(fila, Constantes.COLUMNA_PORCENTAJE_IMPOCONSUMO),
+                obtenerValorTabla(fila, 21));
+    }
+
+    private boolean validarDetallesSeleccionados() {
+        if (!instancias.getConfiguraciones().isProductosDetallados()
+                || TipoDocumento.COTIZACION.getValor().equals(this.tipoProceso)
+                || TipoDocumento.NOTA_CREDITO.getValor().equals(this.tipoProceso)) {
+            return true;
+        }
+
+        List<String> sinDetalle = new ArrayList<>();
+        for (int i = 0; i < tblProductos.getRowCount(); i++) {
+            if (!obtenerValorTabla(i, 29).isEmpty()) {
+                continue;
+            }
+            ModeloProducto producto = daoProducto.obtenerDatosProducto(obtenerValorTabla(i, 32), Bodegas.predeterminada());
+            String descripcion = obtenerValorTabla(i, 1);
+            if (esProductoDetallado(producto) && !sinDetalle.contains(descripcion)) {
+                sinDetalle.add(descripcion);
+            }
+        }
+
+        if (sinDetalle.isEmpty()) {
+            return true;
+        }
+
+        ControladorAlertas.alertFail("Debe seleccionar el detalle (talla, color, serial o lote) de: " + String.join(", ", sinDetalle)
+                + ". Elimine la línea y cárguela de nuevo para elegir el detalle");
+        return false;
     }
 
     private void cargarLineasDocumento(List<LineaProducto> lineas) {
@@ -5357,153 +5480,108 @@ public final class VistaFactura extends javax.swing.JPanel {
     }
 
     public void calcularCuotasCredito() {
-
-        DefaultTableModel modeloCredito;
-        BigDecimal valorCredito = big.getMoneda(txtValorVenta.getText()).subtract(big.getMoneda(txtCuotaInicial.getText()));
-        if (valorCredito.compareTo(big.getBigDecimal("0")) == -1) {
-            valorCredito = big.getBigDecimal("0");
-        }
-        txtValorCredito.setText(big.setMoneda(valorCredito));
-
-//        txtTotalCredito.setText(big.setMonedaExacta(valorCredito));
-//        txtTotal.setText("Total: " + big.setMonedaExacta(big.getMoneda(txtTotalCredito.getText())));
-        //Para hacer la validación de que no se pase la cartera permitda sino sacar mensaje.
-        BigDecimal tot = BigDecimal.ZERO;
-        try {
-            tot = big.getMoneda(txtTotal.getText().replace("Total: ", ""));
-        } catch (Exception e) {
-        }
-
-//        this.setPlazo(txtDiasPlazo.getText(), tot);
-        if (txtNombre.getText().equals("") || txtNit.getText().equals("1010")) {
-//            ControladorAlertas.alertFail("Debe ingresar un cliente");
-            reiniciarClienteCargado();
-            txtNombre.setText("");
-            txtNit.setText("");
+        if (!esFacturaCredito) {
             return;
         }
-        int j = tblCuotas.getRowCount();
-        int tipoPlazo = 0;
 
-        if (cmbTipoPlazo.getSelectedItem().equals("Días")) {
-            tipoPlazo = 1;
-        } else if (cmbTipoPlazo.getSelectedItem().equals("Semanal")) {
-            tipoPlazo = 7;
-        } else if (cmbTipoPlazo.getSelectedItem().equals("Quincenal")) {
-            tipoPlazo = 14;
-        } else if (cmbTipoPlazo.getSelectedItem().equals("Mensual")) {
-            tipoPlazo = 1;
-        } else {
+        DefaultTableModel modeloCuotas = (DefaultTableModel) tblCuotas.getModel();
+        modeloCuotas.setRowCount(0);
 
-            modeloCredito = (DefaultTableModel) tblCuotas.getModel();
+        BigDecimal valorVenta = big.getMoneda(textoMoneda(txtValorVenta.getText()));
+        BigDecimal cuotaInicial = big.getMoneda(textoMoneda(txtCuotaInicial.getText()));
+        BigDecimal financiado = valorVenta.subtract(cuotaInicial).max(BigDecimal.ZERO).setScale(0, RoundingMode.HALF_UP);
+        txtValorCredito.setText(big.setMonedaExacta(financiado));
 
-            for (int i = 0; i < j; i++) {
-                modeloCredito.removeRow(0);
-            }
+        int numeroCuotas = enteroCampo(txtCuotas.getText());
+        String tipoPlazo = cmbTipoPlazo.getSelectedItem() != null ? cmbTipoPlazo.getSelectedItem().toString().trim() : "";
+
+        if (financiado.signum() <= 0 || numeroCuotas <= 0 || tipoPlazo.isEmpty()) {
+            txtTotalIntereses.setText(big.setMonedaExacta(BigDecimal.ZERO));
+            txtTotalCredito.setText(big.setMonedaExacta(financiado));
+            txtTotal.setText("Total: " + big.setMonedaExacta(financiado));
             txtDiasPlazo.setText("0");
             return;
         }
 
-        modeloCredito = (DefaultTableModel) tblCuotas.getModel();
+        BigDecimal tasa = big.getMoneda(textoPorcentaje(txtInteres.getText())).divide(CIEN, 10, RoundingMode.HALF_UP);
+        BigDecimal valorCuota = redondearCuota(calcularValorCuota(financiado, tasa, numeroCuotas));
+        String fechaPrimerPago = metodos.fecha(metodos.desdeDate(dtFechaDesenvolso.getCurrent()));
 
-        for (int i = 0; i < j; i++) {
-            modeloCredito.removeRow(0);
+        BigDecimal saldoCapital = financiado;
+        BigDecimal totalIntereses = BigDecimal.ZERO;
+        List<BigDecimal[]> cuotas = new ArrayList<>();
+        for (int i = 1; i <= numeroCuotas; i++) {
+            BigDecimal interes = saldoCapital.multiply(tasa).setScale(0, RoundingMode.HALF_UP);
+            BigDecimal capital = i == numeroCuotas ? saldoCapital : valorCuota.subtract(interes).min(saldoCapital);
+            saldoCapital = saldoCapital.subtract(capital);
+            totalIntereses = totalIntereses.add(interes);
+            cuotas.add(new BigDecimal[]{capital, interes, capital.add(interes), saldoCapital});
         }
 
-        if (txtCuotaInicial.getText().equals("")) {
-            txtCuotaInicial.setText(this.simbolo + " 0");
+        BigDecimal totalPagar = financiado.add(totalIntereses);
+        BigDecimal pendiente = totalPagar;
+        String ultimaFecha = fechaPrimerPago;
+        for (int i = 0; i < cuotas.size(); i++) {
+            BigDecimal[] cuota = cuotas.get(i);
+            pendiente = pendiente.subtract(cuota[2]);
+            ultimaFecha = fechaCuota(fechaPrimerPago, tipoPlazo, i);
+            modeloCuotas.addRow(new Object[]{i + 1, ultimaFecha, big.setMonedaExacta(cuota[0]), big.setMonedaExacta(cuota[1]),
+                big.setMonedaExacta(cuota[2]), big.setMonedaExacta(cuota[3]), big.setMonedaExacta(pendiente)});
         }
 
-        if (txtCuotas.getText().equals("0") || txtCuotas.getText().equals("")) {
-            return;
-        }
+        long dias = Math.max(0, metodos.restarFecha(metodosGenerales.fecha(), ultimaFecha));
+        txtDiasPlazo.setText(String.valueOf(dias));
+        txtVencimiento.setText(metodos.sumarFecha(txtFechaFactura.getText(), (int) dias));
 
-        if (txtInteres.getText().equals("")) {
-            txtInteres.setText("0");
-        }
-
-        BigDecimal valor = big.getMoneda("0"), cuotas, intereses, total, cuotaCapital, cuotaInteres,
-                cuotaTotal, porcentaje, saldo, tem, factor;
-        String fecha = metodos.fecha(metodos.desdeDate(dtFechaDesenvolso.getCurrent()));
-
-        valor = big.getMoneda(txtValorCredito.getText());
-
-        porcentaje = big.getMoneda(txtInteres.getText());
-        cuotas = big.getMoneda(txtCuotas.getText());
-        if (porcentaje.compareTo(BigDecimal.ZERO) == 0) {
-//            tem = big.getBigDecimal("0");
-//            factor = big.getBigDecimal("0");
-            total = valor;
-            intereses = big.getBigDecimal("0");
-            cuotaTotal = valor.divide(cuotas, 2, RoundingMode.HALF_UP);
-        } else {
-            tem = (BigDecimal.ONE.add((porcentaje.divide(new BigDecimal(100), 10, RoundingMode.HALF_UP)))).subtract(new BigDecimal(1));
-            factor = (tem.multiply((BigDecimal.ONE.add(tem)).pow(cuotas.intValueExact()))).divide(((BigDecimal.ONE.add(tem)).pow(cuotas.intValueExact())).subtract(BigDecimal.ONE), 10, RoundingMode.HALF_UP);
-            total = valor.multiply(factor).multiply(cuotas);
-            intereses = total.subtract(valor);
-            cuotaTotal = valor.multiply(factor);
-        }
-        saldo = valor;
-        total = BigDecimal.ZERO;
-        j = cuotas.intValueExact();
-
-        txtTotalIntereses.setText(big.setMonedaExacta(intereses));
-        String ultimaFecha = "";
-        for (int i = 1; i <= j; i++) {
-            cuotaInteres = saldo.multiply(porcentaje.divide(new BigDecimal(100)));
-            cuotaCapital = cuotaTotal.subtract(cuotaInteres);
-            if (cmbTipoPlazo.getSelectedItem().equals("Mensual")) {
-                if (i == j) {
-                    modeloCredito.addRow(new Object[]{i, metodos.sumarMeses(fecha, tipoPlazo), big.setMoneda(cuotaCapital), big.setMoneda(cuotaInteres), big.setMoneda(cuotaTotal),
-                        this.simbolo + " 0", this.simbolo + " 0"});
-                } else {
-                    if (i == 1) {
-                        modeloCredito.addRow(new Object[]{i, fecha, big.setMoneda(cuotaCapital), big.setMoneda(cuotaInteres), big.setMoneda(cuotaTotal), big.setMoneda(saldo.subtract(cuotaTotal)), big.setMoneda(total.subtract(cuotaTotal))});
-                    } else {
-                        modeloCredito.addRow(new Object[]{i, metodos.sumarMeses(fecha, tipoPlazo), big.setMoneda(cuotaCapital), big.setMoneda(cuotaInteres), big.setMoneda(cuotaTotal), big.setMoneda(saldo.subtract(cuotaTotal)), big.setMoneda(big.getBigDecimal(big.getMoneda(modeloCredito.getValueAt(i - 2, 6).toString())).subtract(cuotaTotal))});
-                    }
-                }
-                total = total.add(big.getMoneda(big.setMoneda(cuotaTotal)));
-                if (i > 1) {
-                    fecha = metodos.sumarMeses(fecha, tipoPlazo);
-                }
-            } else {
-                if (i == j) {
-                    modeloCredito.addRow(new Object[]{i, metodos.sumarFecha(fecha, tipoPlazo), big.setMoneda(cuotaCapital), big.setMoneda(cuotaInteres), big.setMoneda(cuotaTotal),
-                        this.simbolo + " 0", this.simbolo + " 0"});
-                } else {
-                    if (i == 1) {
-                        modeloCredito.addRow(new Object[]{i, fecha, big.setMoneda(cuotaCapital), big.setMoneda(cuotaInteres), big.setMoneda(cuotaTotal), big.setMoneda(saldo.subtract(cuotaTotal)), big.setMoneda(total.subtract(cuotaTotal))});
-                    } else {
-                        modeloCredito.addRow(new Object[]{i, metodos.sumarFecha(fecha, tipoPlazo), big.setMoneda(cuotaCapital), big.setMoneda(cuotaInteres), big.setMoneda(cuotaTotal), big.setMoneda(saldo.subtract(cuotaTotal)), big.setMoneda(big.getBigDecimal(big.getMoneda(modeloCredito.getValueAt(i - 2, 6).toString())).subtract(cuotaTotal))});
-                    }
-                }
-                total = total.add(big.getMoneda(big.setMoneda(cuotaTotal)));
-                if (i > 1) {
-                    fecha = metodos.sumarFecha(fecha, tipoPlazo);
-                }
-            }
-
-            ultimaFecha = fecha;
-            saldo = saldo.subtract(cuotaCapital);
-        }
-
-        long dias = metodos.restarFecha(metodosGenerales.fecha(), ultimaFecha);
-        txtDiasPlazo.setText(dias + "");
-        txtVencimiento.setText(metodos.sumarFecha(txtFechaFactura.getText(), Integer.parseInt(txtDiasPlazo.getText())));
-
-        txtTotalCredito.setText(big.setMonedaExacta(total));
-        txtTotal.setText("Total: " + big.setMoneda(big.getMoneda(txtTotalCredito.getText())));
-        //Para hacer la validación de que no se pase la cartera permitda sino sacar mensaje.
-//        this.setPlazo(txtDiasPlazo.getText(), big.getMoneda(txtTotal.getText().replace("Total: ", "")));
+        txtTotalIntereses.setText(big.setMonedaExacta(totalIntereses));
+        txtTotalCredito.setText(big.setMonedaExacta(totalPagar));
+        txtTotal.setText("Total: " + big.setMonedaExacta(totalPagar));
     }
 
-    public void validarClienteParaCredito() {
-        if (txtNombre.getText().equals("") || txtNit.getText().equals("1010")) {
-            ControladorAlertas.alertFail("Debe ingresar un cliente");
-            return;
+    private BigDecimal calcularValorCuota(BigDecimal financiado, BigDecimal tasa, int numeroCuotas) {
+        if (tasa.signum() == 0) {
+            return financiado.divide(BigDecimal.valueOf(numeroCuotas), 0, RoundingMode.HALF_UP);
+        }
+        BigDecimal factor = BigDecimal.ONE.add(tasa).pow(numeroCuotas);
+        return financiado.multiply(tasa).multiply(factor)
+                .divide(factor.subtract(BigDecimal.ONE), 0, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal redondearCuota(BigDecimal valor) {
+        return valor.divide(MULTIPLO_CUOTA, 0, RoundingMode.CEILING).multiply(MULTIPLO_CUOTA);
+    }
+
+    private String fechaCuota(String fechaPrimerPago, String tipoPlazo, int indice) {
+        switch (tipoPlazo) {
+            case "Mensual":
+                return metodos.sumarMeses(fechaPrimerPago, indice);
+            case "Quincenal":
+                return metodos.sumarFecha(fechaPrimerPago, indice * 15);
+            case "Semanal":
+                return metodos.sumarFecha(fechaPrimerPago, indice * 7);
+            default:
+                return metodos.sumarFecha(fechaPrimerPago, indice);
         }
     }
+
+    private int enteroCampo(String texto) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private String textoMoneda(String texto) {
+        String valor = texto == null ? "" : texto.trim();
+        return valor.isEmpty() || valor.equals(this.simbolo) ? "0" : valor;
+    }
+
+    private String textoPorcentaje(String texto) {
+        String valor = texto == null ? "" : texto.trim();
+        return valor.isEmpty() ? "0" : valor;
+    }
+
 
     public Object[] getOcultarIvaPanama() {
         return new Object[]{tblProductos, chkReteIva, txtRiva, cmbRtf, txtRtf, txtTotalImpoconsumo,
@@ -5758,7 +5836,7 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         if (esFacturaCredito) {
             GeneradorReporteCredito reportes = new GeneradorReporteCredito(instancias);
-            reportes.verCredito(idCreditoGenerado);
+            reportes.verCredito(idCreditoGenerado, rdCarta.isSelected());
         }
 
         if (this.tipoProceso.equals(TipoDocumento.MESA.getValor())) {
@@ -5814,16 +5892,11 @@ public final class VistaFactura extends javax.swing.JPanel {
 
     private void imprimirComanda(String condicion, String factura, String titulo, String impresoraComanda) {
         GeneradorReporteRestaurante reporteRestaurante = new GeneradorReporteRestaurante(instancias);
-        reporteRestaurante.verComanda(condicion, factura, txtObservaciones.getText(),
-                factura, titulo, DatosMaestra.isPrevisualizarComanda(), impresoraComanda, vendedorSeleccionado());
-        String copias = DatosMaestra.getNumeroCopiasComanda();
-
-        if (copias != null || !copias.isEmpty()) {
-            for (int i = 0; i < Integer.parseInt(copias); i++) {
-                reporteRestaurante.verComanda(condicion, factura, txtObservaciones.getText(),
-                        factura, titulo, DatosMaestra.isPrevisualizarComanda(), impresoraComanda, vendedorSeleccionado());
-            }
-        }
+        String observaciones = txtObservaciones.getText();
+        String vendedor = vendedorSeleccionado();
+        new ServicioImpresionDocumentos().imprimir(TipoDocumentoImpresion.COMANDA,
+                (copia, imprimirDirecto) -> reporteRestaurante.verComanda(condicion, factura, observaciones,
+                        factura, titulo, !imprimirDirecto, impresoraComanda, vendedor));
     }
 
     private boolean esNotaDebito() {
@@ -6148,11 +6221,6 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         }
 
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-        }
-
         idCreditoGenerado = credito;
     }
 
@@ -6249,7 +6317,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                 txtDiasPlazo.requestFocus();
             }
 
-            if (DatosMaestra.isCargarDiasPlazoAutomaticamente()) {
+            if (DatosMaestra.isCargarDiasPlazoAutomaticamente() && !esFacturaCredito) {
                 txtDiasPlazo.setText(nodo.getPlazo());
                 calcularDiasPlazo(null);
             }
@@ -6320,6 +6388,8 @@ public final class VistaFactura extends javax.swing.JPanel {
     }
 
     private static final BigDecimal CIEN = new BigDecimal("100");
+    private static final BigDecimal MULTIPLO_CUOTA = new BigDecimal("100");
+    private static final BigDecimal PORCENTAJE_PROPINA_SUGERIDA = BigDecimal.TEN;
     private static final BigDecimal PORCENTAJE_RETEIVA = new BigDecimal("15");
 
     public void cargarTotales() {
@@ -6375,6 +6445,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         BigDecimal totalNeto = total.subtract(descuentoGeneral).subtract(reduccionIva);
         if (esFacturaCredito) {
             txtValorVenta.setText(big.setMonedaExacta(totalNeto));
+            calcularCuotasCredito();
         } else {
             txtTotal.setText("Total: " + big.setMoneda(totalNeto));
         }
@@ -8186,7 +8257,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         documento.setTerminal(terminal);
         documento.setEstadoGeneral(EstadosTipoDocumento.PENDIENTE.getNombre());
         documento.setDevuelta(instancias.getDevuelta());
-        documento.setResolucion(instancias.getResolucion());
+        documento.setResolucion(llevaResolucion() ? instancias.getResolucion() : "");
         documento.setFechaAnulacion(metodos.fechaConsulta(metodosGenerales.fecha()));
         documento.setCopago(movimiento.getCopago() == null ? 0 : movimiento.getCopago().intValue());
         String placa = txtPlaca.getText().trim();

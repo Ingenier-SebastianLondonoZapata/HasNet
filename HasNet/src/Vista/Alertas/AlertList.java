@@ -36,17 +36,17 @@ public final class AlertList extends javax.swing.JDialog {
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        btnAceptar = new javax.swing.JButton();
-        btnDevolver = new javax.swing.JButton();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
+        btnDevolver = new Vista.Estilos.Componentes.BotonAccion();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblDetalles = new javax.swing.JTable();
+        tblDetalles = new Vista.Estilos.Componentes.TablaEstilo();
         lbMensaje = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(243, 156, 18), 2));
         jPanel1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jPanel1KeyReleased(evt);
@@ -54,22 +54,19 @@ public final class AlertList extends javax.swing.JDialog {
         });
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(214, 137, 16));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText(" ESPERA !");
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-
-        btnAceptar.setBackground(new java.awt.Color(131, 225, 71));
-        btnAceptar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnAceptar.setVariante("PRIMARIO");
         btnAceptar.setText("ACEPTAR");
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptarActionPerformed(evt);
             }
         });
-
-        btnDevolver.setBackground(new java.awt.Color(255, 178, 2));
-        btnDevolver.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnDevolver.setVariante("SECUNDARIO");
         btnDevolver.setText("DEVOLVER");
         btnDevolver.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -119,6 +116,7 @@ public final class AlertList extends javax.swing.JDialog {
         jScrollPane2.setViewportView(tblDetalles);
 
         lbMensaje.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        lbMensaje.setForeground(new java.awt.Color(44, 62, 80));
         lbMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje.setText("Message alert.");
         lbMensaje.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -278,13 +276,13 @@ public final class AlertList extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
-    private javax.swing.JButton btnDevolver;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnDevolver;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lbMensaje;
-    private javax.swing.JTable tblDetalles;
+    private Vista.Estilos.Componentes.TablaEstilo tblDetalles;
     // End of variables declaration//GEN-END:variables
 }

@@ -29,7 +29,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE HOSPITALIZACIÓN"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE HOSPITALIZACI\u00d3N"]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
@@ -366,7 +366,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
@@ -409,7 +409,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE HOSPITALIZACIÓN"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE HOSPITALIZACI\u00d3N"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="0" y="40" width="1155" height="16" uuid="ed25f36b-e164-4ee9-9c9f-91b5f593851a"/>

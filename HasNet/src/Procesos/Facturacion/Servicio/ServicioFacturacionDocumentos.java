@@ -139,6 +139,16 @@ public class ServicioFacturacionDocumentos {
             }
         }
 
+        if (TipoDocumento.COTIZACION.getValor().equals(tipoDocumento)) {
+            if (!vistaFactura.seleccionarDetallesPendientes()) {
+                errores.add(principal + ": no se seleccionó el detalle de los productos detallados.");
+                return false;
+            }
+            if (unificado) {
+                vistaFactura.combinarLineasIguales();
+            }
+        }
+
         vistaFactura.seleccionarComprobanteParaConversion(indexComprobante);
         vistaFactura.setSaltarPasosFactura(true);
 

@@ -244,7 +244,7 @@ ORDER BY id
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE ÓRDENES DE COMPRA"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE \u00d3RDENES DE COMPRA"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="800" height="14" uuid="660c11f3-004b-4d83-b461-235c0df6bf25"/>
@@ -380,7 +380,7 @@ ORDER BY id
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
@@ -397,7 +397,7 @@ ORDER BY id
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["TOTALES (" + $V{cantidadGrupos} + " órdenes)"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["TOTALES (" + $V{cantidadGrupos} + " \u00f3rdenes)"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="550" y="0" width="85" height="17" uuid="6e6ee351-6343-4e76-96c2-d12814dc1320" mode="Opaque" backcolor="#F2F2F2"/>
@@ -451,7 +451,7 @@ ORDER BY id
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE ÓRDENES DE COMPRA"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE \u00d3RDENES DE COMPRA"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="800" height="14" uuid="e7c1bcd5-777e-4c6c-8bdd-127e1497d2db"/>

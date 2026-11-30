@@ -25,7 +25,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE CUMPLEAÑOS"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE CUMPLEA\u00d1OS"]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
@@ -257,7 +257,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
@@ -286,7 +286,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE CUMPLEAÑOS"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE CUMPLEA\u00d1OS"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="0" y="40" width="975" height="16" uuid="84220f8b-68a2-47a7-86e5-90ba1186acf0"/>

@@ -2,6 +2,7 @@ package Vista.Productos;
 
 import Dao.Productos.DaoProducto;
 
+import Utilidades.Contactos.Bodegas;
 import Utilidades.Utilidades;
 import clases.Instancias;
 import clases.metodosGenerales;
@@ -218,7 +219,9 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
         this.instancias = instancias;
         this.codigo = cod;
 
-        ModeloProducto producto = daoProducto.obtenerDatosProducto(codigo, baseUtilizada);
+        String bodega = "bdProductos".equalsIgnoreCase(baseUtilizada) ? Bodegas.predeterminada()
+                : Bodegas.resolver(baseUtilizada);
+        ModeloProducto producto = daoProducto.obtenerDatosProducto(codigo, bodega);
         BigDecimal fisico = producto.getFisicoInventario() == null ? BigDecimal.ZERO : producto.getFisicoInventario();
 
         DefaultTableModel modelo = (DefaultTableModel) tblRegistros.getModel();

@@ -12,13 +12,16 @@ enum TitulosDocumento {
     ORDEN_COMPRA("ORDEN DE COMPRA", "Fecha orden:", Participante.PROVEEDOR),
     AJUSTE("AJUSTE", "Fecha ajuste:", Participante.TIPO_AJUSTE),
     ARMADO("ARMADO", "Fecha armado:", Participante.PRODUCTO),
-    EGRESO("EGRESO", "Fecha egreso:", Participante.BENEFICIARIO);
+    EGRESO("EGRESO", "Fecha egreso:", Participante.BENEFICIARIO),
+    ABONO("ABONO", "Fecha abono:", Participante.CLIENTE_CARTERA),
+    PAGO("PAGO", "Fecha pago:", Participante.PROVEEDOR);
 
     private enum Participante {
         CLIENTE("NIT CLIENTE", "CLIENTE", "Cédula o Nit:", "Nombre del cliente:", "Información del cliente"),
         PROVEEDOR("NIT PROVEEDOR", "PROVEEDOR", "Nit del proveedor:", "Nombre del proveedor:", "Información del proveedor"),
         TIPO_AJUSTE(null, "TIPO DE AJUSTE", null, "Tipo de ajuste:", "Información del responsable"),
         PRODUCTO("CÓDIGO", "PRODUCTO ARMADO", "Código del producto:", "Producto armado:", "Información del responsable"),
+        CLIENTE_CARTERA("NIT CLIENTE", "CLIENTE", "Cédula o Nit:", "Nombre del cliente:", "Información del cliente"),
         BENEFICIARIO("NIT BENEFICIARIO", "BENEFICIARIO", "Nit del beneficiario:", "Nombre del beneficiario:", "Información del beneficiario");
 
         private final String columnaIdentificador;
@@ -98,7 +101,7 @@ enum TitulosDocumento {
     }
 
     boolean tieneFiltroElectronico() {
-        return esVenta() || admiteDocumentoSoporte();
+        return this == FACTURA || admiteDocumentoSoporte();
     }
 
     String textoFiltroElectronico() {
@@ -122,7 +125,11 @@ enum TitulosDocumento {
     }
 
     boolean tieneVencimiento() {
-        return !esInventario() && this != EGRESO;
+        return !esInventario() && this != EGRESO && !esCartera();
+    }
+
+    boolean esCartera() {
+        return this == ABONO || this == PAGO;
     }
 
     boolean esInventario() {

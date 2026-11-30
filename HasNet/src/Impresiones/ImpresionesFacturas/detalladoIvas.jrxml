@@ -30,21 +30,21 @@ GROUP BY d.factura, IF(dd.porcIva > 0, dd.porcIva, IF(dd.porcImpo > 0, dd.porcIm
 	<columnHeader>
 		<band height="9">
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Opaque" x="0" y="0" width="34" height="9" backcolor="#CCCCCC" uuid="c7d0c219-e91b-43d4-9aac-28b04fe6b933"/>
+				<reportElement forecolor="#2C3E50" mode="Opaque" x="0" y="0" width="34" height="9" backcolor="#E4E8EC" uuid="c7d0c219-e91b-43d4-9aac-28b04fe6b933"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["PORC %"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Opaque" x="34" y="0" width="63" height="9" backcolor="#CCCCCC" uuid="9928aa94-61cc-4cdc-b36c-66f51ce9c359"/>
+				<reportElement forecolor="#2C3E50" mode="Opaque" x="34" y="0" width="63" height="9" backcolor="#E4E8EC" uuid="9928aa94-61cc-4cdc-b36c-66f51ce9c359"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7" isBold="true" isUnderline="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["BASE"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement mode="Opaque" x="97" y="0" width="67" height="9" backcolor="#CCCCCC" uuid="1399bc23-708d-42a6-9b96-8cbc41045fa7"/>
+				<reportElement forecolor="#2C3E50" mode="Opaque" x="97" y="0" width="67" height="9" backcolor="#E4E8EC" uuid="1399bc23-708d-42a6-9b96-8cbc41045fa7"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7" isBold="true" isUnderline="false"/>
 				</textElement>
@@ -55,21 +55,21 @@ GROUP BY d.factura, IF(dd.porcIva > 0, dd.porcIva, IF(dd.porcImpo > 0, dd.porcIm
 	<detail>
 		<band height="9" splitType="Stretch">
 			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
-				<reportElement x="97" y="0" width="67" height="9" uuid="7306c170-a1f6-49ed-a015-a71fdaab7e54"/>
+				<reportElement forecolor="#2C3E50" x="97" y="0" width="67" height="9" uuid="7306c170-a1f6-49ed-a015-a71fdaab7e54"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{SumaDeiva})]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
-				<reportElement x="34" y="0" width="63" height="9" uuid="a0caf525-2181-4fc2-a0dd-a20fc7e6f548"/>
+				<reportElement forecolor="#2C3E50" x="34" y="0" width="63" height="9" uuid="a0caf525-2181-4fc2-a0dd-a20fc7e6f548"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{SumaDetotal})]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="34" height="9" uuid="785bc495-9623-4376-9d2e-5dc203164c69"/>
+				<reportElement forecolor="#2C3E50" x="0" y="0" width="34" height="9" uuid="785bc495-9623-4376-9d2e-5dc203164c69"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 				</textElement>

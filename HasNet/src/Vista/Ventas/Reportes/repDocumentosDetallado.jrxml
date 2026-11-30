@@ -97,7 +97,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Observación: " + $F{observacion}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Observaci\u00f3n: " + $F{observacion}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="0" y="34" width="85" height="18" uuid="eac29bf3-0525-410e-9752-9c9aa16594f9" mode="Opaque" backcolor="#F7F7F7" positionType="Float"/>
@@ -566,7 +566,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>

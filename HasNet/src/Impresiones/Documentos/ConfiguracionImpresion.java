@@ -31,6 +31,12 @@ public final class ConfiguracionImpresion {
             case PEDIDO:
                 return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarPedido(),
                         DatosMaestra.isPreguntarCopiasPedido(), DatosMaestra.getNumeroCopiasPedido());
+            case COMANDA:
+                return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarComanda(),
+                        DatosMaestra.isPreguntarCopiasComanda(), DatosMaestra.getNumeroCopiasComanda());
+            case PREFACTURA:
+                return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarPrefactura(),
+                        DatosMaestra.isPreguntarCopiasPrefactura(), DatosMaestra.getNumeroCopiasPrefactura());
             default:
                 throw new IllegalArgumentException("Tipo de documento sin configuración de impresión: " + tipo);
         }

@@ -5,7 +5,13 @@
 	<property name="ireport.y" value="0"/>
 	<parameter name="id" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[select * from conPrestamoProductos where contrato=$P{id}]]>
+		<![CDATA[SELECT p.contrato, p.factura, IFNULL(pr.Codigo, dd.producto) AS producto, dd.lista, dd.cantidad, dd.descripcion, dd.total AS subtotal
+FROM bdPrestamo p
+INNER JOIN bdDocumentos d ON d.factura = p.factura AND d.tipoDocumento = 'facturacion'
+INNER JOIN bdDocumentosDetalle dd ON dd.idDocumento = d.idDocumento
+LEFT JOIN bdProductos pr ON pr.idSistema = dd.producto
+WHERE p.contrato = $P{id}
+ORDER BY dd.linea]]>
 	</queryString>
 	<field name="contrato" class="java.lang.String"/>
 	<field name="factura" class="java.lang.String"/>

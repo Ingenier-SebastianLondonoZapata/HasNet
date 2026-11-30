@@ -78,7 +78,8 @@ public class IniciarImpresion extends controladorBarraProceso {
                 servicios = PrintServiceLookup.lookupPrintServices(null, null);
 
                 Boolean existe = false;
-                for (int i = 0; i < servicios.length; i++) {
+                boolean hayImpresora = impresoraEstablecida != null && !impresoraEstablecida.trim().isEmpty();
+                for (int i = 0; hayImpresora && i < servicios.length; i++) {
                     String servicio = servicios[i].toString().split(" : ")[1];
                     if (servicio.toUpperCase().contains("\\\\SERVIDOR\\ " + impresoraEstablecida.toUpperCase())
                             || servicio.toUpperCase().contains(impresoraEstablecida.toUpperCase())) {

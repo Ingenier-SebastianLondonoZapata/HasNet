@@ -45,7 +45,7 @@ public class GeneradorReporteVeterinario extends GeneradorReporteBase {
         parametros.put("codigo", codigo);
         parametros.put("reproductivo", reproductivo);
         parametros.put("cedula", cedula);
-        parametros.put("nombreDueño", nombreDueno);
+        parametros.put("nombreDueno", nombreDueno);
         parametros.put("telefono", telefono);
         parametros.put("direccion", direccion);
         parametros.put("historia", historia);
@@ -69,7 +69,7 @@ public class GeneradorReporteVeterinario extends GeneradorReporteBase {
         parametros.put("codigo", codigo);
         parametros.put("reproductivo", reproductivo);
         parametros.put("cedula", cedula);
-        parametros.put("nombreDueño", nombreDueno);
+        parametros.put("nombreDueno", nombreDueno);
         parametros.put("telefono", telefono);
         parametros.put("direccion", direccion);
         parametros.put("historia", historia);
@@ -111,7 +111,7 @@ public class GeneradorReporteVeterinario extends GeneradorReporteBase {
         parametros.put("historia", historia);
         parametros.put("reproductivo", reproductivo);
         parametros.put("cedula", cedula);
-        parametros.put("nombreDueño", nombreDueno);
+        parametros.put("nombreDueno", nombreDueno);
         parametros.put("telefono", telefono);
         parametros.put("direccion", direccion);
         parametros.put("fecha", metodosGenerales.fecha());

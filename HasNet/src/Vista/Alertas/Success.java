@@ -37,13 +37,13 @@ public class Success extends javax.swing.JDialog {
         jLabel2 = new javax.swing.JLabel();
         lbMensaje = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        btnAceptar = new javax.swing.JButton();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(46, 204, 113), 2));
         jPanel1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jPanel1KeyReleased(evt);
@@ -51,10 +51,12 @@ public class Success extends javax.swing.JDialog {
         });
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(39, 174, 96));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText(" Exito!");
 
         lbMensaje.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        lbMensaje.setForeground(new java.awt.Color(44, 62, 80));
         lbMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje.setText("Message success.");
         lbMensaje.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -64,9 +66,7 @@ public class Success extends javax.swing.JDialog {
         });
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-
-        btnAceptar.setBackground(new java.awt.Color(131, 225, 71));
-        btnAceptar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnAceptar.setVariante("PRIMARIO");
         btnAceptar.setText("ACEPTAR");
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -185,7 +185,7 @@ public class Success extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

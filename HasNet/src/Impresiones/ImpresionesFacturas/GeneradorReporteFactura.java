@@ -122,8 +122,9 @@ public class GeneradorReporteFactura extends GeneradorReporteBase {
     }
 
     public void ver_PrefacturaVenta(String documento, String factura, String observaciones, String facturaTerm, String mesa,
-            String info, BigDecimal propina, Boolean previsualizar, String impresora) {
+            String info, BigDecimal propina, Boolean previsualizar, String impresora, String porcentajePropina) {
         Map<String, Object> parametros = new HashMap<>();
+        parametros.put("porcentajePropina", porcentajePropina);
         parametros.put("mostrarImpuestos", instancias.getRegimen().isEmpty());
         parametros.put("informacionLegalHasNet", instancias.getReporte().getInformacionLegalHasNet());
         parametros.put("factura", facturaTerm.replace("FACT-", ""));

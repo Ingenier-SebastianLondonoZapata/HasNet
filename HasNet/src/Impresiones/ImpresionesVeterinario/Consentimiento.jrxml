@@ -57,35 +57,35 @@ Yo, _________________________________________ identificado con cédula de ciudad
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["4. Teniendo en cuenta que es un tratamiento médico y/o quirúrgico en el cual están involucrados los tejidos vivos, los sistemas de defensa del organismo, y los microorganismos que habitan el cuerpo del animal, autorizo los riesgos derivados de los mismos, así como también las pruebas diagnósticas y exámenes paraclínicos que los médicos veterinarios de la " + $P{nombre} + ", realicen a mi mascota y me comprometo a asumir todos los gastos y costos relacionados con los mismos."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["4. Teniendo en cuenta que es un tratamiento m\u00e9dico y/o quir\u00fargico en el cual est\u00e1n involucrados los tejidos vivos, los sistemas de defensa del organismo, y los microorganismos que habitan el cuerpo del animal, autorizo los riesgos derivados de los mismos, as\u00ed como tambi\u00e9n las pruebas diagn\u00f3sticas y ex\u00e1menes paracl\u00ednicos que los m\u00e9dicos veterinarios de la " + $P{nombre} + ", realicen a mi mascota y me comprometo a asumir todos los gastos y costos relacionados con los mismos."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="561" width="471" height="61" uuid="19ba3ac9-5d1e-44a3-a905-d4ba9f01f2f3"/>
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["8. Acepto que la " +$P{nombre}+ " no responderá por el valor de mi animal que, por consecuencia directa de enfermedad, del cuadro infeccioso avanzado o por presentarse las complicaciones de que trata el número 3, no fue posible recuperar con los conocimientos actuales y disponibles en la " +$P{nombre}+ "."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["8. Acepto que la " +$P{nombre}+ " no responder\u00e1 por el valor de mi animal que, por consecuencia directa de enfermedad, del cuadro infeccioso avanzado o por presentarse las complicaciones de que trata el n\u00famero 3, no fue posible recuperar con los conocimientos actuales y disponibles en la " +$P{nombre}+ "."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="432" width="471" height="45" uuid="d2c275ad-d1b3-49cc-878e-44baa7d1bd96"/>
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["5. Exonero de responsabilidades a la " +$P{nombre}+ ", por las posibles reacciones individuales adversas, inmediatas o tardías, producidas por efecto del tratamiento, medicamento o procedimiento quirúrgico, mientras estos hayan sido aplicados correctamente."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["5. Exonero de responsabilidades a la " +$P{nombre}+ ", por las posibles reacciones individuales adversas, inmediatas o tard\u00edas, producidas por efecto del tratamiento, medicamento o procedimiento quir\u00fargico, mientras estos hayan sido aplicados correctamente."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="477" width="471" height="40" uuid="72d9a0a3-8340-424d-88e2-a70288d13522"/>
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["6. En caso de cronicidad o incurabilidad de mi mascota, de común acuerdo autorizo a los profesionales de la " +$P{nombre}+ " para aplicarle la eutanasia y disponer del cadáver."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["6. En caso de cronicidad o incurabilidad de mi mascota, de com\u00fan acuerdo autorizo a los profesionales de la " +$P{nombre}+ " para aplicarle la eutanasia y disponer del cad\u00e1ver."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="517" width="471" height="44" uuid="cd58046c-8e3d-4067-be93-ff46081162ae"/>
 				<textElement textAlignment="Justified" markup="styled">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["7. Autorizo a la " +$P{nombre}+ ", de manera expresa para que a través de su personal acceda a la información consignada en la historia clínica para la realización de trámites internos y externos que sean necesarios, debiendo guardar la reserva necesaria."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["7. Autorizo a la " +$P{nombre}+ ", de manera expresa para que a trav\u00e9s de su personal acceda a la informaci\u00f3n consignada en la historia cl\u00ednica para la realizaci\u00f3n de tr\u00e1mites internos y externos que sean necesarios, debiendo guardar la reserva necesaria."]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="557">
@@ -108,28 +108,28 @@ Firma médico veterinario: _________________________________TP: ______________
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["9. Asumo la responsabilidad de aquellos eventos en que por mi negligencia o por motivos ajenos a la " +$P{nombre}+ ", el procedimiento quirúrgico realizado al animal   sufra alguna complicación o se pierda dicho procedimiento. Sera de mi cargo los gastos que estos me genere."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["9. Asumo la responsabilidad de aquellos eventos en que por mi negligencia o por motivos ajenos a la " +$P{nombre}+ ", el procedimiento quir\u00fargico realizado al animal   sufra alguna complicaci\u00f3n o se pierda dicho procedimiento. Sera de mi cargo los gastos que estos me genere."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="343" width="471" height="66" uuid="0c4850ab-8330-4856-be87-0ac0d8b70ecd"/>
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Mi consentimiento es voluntario, libre de toda presión de terceros, médicos veterinarios y demás personal de la "+$P{nombre}+". Declaro que acepto las condiciones del presente documento y exonero de toda responsabilidad civil, contractual, extracontractual a la "+$P{nombre}+" en virtud del servicio que prestan al animal."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Mi consentimiento es voluntario, libre de toda presi\u00f3n de terceros, m\u00e9dicos veterinarios y dem\u00e1s personal de la "+$P{nombre}+". Declaro que acepto las condiciones del presente documento y exonero de toda responsabilidad civil, contractual, extracontractual a la "+$P{nombre}+" en virtud del servicio que prestan al animal."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="80" width="471" height="71" uuid="b30b0749-21aa-47fd-a25e-1e9ab7fa1cb3"/>
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["10. LA " + $P{nombre} + " no se responsabiliza de la perdida de animales como consecuencia de fuerza mayor, ni que aquellos que permanezcan en las instalaciones 2 días después de haber sido notificada al propietario la salida. Se cobrara tarifa de hospitalización hasta el segundo día, a partir del día 3, LA " +$P{nombre}+ " podrá disponer del animal, sin perjuicio del cobro de los servicios restados."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["10. LA " + $P{nombre} + " no se responsabiliza de la perdida de animales como consecuencia de fuerza mayor, ni que aquellos que permanezcan en las instalaciones 2 d\u00edas despu\u00e9s de haber sido notificada al propietario la salida. Se cobrara tarifa de hospitalizaci\u00f3n hasta el segundo d\u00eda, a partir del d\u00eda 3, LA " +$P{nombre}+ " podr\u00e1 disponer del animal, sin perjuicio del cobro de los servicios restados."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="151" width="471" height="71" uuid="448cc882-d327-433e-8e8f-f788ea973000"/>
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["11. Acepto pagar en su totalidad, el valor del servicio prestado a mi animal por parte de la " +$P{nombre}+ ", inmediatamente sea dado de alta. No obstante, en caso de hospitalización realizarse los abonos que determine la "+$P{nombre}+", los cuales serán acreditados al monto final de la cuenta y así, quedar a paz y salvo por todo concepto con la " +$P{nombre} +"."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["11. Acepto pagar en su totalidad, el valor del servicio prestado a mi animal por parte de la " +$P{nombre}+ ", inmediatamente sea dado de alta. No obstante, en caso de hospitalizaci\u00f3n realizarse los abonos que determine la "+$P{nombre}+", los cuales ser\u00e1n acreditados al monto final de la cuenta y as\u00ed, quedar a paz y salvo por todo concepto con la " +$P{nombre} +"."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="222" width="471" height="43" uuid="2f9bfd16-d016-4c3c-8cd9-b44d62caa777"/>
@@ -143,14 +143,14 @@ Firma médico veterinario: _________________________________TP: ______________
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["12.1  LA " +$P{nombre}+ ", no se hace responsable de los animales que por su naturaleza no pueda manejarse sin la presencia del dueño."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["12.1  LA " +$P{nombre}+ ", no se hace responsable de los animales que por su naturaleza no pueda manejarse sin la presencia del due\u00f1o."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="52" y="294" width="471" height="46" uuid="2c09cd0d-2291-4834-a037-5477991fdd98"/>
 				<textElement textAlignment="Justified">
 					<font fontName="Arial" size="11"/>
 				</textElement>
-				<textFieldExpression><![CDATA["12.2  LA "+$P{nombre}+", no se hace responsable de los daños a terceros que pueda causar el animal mientras permanezca en las instalaciones de la clínica, en presencia o no de su responsable o propietario."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["12.2  LA "+$P{nombre}+", no se hace responsable de los da\u00f1os a terceros que pueda causar el animal mientras permanezca en las instalaciones de la cl\u00ednica, en presencia o no de su responsable o propietario."]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

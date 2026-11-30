@@ -3397,7 +3397,7 @@ public class SQL {
 
     public DefaultTableModel getRegistrosCxcSepare(String factura) {
         String columNames[] = {
-            "Factura", "Doc.Cliente", "Nom.Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cart.", "Estado", "Factura Interna", "cuotas"
+            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cartera", "Estado", "Factura Interna", "cuotas"
         };
         String colName[] = {
             factura + "2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "cuotas"
@@ -3445,8 +3445,8 @@ public class SQL {
 //    }
     public DefaultTableModel getRegistrosDomicilios(String factura) {
         String columNames[] = {
-            "Factura", "Doc.Cliente", "Nom.Cliente", "Fecha Factura", "Fecha Venc.", "Valor", "Saldo", "Edad", "Estado",
-            "Factura Interna", "cuotas", "Turno", "Domiciliario", "Sel"
+            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cartera", "Estado",
+            "Factura Interna", "cuotas", "Turno", "Domiciliario", "Seleccionar"
         };
         String colName[] = {
             factura + "2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura",
@@ -4438,6 +4438,18 @@ public class SQL {
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
         ndPrestamo nodo = metodos.llenarPrestamo(data);
         return nodo;
+    }
+
+    public String getContratoCreditoFactura(String factura) {
+        String instruccion_sql = "select contrato from bdPrestamo where factura = '" + factura.replace("'", "''") + "' limit 1;";
+        String[] colName = {"contrato"};
+        boolean[] cadena = {true};
+        try {
+            Object[] data = GetRegistro(colName, cadena, instruccion_sql);
+            return data[0] == null ? "" : data[0].toString().trim();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     public boolean agregarGrupo(String codigo, String nombre, String imagen, boolean descuento, boolean visualizar, String arancel) {
@@ -7071,24 +7083,15 @@ public class SQL {
 
     public Object[][] getCuotasPrestamo(String contrato) {
         String colName[] = {
-            "numCuota", "fecha", "total", "fechaAbono", "id", "mora", "totalAbono", "saldoAtrasado", "saldoMora", "usuario"
+            "numCuota", "fecha", "total", "fechaAbono", "id", "mora", "totalAbono", "saldoAtrasado", "saldoMora", "estado"
         };
         String origen = " bdCuota";
-        Object dtDatos[][] = getDatos(colName, origen, "select numCuota, fecha, total, fechaAbono, id, mora,totalAbono,saldoAtrasado,"
-                + "saldoMora,usuario from bdCuota where contrato = '" + contrato + "'", " where contrato = '" + contrato + "'");
+        String condicion = " where contrato = '" + contrato + "'";
+        Object dtDatos[][] = getDatos(colName, origen, "select numCuota, fecha, total, fechaAbono, id, mora, totalAbono, saldoAtrasado, saldoMora, "
+                + "IF(totalAbono >= ROUND(total), 'OK', IF(CURDATE() > fecha, 'VENCIDA', 'PENDIENTE')) AS estado "
+                + "from bdCuota" + condicion + " ORDER BY numCuota + 0", condicion);
 
         return dtDatos;
-    }
-
-
-    public String estadoCuotasCreditos(String contrato, String numCuota) {
-        String colName[] = {
-            "estado"
-        };
-        String origen = " estadoCuotasCreditos";
-        Object dtDatos[][] = getDatos(colName, origen, "select estado from estadoCuotasCreditos where contrato = '" + contrato + "' and numCuota = " + numCuota + "", " where contrato = '" + contrato + "' and numCuota = " + numCuota + "");
-
-        return dtDatos[0][0].toString();
     }
 
     public String getGrupo(String producto) {
@@ -7446,8 +7449,8 @@ public class SQL {
 
     public DefaultTableModel getRegistrosCxc(String tipo) {
         String columNames[] = {
-            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Venc.", "Valor", "Saldo", "Edad Cart.", "Estado", "Factura Interna",
-            "cuotas", "Conse.Manual", "Vendedor", "Placa"
+            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cartera", "Estado", "Factura Interna",
+            "cuotas", "Otro Consecutivo", "Vendedor", "Placa"
         };
         String colName[] = {
             "facturaTerm2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "cuotas", "turno",

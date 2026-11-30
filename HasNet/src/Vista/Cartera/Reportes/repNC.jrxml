@@ -228,7 +228,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE NOTAS CRÉDITO"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE NOTAS CR\u00c9DITO"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="765" height="14" uuid="104247c9-0cb7-4b07-98b4-f09391c13582"/>
@@ -350,7 +350,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["P\u00e1gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
@@ -367,7 +367,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["TOTALES (" + $V{cantidadGrupos} + " notas crédito)"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["TOTALES (" + $V{cantidadGrupos} + " notas cr\u00e9dito)"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="515" y="0" width="85" height="17" uuid="41769c9c-c013-4f2d-9012-c31a928dd728" mode="Opaque" backcolor="#F2F2F2"/>
@@ -421,7 +421,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["REPORTE DE NOTAS CRÉDITO"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["REPORTE DE NOTAS CR\u00c9DITO"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="22" width="765" height="14" uuid="4e6ff62b-cc2b-4071-809a-7aa4b62989bf"/>

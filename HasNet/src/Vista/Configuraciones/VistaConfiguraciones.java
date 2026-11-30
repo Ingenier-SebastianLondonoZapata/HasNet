@@ -3768,7 +3768,8 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnGuardarMaestraActionPerformed
 
     private void guardarMaestra() {
-        if (!confirmarEdicionTablas(getContentPane()) || !validacionesIniciales() || !validarCobroCasco() || !validarNombresBodegas()) {
+        if (!confirmarEdicionTablas(getContentPane()) || !validacionesIniciales() || !validarCobroCasco() || !validarNombresBodegas()
+                || !validarInformacionLegal()) {
             return;
         }
 
@@ -4074,6 +4075,17 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         exigirGuardado(guardado, "la orden predeterminada");
     }
 
+    private boolean validarInformacionLegal() {
+        String legal = getCeldaTextoPorEtiqueta(tblInformacionImpresion, "Información legal", 1);
+        int longitud = legal == null ? 0 : legal.trim().length();
+        if (longitud > MAXIMO_INFORMACION_LEGAL) {
+            ControladorAlertas.alert("La información legal admite máximo " + MAXIMO_INFORMACION_LEGAL
+                    + " caracteres para que quepa en 2 líneas de la impresión (tiene " + longitud + ")");
+            return false;
+        }
+        return true;
+    }
+
     private boolean validarCobroCasco() {
         if (instancias.getConfiguraciones().isParqueadero() && rbtSi3.isSelected()
                 && obtenerCobroCasco().compareTo(BigDecimal.ZERO) <= 0) {
@@ -4162,7 +4174,9 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         instancias.getTrasladosInternos().consultarMaestros();
         instancias.getReporte().consultarMaestros();
         instancias.getReimpresion().consultarMaestros();
-        instancias.getAbonos().consultarMaestros();
+        if (instancias.getAbonos() != null) {
+            instancias.getAbonos().cargarTabla();
+        }
 
         // Buzón de solicitudes de permiso según "Módulo de solicitudes de permisos"
         if (instancias.getMenu() != null) {
@@ -4519,6 +4533,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnActualizarImpresorasActionPerformed
 
     private static final String OPCION_IMPRESION_POR_GRUPO = "Impresión por grupo";
+    private static final int MAXIMO_INFORMACION_LEGAL = 165;
 
     private void inicializarImpresionPorGrupo() {
         if (!instancias.getConfiguraciones().isRestaurante()) {
@@ -7677,7 +7692,9 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         modelo.addRow(new Object[]{"Días de plazo automáticos", false});
         modelo.addRow(new Object[]{"Mostrar devuelta en factura", false});
         modelo.addRow(new Object[]{"Validar el cupo del crédito", false});
-        modelo.addRow(new Object[]{"Activar turnos", false});
+        if (esRestaurante) {
+            modelo.addRow(new Object[]{"Activar turnos", false});
+        }
 
         modelo.addRow(new Object[]{GRUPO_PRODUCTOS, null});
         modelo.addRow(new Object[]{"Precios con impuestos", false});

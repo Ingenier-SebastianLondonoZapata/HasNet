@@ -24,7 +24,9 @@ public class DaoHistorialMovimientos {
     public enum Movimiento {
         AJUSTE("TRAS-"),
         ARMADO("CST-"),
-        EGRESO("EGR-");
+        EGRESO("EGR-"),
+        ABONO("ABONO-"),
+        PAGO("PAGO-");
 
         private final String prefijo;
 
@@ -61,6 +63,12 @@ public class DaoHistorialMovimientos {
         "Total", "Cant2", "idSistema"
     };
 
+    private static final String[] COLUMNAS_DETALLE_ABONO = {
+        "Documento", "Concepto", "Valor", "Cant", "Subtotal", "Descuento",
+        "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
+        "Valor", "Cant2", "idSistema"
+    };
+
     private final DaoGenerales daoGenerales = new DaoGenerales();
 
     private Connection conexion() {
@@ -81,14 +89,14 @@ public class DaoHistorialMovimientos {
                         + "FROM bdTraslados t";
                 condiciones.add("t.id LIKE 'TRAS-%'");
                 condiciones.add("t.tipo IN ('Ajustes Entrada', 'Ajuste Salida')");
-                agregarFiltros(condiciones, parametros, "t", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                agregarFiltros(condiciones, parametros, "t", "t.fecha", fechaInicial, fechaFinal, terminal, true, soloAnulados);
                 break;
             case ARMADO:
                 sql = "SELECT c.Id AS id, c.fecha AS fecha, P.Codigo AS nit, P.Descripcion AS nombre, c.usuario AS usuario, "
                         + "COALESCE(c.total, 0) AS total, '' AS terminal, 'ARMADO' AS tipoDocumento "
                         + "FROM bdCosteo c LEFT JOIN bdProductos P ON P.idSistema = c.producto";
                 condiciones.add("c.Id LIKE 'CST-%'");
-                agregarFiltros(condiciones, parametros, "c", fechaInicial, fechaFinal, terminal, false, soloAnulados);
+                agregarFiltros(condiciones, parametros, "c", "c.fecha", fechaInicial, fechaFinal, terminal, false, soloAnulados);
                 break;
             default:
                 sql = "SELECT e.Id AS id, e.fecha AS fecha, e.nit AS nit, e.razon AS nombre, e.usuario AS usuario, "
@@ -99,7 +107,21 @@ public class DaoHistorialMovimientos {
                     condiciones.add("e.tipoComprobante = ?");
                     parametros.add(Constantes.DOCUMENTO_SOPORTE);
                 }
-                agregarFiltros(condiciones, parametros, "e", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                agregarFiltros(condiciones, parametros, "e", "e.fecha", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                break;
+            case ABONO:
+                sql = "SELECT a.factura AS id, a.fechaFactura AS fecha, t.id AS nit, t.nombre AS nombre, a.usuario AS usuario, "
+                        + "COALESCE(a.total, 0) AS total, a.terminal AS terminal, 'ABONO' AS tipoDocumento "
+                        + "FROM bdAbonos a LEFT JOIN bdTerceros t ON t.idSistema = a.cliente";
+                condiciones.add("a.factura LIKE 'ABONO-%'");
+                agregarFiltros(condiciones, parametros, "a", "a.fechaFactura", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                break;
+            case PAGO:
+                sql = "SELECT i.id AS id, i.fechaFactura AS fecha, t.id AS nit, t.nombre AS nombre, i.usuario AS usuario, "
+                        + "COALESCE(i.total, 0) AS total, i.terminal AS terminal, 'PAGO' AS tipoDocumento "
+                        + "FROM bdIngreso i LEFT JOIN bdTerceros t ON t.idSistema = i.proveedor";
+                condiciones.add("i.id LIKE 'PAGO-%'");
+                agregarFiltros(condiciones, parametros, "i", "i.fechaFactura", fechaInicial, fechaFinal, terminal, true, soloAnulados);
                 break;
         }
 
@@ -131,10 +153,10 @@ public class DaoHistorialMovimientos {
         return documentos;
     }
 
-    private static void agregarFiltros(List<String> condiciones, List<String> parametros, String alias, String fechaInicial,
+    private static void agregarFiltros(List<String> condiciones, List<String> parametros, String alias, String campoFecha, String fechaInicial,
             String fechaFinal, String terminal, boolean tieneTerminal, boolean soloAnulados) {
         if (fechaInicial != null && fechaFinal != null) {
-            condiciones.add(alias + ".fecha >= ? AND " + alias + ".fecha <= ?");
+            condiciones.add(campoFecha + " >= ? AND " + campoFecha + " <= ?");
             parametros.add(fechaInicial);
             parametros.add(fechaFinal);
         }
@@ -167,6 +189,18 @@ public class DaoHistorialMovimientos {
                         + "COALESCE(e.tipo, '') AS observaciones, COALESCE(e.subtotal, 0) AS subtotal, COALESCE(e.iva, 0) AS iva, "
                         + "COALESCE(e.total, 0) AS total, COALESCE(e.anulada, 0) AS anulada, '' AS bodega, e.egreso AS referencia "
                         + "FROM bdEgreso e WHERE e.Id = ?";
+                break;
+            case ABONO:
+                sql = "SELECT a.factura AS id, a.cliente AS cliente, a.usuario AS usuario, a.fechaFactura AS fecha, "
+                        + "CONCAT('ABONO A ', COALESCE((SELECT b.numFactura FROM bdAbono b WHERE b.abono = a.factura LIMIT 1), '')) AS observaciones, "
+                        + "COALESCE(a.total, 0) AS subtotal, 0 AS iva, COALESCE(a.total, 0) AS total, COALESCE(a.anulada, 0) AS anulada, "
+                        + "'' AS bodega, '' AS referencia FROM bdAbonos a WHERE a.factura = ?";
+                break;
+            case PAGO:
+                sql = "SELECT i.id AS id, i.proveedor AS cliente, i.usuario AS usuario, i.fechaFactura AS fecha, "
+                        + "CONCAT('PAGO A ', COALESCE((SELECT b.numFactura FROM bdAbono b WHERE b.abono = i.id LIMIT 1), '')) AS observaciones, "
+                        + "COALESCE(i.total, 0) AS subtotal, 0 AS iva, COALESCE(i.total, 0) AS total, COALESCE(i.anulada, 0) AS anulada, "
+                        + "'' AS bodega, '' AS referencia FROM bdIngreso i WHERE i.id = ?";
                 break;
         }
 
@@ -231,6 +265,18 @@ public class DaoHistorialMovimientos {
                         + "FROM bdEgresoCods d WHERE d.egreso IN ('" + id + "', "
                         + "(SELECT e.egreso FROM bdEgreso e WHERE e.Id = '" + id + "' LIMIT 1))";
                 break;
+            case ABONO:
+                sql = "SELECT c.factura2 AS Codigo, 'ABONO A FACTURA' AS descripcion, COALESCE(c.valor, 0) AS lista, 1 AS cantidad, "
+                        + "COALESCE(c.valor, 0) AS subtotal, 0 AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(c.valor, 0) AS total, 1 AS cant2, "
+                        + "c.factura2 AS idSistema FROM bdCxc c WHERE c.recibo = '" + id + "' AND c.tipo = 'ABONO' ORDER BY c.Id";
+                break;
+            case PAGO:
+                sql = "SELECT p.ingreso AS Codigo, 'PAGO A COMPRA' AS descripcion, COALESCE(p.valor, 0) AS lista, 1 AS cantidad, "
+                        + "COALESCE(p.valor, 0) AS subtotal, 0 AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(p.valor, 0) AS total, 1 AS cant2, "
+                        + "p.ingreso AS idSistema FROM bdCxp p WHERE p.recibo = '" + id + "' AND p.tipo = 'PAGO' ORDER BY p.Id";
+                break;
         }
 
         Object[][] datos = daoGenerales.obtenerDatosTabla(COLUMNAS_DETALLE_BD, sql);
@@ -248,6 +294,9 @@ public class DaoHistorialMovimientos {
                 return COLUMNAS_DETALLE_AJUSTE;
             case ARMADO:
                 return COLUMNAS_DETALLE_ARMADO;
+            case ABONO:
+            case PAGO:
+                return COLUMNAS_DETALLE_ABONO;
             default:
                 return COLUMNAS_DETALLE_EGRESO;
         }
