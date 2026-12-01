@@ -8,7 +8,6 @@ import Utilidades.Contactos.Bodegas;
 
 import Dao.Productos.DaoProducto;
 
-import Impresiones.ImpresionesOrdenServicio.GeneradorReporteOrdenServicio;
 import Modelo.Solicitudes.AccionesPermisos;
 import clases.Instancias;
 import clases.Parqueadero.ndLavado;
@@ -1694,7 +1693,16 @@ public class infLavadero extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtDiasPlazoKeyReleased
 
     private void btnReImprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReImprimirActionPerformed
-        new GeneradorReporteOrdenServicio(instancias).ver_oServicio("OSERV-" + txtoServicio.getText(), txtObservaciones.getText(), false, "OrdenNormal");
+        Impresiones.ImpresionesFacturas.DatosImpresionFactura datos = new Impresiones.ImpresionesFacturas.DatosImpresionFactura()
+                .setTipoDocumento(Enums.TipoDocumento.ORDER_SERVICIO)
+                .setFactura("OSERV-" + txtoServicio.getText())
+                .setNombreReporte("factura" + instancias.getRegimen())
+                .setImpresora(Utilidades.DatosMaestra.getImpresoraMediaCarta())
+                .setInformacionEmpresa(instancias.getInformacionEmpresa())
+                .setObservaciones(txtObservaciones.getText())
+                .setLegal(instancias.getLegal())
+                .setPie(instancias.getPie());
+        new Impresiones.ImpresionesFacturas.GeneradorReporteFactura(instancias).imprimirFactura(datos, "Reimpresión", false);
     }//GEN-LAST:event_btnReImprimirActionPerformed
 
     private void cmbEstadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEstadosActionPerformed

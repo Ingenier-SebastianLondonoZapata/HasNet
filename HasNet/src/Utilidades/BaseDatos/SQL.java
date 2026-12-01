@@ -6303,6 +6303,12 @@ public class SQL {
         return dtDatos;
     }
 
+    public Object[][] getAbonosVigentesDocumento(String documento) {
+        String colName[] = {"recibo", "vencimiento", "valor"};
+        String condicion = " where tipo = 'ABONO' and estado <> 'ANULADA' and factura2 = '" + documento.replace("'", "''") + "'";
+        return getDatos(colName, " bdCxc ", "select recibo, vencimiento, valor FROM bdCxc" + condicion + " order by Id", condicion);
+    }
+
     public String getNombreCup(String id) {
 
         String instruccion_sql = "select descripcion from bdCups where Id='" + id + "'; ";

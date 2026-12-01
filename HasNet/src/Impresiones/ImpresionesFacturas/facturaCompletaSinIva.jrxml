@@ -509,7 +509,9 @@ ORDER BY MIN(dd.idDetalle)]]>
 				<textFieldExpression><![CDATA[$P{tipoFact}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="53" y="119" width="237" height="12" forecolor="#2C3E50" uuid="a6ecfe68-ab40-446e-bef9-b0436b0669c8"/>
+				<reportElement x="53" y="119" width="237" height="12" forecolor="#2C3E50" uuid="a6ecfe68-ab40-446e-bef9-b0436b0669c8">
+					<printWhenExpression><![CDATA[Boolean.valueOf((!String.valueOf($F{direccion}).trim().isEmpty() && !"null".equals(String.valueOf($F{direccion})) && !"0".equals(String.valueOf($F{direccion}).trim())))]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
 				</textElement>
@@ -587,7 +589,9 @@ ORDER BY MIN(dd.idDetalle)]]>
 				<text><![CDATA[Vencimiento]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="337" y="95" width="82" height="12" forecolor="#2C3E50" uuid="ec5a8bc0-663f-45c8-bb50-c079aa4db5f6"/>
+				<reportElement x="337" y="95" width="82" height="12" forecolor="#2C3E50" uuid="ec5a8bc0-663f-45c8-bb50-c079aa4db5f6">
+					<printWhenExpression><![CDATA[Boolean.valueOf((!String.valueOf($F{telefono}).trim().isEmpty() && !"null".equals(String.valueOf($F{telefono})) && !"0".equals(String.valueOf($F{telefono}).trim())))]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
 				</textElement>
@@ -616,7 +620,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</textField>
 			<staticText>
 				<reportElement x="1" y="131" width="52" height="12" forecolor="#5F6B77" uuid="356aa334-14d5-4e4c-aee9-a9871e846360">
-					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue())) && (!String.valueOf($F{eps}).trim().isEmpty() && !"null".equals(String.valueOf($F{eps})) && !"0".equals(String.valueOf($F{eps}).trim())))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue())) && (!String.valueOf($F{vendedor}).trim().isEmpty() && !"null".equals(String.valueOf($F{vendedor})) && !"0".equals(String.valueOf($F{vendedor}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9" isBold="true"/>
@@ -634,7 +638,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="53" y="131" width="237" height="12" forecolor="#2C3E50" uuid="97bfdb37-f8fe-4923-86d8-6716d5688c6e">
-					<printWhenExpression><![CDATA[$P{esMedico}]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf(($P{esMedico}) && (!String.valueOf($F{eps}).trim().isEmpty() && !"null".equals(String.valueOf($F{eps})) && !"0".equals(String.valueOf($F{eps}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
@@ -652,7 +656,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="337" y="119" width="85" height="12" forecolor="#2C3E50" uuid="510da83c-213a-48ca-a625-da14b337579d">
-					<printWhenExpression><![CDATA[$P{esMedico}]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf(($P{esMedico}) && (!String.valueOf($F{nombreEps}).trim().isEmpty() && !"null".equals(String.valueOf($F{nombreEps})) && !"0".equals(String.valueOf($F{nombreEps}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
@@ -660,7 +664,9 @@ ORDER BY MIN(dd.idDetalle)]]>
 				<textFieldExpression><![CDATA[$F{nombreEps}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="53" y="107" width="237" height="12" forecolor="#2C3E50" uuid="6bf76e49-6b22-4dfb-845c-2e0c31359a0a"/>
+				<reportElement x="53" y="107" width="237" height="12" forecolor="#2C3E50" uuid="6bf76e49-6b22-4dfb-845c-2e0c31359a0a">
+					<printWhenExpression><![CDATA[Boolean.valueOf((!String.valueOf($F{nombre}).trim().isEmpty() && !"null".equals(String.valueOf($F{nombre})) && !"0".equals(String.valueOf($F{nombre}).trim())))]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
 				</textElement>
@@ -682,7 +688,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="53" y="131" width="237" height="12" forecolor="#2C3E50" uuid="e9a0c5c7-6c86-4b99-a1ee-84b9b0cd7710">
-					<printWhenExpression><![CDATA[Boolean.valueOf(!$P{esMedico}.booleanValue())]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue())) && (!String.valueOf($F{vendedor}).trim().isEmpty() && !"null".equals(String.valueOf($F{vendedor})) && !"0".equals(String.valueOf($F{vendedor}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
@@ -709,7 +715,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</textField>
 			<staticText>
 				<reportElement x="295" y="119" width="42" height="12" forecolor="#5F6B77" uuid="e821382c-972d-43e0-a29c-60caefd766b2">
-					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue() && $P{ordenServicio}.equalsIgnoreCase("SI"))) && (!String.valueOf($F{nombreEps}).trim().isEmpty() && !"null".equals(String.valueOf($F{nombreEps})) && !"0".equals(String.valueOf($F{nombreEps}).trim())))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue() && $P{ordenServicio}.equalsIgnoreCase("SI"))) && (!String.valueOf($F{placa}).trim().isEmpty() && !"null".equals(String.valueOf($F{placa})) && !"0".equals(String.valueOf($F{placa}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9" isBold="true"/>
@@ -718,7 +724,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="337" y="131" width="82" height="12" forecolor="#2C3E50" uuid="06accd6e-96ec-4922-86aa-78d5adb1fd9c">
-					<printWhenExpression><![CDATA[Boolean.valueOf(!$P{esMedico}.booleanValue() && $P{ordenServicio}.equalsIgnoreCase("SI"))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue() && $P{ordenServicio}.equalsIgnoreCase("SI"))) && (!String.valueOf($F{tipo}).trim().isEmpty() && !"null".equals(String.valueOf($F{tipo})) && !"0".equals(String.valueOf($F{tipo}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
@@ -727,7 +733,7 @@ ORDER BY MIN(dd.idDetalle)]]>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="337" y="119" width="82" height="12" forecolor="#2C3E50" uuid="00d38cf1-7e54-4f6c-a03c-d103bb95328f">
-					<printWhenExpression><![CDATA[Boolean.valueOf(!$P{esMedico}.booleanValue() && $P{ordenServicio}.equalsIgnoreCase("SI"))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[Boolean.valueOf((Boolean.valueOf(!$P{esMedico}.booleanValue() && $P{ordenServicio}.equalsIgnoreCase("SI"))) && (!String.valueOf($F{placa}).trim().isEmpty() && !"null".equals(String.valueOf($F{placa})) && !"0".equals(String.valueOf($F{placa}).trim())))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
@@ -744,7 +750,9 @@ ORDER BY MIN(dd.idDetalle)]]>
 				<text><![CDATA[Tipo:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="337" y="107" width="82" height="12" forecolor="#2C3E50" uuid="fff31e40-d159-4bf3-af27-c5614dca5157"/>
+				<reportElement x="337" y="107" width="82" height="12" forecolor="#2C3E50" uuid="fff31e40-d159-4bf3-af27-c5614dca5157">
+					<printWhenExpression><![CDATA[Boolean.valueOf((!String.valueOf($F{ciudad}).trim().isEmpty() && !"null".equals(String.valueOf($F{ciudad})) && !"0".equals(String.valueOf($F{ciudad}).trim())))]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font fontName="Arial" size="9"/>
 				</textElement>

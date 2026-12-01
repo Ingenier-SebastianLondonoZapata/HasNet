@@ -6,7 +6,6 @@ import Impresiones.Documentos.ServicioImpresionDocumentos;
 import Impresiones.Documentos.TipoDocumentoImpresion;
 import Impresiones.ImpresionesFacturas.DatosImpresionFactura;
 import Impresiones.ImpresionesFacturas.GeneradorReporteFactura;
-import Impresiones.ImpresionesOrdenServicio.GeneradorReporteOrdenServicio;
 import Vista.Restaurante.VistaCambiarMesa;
 import Vista.Restaurante.PanelGruposCompacto;
 import Vista.Restaurante.VistaImpresionComanda;
@@ -950,13 +949,10 @@ public final class VistaFactura extends javax.swing.JPanel {
                         instancias.getInformacionEmpresa(), observaciones, legal, pie));
                 break;
 
-            case "orden": {
-                String reporteOrden = reporteOrdenServicio();
-                servicio.imprimir(TipoDocumentoImpresion.ORDEN_SERVICIO, (copia, imprimirDirecto)
-                        -> new GeneradorReporteOrdenServicio(instancias).ver_oServicio(factura, observaciones,
-                                imprimirDirecto, reporteOrden));
+            case "orden":
+                imprimirDocumento(TipoDocumentoImpresion.ORDEN_SERVICIO, datosDocumento(TipoDocumento.ORDER_SERVICIO, factura,
+                        instancias.getInformacionEmpresa(), observaciones, legal, pie));
                 break;
-            }
 
             case "pedido":
                 imprimirDocumento(TipoDocumentoImpresion.PEDIDO, datosDocumento(TipoDocumento.PEDIDO, factura,
@@ -1008,19 +1004,6 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .setObservaciones(txtObservaciones.getText())
                 .setLegal(textoImpresion(instancias::getLegal))
                 .setPie(textoImpresion(instancias::getPie));
-    }
-
-    private String reporteOrdenServicio() {
-        if (rdMediaCarta.isSelected()) {
-            return "OrdenNormal";
-        }
-        if (rdCarta.isSelected()) {
-            return "OrdenNormalCompleta";
-        }
-        if (rdPos.isSelected()) {
-            return "OrdenPos";
-        }
-        return "";
     }
 
     private List<String> gruposDeProductos() {
@@ -3250,7 +3233,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         ModeloContacto datosCliente = obtenerDatosClienteCargado();
 
         tipoComprobanteValidado = obtenerTipoComprobante();
-        boolean validado = (esPlanSepare() || esFacturaCredito || esDomicilio()) && !saltarPasosFactura && !facturacionDesdeDocumentos
+        boolean validado = abrirInformacionAntesDeGuardar()
                 ? solicitarDatosYValidar(resultadoValidacion)
                 : validacionesGeneralesDeFacturacion(datosCliente, resultadoValidacion, DatosMaestra.isFacturarSinInventario());
         if (!validado) {
@@ -3553,6 +3536,10 @@ public final class VistaFactura extends javax.swing.JPanel {
 
     private boolean esPlanSepare() {
         return TipoDocumento.PLAN_SEPARE.getValor().equals(this.tipoProceso);
+    }
+
+    private boolean abrirInformacionAntesDeGuardar() {
+        return !saltarPasosFactura && !facturacionDesdeDocumentos && !seMostraraPanelDePago();
     }
 
     private boolean solicitarDatosYValidar(ResultadoValidacionInventario inventario) {

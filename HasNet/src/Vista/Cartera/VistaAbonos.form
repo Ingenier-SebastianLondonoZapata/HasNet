@@ -81,22 +81,22 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="jScrollPane3" max="32767" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="pnlDatos" min="400" max="32767" attributes="0"/>
-                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                                  <Component id="pnlDatos" max="32767" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="lbAbono" min="-2" pref="130" max="-2" attributes="0"/>
                                       <Component id="txtNoAbono" min="-2" pref="130" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="pnlAbonos" min="520" max="32767" attributes="0"/>
-                                  <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                                  <Component id="pnlSaldo" min="300" max="520" attributes="0"/>
+                                  <Component id="pnlAbonos" max="32767" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="pnlSaldo" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="jScrollPane3" max="32767" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -105,22 +105,21 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="pnlDatos" min="-2" max="-2" attributes="0"/>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                              <Group type="102" attributes="0">
                                   <Component id="lbAbono" min="-2" pref="24" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
                                   <Component id="txtNoAbono" min="-2" pref="40" max="-2" attributes="0"/>
                               </Group>
+                              <Component id="pnlDatos" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="pnlAbonos" min="-2" max="-2" attributes="0"/>
                               <Component id="pnlSaldo" min="-2" max="-2" attributes="0"/>
+                              <Component id="pnlAbonos" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                          <Component id="jScrollPane3" pref="227" max="32767" attributes="0"/>
-                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                          <Component id="jScrollPane3" pref="191" max="32767" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -137,18 +136,18 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNit" min="140" pref="250" max="32767" attributes="0"/>
-                                  <Component id="txtNit" min="140" pref="250" max="32767" attributes="0"/>
+                                  <Component id="lbNit" min="140" max="32767" attributes="0"/>
+                                  <Component id="txtNit" min="140" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNombre" min="200" pref="470" max="32767" attributes="0"/>
-                                  <Component id="txtNombre" min="200" pref="470" max="32767" attributes="0"/>
+                                  <Component id="lbNombre" min="200" max="32767" attributes="0"/>
+                                  <Component id="txtNombre" min="200" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbValor" min="140" pref="250" max="32767" attributes="0"/>
-                                  <Component id="txtValor" min="140" pref="250" max="32767" attributes="0"/>
+                                  <Component id="lbValor" min="140" max="32767" attributes="0"/>
+                                  <Component id="txtValor" min="140" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
@@ -179,7 +178,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="CC/NIT"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -200,7 +199,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Nombre"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -222,7 +221,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Valor factura"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -254,9 +253,9 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="jPanel7" max="32767" attributes="0"/>
                                   <Component id="jSeparator1" max="32767" attributes="0"/>
-                                  <Component id="jPanel9" max="32767" attributes="0"/>
+                                  <Component id="jPanel9" pref="471" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -323,7 +322,7 @@
                               <ComponentRef name="grupoAbono"/>
                             </Property>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="14" style="1"/>
+                              <Font name="Arial" size="14" style="1"/>
                             </Property>
                             <Property name="selected" type="boolean" value="true"/>
                             <Property name="text" type="java.lang.String" value="Abono &#xfa;nica factura"/>
@@ -342,7 +341,7 @@
                               <ComponentRef name="grupoAbono"/>
                             </Property>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="14" style="1"/>
+                              <Font name="Arial" size="14" style="1"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Abono m&#xfa;ltiples facturas"/>
                           </Properties>
@@ -360,102 +359,7 @@
                         </Property>
                       </Properties>
 
-                      <Layout>
-                        <DimensionLayout dim="0">
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" alignment="0" attributes="0">
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbTituloMediosPago" max="32767" attributes="0"/>
-                                      <Component id="lbTituloDeducciones" max="32767" attributes="0"/>
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="lbEfectivo" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtEfectivo" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="lbEfectivo1" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtIva" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="lbNC2" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtDescuentos" min="90" pref="120" max="32767" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="lbTargeta" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtTargeta" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="lbCheque1" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtIca" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="lbComprobante" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtComprobante" min="90" pref="120" max="32767" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="lbCheque" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtCheque" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="lbTargeta1" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtFuente" min="90" pref="120" max="32767" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="lbNC" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtNC" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="lbNC1" min="90" pref="120" max="32767" attributes="0"/>
-                                              <Component id="txtOtro" min="90" pref="120" max="32767" attributes="0"/>
-                                          </Group>
-                                      </Group>
-                                  </Group>
-                                  <EmptySpace max="-2" attributes="0"/>
-                              </Group>
-                          </Group>
-                        </DimensionLayout>
-                        <DimensionLayout dim="1">
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" alignment="0" attributes="0">
-                                  <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                  <Component id="lbTituloMediosPago" min="-2" pref="18" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbEfectivo" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbTargeta" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbCheque" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbNC" min="-2" pref="18" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtEfectivo" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtTargeta" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtCheque" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtNC" min="-2" pref="28" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                                  <Component id="lbTituloDeducciones" min="-2" pref="18" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbEfectivo1" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbCheque1" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbTargeta1" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbNC1" min="-2" pref="18" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtIva" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtIca" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtFuente" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtOtro" min="-2" pref="28" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbNC2" min="-2" pref="18" max="-2" attributes="0"/>
-                                      <Component id="lbComprobante" min="-2" pref="18" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtDescuentos" min="-2" pref="28" max="-2" attributes="0"/>
-                                      <Component id="txtComprobante" min="-2" pref="28" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                              </Group>
-                          </Group>
-                        </DimensionLayout>
-                      </Layout>
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout"/>
                       <SubComponents>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTituloMediosPago">
                           <Properties>
@@ -466,7 +370,15 @@
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                               <Font name="Century Gothic" size="11" style="1"/>
                             </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[10, 18]"/>
+                            </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="0" gridWidth="4" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="4" insetsLeft="10" insetsBottom="0" insetsRight="10" anchor="17" weightX="0.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTituloDeducciones">
                           <Properties>
@@ -477,19 +389,35 @@
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                               <Font name="Century Gothic" size="11" style="1"/>
                             </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[10, 18]"/>
+                            </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="3" gridWidth="4" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="10" insetsLeft="10" insetsBottom="0" insetsRight="10" anchor="17" weightX="0.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbEfectivo">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Efectivo"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
                           <Events>
                             <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="lbEfectivoKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="10" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtEfectivo">
                           <Properties>
@@ -497,21 +425,37 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Efectivo" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
                             <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtEfectivoFocusGained"/>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtEfectivoKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="2" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="10" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbEfectivo1">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Retenci&#xf3;n IVA"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="4" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="10" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtIva">
                           <Properties>
@@ -519,12 +463,20 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Efectivo" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
                             <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txtIvaFocusGained"/>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIvaKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="5" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="10" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtIca">
                           <Properties>
@@ -532,20 +484,36 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Cheque" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtIcaKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="1" gridY="5" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCheque1">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Retenci&#xf3;n ICA"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="1" gridY="4" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtCheque">
                           <Properties>
@@ -553,29 +521,53 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Cheque" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtChequeKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="2" gridY="2" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCheque">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Cheque"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="2" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTargeta">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Tarjeta"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtTargeta">
                           <Properties>
@@ -583,20 +575,36 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Tarjeta" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTargetaKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="1" gridY="2" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTargeta1">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Retenci&#xf3;n fuente"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="2" gridY="4" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFuente">
                           <Properties>
@@ -604,11 +612,19 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Tarjeta" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFuenteKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="2" gridY="5" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtOtro">
                           <Properties>
@@ -616,20 +632,36 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Nota credito" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtOtroKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="3" gridY="5" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="10" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNC1">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Otros"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="3" gridY="4" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="10" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNC">
                           <Properties>
@@ -637,20 +669,36 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Nota credito" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
-                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNCKeyReleased"/>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNCKeyTyped"/>
+                            <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtNCKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="3" gridY="2" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="10" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNC">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Nota cr&#xe9;dito"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="3" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="0" insetsRight="10" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtDescuentos">
                           <Properties>
@@ -658,29 +706,53 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Nota credito" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDescuentosKeyTyped"/>
                             <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDescuentosKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="7" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="10" insetsBottom="6" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNC2">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Descuentos"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[100, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="0" gridY="6" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="10" insetsLeft="10" insetsBottom="0" insetsRight="8" anchor="17" weightX="1.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbComprobante">
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="N&#xfa;mero de comprobante"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="12" style="1"/>
+                              <Font name="Arial" size="12" style="1"/>
+                            </Property>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[10, 18]"/>
                             </Property>
                           </Properties>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="1" gridY="6" gridWidth="2" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="10" insetsLeft="0" insetsBottom="0" insetsRight="8" anchor="17" weightX="0.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtComprobante">
                           <Properties>
@@ -688,11 +760,19 @@
                               <Font name="Century Gothic" size="14" style="0"/>
                             </Property>
                             <Property name="name" type="java.lang.String" value="Comprobante" noResource="true"/>
+                            <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                              <Dimension value="[10, 28]"/>
+                            </Property>
                           </Properties>
                           <Events>
                             <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtComprobanteKeyTyped"/>
                             <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtComprobanteKeyReleased"/>
                           </Events>
+                          <Constraints>
+                            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                              <GridBagConstraints gridX="1" gridY="7" gridWidth="2" gridHeight="1" fill="2" ipadX="0" ipadY="0" insetsTop="2" insetsLeft="0" insetsBottom="6" insetsRight="8" anchor="17" weightX="0.0" weightY="0.0"/>
+                            </Constraint>
+                          </Constraints>
                         </Component>
                       </SubComponents>
                     </Container>
@@ -711,21 +791,21 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="lbAbonado" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="txtAbonado" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="lbNit25" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="txtSaldoTotal" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="lbNit24" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="txtSaldo" min="120" pref="180" max="32767" attributes="0"/>
+                                          <Component id="lbAbonado" min="120" max="32767" attributes="0"/>
+                                          <Component id="txtAbonado" min="120" max="32767" attributes="0"/>
+                                          <Component id="lbNit25" min="120" max="32767" attributes="0"/>
+                                          <Component id="txtSaldoTotal" min="120" max="32767" attributes="0"/>
+                                          <Component id="lbNit24" min="120" pref="198" max="32767" attributes="0"/>
+                                          <Component id="txtSaldo" min="120" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="lbPendiente" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="txtPendiente" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="lbNit27" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="txtTotalAbonos" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="lbNit26" min="120" pref="180" max="32767" attributes="0"/>
-                                          <Component id="txtSaldoCuentas" min="120" pref="180" max="32767" attributes="0"/>
+                                          <Component id="lbPendiente" min="120" max="32767" attributes="0"/>
+                                          <Component id="txtPendiente" min="120" max="32767" attributes="0"/>
+                                          <Component id="lbNit27" min="120" max="32767" attributes="0"/>
+                                          <Component id="txtTotalAbonos" min="120" max="32767" attributes="0"/>
+                                          <Component id="lbNit26" min="120" pref="222" max="32767" attributes="0"/>
+                                          <Component id="txtSaldoCuentas" min="120" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                   <Component id="jPanel11" max="32767" attributes="0"/>
@@ -780,7 +860,7 @@
                         <Property name="editable" type="boolean" value="false"/>
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="28" style="0"/>
+                          <Font name="Arial" size="24" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
                       </Properties>
@@ -794,7 +874,7 @@
                         <Property name="horizontalAlignment" type="int" value="2"/>
                         <Property name="text" type="java.lang.String" value="Saldo despu&#xe9;s del abono"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -803,7 +883,7 @@
                         <Property name="horizontalAlignment" type="int" value="2"/>
                         <Property name="text" type="java.lang.String" value="Saldo actual"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -812,7 +892,7 @@
                         <Property name="editable" type="boolean" value="false"/>
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="28" style="0"/>
+                          <Font name="Arial" size="24" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
                       </Properties>
@@ -826,7 +906,7 @@
                         <Property name="horizontalAlignment" type="int" value="2"/>
                         <Property name="text" type="java.lang.String" value="Saldo cuentas seleccionadas"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -836,13 +916,13 @@
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="text" type="java.lang.String" value="0"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="28" style="0"/>
+                          <Font name="Arial" size="24" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
                       </Properties>
                       <Events>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyReleased"/>
                         <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyTyped"/>
+                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtSaldoCuentasKeyReleased"/>
                       </Events>
                     </Component>
                     <Container class="javax.swing.JPanel" name="jPanel11">
@@ -913,7 +993,7 @@
                         <Property name="horizontalAlignment" type="int" value="2"/>
                         <Property name="text" type="java.lang.String" value="Abonado"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -922,7 +1002,7 @@
                         <Property name="horizontalAlignment" type="int" value="2"/>
                         <Property name="text" type="java.lang.String" value="Pendiente"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -944,7 +1024,7 @@
                         <Property name="horizontalAlignment" type="int" value="2"/>
                         <Property name="text" type="java.lang.String" value="Total abonado con este pago"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -953,7 +1033,7 @@
                         <Property name="editable" type="boolean" value="false"/>
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="28" style="0"/>
+                          <Font name="Arial" size="24" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="CC/NIT" noResource="true"/>
                       </Properties>
@@ -1049,13 +1129,13 @@
                               <Component id="lbNit6" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                               <Component id="cmbTipo" min="-2" pref="260" max="-2" attributes="0"/>
-                              <EmptySpace pref="20" max="32767" attributes="0"/>
+                              <EmptySpace pref="450" max="32767" attributes="0"/>
                               <Component id="btnActualizar" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Component id="jPanel1" max="32767" attributes="0"/>
                           <Component id="jScrollPane1" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace pref="20" max="32767" attributes="0"/>
+                              <EmptySpace pref="295" max="32767" attributes="0"/>
                               <Component id="txtTotalizado" min="0" pref="360" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               <Component id="btnBuscarCuentaPendiente" min="-2" pref="140" max="-2" attributes="0"/>
@@ -1079,12 +1159,12 @@
                       <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                       <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                      <Component id="jScrollPane1" pref="372" max="32767" attributes="0"/>
+                      <Component id="jScrollPane1" pref="337" max="32767" attributes="0"/>
                       <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="2" attributes="0">
-                          <Component id="txtTotalizado" alignment="2" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="btnBuscarCuentaPendiente" alignment="2" min="-2" pref="40" max="-2" attributes="0"/>
                           <Component id="btnFacturar" alignment="2" min="-2" pref="40" max="-2" attributes="0"/>
+                          <Component id="txtTotalizado" alignment="1" min="-2" pref="39" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                   </Group>
@@ -1200,7 +1280,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Tipo de cartera"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="13" style="1"/>
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
               </Properties>
             </Component>
@@ -1258,31 +1338,31 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNit4" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="txtNombreFiltro" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="lbVendedor" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="txtVendedorFiltro" min="90" pref="273" max="32767" attributes="0"/>
+                                  <Component id="lbNit4" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="txtNombreFiltro" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="lbVendedor" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="txtVendedorFiltro" min="90" pref="221" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNit3" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="txtDocumentoFiltro" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="lbNit7" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="txtConseManual" min="90" pref="273" max="32767" attributes="0"/>
+                                  <Component id="lbNit3" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="txtDocumentoFiltro" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="lbNit7" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="txtConseManual" min="90" pref="221" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNit2" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="txtConsecutivo" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="lbPlaca" min="90" pref="273" max="32767" attributes="0"/>
-                                  <Component id="txtPlaca" min="90" pref="273" max="32767" attributes="0"/>
+                                  <Component id="lbNit2" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="txtConsecutivo" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="lbPlaca" min="90" pref="221" max="32767" attributes="0"/>
+                                  <Component id="txtPlaca" min="90" pref="221" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNit5" min="90" pref="275" max="32767" attributes="0"/>
-                                  <Component id="jComboBox1" min="90" pref="275" max="32767" attributes="0"/>
-                                  <Component id="lbMes" min="90" pref="275" max="32767" attributes="0"/>
-                                  <Component id="txtMes" min="90" pref="275" max="32767" attributes="0"/>
+                                  <Component id="lbNit5" min="90" pref="220" max="32767" attributes="0"/>
+                                  <Component id="jComboBox1" min="90" pref="220" max="32767" attributes="0"/>
+                                  <Component id="lbMes" min="90" pref="220" max="32767" attributes="0"/>
+                                  <Component id="txtMes" min="90" pref="220" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
@@ -1328,7 +1408,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Cliente"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1336,7 +1416,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Vendedor"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1366,7 +1446,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="NIT cliente"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1374,7 +1454,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="N&#xfa;mero factura"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1402,7 +1482,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Estado"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1410,7 +1490,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Otro consecutivo"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1446,7 +1526,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Mes"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1464,7 +1544,7 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Placa"/>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="12" style="1"/>
+                          <Font name="Arial" size="12" style="1"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -1494,7 +1574,6 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="4"/>
                 <Property name="text" type="java.lang.String" value="TOTALIZADO DOMICILIOS: 0"/>
-                <Property name="verticalAlignment" type="int" value="3"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Century Gothic" size="18" style="1"/>
                 </Property>
@@ -1527,7 +1606,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="jPanel8" min="520" max="32767" attributes="0"/>
-                                  <Component id="jScrollPane2" min="520" pref="767" max="32767" attributes="0"/>
+                                  <Component id="jScrollPane2" min="520" pref="643" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                               <Component id="pnlResumenCredito" min="300" max="520" attributes="0"/>
@@ -1549,7 +1628,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="jScrollPane2" pref="239" max="32767" attributes="0"/>
+                              <Component id="jScrollPane2" pref="196" max="32767" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="pnlResumenCredito" min="-2" max="-2" attributes="0"/>
@@ -1579,27 +1658,27 @@
                                       <Component id="txtTipo" min="70" pref="90" max="90" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                  <Component id="txtNumeroDocumento" min="120" pref="390" max="32767" attributes="0"/>
+                                  <Component id="txtNumeroDocumento" min="120" pref="287" max="32767" attributes="0"/>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbRazon" min="200" pref="640" max="32767" attributes="0"/>
-                                      <Component id="txtNombre1" min="200" pref="640" max="32767" attributes="0"/>
+                                      <Component id="lbRazon" min="200" pref="532" max="32767" attributes="0"/>
+                                      <Component id="txtNombre1" min="200" pref="532" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbTelefono" min="120" pref="287" max="32767" attributes="0"/>
-                                      <Component id="txtTelefono" min="120" pref="287" max="32767" attributes="0"/>
+                                      <Component id="lbTelefono" min="120" pref="217" max="32767" attributes="0"/>
+                                      <Component id="txtTelefono" min="120" pref="217" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbCelular" min="120" pref="288" max="32767" attributes="0"/>
-                                      <Component id="txtCelular" min="120" pref="288" max="32767" attributes="0"/>
+                                      <Component id="lbCelular" min="120" pref="218" max="32767" attributes="0"/>
+                                      <Component id="txtCelular" min="120" pref="218" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbDireccion" min="200" pref="537" max="32767" attributes="0"/>
-                                      <Component id="txtDireccion" min="200" pref="537" max="32767" attributes="0"/>
+                                      <Component id="lbDireccion" min="200" pref="466" max="32767" attributes="0"/>
+                                      <Component id="txtDireccion" min="200" pref="466" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -1732,39 +1811,39 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbNit12" min="120" pref="324" max="32767" attributes="0"/>
-                                      <Component id="txtContrato" min="120" pref="324" max="32767" attributes="0"/>
+                                      <Component id="lbNit12" min="120" pref="254" max="32767" attributes="0"/>
+                                      <Component id="txtContrato" min="120" pref="254" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbRazon2" min="160" pref="464" max="32767" attributes="0"/>
-                                      <Component id="txtVendedor" min="160" pref="464" max="32767" attributes="0"/>
+                                      <Component id="lbRazon2" min="160" pref="393" max="32767" attributes="0"/>
+                                      <Component id="txtVendedor" min="160" pref="393" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbCelular1" min="120" pref="324" max="32767" attributes="0"/>
-                                      <Component id="txtFechaDesenvolso" min="120" pref="324" max="32767" attributes="0"/>
+                                      <Component id="lbCelular1" min="120" pref="254" max="32767" attributes="0"/>
+                                      <Component id="txtFechaDesenvolso" min="120" pref="254" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbRazon1" min="120" pref="290" max="32767" attributes="0"/>
-                                      <Component id="txtValorAprovado" min="120" pref="290" max="32767" attributes="0"/>
+                                      <Component id="lbRazon1" min="120" pref="235" max="32767" attributes="0"/>
+                                      <Component id="txtValorAprovado" min="120" pref="235" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbTelefono3" min="100" pref="260" max="32767" attributes="0"/>
-                                      <Component id="txtCuotas" min="100" pref="260" max="32767" attributes="0"/>
+                                      <Component id="lbTelefono3" min="100" pref="208" max="32767" attributes="0"/>
+                                      <Component id="txtCuotas" min="100" pref="208" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbTelefono5" min="100" pref="262" max="32767" attributes="0"/>
-                                      <Component id="txtCuotas1" min="100" pref="262" max="32767" attributes="0"/>
+                                      <Component id="lbTelefono5" min="100" pref="210" max="32767" attributes="0"/>
+                                      <Component id="txtCuotas1" min="100" pref="210" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lbDireccion3" min="120" pref="288" max="32767" attributes="0"/>
-                                      <Component id="txtInteres" min="120" pref="288" max="32767" attributes="0"/>
+                                      <Component id="lbDireccion3" min="120" pref="236" max="32767" attributes="0"/>
+                                      <Component id="txtInteres" min="120" pref="236" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -2027,14 +2106,14 @@
                               <Component id="lbTelefono4" max="32767" attributes="0"/>
                               <Component id="txtAbonar" max="32767" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="btnBuscTerceros2" min="110" pref="144" max="32767" attributes="0"/>
+                                  <Component id="btnBuscTerceros2" min="110" pref="110" max="32767" attributes="0"/>
                                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                  <Component id="btnGuardarAbonoCredito" min="160" pref="213" max="32767" attributes="0"/>
+                                  <Component id="btnGuardarAbonoCredito" min="160" pref="160" max="32767" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="btnGenerarCertificado" min="120" pref="164" max="32767" attributes="0"/>
+                                  <Component id="btnGenerarCertificado" min="120" pref="120" max="32767" attributes="0"/>
                                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                  <Component id="btnGenerarEstadoCuenta" min="150" pref="193" max="32767" attributes="0"/>
+                                  <Component id="btnGenerarEstadoCuenta" min="150" pref="150" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
@@ -2157,23 +2236,23 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="lbCreditoEfectivo" min="90" pref="180" max="32767" attributes="0"/>
-                              <Component id="txtCreditoEfectivo" min="90" pref="180" max="32767" attributes="0"/>
+                              <Component id="lbCreditoEfectivo" min="90" pref="149" max="32767" attributes="0"/>
+                              <Component id="txtCreditoEfectivo" min="90" pref="149" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="lbCreditoTarjeta" min="90" pref="180" max="32767" attributes="0"/>
-                              <Component id="txtCreditoTarjeta" min="90" pref="180" max="32767" attributes="0"/>
+                              <Component id="lbCreditoTarjeta" min="90" pref="149" max="32767" attributes="0"/>
+                              <Component id="txtCreditoTarjeta" min="90" pref="149" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="lbCreditoCheque" min="90" pref="180" max="32767" attributes="0"/>
-                              <Component id="txtCreditoCheque" min="90" pref="180" max="32767" attributes="0"/>
+                              <Component id="lbCreditoCheque" min="90" pref="149" max="32767" attributes="0"/>
+                              <Component id="txtCreditoCheque" min="90" pref="149" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="lbCreditoNC" min="90" pref="181" max="32767" attributes="0"/>
-                              <Component id="txtCreditoNC" min="90" pref="181" max="32767" attributes="0"/>
+                              <Component id="lbCreditoNC" min="90" pref="150" max="32767" attributes="0"/>
+                              <Component id="txtCreditoNC" min="90" pref="150" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                       </Group>

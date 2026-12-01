@@ -14,7 +14,6 @@ import Enums.TipoDocumento;
 import Utilidades.Contactos.Bodegas;
 import Impresiones.ImpresionesFacturas.DatosImpresionFactura;
 import Impresiones.ImpresionesFacturas.GeneradorReporteFactura;
-import Impresiones.ImpresionesOrdenServicio.GeneradorReporteOrdenServicio;
 import Modelo.Inventario.DetalleProducto;
 import Modelo.Inventario.MovimientoInventario;
 import Modelo.Contactos.ModeloContacto;
@@ -1925,11 +1924,10 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                         informacionLegal, pieDePagina, encabezado, tipoImpresion, impresoraEstablecida);
                 break;
 
-            case "ORDEN DE SERVICIO": {
-                String documento = "OSERV-" + NUMERO_DOCUMENTO_SELECCIONADO;
-                new GeneradorReporteOrdenServicio(instancias).ver_oServicio(documento, txtObservaciones.getText(), false, tipoImpresion);
+            case "ORDEN DE SERVICIO":
+                reimprimirDocumento(TipoDocumento.ORDER_SERVICIO, "OSERV-" + NUMERO_DOCUMENTO_SELECCIONADO, instancias.getInformacionEmpresa(),
+                        informacionLegal, pieDePagina, encabezado, tipoImpresion, impresoraEstablecida);
                 break;
-            }
 
             case TIPO_COMPRA:
             case TIPO_ORDEN_COMPRA:
@@ -2127,6 +2125,10 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             return;
         }
 
+        if (!confirmarAbonosAntesDeAnular()) {
+            return;
+        }
+
         if (!instancias.getUsuario().equals("ADMIN")) {
             AccionesPermisos accion = new AccionesPermisos(false, false, false);
             VistaSolicitarPermisos permisos = new VistaSolicitarPermisos(null, TipoDocumento.ANULAR_FACTURACION.getValor(), accion, "FACT-" + NUMERO_DOCUMENTO_SELECCIONADO, BigDecimal.ZERO);
@@ -2145,6 +2147,37 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             }
         }
     }//GEN-LAST:event_btnAnularActionPerformed
+
+    private boolean confirmarAbonosAntesDeAnular() {
+        Object tipo = cmbTipoDocumento.getSelectedItem();
+        boolean esPlanSepare = "PLAN SEPARE".equals(tipo);
+        if (!esPlanSepare && !"FACTURA".equals(tipo)) {
+            return true;
+        }
+
+        Object[][] abonos = instancias.getSql().getAbonosVigentesDocumento(datosDocumento.getIdentificadorFactura());
+        if (abonos.length == 0) {
+            return true;
+        }
+
+        List<Object> detalle = new ArrayList<>();
+        for (Object[] abono : abonos) {
+            detalle.add(abono[0] + "   " + fechaAbono(abono[1]) + "   " + big.setMoneda(new BigDecimal(String.valueOf(abono[2]))));
+        }
+
+        String documento = esPlanSepare ? "El plan separe" : "La factura";
+        return ControladorAlertas.alertaGrandeListado(documento + " tiene " + abonos.length + (abonos.length == 1 ? " abono registrado" : " abonos registrados")
+                + ". Anularlo no elimina los abonos; si necesita eliminarlos debe anularlos manualmente desde Historial de movimientos (Abonos).",
+                detalle, true);
+    }
+
+    private String fechaAbono(Object fecha) {
+        String texto = fecha == null ? "" : fecha.toString();
+        if (texto.matches("\\d{4}-\\d{2}-\\d{2}.*")) {
+            return texto.substring(8, 10) + "/" + texto.substring(5, 7) + "/" + texto.substring(0, 4);
+        }
+        return texto;
+    }
 
     private void cmbEstadoDocumentoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbEstadoDocumentoItemStateChanged
         if (recargandoFiltros || evt.getStateChange() != java.awt.event.ItemEvent.SELECTED) {
@@ -2352,6 +2385,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             case "PLAN SEPARE":
             case "COTIZACIÓN":
             case "PEDIDOS":
+            case "ORDEN DE SERVICIO":
                 if (esPos) {
                     return "pos" + regimen;
                 }
@@ -2359,15 +2393,6 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                     return "facturaCompleta" + regimen;
                 }
                 return "factura" + regimen;
-
-            case "ORDEN DE SERVICIO":
-                if (esPos) {
-                    return "OrdenPos";
-                }
-                if (esCarta || cantidadProductos > 6) {
-                    return "OrdenNormalCompleta";
-                }
-                return "OrdenNormal";
 
             default:
                 return "";

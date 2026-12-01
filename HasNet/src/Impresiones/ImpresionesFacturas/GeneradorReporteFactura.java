@@ -101,6 +101,8 @@ public class GeneradorReporteFactura extends GeneradorReporteBase {
                 return "Pedido No.";
             case PLAN_SEPARE:
                 return "Separe No.";
+            case ORDER_SERVICIO:
+                return "Orden servicio No.";
             default:
                 return DatosMaestra.getTituloFactura();
         }

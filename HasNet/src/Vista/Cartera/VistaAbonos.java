@@ -331,6 +331,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         grupoAbono = new javax.swing.ButtonGroup();
         jTabbedPane1 = new javax.swing.JTabbedPane();
@@ -481,7 +482,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         pnlDatos.setTitulo("Datos factura");
 
         lbNit.setText("CC/NIT");
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtNit.setEditable(false);
         txtNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
@@ -496,7 +497,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbNombre.setText("Nombre");
-        lbNombre.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNombre.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtNombre.setEditable(false);
         txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
@@ -516,7 +517,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbValor.setText("Valor factura");
-        lbValor.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbValor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtValor.setEditable(false);
         txtValor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
@@ -537,16 +538,16 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             .addGroup(pnlDatosLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNit, 140, 250, Short.MAX_VALUE)
-                    .addComponent(txtNit, 140, 250, Short.MAX_VALUE))
+                    .addComponent(lbNit, 140, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtNit, 140, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(12, 12, 12)
                 .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNombre, 200, 470, Short.MAX_VALUE)
-                    .addComponent(txtNombre, 200, 470, Short.MAX_VALUE))
+                    .addComponent(lbNombre, 200, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtNombre, 200, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(12, 12, 12)
                 .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbValor, 140, 250, Short.MAX_VALUE)
-                    .addComponent(txtValor, 140, 250, Short.MAX_VALUE))
+                    .addComponent(lbValor, 140, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtValor, 140, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         pnlDatosLayout.setVerticalGroup(
@@ -573,7 +574,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         rdAbonoFactura.setBackground(new java.awt.Color(255, 255, 255));
         grupoAbono.add(rdAbonoFactura);
-        rdAbonoFactura.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        rdAbonoFactura.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         rdAbonoFactura.setSelected(true);
         rdAbonoFactura.setText("Abono única factura");
         rdAbonoFactura.addItemListener(new java.awt.event.ItemListener() {
@@ -589,7 +590,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         rdAbonoGeneral.setBackground(new java.awt.Color(255, 255, 255));
         grupoAbono.add(rdAbonoGeneral);
-        rdAbonoGeneral.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        rdAbonoGeneral.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         rdAbonoGeneral.setText("Abono múltiples facturas");
         rdAbonoGeneral.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -624,152 +625,316 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         );
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel9.setLayout(new java.awt.GridBagLayout());
 
         lbTituloMediosPago.setForeground(new java.awt.Color(120, 130, 140));
         lbTituloMediosPago.setText("MEDIOS DE PAGO");
         lbTituloMediosPago.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        lbTituloMediosPago.setPreferredSize(new java.awt.Dimension(10, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(4, 10, 0, 10);
+        jPanel9.add(lbTituloMediosPago, gridBagConstraints);
 
         lbTituloDeducciones.setForeground(new java.awt.Color(120, 130, 140));
         lbTituloDeducciones.setText("RETENCIONES, DESCUENTOS Y NÚMERO DE COMPROBANTE");
         lbTituloDeducciones.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        lbTituloDeducciones.setPreferredSize(new java.awt.Dimension(10, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(10, 10, 0, 10);
+        jPanel9.add(lbTituloDeducciones, gridBagConstraints);
 
         lbEfectivo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbEfectivo.setText("Efectivo");
-        lbEfectivo.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbEfectivo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbEfectivo.setPreferredSize(new java.awt.Dimension(100, 18));
         lbEfectivo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbEfectivoKeyReleased(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
+        jPanel9.add(lbEfectivo, gridBagConstraints);
 
         txtEfectivo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtEfectivo.setName("Efectivo"); // NOI18N
+        txtEfectivo.setPreferredSize(new java.awt.Dimension(100, 28));
         txtEfectivo.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtEfectivoFocusGained(evt);
             }
         });
         txtEfectivo.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtEfectivoKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtEfectivoKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtEfectivoKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
+        jPanel9.add(txtEfectivo, gridBagConstraints);
 
         lbEfectivo1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbEfectivo1.setText("Retención IVA");
-        lbEfectivo1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbEfectivo1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbEfectivo1.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
+        jPanel9.add(lbEfectivo1, gridBagConstraints);
 
         txtIva.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtIva.setName("Efectivo"); // NOI18N
+        txtIva.setPreferredSize(new java.awt.Dimension(100, 28));
         txtIva.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtIvaFocusGained(evt);
             }
         });
         txtIva.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtIvaKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtIvaKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtIvaKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
+        jPanel9.add(txtIva, gridBagConstraints);
 
         txtIca.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtIca.setName("Cheque"); // NOI18N
+        txtIca.setPreferredSize(new java.awt.Dimension(100, 28));
         txtIca.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtIcaKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtIcaKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtIcaKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(txtIca, gridBagConstraints);
 
         lbCheque1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbCheque1.setText("Retención ICA");
-        lbCheque1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCheque1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbCheque1.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(lbCheque1, gridBagConstraints);
 
         txtCheque.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtCheque.setName("Cheque"); // NOI18N
+        txtCheque.setPreferredSize(new java.awt.Dimension(100, 28));
         txtCheque.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtChequeKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtChequeKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtChequeKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(txtCheque, gridBagConstraints);
 
         lbCheque.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbCheque.setText("Cheque");
-        lbCheque.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCheque.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbCheque.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(lbCheque, gridBagConstraints);
 
         lbTargeta.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTargeta.setText("Tarjeta");
-        lbTargeta.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTargeta.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbTargeta.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(lbTargeta, gridBagConstraints);
 
         txtTargeta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtTargeta.setName("Tarjeta"); // NOI18N
+        txtTargeta.setPreferredSize(new java.awt.Dimension(100, 28));
         txtTargeta.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtTargetaKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtTargetaKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTargetaKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(txtTargeta, gridBagConstraints);
 
         lbTargeta1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTargeta1.setText("Retención fuente");
-        lbTargeta1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTargeta1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbTargeta1.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(lbTargeta1, gridBagConstraints);
 
         txtFuente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtFuente.setName("Tarjeta"); // NOI18N
+        txtFuente.setPreferredSize(new java.awt.Dimension(100, 28));
         txtFuente.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtFuenteKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtFuenteKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtFuenteKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
+        jPanel9.add(txtFuente, gridBagConstraints);
 
         txtOtro.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtOtro.setName("Nota credito"); // NOI18N
+        txtOtro.setPreferredSize(new java.awt.Dimension(100, 28));
         txtOtro.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtOtroKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtOtroKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtOtroKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        jPanel9.add(txtOtro, gridBagConstraints);
 
         lbNC1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNC1.setText("Otros");
-        lbNC1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNC1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbNC1.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        jPanel9.add(lbNC1, gridBagConstraints);
 
         txtNC.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtNC.setName("Nota credito"); // NOI18N
+        txtNC.setPreferredSize(new java.awt.Dimension(100, 28));
         txtNC.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtNCKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtNCKeyTyped(evt);
             }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtNCKeyReleased(evt);
+            }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        jPanel9.add(txtNC, gridBagConstraints);
 
         lbNC.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNC.setText("Nota crédito");
-        lbNC.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNC.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbNC.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        jPanel9.add(lbNC, gridBagConstraints);
 
         txtDescuentos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtDescuentos.setName("Nota credito"); // NOI18N
+        txtDescuentos.setPreferredSize(new java.awt.Dimension(100, 28));
         txtDescuentos.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtDescuentosKeyTyped(evt);
@@ -778,17 +943,44 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 txtDescuentosKeyReleased(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 10, 6, 8);
+        jPanel9.add(txtDescuentos, gridBagConstraints);
 
         lbNC2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNC2.setText("Descuentos");
-        lbNC2.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNC2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbNC2.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 10, 0, 8);
+        jPanel9.add(lbNC2, gridBagConstraints);
 
         lbComprobante.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbComprobante.setText("Número de comprobante");
-        lbComprobante.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbComprobante.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbComprobante.setPreferredSize(new java.awt.Dimension(10, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 0, 8);
+        jPanel9.add(lbComprobante, gridBagConstraints);
 
         txtComprobante.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         txtComprobante.setName("Comprobante"); // NOI18N
+        txtComprobante.setPreferredSize(new java.awt.Dimension(10, 28));
         txtComprobante.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtComprobanteKeyTyped(evt);
@@ -797,87 +989,14 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 txtComprobanteKeyReleased(evt);
             }
         });
-
-        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
-        jPanel9.setLayout(jPanel9Layout);
-        jPanel9Layout.setHorizontalGroup(
-            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel9Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbTituloMediosPago, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lbTituloDeducciones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel9Layout.createSequentialGroup()
-                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbEfectivo, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtEfectivo, 90, 120, Short.MAX_VALUE)
-                            .addComponent(lbEfectivo1, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtIva, 90, 120, Short.MAX_VALUE)
-                            .addComponent(lbNC2, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtDescuentos, 90, 120, Short.MAX_VALUE))
-                        .addGap(8, 8, 8)
-                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbTargeta, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtTargeta, 90, 120, Short.MAX_VALUE)
-                            .addComponent(lbCheque1, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtIca, 90, 120, Short.MAX_VALUE)
-                            .addComponent(lbComprobante, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtComprobante, 90, 120, Short.MAX_VALUE))
-                        .addGap(8, 8, 8)
-                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbCheque, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtCheque, 90, 120, Short.MAX_VALUE)
-                            .addComponent(lbTargeta1, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtFuente, 90, 120, Short.MAX_VALUE))
-                        .addGap(8, 8, 8)
-                        .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbNC, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtNC, 90, 120, Short.MAX_VALUE)
-                            .addComponent(lbNC1, 90, 120, Short.MAX_VALUE)
-                            .addComponent(txtOtro, 90, 120, Short.MAX_VALUE))))
-                .addContainerGap())
-        );
-        jPanel9Layout.setVerticalGroup(
-            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel9Layout.createSequentialGroup()
-                .addGap(4, 4, 4)
-                .addComponent(lbTituloMediosPago, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(2, 2, 2)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbTargeta, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbCheque, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbNC, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(2, 2, 2)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtTargeta, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCheque, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNC, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10)
-                .addComponent(lbTituloDeducciones, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(2, 2, 2)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbEfectivo1, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbCheque1, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbTargeta1, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbNC1, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(2, 2, 2)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtIva, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtIca, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtFuente, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtOtro, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(10, 10, 10)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNC2, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbComprobante, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(2, 2, 2)
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtDescuentos, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtComprobante, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(6, 6, 6))
-        );
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 6, 8);
+        jPanel9.add(txtComprobante, gridBagConstraints);
 
         javax.swing.GroupLayout pnlAbonosLayout = new javax.swing.GroupLayout(pnlAbonos);
         pnlAbonos.setLayout(pnlAbonosLayout);
@@ -888,8 +1007,8 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 .addGroup(pnlAbonosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jSeparator1)
-                    .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(4, 4, 4))
+                    .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, 471, Short.MAX_VALUE))
+                .addContainerGap())
         );
         pnlAbonosLayout.setVerticalGroup(
             pnlAbonosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -906,7 +1025,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         txtSaldo.setEditable(false);
         txtSaldo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtSaldo.setFont(new java.awt.Font("Century Gothic", 0, 28)); // NOI18N
+        txtSaldo.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtSaldo.setName("CC/NIT"); // NOI18N
         txtSaldo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -919,15 +1038,15 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbNit24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit24.setText("Saldo después del abono");
-        lbNit24.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit24.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbNit25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit25.setText("Saldo actual");
-        lbNit25.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit25.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtSaldoTotal.setEditable(false);
         txtSaldoTotal.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtSaldoTotal.setFont(new java.awt.Font("Century Gothic", 0, 28)); // NOI18N
+        txtSaldoTotal.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtSaldoTotal.setName("CC/NIT"); // NOI18N
         txtSaldoTotal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -940,19 +1059,19 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbNit26.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit26.setText("Saldo cuentas seleccionadas");
-        lbNit26.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit26.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtSaldoCuentas.setEditable(false);
         txtSaldoCuentas.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtSaldoCuentas.setText("0");
-        txtSaldoCuentas.setFont(new java.awt.Font("Century Gothic", 0, 28)); // NOI18N
+        txtSaldoCuentas.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtSaldoCuentas.setName("CC/NIT"); // NOI18N
         txtSaldoCuentas.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtSaldoCuentasKeyReleased(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtSaldoCuentasKeyTyped(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtSaldoCuentasKeyReleased(evt);
             }
         });
 
@@ -1006,11 +1125,11 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbAbonado.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbAbonado.setText("Abonado");
-        lbAbonado.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbAbonado.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbPendiente.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbPendiente.setText("Pendiente");
-        lbPendiente.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbPendiente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtPendiente.setEditable(false);
         txtPendiente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
@@ -1026,11 +1145,11 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbNit27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit27.setText("Total abonado con este pago");
-        lbNit27.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit27.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtTotalAbonos.setEditable(false);
         txtTotalAbonos.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTotalAbonos.setFont(new java.awt.Font("Century Gothic", 0, 28)); // NOI18N
+        txtTotalAbonos.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtTotalAbonos.setName("CC/NIT"); // NOI18N
         txtTotalAbonos.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -1050,20 +1169,20 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 .addGroup(pnlSaldoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSaldoLayout.createSequentialGroup()
                         .addGroup(pnlSaldoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbAbonado, 120, 180, Short.MAX_VALUE)
-                            .addComponent(txtAbonado, 120, 180, Short.MAX_VALUE)
-                            .addComponent(lbNit25, 120, 180, Short.MAX_VALUE)
-                            .addComponent(txtSaldoTotal, 120, 180, Short.MAX_VALUE)
-                            .addComponent(lbNit24, 120, 180, Short.MAX_VALUE)
-                            .addComponent(txtSaldo, 120, 180, Short.MAX_VALUE))
+                            .addComponent(lbAbonado, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtAbonado, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbNit25, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtSaldoTotal, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbNit24, 120, 198, Short.MAX_VALUE)
+                            .addComponent(txtSaldo, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(10, 10, 10)
                         .addGroup(pnlSaldoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbPendiente, 120, 180, Short.MAX_VALUE)
-                            .addComponent(txtPendiente, 120, 180, Short.MAX_VALUE)
-                            .addComponent(lbNit27, 120, 180, Short.MAX_VALUE)
-                            .addComponent(txtTotalAbonos, 120, 180, Short.MAX_VALUE)
-                            .addComponent(lbNit26, 120, 180, Short.MAX_VALUE)
-                            .addComponent(txtSaldoCuentas, 120, 180, Short.MAX_VALUE)))
+                            .addComponent(lbPendiente, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtPendiente, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbNit27, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotalAbonos, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbNit26, 120, 222, Short.MAX_VALUE)
+                            .addComponent(txtSaldoCuentas, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(8, 8, 8))
         );
@@ -1143,37 +1262,36 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane3)
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addComponent(pnlDatos, 400, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(12, 12, 12)
+                        .addComponent(pnlDatos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lbAbono, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtNoAbono, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addComponent(pnlAbonos, 520, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGap(12, 12, 12)
-                        .addComponent(pnlSaldo, 300, javax.swing.GroupLayout.DEFAULT_SIZE, 520))
-                    .addComponent(jScrollPane3))
-                .addGap(12, 12, 12))
+                        .addComponent(pnlAbonos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(pnlSaldo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
         pnlFormularioLayout.setVerticalGroup(
             pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlDatos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addGap(8, 8, 8)
                         .addComponent(lbAbono, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(2, 2, 2)
-                        .addComponent(txtNoAbono, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(10, 10, 10)
+                        .addComponent(txtNoAbono, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlDatos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlAbonos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlSaldo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlSaldo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlAbonos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 227, Short.MAX_VALUE)
-                .addGap(8, 8, 8))
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 191, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         scrFormulario.setViewportView(pnlFormulario);
@@ -1250,7 +1368,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbNit6.setText("Tipo de cartera");
-        lbNit6.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        lbNit6.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
 
         cmbTipo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "CUENTAS POR COBRAR", "DOMICILIOS POR COBRAR", "CUENTAS POR PAGAR" }));
         cmbTipo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -1265,10 +1383,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
 
         lbNit4.setText("Cliente");
-        lbNit4.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbVendedor.setText("Vendedor");
-        lbVendedor.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbVendedor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtNombreFiltro.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtNombreFiltro.addActionListener(new java.awt.event.ActionListener() {
@@ -1293,10 +1411,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbNit3.setText("NIT cliente");
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbNit2.setText("Número factura");
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtConsecutivo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtConsecutivo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1313,10 +1431,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbNit5.setText("Estado");
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbNit7.setText("Otro consecutivo");
-        lbNit7.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtConseManual.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtConseManual.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1334,7 +1452,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbMes.setText("Mes");
-        lbMes.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbMes.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtMes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtMes.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1344,7 +1462,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbPlaca.setText("Placa");
-        lbPlaca.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbPlaca.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtPlaca.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1359,28 +1477,28 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel12Layout.createSequentialGroup()
                 .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNit4, 90, 273, Short.MAX_VALUE)
-                    .addComponent(txtNombreFiltro, 90, 273, Short.MAX_VALUE)
-                    .addComponent(lbVendedor, 90, 273, Short.MAX_VALUE)
-                    .addComponent(txtVendedorFiltro, 90, 273, Short.MAX_VALUE))
+                    .addComponent(lbNit4, 90, 221, Short.MAX_VALUE)
+                    .addComponent(txtNombreFiltro, 90, 221, Short.MAX_VALUE)
+                    .addComponent(lbVendedor, 90, 221, Short.MAX_VALUE)
+                    .addComponent(txtVendedorFiltro, 90, 221, Short.MAX_VALUE))
                 .addGap(14, 14, 14)
                 .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNit3, 90, 273, Short.MAX_VALUE)
-                    .addComponent(txtDocumentoFiltro, 90, 273, Short.MAX_VALUE)
-                    .addComponent(lbNit7, 90, 273, Short.MAX_VALUE)
-                    .addComponent(txtConseManual, 90, 273, Short.MAX_VALUE))
+                    .addComponent(lbNit3, 90, 221, Short.MAX_VALUE)
+                    .addComponent(txtDocumentoFiltro, 90, 221, Short.MAX_VALUE)
+                    .addComponent(lbNit7, 90, 221, Short.MAX_VALUE)
+                    .addComponent(txtConseManual, 90, 221, Short.MAX_VALUE))
                 .addGap(14, 14, 14)
                 .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNit2, 90, 273, Short.MAX_VALUE)
-                    .addComponent(txtConsecutivo, 90, 273, Short.MAX_VALUE)
-                    .addComponent(lbPlaca, 90, 273, Short.MAX_VALUE)
-                    .addComponent(txtPlaca, 90, 273, Short.MAX_VALUE))
+                    .addComponent(lbNit2, 90, 221, Short.MAX_VALUE)
+                    .addComponent(txtConsecutivo, 90, 221, Short.MAX_VALUE)
+                    .addComponent(lbPlaca, 90, 221, Short.MAX_VALUE)
+                    .addComponent(txtPlaca, 90, 221, Short.MAX_VALUE))
                 .addGap(14, 14, 14)
                 .addGroup(jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbNit5, 90, 275, Short.MAX_VALUE)
-                    .addComponent(jComboBox1, 90, 275, Short.MAX_VALUE)
-                    .addComponent(lbMes, 90, 275, Short.MAX_VALUE)
-                    .addComponent(txtMes, 90, 275, Short.MAX_VALUE)))
+                    .addComponent(lbNit5, 90, 220, Short.MAX_VALUE)
+                    .addComponent(jComboBox1, 90, 220, Short.MAX_VALUE)
+                    .addComponent(lbMes, 90, 220, Short.MAX_VALUE)
+                    .addComponent(txtMes, 90, 220, Short.MAX_VALUE)))
         );
         jPanel12Layout.setVerticalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1437,7 +1555,6 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         txtTotalizado.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         txtTotalizado.setText("TOTALIZADO DOMICILIOS: 0");
-        txtTotalizado.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
         txtTotalizado.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -1451,12 +1568,12 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                         .addComponent(lbNit6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(8, 8, 8)
                         .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 450, Short.MAX_VALUE)
                         .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane1)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 295, Short.MAX_VALUE)
                         .addComponent(txtTotalizado, 0, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
                         .addComponent(btnBuscarCuentaPendiente, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1475,12 +1592,12 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 .addGap(8, 8, 8)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 372, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 337, Short.MAX_VALUE)
                 .addGap(10, 10, 10)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(txtTotalizado, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBuscarCuentaPendiente, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnFacturar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnFacturar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalizado, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12))
         );
 
@@ -1539,23 +1656,23 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                             .addComponent(lbNit1, 70, 90, 90)
                             .addComponent(txtTipo, 70, 90, 90))
                         .addGap(4, 4, 4)
-                        .addComponent(txtNumeroDocumento, 120, 390, Short.MAX_VALUE)
+                        .addComponent(txtNumeroDocumento, 120, 287, Short.MAX_VALUE)
                         .addGap(12, 12, 12)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbRazon, 200, 640, Short.MAX_VALUE)
-                            .addComponent(txtNombre1, 200, 640, Short.MAX_VALUE)))
+                            .addComponent(lbRazon, 200, 532, Short.MAX_VALUE)
+                            .addComponent(txtNombre1, 200, 532, Short.MAX_VALUE)))
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbTelefono, 120, 287, Short.MAX_VALUE)
-                            .addComponent(txtTelefono, 120, 287, Short.MAX_VALUE))
+                            .addComponent(lbTelefono, 120, 217, Short.MAX_VALUE)
+                            .addComponent(txtTelefono, 120, 217, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbCelular, 120, 288, Short.MAX_VALUE)
-                            .addComponent(txtCelular, 120, 288, Short.MAX_VALUE))
+                            .addComponent(lbCelular, 120, 218, Short.MAX_VALUE)
+                            .addComponent(txtCelular, 120, 218, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbDireccion, 200, 537, Short.MAX_VALUE)
-                            .addComponent(txtDireccion, 200, 537, Short.MAX_VALUE))))
+                            .addComponent(lbDireccion, 200, 466, Short.MAX_VALUE)
+                            .addComponent(txtDireccion, 200, 466, Short.MAX_VALUE))))
                 .addContainerGap())
         );
         jPanel6Layout.setVerticalGroup(
@@ -1651,32 +1768,32 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbNit12, 120, 324, Short.MAX_VALUE)
-                            .addComponent(txtContrato, 120, 324, Short.MAX_VALUE))
+                            .addComponent(lbNit12, 120, 254, Short.MAX_VALUE)
+                            .addComponent(txtContrato, 120, 254, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbRazon2, 160, 464, Short.MAX_VALUE)
-                            .addComponent(txtVendedor, 160, 464, Short.MAX_VALUE))
+                            .addComponent(lbRazon2, 160, 393, Short.MAX_VALUE)
+                            .addComponent(txtVendedor, 160, 393, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbCelular1, 120, 324, Short.MAX_VALUE)
-                            .addComponent(txtFechaDesenvolso, 120, 324, Short.MAX_VALUE)))
+                            .addComponent(lbCelular1, 120, 254, Short.MAX_VALUE)
+                            .addComponent(txtFechaDesenvolso, 120, 254, Short.MAX_VALUE)))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbRazon1, 120, 290, Short.MAX_VALUE)
-                            .addComponent(txtValorAprovado, 120, 290, Short.MAX_VALUE))
+                            .addComponent(lbRazon1, 120, 235, Short.MAX_VALUE)
+                            .addComponent(txtValorAprovado, 120, 235, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbTelefono3, 100, 260, Short.MAX_VALUE)
-                            .addComponent(txtCuotas, 100, 260, Short.MAX_VALUE))
+                            .addComponent(lbTelefono3, 100, 208, Short.MAX_VALUE)
+                            .addComponent(txtCuotas, 100, 208, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbTelefono5, 100, 262, Short.MAX_VALUE)
-                            .addComponent(txtCuotas1, 100, 262, Short.MAX_VALUE))
+                            .addComponent(lbTelefono5, 100, 210, Short.MAX_VALUE)
+                            .addComponent(txtCuotas1, 100, 210, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbDireccion3, 120, 288, Short.MAX_VALUE)
-                            .addComponent(txtInteres, 120, 288, Short.MAX_VALUE))))
+                            .addComponent(lbDireccion3, 120, 236, Short.MAX_VALUE)
+                            .addComponent(txtInteres, 120, 236, Short.MAX_VALUE))))
                 .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
@@ -1817,13 +1934,13 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addComponent(lbTelefono4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtAbonar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlResumenCreditoLayout.createSequentialGroup()
-                        .addComponent(btnBuscTerceros2, 110, 144, Short.MAX_VALUE)
+                        .addComponent(btnBuscTerceros2, 110, 110, Short.MAX_VALUE)
                         .addGap(8, 8, 8)
-                        .addComponent(btnGuardarAbonoCredito, 160, 213, Short.MAX_VALUE))
+                        .addComponent(btnGuardarAbonoCredito, 160, 160, Short.MAX_VALUE))
                     .addGroup(pnlResumenCreditoLayout.createSequentialGroup()
-                        .addComponent(btnGenerarCertificado, 120, 164, Short.MAX_VALUE)
+                        .addComponent(btnGenerarCertificado, 120, 120, Short.MAX_VALUE)
                         .addGap(8, 8, 8)
-                        .addComponent(btnGenerarEstadoCuenta, 150, 193, Short.MAX_VALUE)))
+                        .addComponent(btnGenerarEstadoCuenta, 150, 150, Short.MAX_VALUE)))
                 .addGap(6, 6, 6))
         );
         pnlResumenCreditoLayout.setVerticalGroup(
@@ -1913,20 +2030,20 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addGap(6, 6, 6)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbCreditoEfectivo, 90, 180, Short.MAX_VALUE)
-                    .addComponent(txtCreditoEfectivo, 90, 180, Short.MAX_VALUE))
+                    .addComponent(lbCreditoEfectivo, 90, 149, Short.MAX_VALUE)
+                    .addComponent(txtCreditoEfectivo, 90, 149, Short.MAX_VALUE))
                 .addGap(8, 8, 8)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbCreditoTarjeta, 90, 180, Short.MAX_VALUE)
-                    .addComponent(txtCreditoTarjeta, 90, 180, Short.MAX_VALUE))
+                    .addComponent(lbCreditoTarjeta, 90, 149, Short.MAX_VALUE)
+                    .addComponent(txtCreditoTarjeta, 90, 149, Short.MAX_VALUE))
                 .addGap(8, 8, 8)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbCreditoCheque, 90, 180, Short.MAX_VALUE)
-                    .addComponent(txtCreditoCheque, 90, 180, Short.MAX_VALUE))
+                    .addComponent(lbCreditoCheque, 90, 149, Short.MAX_VALUE)
+                    .addComponent(txtCreditoCheque, 90, 149, Short.MAX_VALUE))
                 .addGap(8, 8, 8)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbCreditoNC, 90, 181, Short.MAX_VALUE)
-                    .addComponent(txtCreditoNC, 90, 181, Short.MAX_VALUE))
+                    .addComponent(lbCreditoNC, 90, 150, Short.MAX_VALUE)
+                    .addComponent(txtCreditoNC, 90, 150, Short.MAX_VALUE))
                 .addGap(6, 6, 6))
         );
         jPanel8Layout.setVerticalGroup(
@@ -1958,7 +2075,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addGroup(pnlFormulario1Layout.createSequentialGroup()
                         .addGroup(pnlFormulario1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jPanel8, 520, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jScrollPane2, 520, 767, Short.MAX_VALUE))
+                            .addComponent(jScrollPane2, 520, 643, Short.MAX_VALUE))
                         .addGap(12, 12, 12)
                         .addComponent(pnlResumenCredito, 300, javax.swing.GroupLayout.DEFAULT_SIZE, 520)))
                 .addGap(12, 12, 12))
@@ -1975,7 +2092,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addGroup(pnlFormulario1Layout.createSequentialGroup()
                         .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(10, 10, 10)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 239, Short.MAX_VALUE))
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
                     .addGroup(pnlFormulario1Layout.createSequentialGroup()
                         .addComponent(pnlResumenCredito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
