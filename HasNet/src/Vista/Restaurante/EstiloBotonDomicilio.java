@@ -93,12 +93,12 @@ public class EstiloBotonDomicilio extends BasicButtonUI {
 
             int xTexto = 74;
             g2.setColor(Color.WHITE);
-            g2.setFont(new Font("Century Gothic", Font.BOLD, 15));
+            g2.setFont(new Font("Arial", Font.BOLD, 15));
             FontMetrics fm = g2.getFontMetrics();
             g2.drawString(TITULO, xTexto, alto / 2 - 1);
 
             g2.setColor(TEXTO_SECUNDARIO);
-            g2.setFont(new Font("Century Gothic", Font.PLAIN, 11));
+            g2.setFont(new Font("Arial", Font.PLAIN, 11));
             g2.drawString(SUBTITULO, xTexto, alto / 2 + fm.getDescent() + 10);
         } finally {
             g2.dispose();

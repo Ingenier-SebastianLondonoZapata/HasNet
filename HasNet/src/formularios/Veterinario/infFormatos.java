@@ -68,10 +68,10 @@ public class infFormatos extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Anestesia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Anestesia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnAnestesia.setBackground(new java.awt.Color(255, 255, 255));
-        btnAnestesia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnAnestesia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnAnestesia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnAnestesia.setText("GENERAR");
         btnAnestesia.setEnabled(false);
@@ -104,10 +104,10 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Consentimiento Informado", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Consentimiento Informado", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnConsentimiento.setBackground(new java.awt.Color(255, 255, 255));
-        btnConsentimiento.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnConsentimiento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnConsentimiento.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnConsentimiento.setText("GENERAR");
         btnConsentimiento.setEnabled(false);
@@ -137,11 +137,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("REPORTE DE FORMATOS");
 
-        cmbTipos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbTipos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbTipos.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Seleccione un tipo...", "Anestesia", "Consentimiento", "Visitas", "Eutanasia", "Negativa" }));
         cmbTipos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -150,7 +150,7 @@ public class infFormatos extends javax.swing.JInternalFrame {
         });
 
         btnGenerar.setBackground(new java.awt.Color(255, 255, 255));
-        btnGenerar.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnGenerar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnGenerar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnGenerar.setText("GENERAR");
         btnGenerar.setEnabled(false);
@@ -221,14 +221,14 @@ public class infFormatos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit2.setText("Cedula:");
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Nombre:");
 
         btnBuscTerceros1.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros1.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -295,10 +295,10 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Eutanasia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Eutanasia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnEutanasia.setBackground(new java.awt.Color(255, 255, 255));
-        btnEutanasia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnEutanasia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnEutanasia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnEutanasia.setText("GENERAR");
         btnEutanasia.setEnabled(false);
@@ -326,10 +326,10 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Negativa de servicio", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Negativa de servicio", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnNegativa.setBackground(new java.awt.Color(255, 255, 255));
-        btnNegativa.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnNegativa.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnNegativa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnNegativa.setText("GENERAR");
         btnNegativa.setEnabled(false);
@@ -357,10 +357,10 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Visitas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Visitas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnVisitas.setBackground(new java.awt.Color(255, 255, 255));
-        btnVisitas.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnVisitas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnVisitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnVisitas.setText("GENERAR");
         btnVisitas.setEnabled(false);

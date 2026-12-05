@@ -46,6 +46,8 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
 
         initComponents();
 
+        Vista.Estilos.TotalEnLetras.aplicar(txtValor);
+
         Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
         dimBarra = Barra.getPreferredSize();
         Barra.setSize(0, 0);
@@ -81,10 +83,10 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit5.setText("Cant:");
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -118,7 +120,7 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
         });
         scrProductos.setViewportView(tblProductos);
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCant.setText("1");
         txtCant.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -135,10 +137,10 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit.setText("Productos:");
 
-        txtCodProducto.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCodProducto.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCodProducto.setName("combo"); // NOI18N
         txtCodProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -152,7 +154,7 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
         });
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -167,11 +169,11 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
 
         jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
-        lbTitulo5.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
+        lbTitulo5.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
         lbTitulo5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTitulo5.setText("Historial de compras");
 
-        tblProductos1.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        tblProductos1.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         tblProductos1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -205,15 +207,15 @@ public class infAgregarProductosHistorial extends javax.swing.JInternalFrame {
         });
         scrProductos1.setViewportView(tblProductos1);
 
-        lbNit7.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbNit7.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbNit7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit7.setText("PRODUCTOS ADICIONALES AL SERVICIO");
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         lbNit8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbNit8.setText("TOTAL:");
 
-        txtValor.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtValor.setText("0");
 

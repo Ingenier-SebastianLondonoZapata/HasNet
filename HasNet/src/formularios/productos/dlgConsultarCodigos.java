@@ -39,6 +39,8 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         super(parent, modal);
 
         initComponents();
+
+        Vista.Estilos.TotalEnLetras.aplicar(lblTotal);
         instancias = Instancias.getInstancias();
         consultar = this;
         cant = 10;
@@ -141,7 +143,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         lblTiempo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTiempo.setText("10");
 
-        lblNombre.setFont(new java.awt.Font("Century Gothic", 1, 22)); // NOI18N
+        lblNombre.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNombre.setText("NOMBRE");
 
@@ -152,7 +154,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel10.setText("VALOR UNITARIO");
 
-        lblValor.setFont(new java.awt.Font("Century Gothic", 1, 26)); // NOI18N
+        lblValor.setFont(new java.awt.Font("Arial", 1, 26)); // NOI18N
         lblValor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -217,7 +219,7 @@ public class dlgConsultarCodigos extends javax.swing.JDialog {
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setText("TOTAL");
 
-        lblTotal.setFont(new java.awt.Font("Century Gothic", 1, 26)); // NOI18N
+        lblTotal.setFont(new java.awt.Font("Arial", 1, 26)); // NOI18N
         lblTotal.setForeground(new java.awt.Color(39, 174, 96));
         lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 

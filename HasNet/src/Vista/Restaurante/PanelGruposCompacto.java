@@ -54,7 +54,7 @@ public class PanelGruposCompacto extends JPanel {
         new Color(241, 196, 15),};
 
     private static final Color FONDO_PANEL = new Color(245, 247, 250);
-    private static final Font FUENTE = new Font("Century Gothic", Font.BOLD, 15);
+    private static final Font FUENTE = new Font("Arial", Font.BOLD, 15);
 
     private final List<ModeloGrupo> grupos = new ArrayList<>();
     private ListenerGrupo listener;

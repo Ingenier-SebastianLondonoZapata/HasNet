@@ -4016,8 +4016,7 @@ public class SQL {
 
     public boolean agregarBaseCuadreDeCaja(Object[] datos, Object[] valores) {
         boolean ok = false;
-        String instruccion_sql = "insert into bdBaseCuadreCaja(terminal, usuario, fecha, activo, 50mil, 20mil, 10mil, 5mil, 2mil, 1mil, "
-                + "1000pesos, 500pesos, 200pesos, 100pesos, 50pesos, total) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+        String instruccion_sql = "insert into bdBaseCuadreCaja(terminal, usuario, fecha, activo, idCuadre, total) values (?,?,?,?,?,?);";
         ok = Agregar_Registro(datos, valores, instruccion_sql);
         return ok;
     }
@@ -7255,11 +7254,19 @@ public class SQL {
         return dtDatos;
     }
 
-    public DefaultTableModel getRegistrosVentasPlu(String factura) {
+    public static DefaultTableModel modeloRegistrosVentasPlu(Object[][] filas) {
         String columNames[] = {
             "Codigo", "Descripcion", "Valor/Unit", "Cantidad", "Subtotal", "Descuento", "% IVA", "IVA", "% Impo", "Impoconsumo", "Total", "Plu", "Cant2",
             "Cant", "Descuento", "Detalle", "idProd", "Cod", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"
         };
+        return new DefaultTableModel(filas, columNames) {
+            public boolean isCellEditable(int row, int column) {
+                return column == 3;
+            }
+        };
+    }
+
+    public DefaultTableModel getRegistrosVentasPlu(String factura) {
         String colName[] = {
             "producto", "descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "porcImpo", "impoconsumo", "total", "plu", "cant2",
             "cantidadInicial", "descuentoInicial", "detalle", "idProd", "codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"
@@ -7268,16 +7275,7 @@ public class SQL {
                 "descuento", "porcIva", "iva", "porcImpo", "impoconsumo", "total", "plu", "cant2") + ", dd.cant2 AS cantidadInicial, dd.descuento AS descuentoInicial, "
                 + ConsultaFactura.columnas("detalle", "idProd", "Codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"),
                 "d.factura = ?", "ORDER BY dd.idDetalle"), factura);
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 3) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        };
-        return datos;
+        return modeloRegistrosVentasPlu(dtDatos);
     }
     
     public DefaultTableModel getProductosCosteo(String factura) {

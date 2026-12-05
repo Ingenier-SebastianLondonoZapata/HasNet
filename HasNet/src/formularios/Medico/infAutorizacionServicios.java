@@ -160,7 +160,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         btnBuscTerceros1 = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -174,7 +174,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("AUTORIZACION SERVICIOS");
 
@@ -222,9 +222,9 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         );
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos Paciente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Datos Paciente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
 
-        lbRazon2.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Tipo De Documento:");
 
         txtNacimiento.setEditable(false);
@@ -276,16 +276,16 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Fecha De Nacimiento:");
 
-        lbRazon1.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Identificación:");
 
-        lbRazon3.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon3.setText("Nombre Y Apellidos:");
 
-        lbRazon23.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon23.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon23.setText("Dirección:");
 
         txtEstado1.setEditable(false);
@@ -299,7 +299,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon24.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon24.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon24.setText("Telefono:");
 
         txtNombres8.setEditable(false);
@@ -318,17 +318,17 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon25.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon25.setText("Departamento:");
 
         cmbDepartamento2.setEnabled(false);
 
         cmbDepartamento3.setEnabled(false);
 
-        lbRazon28.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon28.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon28.setText("Municipio:");
 
-        lbRazon29.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon29.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon29.setText("Telefono Celular:");
 
         txtNombres9.setEditable(false);
@@ -347,7 +347,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon30.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon30.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon30.setText("Correo Electronico:");
 
         txtEstado2.setEditable(false);
@@ -361,7 +361,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon31.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon31.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon31.setText("Cobertura Salud:");
 
         cmbRegimen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Contributivo", "Subsidiado parcial", "Subsidiado total", "Población Pobre No Asegurada Con SISBEN", "Población Pobre No Asegurada Sin SISBEN", "Desplazado", "Plan adicional de salud", "Vinculado", "Particular", "Otro" }));
@@ -374,7 +374,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(204, 255, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/cliente.png"))); // NOI18N
         btnBuscTerceros.setText("Nuevo Paciente");
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -479,9 +479,9 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         );
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información Del Prestador", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información Del Prestador", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
 
-        lbRazon9.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("Nombre:");
 
         txtNombres1.setName("Nombre Prestador"); // NOI18N
@@ -499,7 +499,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon10.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon10.setText("Tipo:");
 
         jRadioButton1.setBackground(new java.awt.Color(255, 255, 255));
@@ -526,7 +526,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon11.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon11.setText("Numero Id:");
         lbRazon11.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -534,7 +534,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon12.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon12.setText("Codigo:");
 
         txtNombres3.setName("Codigo Prestador"); // NOI18N
@@ -552,7 +552,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon13.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon13.setText("Dirección:");
 
         txtNombres4.setName("Direccion Prestador"); // NOI18N
@@ -570,7 +570,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon14.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon14.setText("Telefono:");
 
         txtNombres5.setName("Indicativo Telefono Prestador"); // NOI18N
@@ -588,10 +588,10 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon15.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon15.setText("Indicativo: ");
 
-        lbRazon16.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon16.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon16.setText("Numero:");
 
         txtNombres6.setName("Numero Prestador"); // NOI18N
@@ -615,18 +615,18 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon17.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon17.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon17.setText("Departamento:");
 
-        lbRazon20.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon20.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon20.setText("Municipio:");
 
-        lbRazon21.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon21.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon21.setText("Entidad a la que se le solicita autorización:");
 
         jTextField3.setName("Entidad"); // NOI18N
 
-        lbRazon22.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon22.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon22.setText("Codigo:");
 
         txtNombres7.setName("Codigo Entidad"); // NOI18N
@@ -740,7 +740,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
                 .addGap(12, 12, 12))
         );
 
-        lbNit.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Numero Solicitud:");
 
         txtId.setEditable(false);
@@ -760,9 +760,9 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         });
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información De La Atención Y Servicios Solicitados", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información De La Atención Y Servicios Solicitados", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
 
-        lbRazon32.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon32.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon32.setText("Origen de la atención:");
 
         cmbRegimen1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Enfermedad General", "Enfermedad Profesional", "Accidente de trabajo", "Accidente de tránsito", "Evento Catastrófico" }));
@@ -778,7 +778,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon33.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon33.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon33.setText("Tipo de servicios solicitados:");
 
         cmbRegimen2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Posterior a la atención inicial de urgencias", "Servicios electivos" }));
@@ -789,7 +789,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon34.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon34.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon34.setText("Prioridad de la atención:");
 
         cmbRegimen3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Prioritaria", "No prioritaria" }));
@@ -809,7 +809,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon35.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon35.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon35.setText("Ubicación del Paciente al momento de la solicitud de autorizacion:");
 
         cmbRegimen5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Consulta Externa", "Urgencias", "Hospitalización" }));
@@ -825,20 +825,20 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon36.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon36.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon36.setText("Servicio:");
 
         jTextField6.setEditable(false);
 
-        lbRazon37.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon37.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon37.setText("Cama:");
 
         jTextField7.setEditable(false);
 
-        lbRazon38.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon38.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon38.setText("Manejo Integral Según Guía:");
 
-        lbRazon39.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon39.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon39.setText("CUP:");
 
         jTextField9.setEditable(false);
@@ -848,7 +848,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon40.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon40.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon40.setText("Cantidad:");
 
         jTextField10.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -857,7 +857,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon41.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon41.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon41.setText("Descripción:");
 
         jButton1.setText("Agregar");
@@ -894,7 +894,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             tblCups.getColumnModel().getColumn(1).setMaxWidth(50);
         }
 
-        lbRazon42.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon42.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon42.setText("Justificación clínica:");
 
         jTextArea1.setColumns(20);
@@ -902,9 +902,9 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         jScrollPane2.setViewportView(jTextArea1);
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CIE 10", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "CIE 10", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
 
-        lbEmail18.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail18.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail18.setText("Principal:");
 
         txtCie1.setEditable(false);
@@ -938,10 +938,10 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbEmail19.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail19.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail19.setText("Relacionado:");
 
-        lbEmail26.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail26.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail26.setText("Relacionado:");
 
         txtCie3.setEditable(false);
@@ -1125,9 +1125,9 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         );
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información De La Persona Que Solicita", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información De La Persona Que Solicita", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
 
-        lbEmail20.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail20.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail20.setText("Nombre del que solicita:");
 
         txtDiagnostico4.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1136,10 +1136,10 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbEmail21.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail21.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail21.setText("Teléfono:");
 
-        lbRazon43.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon43.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon43.setText("Indicativo: ");
 
         txtNombres10.setName("Nombre Y Apellidos"); // NOI18N
@@ -1157,7 +1157,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon44.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon44.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon44.setText("Numero:");
 
         txtNombres11.setName("Nombre Y Apellidos"); // NOI18N
@@ -1175,7 +1175,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon45.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon45.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon45.setText("Extensión:");
 
         txtNombres12.setName("Nombre Y Apellidos"); // NOI18N
@@ -1193,7 +1193,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbEmail22.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail22.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail22.setText("Cargo y actividad:");
 
         txtDiagnostico5.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1202,7 +1202,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbEmail23.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail23.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail23.setText("Teléfono celular:");
 
         txtNombres13.setName("Nombre Y Apellidos"); // NOI18N
@@ -1281,7 +1281,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         );
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR       ");
@@ -1295,7 +1295,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(102, 102, 255));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR          ");
@@ -1309,7 +1309,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros1.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros1.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnBuscTerceros1.setText("IMPRIMIR");
@@ -1323,7 +1323,7 @@ public class infAutorizacionServicios extends javax.swing.JInternalFrame {
         });
 
         btnEliminar.setBackground(new java.awt.Color(204, 204, 204));
-        btnEliminar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnEliminar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnEliminar.setText("ANULAR");

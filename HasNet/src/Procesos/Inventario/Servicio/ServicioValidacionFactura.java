@@ -6,6 +6,7 @@ import Modelo.Ventas.FilaProductoTabla;
 import Modelo.Ventas.ResultadoValidacionInventario;
 import Modelo.Productos.ModeloProducto;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -18,6 +19,7 @@ public class ServicioValidacionFactura {
     private static final String ERROR_EXPLOTAR = "Error al explotar componentes de ";
 
     private final CargadorProducto cargadorProducto;
+    private final Map<String, Object[]> presentaciones = new LinkedHashMap<>();
 
     public ServicioValidacionFactura(CargadorProducto cargadorProducto) {
         this.cargadorProducto = cargadorProducto;
@@ -30,6 +32,7 @@ public class ServicioValidacionFactura {
 
         Map<String, BigDecimal> cantidadAcumulada = new LinkedHashMap<>();
         Map<String, ModeloProducto> productosPorId = new LinkedHashMap<>();
+        presentaciones.clear();
 
         for (FilaProductoTabla fila : filas) {
             ModeloProducto producto = cargadorProducto.cargar(fila.getIdProducto(), idBodega);
@@ -55,6 +58,18 @@ public class ServicioValidacionFactura {
         BigDecimal acumulado = cantidadAcumulada.containsKey(id) ? cantidadAcumulada.get(id) : BigDecimal.ZERO;
         cantidadAcumulada.put(id, acumulado.add(fila.getCantidad()));
         productosPorId.put(id, producto);
+        registrarPresentacion(id, fila.getDescripcion(), fila.getUnidadesPorPresentacion());
+    }
+
+    private void registrarPresentacion(String id, String descripcion, BigDecimal unidadesPorPresentacion) {
+        if (!presentaciones.containsKey(id)) {
+            presentaciones.put(id, new Object[]{descripcion, unidadesPorPresentacion});
+            return;
+        }
+        Object[] actual = presentaciones.get(id);
+        if (actual != null && ((BigDecimal) actual[1]).compareTo(unidadesPorPresentacion) != 0) {
+            presentaciones.put(id, null);
+        }
     }
 
     private void acumularComponentesDiscosteo(ModeloProducto producto, FilaProductoTabla fila, String idBodega, ServicioDiscosteo servicioDiscosteo,
@@ -79,6 +94,7 @@ public class ServicioValidacionFactura {
             BigDecimal acumulado = cantidadAcumulada.containsKey(id) ? cantidadAcumulada.get(id) : BigDecimal.ZERO;
             cantidadAcumulada.put(id, acumulado.add(componente.getCantidad()));
             productosPorId.put(id, insumo);
+            registrarPresentacion(id, insumo.getDescripcion(), BigDecimal.ONE);
         }
     }
 
@@ -92,12 +108,30 @@ public class ServicioValidacionFactura {
             BigDecimal disponible = producto.getFisicoInventario();
 
             if (disponible.subtract(necesario).compareTo(BigDecimal.ZERO) < 0) {
-                sinInventario.add(new Object[]{
-                    producto.getIdSistema(),
-                    producto.getDescripcion(),
-                    disponible,
-                    necesario
-                });
+                Object[] presentacion = presentaciones.get(entry.getKey());
+                BigDecimal unidadesPorPresentacion = presentacion == null ? null : (BigDecimal) presentacion[1];
+                if (unidadesPorPresentacion != null && unidadesPorPresentacion.compareTo(BigDecimal.ONE) != 0) {
+                    sinInventario.add(new Object[]{
+                        producto.getIdSistema(),
+                        presentacion[0],
+                        disponible.divide(unidadesPorPresentacion, 4, RoundingMode.HALF_UP),
+                        necesario.divide(unidadesPorPresentacion, 4, RoundingMode.HALF_UP)
+                    });
+                } else if (presentacion == null) {
+                    sinInventario.add(new Object[]{
+                        producto.getIdSistema(),
+                        producto.getDescripcion() + " (und)",
+                        disponible,
+                        necesario
+                    });
+                } else {
+                    sinInventario.add(new Object[]{
+                        producto.getIdSistema(),
+                        producto.getDescripcion(),
+                        disponible,
+                        necesario
+                    });
+                }
             }
         }
 

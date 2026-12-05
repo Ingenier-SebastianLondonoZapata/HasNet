@@ -59,7 +59,7 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbProducto.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto.setText("Mascota:");
 
         txtCodMascota.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -97,7 +97,7 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
         btnAggCliente1.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggCliente1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggCliente1.setForeground(new java.awt.Color(255, 255, 255));
         btnAggCliente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -108,7 +108,7 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
         });
 
         btnRemCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemCliente.setForeground(new java.awt.Color(153, 0, 0));
         btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -160,15 +160,15 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit8.setText("Fecha inicial:");
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit9.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit9.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit9.setText("Fecha final:");
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
@@ -204,7 +204,7 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         rdGestionada.setBackground(new java.awt.Color(255, 255, 255));
-        rdGestionada.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdGestionada.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdGestionada.setSelected(true);
         rdGestionada.setText("Gestionada");
         rdGestionada.addActionListener(new java.awt.event.ActionListener() {
@@ -214,7 +214,7 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
         });
 
         rdNoGestionada.setBackground(new java.awt.Color(255, 255, 255));
-        rdNoGestionada.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdNoGestionada.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdNoGestionada.setSelected(true);
         rdNoGestionada.setText("No Gestionada");
 
@@ -242,7 +242,7 @@ public class infRepAlertasProximas extends javax.swing.JDialog {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton4.setBackground(new java.awt.Color(46, 204, 113));
-        jButton4.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jButton4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jButton4.setText("GENERAR");
         jButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton4.addActionListener(new java.awt.event.ActionListener() {

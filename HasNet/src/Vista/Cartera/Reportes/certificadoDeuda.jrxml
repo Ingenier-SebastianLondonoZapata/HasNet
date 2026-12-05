@@ -67,7 +67,7 @@
 			<textField>
 				<reportElement x="4" y="21" width="551" height="70"/>
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
-					<font fontName="Times New Roman" size="14"/>
+					<font fontName="Arial" size="14"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{info}]]></textFieldExpression>
 			</textField>

@@ -107,7 +107,7 @@ public class buscEgresos extends javax.swing.JDialog {
         });
 
         buttonGroup1.add(rdCodigo);
-        rdCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdCodigo.setText("Codigo");
         rdCodigo.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -121,7 +121,7 @@ public class buscEgresos extends javax.swing.JDialog {
         });
 
         buttonGroup1.add(rdDescripcion);
-        rdDescripcion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdDescripcion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdDescripcion.setSelected(true);
         rdDescripcion.setText("Descripción");
         rdDescripcion.addItemListener(new java.awt.event.ItemListener() {
@@ -130,7 +130,7 @@ public class buscEgresos extends javax.swing.JDialog {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -142,7 +142,7 @@ public class buscEgresos extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},

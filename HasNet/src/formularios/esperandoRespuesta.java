@@ -93,7 +93,7 @@ public class esperandoRespuesta extends javax.swing.JDialog {
         lbLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/aplicacion/cargarClick.gif"))); // NOI18N
 
-        lbCargando.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbCargando.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

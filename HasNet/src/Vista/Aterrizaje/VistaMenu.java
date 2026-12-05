@@ -22,7 +22,7 @@ import formularios.Agenda.infRepAgenda;
 import Vista.Cartera.VistaAbonos;
 import Vista.Cartera.notaDebito;
 
-import Vista.Tesoreria.VistaEgresos;
+import Vista.Tesoreria.VistaGastos;
 import formularios.Labotario.infAcidoUrico;
 import formularios.Labotario.infAcidos;
 import formularios.Labotario.infAntiestreptolisina;
@@ -774,7 +774,7 @@ public class VistaMenu extends javax.swing.JFrame {
         instalarHover(btnOcultar, Vista.Estilos.EstiloFormulario.FONDO_PANTALLA);
 
         pnlNavbar.setBackground(COLOR_NAVBAR);
-        lbTitulo.setFont(new Font("Century Gothic", Font.BOLD, 20));
+        lbTitulo.setFont(new Font("Arial", Font.BOLD, 20));
         sep3.setForeground(COLOR_NAVBAR_HOVER);
         for (JButton boton : new JButton[]{btnAccesos, btnOpciones}) {
             boton.setBackground(COLOR_NAVBAR);
@@ -789,7 +789,7 @@ public class VistaMenu extends javax.swing.JFrame {
     }
 
     private void estilizarBotonMenu(JButton boton) {
-        boton.setFont(new Font("Century Gothic", Font.PLAIN, 13));
+        boton.setFont(new Font("Arial", Font.PLAIN, 13));
         boton.setForeground(COLOR_TEXTO_LATERAL);
         boton.setBackground(COLOR_BOTON_MENU);
         boton.setContentAreaFilled(false);
@@ -903,7 +903,7 @@ public class VistaMenu extends javax.swing.JFrame {
 
     private JComponent crearEncabezadoOpciones(String titulo) {
         javax.swing.JLabel etiqueta = new javax.swing.JLabel(titulo);
-        etiqueta.setFont(new Font("Century Gothic", Font.BOLD, 12));
+        etiqueta.setFont(new Font("Arial", Font.BOLD, 12));
         etiqueta.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
         etiqueta.setBorder(BorderFactory.createEmptyBorder(16, 18, 8, 8));
         fijarTamano(etiqueta, ANCHO_OPCION, 42);
@@ -1068,8 +1068,9 @@ public class VistaMenu extends javax.swing.JFrame {
         accesoFactura = crearItemMenu("Crear factura", e -> abrirOpcion(OpcionMenu.de("FACTURACIÓN", () -> instancias.getFacturaContenedor())));
         accesoCongelada = crearItemMenu("Crear congelada", e -> abrirOpcion(OpcionMenu.de(tituloCongeladas(), () -> instancias.getMesas())));
         accesoCompra = crearItemMenu("Crear compra", e -> abrirOpcion(OpcionMenu.de("COMPRA", () -> instancias.getIngresoContenedor())));
-        accesoEgreso = crearItemMenu("Crear gasto", e -> abrirOpcion(OpcionMenu.de("EGRESOS", () -> instancias.getEgresos())));
-        accesoCuadreCaja = crearItemMenu("Cuadre de caja", e -> abrirOpcion(OpcionMenu.de("CUADRE DE CAJA", () -> instancias.getCaja())));
+        accesoEgreso = crearItemMenu("Crear gasto", e -> abrirOpcion(OpcionMenu.de("EGRESOS", () -> instancias.getGastos())));
+        accesoCuadreCaja = crearItemMenu("Cuadre de caja", e -> abrirOpcion(OpcionMenu.de("CUADRE DE CAJA", () -> instancias.getCaja())
+                .despuesDeAbrir(() -> instancias.getCaja().actualizar())));
         accesoHistorialMovimientos = crearItemMenu("Historial de movimientos", e -> abrirHistorialMovimientos());
 
         menuAccesos.add(accesoFactura);
@@ -1547,10 +1548,10 @@ public class VistaMenu extends javax.swing.JFrame {
     private void cargarModulosTesoreria() {
         ModeloUsuarioSesion usuario = instancias.getUsuarioLog();
 
-        agregarFormulario(new VistaEgresos(), instancias::setEgresos, usuario.isEgresos());
+        agregarFormulario(new VistaGastos(), instancias::setEgresos, usuario.isEgresos());
         agregarFormulario(new VistaCuadreCaja(), instancias::setCaja, usuario.isCuadreCaja());
         agregarFormulario(new VistaNotaCredito(), instancias::setNc, usuario.isNotasCredito());
-        agregarFormulario(new notaDebito(), instancias::setNd, usuario.isNotasCredito());
+        agregarFormulario(new notaDebito(), instancias::setNd, usuario.isNotasDebito());
         agregarFormularioSeleccionado(new VistaReportesModulo("Reportes de tesorería", ReportesTesoreria.entradas()), instancias::setReportesTesoreria);
     }
 

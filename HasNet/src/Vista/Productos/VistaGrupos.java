@@ -298,7 +298,7 @@ public class VistaGrupos extends javax.swing.JInternalFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblSubGrupos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblSubGrupos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblSubGrupos.setRowHeight(24);
         tblSubGrupos.getTableHeader().setReorderingAllowed(false);
         tblSubGrupos.addMouseListener(new java.awt.event.MouseAdapter() {

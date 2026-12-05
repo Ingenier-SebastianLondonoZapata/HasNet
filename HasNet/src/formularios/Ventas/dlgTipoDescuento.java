@@ -106,13 +106,13 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
         setUndecorated(true);
 
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("APLICAR DESCUENTO");
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtDescuento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDescuento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDescuento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDescuento.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -123,10 +123,10 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setText("Descuento en valor:");
 
-        txtPorcentajeDescuento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtPorcentajeDescuento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPorcentajeDescuento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPorcentajeDescuento.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -137,19 +137,19 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel3.setText("Descuento en %:");
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel2.setText("Tipo descuento:");
 
-        cmbTipoDescuento.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        cmbTipoDescuento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoDescuento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "DESCUENTO_NO_CONDICIONADO", "DESCUENTO_CONDICIONADO" }));
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel7.setText("Razón:");
 
-        cmbRazonDescuento.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        cmbRazonDescuento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbRazonDescuento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "IMPUESTO_ASUMIDO", "PAGUE_UNO_LLEVE_OTRO", "DESCUENTOS_CONTRACTUALES", "DESCUENTOS_PRONTO_PAGO", "ENVIO_GRATIS", "DESCUENTOS_ESPECIFICOS_INVENTARIOS", "DESCUENTO_MONTO_COMPRA", "DESCUENTO_TEMPORADA", "DESCUENTO_ACTUALIZACION_PRODUCTOS_SERVICIOS", "DESCUENTO_GENERAL", "DESCUENTO_VOLUMEN", "OTRO_DESCUENTO", "CUOTA_COPAGO", "CUOTA_MODERADORA" }));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -248,7 +248,7 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("X");
         jLabel5.addMouseListener(new java.awt.event.MouseAdapter() {

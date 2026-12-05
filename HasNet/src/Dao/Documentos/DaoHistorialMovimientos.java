@@ -26,7 +26,8 @@ public class DaoHistorialMovimientos {
         ARMADO("CST-"),
         EGRESO("EGR-"),
         ABONO("ABONO-"),
-        PAGO("PAGO-");
+        PAGO("PAGO-"),
+        NOTA_CREDITO("NC-");
 
         private final String prefijo;
 
@@ -67,6 +68,12 @@ public class DaoHistorialMovimientos {
         "Documento", "Concepto", "Valor", "Cant", "Subtotal", "Descuento",
         "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
         "Valor", "Cant2", "idSistema"
+    };
+
+    private static final String[] COLUMNAS_DETALLE_NOTA_CREDITO = {
+        "Código", "Producto", "Valor/Unit", "Cant", "Subtotal", "Descuento",
+        "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
+        "Total", "Cant2", "idSistema"
     };
 
     private final DaoGenerales daoGenerales = new DaoGenerales();
@@ -122,6 +129,13 @@ public class DaoHistorialMovimientos {
                         + "FROM bdIngreso i LEFT JOIN bdTerceros t ON t.idSistema = i.proveedor";
                 condiciones.add("i.id LIKE 'PAGO-%'");
                 agregarFiltros(condiciones, parametros, "i", "i.fechaFactura", fechaInicial, fechaFinal, terminal, true, soloAnulados);
+                break;
+            case NOTA_CREDITO:
+                sql = "SELECT n.Id AS id, n.fecha AS fecha, t.id AS nit, t.nombre AS nombre, n.usuario AS usuario, "
+                        + "COALESCE(n.valor, 0) AS total, n.terminal AS terminal, 'NOTA CRÉDITO' AS tipoDocumento "
+                        + "FROM bdNc n LEFT JOIN bdTerceros t ON t.idSistema = n.cliente";
+                condiciones.add("n.Id LIKE 'NC-%'");
+                agregarFiltros(condiciones, parametros, "n", "n.fecha", fechaInicial, fechaFinal, terminal, true, soloAnulados);
                 break;
         }
 
@@ -202,6 +216,14 @@ public class DaoHistorialMovimientos {
                         + "COALESCE(i.total, 0) AS subtotal, 0 AS iva, COALESCE(i.total, 0) AS total, COALESCE(i.anulada, 0) AS anulada, "
                         + "'' AS bodega, '' AS referencia FROM bdIngreso i WHERE i.id = ?";
                 break;
+            case NOTA_CREDITO:
+                sql = "SELECT n.Id AS id, n.cliente AS cliente, n.usuario AS usuario, n.fecha AS fecha, "
+                        + "COALESCE(n.observaciones, '') AS observaciones, "
+                        + "COALESCE((SELECT -SUM(d.subtotal) FROM bdNotasCredito d WHERE d.NC = n.Id), 0) AS subtotal, "
+                        + "COALESCE((SELECT -SUM(d.iva) FROM bdNotasCredito d WHERE d.NC = n.Id), 0) AS iva, "
+                        + "COALESCE(n.valor, 0) AS total, COALESCE(n.anulada, 0) AS anulada, n.bodega AS bodega, "
+                        + "n.factura AS referencia FROM bdNc n WHERE n.Id = ?";
+                break;
         }
 
         try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
@@ -226,7 +248,7 @@ public class DaoHistorialMovimientos {
                 datos.setEsAnulado(rs.getBoolean("anulada"));
                 datos.setBodega(texto(rs.getString("bodega")));
                 datos.setEstadoGeneral("");
-                datos.setEstado2(movimiento == Movimiento.EGRESO ? texto(rs.getString("referencia")) : "");
+                datos.setEstado2(movimiento == Movimiento.EGRESO || movimiento == Movimiento.NOTA_CREDITO ? texto(rs.getString("referencia")) : "");
                 return datos;
             }
         } catch (SQLException e) {
@@ -277,6 +299,15 @@ public class DaoHistorialMovimientos {
                         + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(p.valor, 0) AS total, 1 AS cant2, "
                         + "p.ingreso AS idSistema FROM bdCxp p WHERE p.recibo = '" + id + "' AND p.tipo = 'PAGO' ORDER BY p.Id";
                 break;
+            case NOTA_CREDITO:
+                sql = "SELECT COALESCE(P.Codigo, d.producto) AS Codigo, d.descripcion AS descripcion, ABS(COALESCE(d.lista, 0)) AS lista, "
+                        + "ABS(COALESCE(d.cant2, 0)) AS cantidad, ABS(COALESCE(d.subtotal, 0)) AS subtotal, "
+                        + "ABS(COALESCE(d.descuento, 0)) AS descuento, COALESCE(d.porcIva, 0) AS porcIva, ABS(COALESCE(d.iva, 0)) AS iva, "
+                        + "ABS(COALESCE(d.impoconsumo, 0)) AS impoconsumo, '' AS idProd, '' AS preparacion, '' AS idCosteo, "
+                        + "ABS(COALESCE(d.total, 0)) AS total, ABS(COALESCE(d.cant2, 0)) AS cant2, d.producto AS idSistema "
+                        + "FROM bdNotasCredito d LEFT JOIN bdProductos P ON P.idSistema = d.producto "
+                        + "WHERE d.NC = '" + id + "' ORDER BY d.Id";
+                break;
         }
 
         Object[][] datos = daoGenerales.obtenerDatosTabla(COLUMNAS_DETALLE_BD, sql);
@@ -297,6 +328,8 @@ public class DaoHistorialMovimientos {
             case ABONO:
             case PAGO:
                 return COLUMNAS_DETALLE_ABONO;
+            case NOTA_CREDITO:
+                return COLUMNAS_DETALLE_NOTA_CREDITO;
             default:
                 return COLUMNAS_DETALLE_EGRESO;
         }

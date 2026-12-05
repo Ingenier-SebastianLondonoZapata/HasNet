@@ -196,6 +196,7 @@ public final class ReportesProductos {
         return new DefinicionReporte("Reporte de inventario")
                 .sinFechas()
                 .filtro(new FiltroOpcion(FiltrosComunes.BODEGA, "Bodega", ReportesProductos::bodegasInternas)
+                        .porDefectoValor(Bodegas::predeterminada)
                         .visibleSi(() -> configuracion().isInventarioBodegas())
                         .siOculto(() -> Collections.singletonList(OpcionFiltro.de(Bodegas.predeterminada()))))
                 .filtro(new FiltroCasillas(ESTADO_INVENTARIO, "Estado del inventario",

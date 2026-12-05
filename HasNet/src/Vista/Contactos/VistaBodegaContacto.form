@@ -97,7 +97,7 @@
         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTitulo">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="20" style="1" />
+              <Font name="Arial" size="20" style="1" />
             </Property>
             <Property name="text" type="java.lang.String" value="Datos de la bodega" />
           </Properties>

@@ -19,10 +19,10 @@ public class IconCellRendererConColor extends DefaultTableCellRenderer {
 
             String valor = table.getValueAt(row, column).toString();
             if (valor.contains("- $")) {
-                label.setFont(new Font("Century Gothic", Font.BOLD, 16));
+                label.setFont(new Font("Arial", Font.BOLD, 16));
                 label.setBackground(new Color(242, 244, 244));
             } else {
-                label.setFont(new Font("Century Gothic", Font.PLAIN, 18));
+                label.setFont(new Font("Arial", Font.PLAIN, 18));
                 label.setBackground(new Color(242, 244, 244));
             }
 

@@ -60,7 +60,7 @@ public class buscHorasAgenda extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("HORAS");
 
-        tblRegistros.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 

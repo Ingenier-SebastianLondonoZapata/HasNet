@@ -39,70 +39,70 @@
 			<textField isBlankWhenNull="true">
 				<reportElement x="97" y="132" width="156" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{sexo}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="41" y="108" width="56" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[CEDULA:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="41" y="132" width="56" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[SEXO:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="41" y="120" width="56" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[TELEFONO:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="270" y="108" width="64" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[PACIENTE:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="334" y="108" width="190" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="97" y="108" width="156" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{cedula}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="41" y="144" width="56" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[N.REGISTRO:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="97" y="120" width="156" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{telefono}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="97" y="144" width="156" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{numeroOrden}]]></textFieldExpression>
 			</textField>
@@ -113,133 +113,133 @@
 			<textField isBlankWhenNull="true">
 				<reportElement x="334" y="120" width="190" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombreEps}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="270" y="120" width="64" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[EPS:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="350" y="144" width="174" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{remitido}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="270" y="144" width="80" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[SOLICITADO POR:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="270" y="132" width="64" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[EDAD:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="41" y="156" width="77" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FECHA REGISTRO:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="270" y="156" width="81" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FECHA IMPRESIÓN:]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="208" y="4" width="279" height="93"/>
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
-					<font fontName="Century Gothic" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{info}]]></textFieldExpression>
 			</textField>
 			<textField pattern="dd/MM/yyyy">
 				<reportElement x="118" y="156" width="135" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.sql.Timestamp"><![CDATA[$F{fecha}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="334" y="132" width="190" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{edad}]]></textFieldExpression>
 			</textField>
 			<textField pattern="dd/MM/yyyy">
 				<reportElement x="351" y="156" width="173" height="12"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{fecha}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="1" y="180" width="533" height="22" backcolor="#CCCCCC"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[HEMOCLASIFICACION]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="154" y="232" width="46" height="13"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[NOMBRE:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="201" y="232" width="177" height="13"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10"/>
+					<font fontName="Arial" size="10"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="187" y="252" width="46" height="15"/>
 				<textElement>
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[GRUPO:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="187" y="267" width="46" height="15"/>
 				<textElement textAlignment="Right">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[RH:]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yyyy">
 				<reportElement x="154" y="215" width="224" height="12"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.sql.Timestamp"><![CDATA[$F{fecha}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="233" y="252" width="110" height="15"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{grupo}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="233" y="267" width="110" height="15"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{resultados}]]></textFieldExpression>
 			</textField>
@@ -257,14 +257,14 @@
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="0" width="76" height="18" backcolor="#CCCCCC"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[TÉCNICA:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToBandHeight" x="77" y="0" width="459" height="18"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{tecnica}]]></textFieldExpression>
 			</textField>
@@ -273,14 +273,14 @@
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="0" width="76" height="18" backcolor="#CCCCCC"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[OBSERVACIONES:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToBandHeight" x="77" y="0" width="460" height="18"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$F{observaciones}]]></textFieldExpression>
 			</textField>
@@ -294,14 +294,14 @@
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="0" y="86" width="535" height="14"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{informacionLegalHasNet}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement x="1" y="67" width="534" height="19"/>
 				<textElement textAlignment="Center">
-					<font fontName="Century Gothic" size="6" isBold="true"/>
+					<font fontName="Arial" size="6" isBold="true"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{pie}]]></textFieldExpression>
 			</textField>

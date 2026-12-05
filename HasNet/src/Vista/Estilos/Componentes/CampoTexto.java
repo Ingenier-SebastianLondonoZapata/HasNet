@@ -29,6 +29,14 @@ public class CampoTexto extends JTextField {
     }
 
     @Override
+    public void setText(String texto) {
+        super.setText(texto);
+        if (!isFocusOwner()) {
+            setCaretPosition(0);
+        }
+    }
+
+    @Override
     public void setEditable(boolean editable) {
         super.setEditable(editable);
         actualizarFondo();

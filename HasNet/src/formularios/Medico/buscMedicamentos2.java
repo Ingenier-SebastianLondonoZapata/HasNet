@@ -53,7 +53,7 @@ public class buscMedicamentos2 extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Antecedentes");
 
-        tblRegistros.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},

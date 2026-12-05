@@ -139,10 +139,10 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Serial: ");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCodigo.setName("Codigo"); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -204,7 +204,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
 
         jPanel16.setBackground(new java.awt.Color(251, 252, 253));
 
-        tblEntradas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblEntradas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblEntradas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"Inv. Inicial", null, " VER DETALLES"},
@@ -239,15 +239,15 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             tblEntradas.getColumnModel().getColumn(1).setMaxWidth(70);
         }
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("ENTRADAS");
 
-        lbNit12.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit12.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit12.setText("SALIDAS");
 
-        tblSalidas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblSalidas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblSalidas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"Ventas", null, " VER DETALLES"},
@@ -279,11 +279,11 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             tblSalidas.getColumnModel().getColumn(1).setMaxWidth(70);
         }
 
-        lbNit14.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit14.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit14.setText("SEPARES");
 
-        tblSepares.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblSepares.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblSepares.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"P. Separe", null, " VER DETALLES"},
@@ -353,7 +353,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
 
         jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
-        tblResultados.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblResultados.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblResultados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -403,7 +403,7 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
             tblResultados.getColumnModel().getColumn(9).setMaxWidth(0);
         }
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText(" ");
 
@@ -430,40 +430,40 @@ public class infMovimientosSeriales extends javax.swing.JPanel {
 
         jPanel4.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel1.setText("# Documento:");
 
-        txtDocumento.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtDocumento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtDocumento.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtDocumentoKeyReleased(evt);
             }
         });
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel2.setText("Nit:");
 
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtNitKeyReleased(evt);
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel3.setText("Nombre:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtNombreKeyReleased(evt);
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText("Fecha:");
 
-        txtFecha.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtFecha.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtFecha.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFechaKeyReleased(evt);

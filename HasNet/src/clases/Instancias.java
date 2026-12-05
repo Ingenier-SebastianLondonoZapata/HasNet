@@ -24,7 +24,7 @@ import Vista.Ventas.VistaFactura;
 import Vista.Productos.ordenCompra;
 import Vista.Productos.ingreso;
 import Vista.Productos.VistaIngreso;
-import Vista.Tesoreria.VistaEgresos;
+import Vista.Tesoreria.VistaGastos;
 import Vista.Contactos.VistaContactos;
 import Vista.Restaurante.VistaMesas;
 import Vista.Documentos.VistaDocumentos;
@@ -304,7 +304,7 @@ public class Instancias {
     private ordenCompra ordenCompra;
 
     /* INICIO TESORERIA */
-    private VistaEgresos egresos;
+    private VistaGastos gastos;
     private buscEgresos buscarEgresos;
 
     /* INICIO LABORATORIO */
@@ -1854,8 +1854,8 @@ public class Instancias {
         this.uInt = uInt;
     }
 
-    public VistaEgresos getEgresos() {
-        return egresos;
+    public VistaGastos getGastos() {
+        return gastos;
     }
 
     public VistaNotaCredito getNc() {
@@ -1866,8 +1866,8 @@ public class Instancias {
         this.nc = nc;
     }
 
-    public void setEgresos(VistaEgresos egresos) {
-        this.egresos = egresos;
+    public void setEgresos(VistaGastos gastos) {
+        this.gastos = gastos;
     }
 
     public VistaIngreso getOrdenCompra() {

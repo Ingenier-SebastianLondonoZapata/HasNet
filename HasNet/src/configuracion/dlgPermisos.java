@@ -92,11 +92,11 @@ public class dlgPermisos extends javax.swing.JDialog {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("SOLICITUDES PENDIENTES");
 
-        btnActualizar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnActualizar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -160,10 +160,10 @@ public class dlgPermisos extends javax.swing.JDialog {
         }
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnAceptar.setBackground(new java.awt.Color(0, 204, 102));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnAceptar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnAceptar.setText("ACEPTAR");
         btnAceptar.setBorder(null);
         btnAceptar.setEnabled(false);
@@ -174,7 +174,7 @@ public class dlgPermisos extends javax.swing.JDialog {
         });
 
         btnRechazar.setBackground(new java.awt.Color(255, 153, 153));
-        btnRechazar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnRechazar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnRechazar.setText("RECHAZAR");
         btnRechazar.setBorder(null);
         btnRechazar.setEnabled(false);
@@ -184,44 +184,44 @@ public class dlgPermisos extends javax.swing.JDialog {
             }
         });
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel2.setText("HORA DE LA SOLICITUD:");
 
-        txtHora.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtHora.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtHora.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtHora.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtHora.setEnabled(false);
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel3.setText("TIPO DE SOLICITUD:");
 
-        txtTipo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtTipo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtTipo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTipo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTipo.setEnabled(false);
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel4.setText("NOTA:");
 
         txtNota.setColumns(20);
-        txtNota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNota.setRows(5);
         txtNota.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNota.setEnabled(false);
         jScrollPane1.setViewportView(txtNota);
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel5.setText("USUARIO:");
 
-        txtUsuario.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtUsuario.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtUsuario.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtUsuario.setEnabled(false);
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel6.setText("ESTADO:");
 
-        txtEstado.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEstado.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEstado.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtEstado.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtEstado.setEnabled(false);
@@ -398,7 +398,7 @@ public class dlgPermisos extends javax.swing.JDialog {
 
         jTabbedPane1.addTab("Historial Diario", jPanel3);
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("X");
         jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -407,7 +407,7 @@ public class dlgPermisos extends javax.swing.JDialog {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtId.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtId.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtId.setEnabled(false);

@@ -56,7 +56,7 @@
     <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTelefono3">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Bell MT" size="16" style="1" />
+          <Font name="Arial" size="16" style="1" />
         </Property>
         <Property name="text" type="java.lang.String" value="Contraseña Seguridad Admin:" />
       </Properties>

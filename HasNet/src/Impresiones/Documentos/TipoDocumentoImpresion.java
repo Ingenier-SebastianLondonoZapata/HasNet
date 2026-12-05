@@ -7,5 +7,9 @@ public enum TipoDocumentoImpresion {
     PLAN_SEPARE,
     PEDIDO,
     COMANDA,
-    PREFACTURA
+    PREFACTURA,
+    GASTO,
+    ABONO,
+    NOTA_DEBITO,
+    NOTA_CREDITO
 }

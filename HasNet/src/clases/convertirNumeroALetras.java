@@ -8,7 +8,7 @@ public class convertirNumeroALetras {
 
     private final String[] UNIDADES = {"", "un ", "dos ", "tres ", "cuatro ", "cinco ", "seis ", "siete ", "ocho ", "nueve "};
     private final String[] DECENAS = {"diez ", "once ", "doce ", "trece ", "catorce ", "quince ", "dieciseis ",
-        "diecisiete ", "dieciocho ", "diecinueve", "veinte ", "treinta ", "cuarenta ",
+        "diecisiete ", "dieciocho ", "diecinueve ", "veinte ", "treinta ", "cuarenta ",
         "cincuenta ", "sesenta ", "setenta ", "ochenta ", "noventa "};
     private final String[] CENTENAS = {"", "ciento ", "doscientos ", "trecientos ", "cuatrocientos ", "quinientos ", "seiscientos ",
         "setecientos ", "ochocientos ", "novecientos "};
@@ -118,10 +118,10 @@ public class convertirNumeroALetras {
         //se obtiene los millones
         String millon = numero.substring(0, numero.length() - 6);
         String n = "";
-        if (millon.length() > 1) {
+        if (Integer.parseInt(millon) > 1) {
             n = getCentenas(millon) + "millones ";
         } else {
-            n = getUnidades(millon) + "millon ";
+            n = "un millon ";
         }
         String miles2 = getMiles(miles);
         if (miles2.equalsIgnoreCase("")) {

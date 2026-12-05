@@ -289,7 +289,8 @@
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAbrirCajaActionPerformed"/>
                       </Events>
-                    </Component>                    <Component class="javax.swing.JButton" name="btnVerificar">
+                    </Component>
+                    <Component class="javax.swing.JButton" name="btnVerificar">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="d6" green="d6" red="d6" type="rgb"/>
@@ -311,7 +312,8 @@
                       <Events>
                         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVerificarActionPerformed"/>
                       </Events>
-                    </Component>                  </SubComponents>
+                    </Component>
+                  </SubComponents>
                 </Container>
               </SubComponents>
             </Container>

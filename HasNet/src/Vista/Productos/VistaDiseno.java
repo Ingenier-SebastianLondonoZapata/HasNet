@@ -78,6 +78,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
 
     public VistaDiseno() {
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtCostoTotal);
         modeloPro = (DefaultTableModel) tblProductos.getModel();
 
         Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
@@ -318,7 +319,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
         txtIdSistema = new Vista.Estilos.Componentes.CampoTexto();
         lbAgregarProductoDiseno = new Vista.Estilos.Componentes.Etiqueta();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -461,7 +462,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
         });
 
         chkManejarInventario.setBackground(new java.awt.Color(255, 255, 255));
-        chkManejarInventario.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkManejarInventario.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkManejarInventario.setText("Texto");
         chkManejarInventario.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -519,7 +520,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
         lbCiudad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbCiudad.setText("Lista 2:");
 
-        txtIva.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIva.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIva.setName("IVA"); // NOI18N
         txtIva.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -530,7 +531,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
             }
         });
 
-        txtL1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtL1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtL1.setName("Lista 1"); // NOI18N
         txtL1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -541,7 +542,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
             }
         });
 
-        txtL2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtL2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtL2.setName("Lista 2"); // NOI18N
         txtL2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -555,7 +556,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
         lbEmail1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbEmail1.setText("% Impo:");
 
-        txtImpoconsumo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtImpoconsumo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtImpoconsumo.setName("IVA"); // NOI18N
         txtImpoconsumo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -569,7 +570,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
         lbFecha.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbFecha.setText("Lista 3");
 
-        txtL3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtL3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtL3.setName("Lista 3"); // NOI18N
         txtL3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -588,7 +589,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
         lbCupo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbCupo.setText("Lista 4:");
 
-        txtL4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtL4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtL4.setName("Lista 4"); // NOI18N
         txtL4.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -1253,7 +1254,7 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
             }
         });
 
-        txtIdSistema.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdSistema.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdSistema.setName("Codigo"); // NOI18N
         txtIdSistema.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {

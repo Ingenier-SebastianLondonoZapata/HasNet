@@ -11,6 +11,7 @@ import Procesos.Inventario.Estrategia.ProcesadorAnularAjusteSalida;
 import Procesos.Inventario.Estrategia.ProcesadorAnularPlanSepare;
 import Procesos.Inventario.Estrategia.ProcesadorAnularPedido;
 import Procesos.Inventario.Estrategia.ProcesadorAnularMesa;
+import Procesos.Inventario.Estrategia.ProcesadorAnularNotaCredito;
 import Procesos.Inventario.Estrategia.ProcesadorAnularOrdenServicio;
 import Procesos.Inventario.Estrategia.ProcesadorFacturacion;
 import Procesos.Inventario.Estrategia.ProcesadorCompra;
@@ -46,6 +47,7 @@ public class FabricaProcesadores {
         registro.put(TipoDocumento.ORDER_SERVICIO, new ProcesadorOrdenServicio());
         registro.put(TipoDocumento.NOTA_DEBITO, new ProcesadorNotaDebito());
         registro.put(TipoDocumento.NOTA_CREDITO, new ProcesadorNotaCredito());
+        registro.put(TipoDocumento.ANULAR_NOTA_CREDITO, new ProcesadorAnularNotaCredito());
         registro.put(TipoDocumento.INVENTARIO_INICIAL, new ProcesadorInventarioInicial());
         registro.put(TipoDocumento.COMPRA, new ProcesadorCompra());
         registro.put(TipoDocumento.ANULAR_COMPRA, new ProcesadorAnularCompra());

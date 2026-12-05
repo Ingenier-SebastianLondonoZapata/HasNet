@@ -8,7 +8,7 @@
 	<parameter name="simbolo" class="java.lang.String"/>
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
 	<parameter name="encabezado" class="java.lang.String"/>
-	<queryString><![CDATA[select * from conNc $P!{cliente} ORDER BY Id ASC, factura ASC]]></queryString>
+	<queryString><![CDATA[SELECT Codigo, descripcion, ABS(cant2) AS cant2, ABS(lista) AS lista, ABS(subtotal) AS subtotal, ABS(valIva) AS valIva, ABS(total) AS total, Id, fecha, hora, idTercero, nombre, factura, factura2, vendedor, reembolsar, restante FROM conNc $P!{cliente} ORDER BY Id ASC, factura ASC]]></queryString>
 	<field name="Codigo" class="java.lang.String"/>
 	<field name="descripcion" class="java.lang.String"/>
 	<field name="cant2" class="java.lang.Double"/>

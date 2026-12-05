@@ -176,7 +176,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
         txtBaseOrigen = new Vista.Estilos.Componentes.CampoTexto();
         txtBaseDestino = new Vista.Estilos.Componentes.CampoTexto();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -193,7 +193,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
         jPanel6.setBackground(new java.awt.Color(251, 252, 253));
 
         txtTraslado.setEditable(false);
-        txtTraslado.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        txtTraslado.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtTraslado.setForeground(new java.awt.Color(255, 0, 0));
         txtTraslado.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTraslado.setText("3");
@@ -204,7 +204,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
         });
 
         lbFacturaNo.setBackground(new java.awt.Color(204, 204, 204));
-        lbFacturaNo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbFacturaNo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbFacturaNo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbFacturaNo.setText("Traslado No.");
         lbFacturaNo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -212,7 +212,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
 
         jPanel2.setTitulo("Bodega origen");
 
-        lbNombre.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNombre.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNombre.setText("Nombre:");
         lbNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -220,11 +220,11 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Nit:     *");
 
         txtNombreBO.setEditable(false);
-        txtNombreBO.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNombreBO.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNombreBO.setName("Nombre"); // NOI18N
         txtNombreBO.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -232,7 +232,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
             }
         });
 
-        txtNitBO.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNitBO.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNitBO.setName("Nit origen"); // NOI18N
         txtNitBO.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -274,17 +274,17 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
 
         jPanel3.setTitulo("Bodega destino");
 
-        lbNombre1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNombre1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNombre1.setText("Nombre:");
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Nit:        *");
 
         txtNombreBD.setEditable(false);
-        txtNombreBD.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNombreBD.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNombreBD.setName("Nombre"); // NOI18N
 
-        txtNitBD.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNitBD.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNitBD.setName("Nit destino"); // NOI18N
         txtNitBD.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -323,11 +323,11 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
 
         jPanel4.setTitulo("Otro");
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("Valor:");
 
         txtUnidades.setEditable(false);
-        txtUnidades.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtUnidades.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtUnidades.setText("0");
         txtUnidades.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -335,11 +335,11 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
             }
         });
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit3.setText("Unidades:");
 
         txtValor.setEditable(false);
-        txtValor.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtValor.setText("0");
         txtValor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -436,7 +436,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
                 .addGap(5, 5, 5))
         );
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -507,10 +507,10 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
             tblProductos.getColumnModel().getColumn(12).setMaxWidth(120);
         }
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit5.setText("PRODUCTOS:");
 
-        txtCodProducto.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCodProducto.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCodProducto.setName("combo"); // NOI18N
         txtCodProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -523,10 +523,10 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame implements 
             }
         });
 
-        lbNit6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit6.setText("Cant:");
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCant.setText("1");
         txtCant.setDisabledTextColor(new java.awt.Color(0, 0, 0));

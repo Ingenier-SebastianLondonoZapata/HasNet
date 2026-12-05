@@ -228,7 +228,7 @@ public class VistaDatosVehiculo extends javax.swing.JDialog {
 
         pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTitulo.setText("Datos del vehículo");
 
         lbPlaca.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N

@@ -36,7 +36,7 @@ public class vistaBloqueoPrograma extends javax.swing.JFrame {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/InicioSesion/sistemaBloqueo.png"))); // NOI18N
 
-        jLabel2.setFont(new java.awt.Font("Arial Black", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         jLabel2.setText("SISTEMA BLOQUEADO");
 
         jLabel3.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N

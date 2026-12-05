@@ -410,6 +410,7 @@ public class vistaInicioSesion extends javax.swing.JFrame {
 
     public static void main(String args[]) {
         java.util.Locale.setDefault(new java.util.Locale("es", "CO"));
+        Vista.Estilos.FuenteGlobal.aplicar();
 
         java.awt.EventQueue.invokeLater(() -> {
             try {

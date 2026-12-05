@@ -113,7 +113,7 @@ public class VistaPreparacion extends javax.swing.JDialog {
         btnBusProd = new javax.swing.JButton();
         lbTitulo = new javax.swing.JLabel();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -395,7 +395,7 @@ public class VistaPreparacion extends javax.swing.JDialog {
         jLabel13.setText("Buscar producto:");
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -447,7 +447,7 @@ public class VistaPreparacion extends javax.swing.JDialog {
                 .addGap(10, 10, 10))
         );
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("PRODUCTO");
 

@@ -67,12 +67,12 @@ public class dlgEsperandoRespuesta extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbTitulo1.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbTitulo1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbTitulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo1.setText("¿ Desea seguir esperando ?");
 
         btnCancelar.setBackground(new java.awt.Color(255, 153, 153));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnCancelar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnCancelar.setBorder(null);
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
@@ -82,7 +82,7 @@ public class dlgEsperandoRespuesta extends javax.swing.JDialog {
         });
 
         btnSolicitar.setBackground(new java.awt.Color(0, 204, 102));
-        btnSolicitar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnSolicitar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnSolicitar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnSolicitar.setBorder(null);
         btnSolicitar.addActionListener(new java.awt.event.ActionListener() {
@@ -119,7 +119,7 @@ public class dlgEsperandoRespuesta extends javax.swing.JDialog {
                 .addContainerGap(23, Short.MAX_VALUE))
         );
 
-        lbMensaje1.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbMensaje1.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbMensaje1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje1.setText("X");
         lbMensaje1.addMouseListener(new java.awt.event.MouseAdapter() {

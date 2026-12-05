@@ -80,25 +80,44 @@ public final class ConsultaCartera {
         return carteraPorInterno("cuentaCobro", "CUENTACOBRO", "t.id", "cx.factura", "t.idSistema");
     }
 
-    public static String abonos(String condicionDocumento, String turno) {
+    public static final String ABONOS_TODOS = "repAbonosTodos";
+    public static final String ABONOS_FACTURAS = "repAbonos";
+    public static final String ABONOS_DOMICILIOS = "repAbonosDomicilios";
+    public static final String ABONOS_SEPARES = "repAbonosSepare";
+
+    private static final String SEPARES = "d.tipoDocumento = 'separe'";
+    private static final String DOMICILIO = "d.congelada = 'DOMICILIO'";
+
+    private static String proporcional(String columna) {
+        return "IF(ab.total > 0, ROUND(ab." + columna + " * cx.valor / ab.total, 2), ab." + columna + ") AS " + columna;
+    }
+
+    public static String abonos(String condicionDocumento) {
         return "SELECT d.factura AS factura, t.nombre AS nombre, cx.factura2 AS factura2, d.fechaFactura AS fechaFactura, d.fechaVencimiento AS fechaVencimiento, "
-                + turno + " AS turno, d.placa AS placa, cx.valor AS valor, t.id AS cliente, cx.tipo AS tipo, d.anulada AS anulada, cx.estado AS estado, "
+                + "IF(" + SEPARES + ", '', d.turno) AS turno, d.placa AS placa, cx.valor AS valor, t.id AS cliente, cx.tipo AS tipo, "
+                + "IF(ab.anulada = 1 OR cx.estado = 'ANULADA', 1, 0) AS anulada, cx.estado AS estado, "
                 + "t.direccion AS direccion, t.ciudad AS ciudad, t.telefono AS telefono, t.idSistema AS idSistema, cx.recibo AS recibo, "
-                + "cx.vencimiento AS vencimiento, d.terminal AS terminal, ab.id AS id, ab.efectivo AS efectivo, ab.cheque AS cheque, ab.nc AS nc, "
-                + "ab.rtIva AS rtIva, ab.rtIca AS rtIca, ab.rtFuente AS rtFuente, ab.descuentos AS descuentos, ab.comprobante AS tipoFact, "
-                + "ab.targeta AS targeta, ab.otros AS otros "
+                + "cx.vencimiento AS vencimiento, d.terminal AS terminal, ab.id AS id, "
+                + proporcional("efectivo") + ", " + proporcional("cheque") + ", " + proporcional("nc") + ", "
+                + proporcional("rtIva") + ", " + proporcional("rtIca") + ", " + proporcional("rtFuente") + ", " + proporcional("descuentos") + ", "
+                + "ab.comprobante AS tipoFact, " + proporcional("targeta") + ", " + proporcional("otros") + " "
                 + "FROM bdDocumentos d INNER JOIN bdterceros t ON t.idSistema = d.cliente "
-                + "INNER JOIN bdcxc cx ON cx.factura2 = d.factura INNER JOIN bdabonos ab ON ab.id = cx.recibo "
-                + "WHERE " + condicionDocumento + " AND cx.tipo = 'ABONO'";
+                + "INNER JOIN bdcxc cx ON cx.factura2 = d.factura INNER JOIN bdabonos ab ON ab.factura = cx.recibo "
+                + "WHERE (" + condicionDocumento + ") AND cx.tipo = 'ABONO'";
     }
 
     public static String origenAbonos(String sql) {
         String limpio = sql == null ? "" : sql.trim();
-        if (limpio.matches("(?i)^repAbonosSepare\\b.*")) {
-            return "(" + abonos("d.tipoDocumento = 'separe'", "''") + ") repAbonosSepare" + limpio.substring("repAbonosSepare".length());
-        }
-        if (limpio.matches("(?i)^repAbonos\\b.*")) {
-            return "(" + abonos(FACTURAS, "d.turno") + ") repAbonos" + limpio.substring("repAbonos".length());
+        String[][] origenes = {
+            {ABONOS_TODOS, FACTURAS + " OR " + SEPARES},
+            {ABONOS_DOMICILIOS, "(" + FACTURAS + ") AND " + DOMICILIO},
+            {ABONOS_SEPARES, SEPARES},
+            {ABONOS_FACTURAS, "(" + FACTURAS + ") AND (d.congelada IS NULL OR d.congelada <> 'DOMICILIO')"}
+        };
+        for (String[] origen : origenes) {
+            if (limpio.matches("(?i)^" + origen[0] + "\\b.*")) {
+                return "(" + abonos(origen[1]) + ") " + origen[0] + limpio.substring(origen[0].length());
+            }
         }
         return limpio;
     }

@@ -1,170 +1,158 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="432" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="505d93ba-8921-45de-b49a-6709f88aeb3c">
-	<property name="ireport.zoom" value="1.3636363636363638"/>
-	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cuadreFiscalVentasImpo" pageWidth="565" pageHeight="792" columnWidth="565" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
 	<parameter name="idCuadre" class="java.lang.String"/>
 	<parameter name="simbolo" class="java.lang.String"/>
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[SELECT
-    CAST(SUBSTR(c.Id, 8, 100) AS SIGNED) AS ordenId,
-    c.Id AS Id,
-    x.porcImpo AS porcImpo,
-    x.impuesto AS totalImpoDiscriminandoImpo,
-    x.subtotal AS subTotalDiscriminadoImpo,
-    x.total AS totalDiscriminadoImpo,
-    t.impuesto AS SumaDeimpoconsumo,
-    t.subtotal AS SumaDesubtotal,
-    x.descuento AS totalDescuentoDiscriminadoImpo
-FROM bdcuadre c
-INNER JOIN (SELECT d.red, SUM(dd.impoconsumo) AS impuesto, SUM(dd.subtotal) AS subtotal
-    FROM bdDocumentos d INNER JOIN bdDocumentosDetalle dd ON dd.idDocumento = d.idDocumento
-    WHERE d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.red = $P{idCuadre} AND d.anulada = 0 GROUP BY d.red) t ON t.red = c.Id
-LEFT JOIN (SELECT d.red, dd.porcImpo, SUM(dd.impoconsumo) AS impuesto, SUM(dd.subtotal) AS subtotal, SUM(dd.total) AS total, SUM(dd.descuento) AS descuento
-    FROM bdDocumentos d INNER JOIN bdDocumentosDetalle dd ON dd.idDocumento = d.idDocumento
-    WHERE d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.red = $P{idCuadre} AND d.anulada = 0 GROUP BY d.red, dd.porcImpo) x ON x.red = c.Id
-WHERE c.Id = $P{idCuadre}
-ORDER BY x.porcImpo]]>
+    CAST(IFNULL(dd.porcImpo, 0) AS SIGNED) AS porcentaje,
+    CAST(SUM(dd.subtotal) AS DECIMAL(18,2)) AS base,
+    CAST(SUM(dd.impoconsumo) AS DECIMAL(18,2)) AS impuesto,
+    CAST(SUM(dd.total) AS DECIMAL(18,2)) AS total
+FROM bdDocumentos d
+    INNER JOIN bdDocumentosDetalle dd ON dd.idDocumento = d.idDocumento
+WHERE d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.red = $P{idCuadre} AND d.anulada = 0
+GROUP BY CAST(IFNULL(dd.porcImpo, 0) AS SIGNED)
+ORDER BY porcentaje]]>
 	</queryString>
-	<field name="ordenId" class="java.lang.Long"/>
-	<field name="Id" class="java.lang.String">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="porcImpo" class="java.lang.Integer">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="totalImpoDiscriminandoImpo" class="java.math.BigDecimal"/>
-	<field name="subTotalDiscriminadoImpo" class="java.math.BigDecimal"/>
-	<field name="totalDiscriminadoImpo" class="java.math.BigDecimal"/>
-	<field name="SumaDeimpoconsumo" class="java.math.BigDecimal"/>
-	<field name="SumaDesubtotal" class="java.math.BigDecimal"/>
-	<field name="totalDescuentoDiscriminadoImpo" class="java.math.BigDecimal"/>
-	<variable name="subtotal" class="java.math.BigDecimal">
-		<variableExpression><![CDATA[$F{subTotalDiscriminadoImpo} + $F{totalImpoDiscriminandoImpo}]]></variableExpression>
+	<field name="porcentaje" class="java.lang.Long"/>
+	<field name="base" class="java.math.BigDecimal"/>
+	<field name="impuesto" class="java.math.BigDecimal"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<variable name="suma_base" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{base} == null ? java.math.BigDecimal.ZERO : $F{base}]]></variableExpression>
 	</variable>
-	<variable name="total" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$V{subtotal}]]></variableExpression>
+	<variable name="suma_impuesto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{impuesto} == null ? java.math.BigDecimal.ZERO : $F{impuesto}]]></variableExpression>
 	</variable>
-	<variable name="base" class="java.lang.Integer" calculation="Sum">
-		<variableExpression><![CDATA[$F{subTotalDiscriminadoImpo}]]></variableExpression>
+	<variable name="suma_total" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total} == null ? java.math.BigDecimal.ZERO : $F{total}]]></variableExpression>
 	</variable>
-	<variable name="impuestos" class="java.math.BigDecimal" calculation="Sum">
-		<variableExpression><![CDATA[$F{totalImpoDiscriminandoImpo}]]></variableExpression>
-	</variable>
-	<background>
-		<band splitType="Stretch"/>
-	</background>
-	<title>
-		<band height="13">
+	<columnHeader>
+		<band height="32" splitType="Stretch">
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="500" height="13" backcolor="#EBEBEB" uuid="0a4d02d3-60dd-4314-ab71-c834856a2f7b"/>
-				<textElement textAlignment="Center">
-					<font fontName="Arial" isBold="true"/>
+				<reportElement x="0" y="6" width="565" height="14" forecolor="#FFFFFF" mode="Opaque" backcolor="#245A81"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
 				<text><![CDATA[DETALLE DE IMPOCONSUMO]]></text>
 			</staticText>
-		</band>
-	</title>
-	<pageHeader>
-		<band height="13">
+			<rectangle>
+				<reportElement x="0" y="20" width="565" height="12" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="100" height="13" backcolor="#EBEBEB" uuid="2713c1b3-7911-4feb-9bfa-756efb339a0f"/>
-				<textElement>
-					<font fontName="Arial" isBold="true"/>
+				<reportElement x="0" y="20" width="125" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
 				<text><![CDATA[%]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="100" y="0" width="88" height="13" backcolor="#EBEBEB" uuid="f2a87376-3045-4926-943b-2ab0f6904d6a"/>
-				<textElement textAlignment="Right">
-					<font fontName="Arial" isBold="true"/>
+				<reportElement x="125" y="20" width="145" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<text><![CDATA[BASE]]></text>
+				<text><![CDATA[Base]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="188" y="0" width="89" height="13" backcolor="#EBEBEB" uuid="83b12f8b-f105-4048-a8f3-a132bf2e30fc"/>
-				<textElement textAlignment="Right">
-					<font fontName="Arial" isBold="true"/>
+				<reportElement x="270" y="20" width="145" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<text><![CDATA[IMPUESTOS]]></text>
+				<text><![CDATA[Impuesto]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="277" y="0" width="89" height="13" backcolor="#EBEBEB" uuid="5910a0ed-9fdd-4eee-bbf0-16d440f208bf"/>
-				<textElement textAlignment="Right">
-					<font fontName="Arial" isBold="true"/>
+				<reportElement x="415" y="20" width="150" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<text><![CDATA[TOTAL]]></text>
+				<text><![CDATA[Total]]></text>
 			</staticText>
 		</band>
-	</pageHeader>
+	</columnHeader>
 	<detail>
-		<band height="15">
-			<textField>
-				<reportElement mode="Opaque" x="0" y="0" width="100" height="15" backcolor="#EBEBEB" uuid="04687a6b-2ff8-4bb0-ada7-4250fc08bd39"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" isBold="false"/>
+		<band height="12" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="565" height="12" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="125" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{porcImpo}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{porcentaje} == null ? "0" : String.valueOf($F{porcentaje})) + "%"]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="188" y="0" width="89" height="15" uuid="4d9eb046-2117-4858-8d3a-35b9d2cb496e"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="125" y="0" width="145" height="12" forecolor="#2C3E50"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial"/>
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalImpoDiscriminandoImpo})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{base} == null ? java.math.BigDecimal.ZERO : $F{base})]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="100" y="0" width="88" height="15" uuid="a5016b83-389f-4ce0-8ae1-fa0d46596e19"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="270" y="0" width="145" height="12" forecolor="#2C3E50"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial"/>
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{subTotalDiscriminadoImpo})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{impuesto} == null ? java.math.BigDecimal.ZERO : $F{impuesto})]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="277" y="0" width="89" height="15" uuid="8d12e42e-e40b-4487-bbbe-5496a336a6ee"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="415" y="0" width="150" height="12" forecolor="#2C3E50"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial"/>
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{subtotal})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{total} == null ? java.math.BigDecimal.ZERO : $F{total})]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
-	<columnFooter>
-		<band splitType="Stretch"/>
-	</columnFooter>
-	<pageFooter>
-		<band splitType="Stretch"/>
-	</pageFooter>
 	<summary>
-		<band height="15">
+		<band height="13" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="565" height="13" backcolor="#2C3E50"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#2C3E50"/></graphicElement>
+			</rectangle>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="100" height="15" backcolor="#EBEBEB" uuid="43edb86c-47d4-469a-8221-dae1a235e234"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" isBold="true"/>
+				<reportElement x="0" y="0" width="125" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
 				<text><![CDATA[TOTAL INC]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="188" y="0" width="89" height="15" uuid="0b4ad32a-4e99-4f55-8556-2ff56f8974dc"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="125" y="0" width="145" height="13" forecolor="#FFFFFF"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial"/>
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{impuestos})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{suma_base} == null ? java.math.BigDecimal.ZERO : $V{suma_base})]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="100" y="0" width="88" height="15" uuid="0be50273-cdc1-419f-a192-0e2e4925f7db"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="270" y="0" width="145" height="13" forecolor="#FFFFFF"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial"/>
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{base})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{suma_impuesto} == null ? java.math.BigDecimal.ZERO : $V{suma_impuesto})]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="277" y="0" width="89" height="15" uuid="ff09c173-344b-40dd-9b17-ce90ada77d14"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="415" y="0" width="150" height="13" forecolor="#FFFFFF"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial"/>
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{total})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{suma_total} == null ? java.math.BigDecimal.ZERO : $V{suma_total})]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>

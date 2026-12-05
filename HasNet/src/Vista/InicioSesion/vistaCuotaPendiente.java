@@ -34,7 +34,7 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/InicioSesion/PagoPendiente.png"))); // NOI18N
 
-        jLabel2.setFont(new java.awt.Font("Arial Black", 1, 32)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 32)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("¡ PRÓXIMO A VENCERSE !");
 
@@ -50,7 +50,7 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
         jScrollPane1.setViewportView(txtMensaje);
 
         btnGuardarPermisos.setBackground(new java.awt.Color(0, 162, 146));
-        btnGuardarPermisos.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnGuardarPermisos.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnGuardarPermisos.setText("ENTENDIDO");
         btnGuardarPermisos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

@@ -439,7 +439,7 @@ public class cambiarColorTabla extends DefaultTableCellRenderer {
                 if ((table.getValueAt(row, column).toString().contains(":")) && column == column) {
                     this.setOpaque(true);
                     this.setForeground(new Color(0, 0, 0));
-                    this.setFont(new Font("Century Gothic", Font.BOLD, 16));
+                    this.setFont(new Font("Arial", Font.BOLD, 16));
                 }
             } catch (Exception e) {
             }

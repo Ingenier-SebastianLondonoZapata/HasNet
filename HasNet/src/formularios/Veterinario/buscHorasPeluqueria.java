@@ -61,7 +61,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Horas peluqueria...");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -106,7 +106,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(2).setMaxWidth(100);
         }
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -118,7 +118,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
             }
         });
 
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste.setText("Seleccionar");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -126,11 +126,11 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
             }
         });
 
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd1.setSelected(true);
         rd1.setText("Estado");
 
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd2.setText("Hora");
         rd2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

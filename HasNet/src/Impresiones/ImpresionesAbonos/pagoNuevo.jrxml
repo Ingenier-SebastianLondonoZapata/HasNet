@@ -280,7 +280,7 @@ ORDER BY p.Id]]>
 				<reportElement positionType="Float" x="20" y="70" width="220" height="1" forecolor="#2C3E50" uuid="6c2e3f21-4c66-4d2f-8b22-1d8b2c3d4e62"/>
 			</line>
 			<staticText>
-				<reportElement positionType="Float" style="Valor" x="20" y="72" width="220" height="14" uuid="6c2e3f21-4c66-4d2f-8b22-1d8b2c3d4e63"/>
+				<reportElement style="Valor" positionType="Float" x="20" y="72" width="220" height="14" uuid="6c2e3f21-4c66-4d2f-8b22-1d8b2c3d4e63"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="8"/>
 				</textElement>
@@ -290,7 +290,7 @@ ORDER BY p.Id]]>
 				<reportElement positionType="Float" x="332" y="70" width="220" height="1" forecolor="#2C3E50" uuid="6c2e3f21-4c66-4d2f-8b22-1d8b2c3d4e64"/>
 			</line>
 			<staticText>
-				<reportElement positionType="Float" style="Valor" x="332" y="72" width="220" height="14" uuid="6c2e3f21-4c66-4d2f-8b22-1d8b2c3d4e65"/>
+				<reportElement style="Valor" positionType="Float" x="332" y="72" width="220" height="14" uuid="6c2e3f21-4c66-4d2f-8b22-1d8b2c3d4e65"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="8"/>
 				</textElement>

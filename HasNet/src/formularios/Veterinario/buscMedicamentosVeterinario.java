@@ -63,7 +63,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -101,7 +101,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(0).setMaxWidth(50);
         }
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -114,7 +114,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
         });
 
         btnEste1.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste1.setText("REGISTRAR");
         btnEste1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -123,7 +123,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
         });
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste.setText("Seleccionar");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

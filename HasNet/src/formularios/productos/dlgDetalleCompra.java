@@ -100,7 +100,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
         setUndecorated(true);
 
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("X");
         jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -109,7 +109,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
             }
         });
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -214,7 +214,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
 
         buttonGroup1.add(chkPonderado);
-        chkPonderado.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkPonderado.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkPonderado.setText("Utilidad por ponderado");
         chkPonderado.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         chkPonderado.addItemListener(new java.awt.event.ItemListener() {
@@ -224,7 +224,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
         });
 
         buttonGroup1.add(chkCosto);
-        chkCosto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkCosto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkCosto.setSelected(true);
         chkCosto.setText("Utilidad por costo");
         chkCosto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -255,7 +255,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
                 .addGap(3, 3, 3))
         );
 
-        txtCodProducto.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtCodProducto.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtCodProducto.setName("combo"); // NOI18N
         txtCodProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -273,7 +273,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
             }
         });
 
-        lbProducto.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto.setText("BUSCADOR:");
         lbProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -281,7 +281,7 @@ public class dlgDetalleCompra extends javax.swing.JDialog {
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("UTILIDADES");
 

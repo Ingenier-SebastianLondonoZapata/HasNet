@@ -3,7 +3,6 @@ package Vista.Cartera;
 import Utilidades.Contactos.SeleccionEmpleado;
 
 import Utilidades.Impuestos;
-import Procesos.Inventario.Dao.DaoInventario;
 
 import Dao.Productos.DaoProducto;
 
@@ -32,6 +31,7 @@ import Modelo.Contactos.ModeloContacto;
 import Procesos.Inventario.Servicio.ServicioInventario;
 import Utilidades.DatosMaestra;
 import Utilidades.Utilidades;
+import Utilidades.BaseDatos.SQL;
 import Vista.Productos.VistaInventarioInicial;
 import Dao.Documentos.DaoDocumentos;
 import Modelo.Documentos.ModeloFactura;
@@ -59,7 +59,6 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
 public class VistaNotaCredito extends javax.swing.JInternalFrame {
-    private final DaoInventario daoInventario = new DaoInventario();
     private final DaoProducto daoProducto = new DaoProducto();
 
     private ControladorAlertas alertas = new ControladorAlertas();
@@ -87,23 +86,89 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private Dimension dimBarra = null;
     private String terminal;
 
-    private void cargarTarifasIva() {
+    private static final int[] COLUMNAS_VISIBLES_PRODUCTOS = {2, 3, 4, 5, 10};
+
+    private void configurarColumnasProductos() {
+        javax.swing.table.TableColumnModel columnas = tblProductos.getColumnModel();
+        for (int i = 0; i < columnas.getColumnCount(); i++) {
+            if (i == 1) {
+                continue;
+            }
+            int indice = i;
+            boolean visible = java.util.Arrays.stream(COLUMNAS_VISIBLES_PRODUCTOS).anyMatch(c -> c == indice);
+            int minimo = i == 3 ? 80 : 100;
+            int preferido = i == 3 ? 90 : 120;
+            int maximo = i == 3 ? 110 : 150;
+            javax.swing.table.TableColumn columna = columnas.getColumn(i);
+            columna.setMinWidth(visible ? minimo : 0);
+            columna.setMaxWidth(visible ? maximo : 0);
+            columna.setPreferredWidth(visible ? preferido : 0);
+        }
+        columnas.getColumn(3).setCellRenderer(new Vista.Estilos.EstiloFormulario.RenderizadorCeldas() {
+            @Override
+            protected void setValue(Object valor) {
+                String texto = valor == null ? "" : String.valueOf(valor).trim();
+                try {
+                    texto = Utilidades.formatearCantidadVista(new BigDecimal(texto.replace(",", ".")));
+                } catch (NumberFormatException e) {
+                }
+                super.setValue(texto);
+            }
+        });
+    }
+
+    private static final String IMPUESTO_IVA = "IVA";
+    private static final String IMPUESTO_IMPOCONSUMO = "IMPOCONSUMO";
+
+    private void cargarTiposImpuesto() {
+        cmbTipoImpuesto.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{IMPUESTO_IVA, IMPUESTO_IMPOCONSUMO}));
+        cmbTipoImpuesto.setSelectedIndex(0);
+        cargarTarifasEfectivo();
+        mostrarImpuestosEfectivo(esRegimenConIva());
+    }
+
+    private boolean esRegimenConIva() {
+        return instancias.getRegimen().isEmpty();
+    }
+
+    private void mostrarImpuestosEfectivo(boolean mostrar) {
+        for (java.awt.Component componente : new java.awt.Component[]{lbTipoImpuesto, cmbTipoImpuesto, lbIva, cmbPorcentajeIva, lbCodigo2, txtIvaEfectivo}) {
+            componente.setVisible(mostrar);
+        }
+    }
+
+    private void cargarTarifasEfectivo() {
+        List<Integer> permitidas = esImpoconsumoEfectivo() ? Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS : Constantes.TARIFAS_IVAS_PERMITIDOS;
         javax.swing.DefaultComboBoxModel<String> tarifas = new javax.swing.DefaultComboBoxModel<>();
-        for (Integer tarifa : Constantes.TARIFAS_IVAS_PERMITIDOS) {
+        for (Integer tarifa : permitidas) {
             tarifas.addElement(String.valueOf(tarifa));
         }
         cmbPorcentajeIva.setModel(tarifas);
-    }
-
-    private void seleccionarTarifaIva(int tarifa) {
-        cmbPorcentajeIva.setSelectedItem(String.valueOf(tarifa));
+        int tarifaInicial = esImpoconsumoEfectivo() ? 0 : Collections.max(permitidas);
+        cmbPorcentajeIva.setSelectedItem(String.valueOf(tarifaInicial));
         if (cmbPorcentajeIva.getSelectedIndex() < 0 && cmbPorcentajeIva.getItemCount() > 0) {
             cmbPorcentajeIva.setSelectedIndex(0);
         }
     }
 
+    private boolean esImpoconsumoEfectivo() {
+        return esRegimenConIva() && IMPUESTO_IMPOCONSUMO.equals(cmbTipoImpuesto.getSelectedItem());
+    }
+
+    private int porcentajeEfectivo() {
+        if (!esRegimenConIva()) {
+            return 0;
+        }
+        Object seleccion = cmbPorcentajeIva.getSelectedItem();
+        return seleccion == null ? 0 : Integer.parseInt(seleccion.toString());
+    }
+
     public VistaNotaCredito() {
         initComponents();
+        tblProductos.setModel(SQL.modeloRegistrosVentasPlu(new Object[0][]));
+        configurarColumnasProductos();
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal, txtTotalNc, lbTotalPie);
+        txtTotal.addPropertyChangeListener("text", e -> lbTotalPie.setText(txtTotal.getText().replace("Total: ", "TOTAL ")));
 
         Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
         dimBarra = Barra.getPreferredSize();
@@ -124,14 +189,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         lbNoNC.setText(dsPrefijo + (String) instancias.getSql().getNumConsecutivo("NC")[0]);
         txtVendedor.setText(this.instancias.getUsuario());
 
-        cargarTarifasIva();
-        if (!instancias.getRegimen().equals("")) {
-            seleccionarTarifaIva(0);
-            cmbPorcentajeIva.setEnabled(false);
-            lbIva.setEnabled(false);
-        } else {
-            seleccionarTarifaIva(Collections.max(Constantes.TARIFAS_IVAS_PERMITIDOS));
-        }
+        cargarTiposImpuesto();
 
         txtBodega.setVisible(false);
         pnlFormulario.registerKeyboardAction(accion("guardar"), "guardar", KeyStroke.getKeyStroke(KeyEvent.VK_G, Event.CTRL_MASK), JComponent.WHEN_IN_FOCUSED_WINDOW);
@@ -142,6 +200,10 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         }
 
         pnlInvisible.setVisible(false);
+        pnlDatosAdicionales.setVisible(false);
+        lbFacturaNo.setVisible(false);
+        lbNoNC.setVisible(false);
+        lbTotalPie.setText(txtTotal.getText().replace("Total: ", "TOTAL "));
         consultarMaestros();
     }
 
@@ -178,47 +240,48 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         cmbListas = new Vista.Estilos.Componentes.CampoLista();
         jPanel1 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jPanel2 = new javax.swing.JPanel();
+        lbCargar = new Vista.Estilos.Componentes.Etiqueta();
+        txtFactura = new Vista.Estilos.Componentes.CampoTexto();
+        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
+        lbNoNC = new Vista.Estilos.Componentes.Etiqueta();
+        lbCodigo1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtTotalNc = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel6 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbCodigo = new Vista.Estilos.Componentes.Etiqueta();
+        txtValorEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        lbCreditos = new Vista.Estilos.Componentes.Etiqueta();
+        txtValorTotal = new Vista.Estilos.Componentes.CampoTexto();
+        lbIva = new Vista.Estilos.Componentes.Etiqueta();
+        cmbPorcentajeIva = new Vista.Estilos.Componentes.CampoLista();
+        lbCodigo2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtIvaEfectivo = new Vista.Estilos.Componentes.CampoTexto();
+        lbTipoImpuesto = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoImpuesto = new Vista.Estilos.Componentes.CampoLista();
+        lbAlerta = new javax.swing.JLabel();
+        pnlDatosAdicionales = new javax.swing.JPanel();
         lbNit = new Vista.Estilos.Componentes.Etiqueta();
         txtNit = new Vista.Estilos.Componentes.CampoTexto();
-        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
-        txtTelefono = new Vista.Estilos.Componentes.CampoTexto();
         txtNombre = new Vista.Estilos.Componentes.CampoTexto();
         txtVendedor = new Vista.Estilos.Componentes.CampoTexto();
         lbVendedor = new Vista.Estilos.Componentes.Etiqueta();
         lbDireccion1 = new Vista.Estilos.Componentes.Etiqueta();
         cmbVendedor = new Vista.Estilos.Componentes.CampoLista();
         lbVendedor1 = new Vista.Estilos.Componentes.Etiqueta();
-        scrProductos = new javax.swing.JScrollPane();
-        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
-        jPanel2 = new javax.swing.JPanel();
-        lbCargar = new Vista.Estilos.Componentes.Etiqueta();
-        txtFactura = new Vista.Estilos.Componentes.CampoTexto();
-        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
-        lbNoNC = new Vista.Estilos.Componentes.Etiqueta();
+        jScrollPane12 = new javax.swing.JScrollPane();
+        tblComprobantes = new Vista.Estilos.Componentes.TablaEstilo();
+        lbVendedor3 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbConcepto = new Vista.Estilos.Componentes.CampoLista();
         rdReembolsarSi = new javax.swing.JRadioButton();
         rdReembolsarNo = new javax.swing.JRadioButton();
         jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
         rdPos = new javax.swing.JRadioButton();
-        jPanel6 = new Vista.Estilos.Componentes.PanelTarjeta();
-        lbCodigo = new Vista.Estilos.Componentes.Etiqueta();
-        txtValorEfectivo = new Vista.Estilos.Componentes.CampoTexto();
-        lbCreditos = new Vista.Estilos.Componentes.Etiqueta();
-        txtValorTotal = new Vista.Estilos.Componentes.CampoTexto();
-        lbCodigo1 = new Vista.Estilos.Componentes.Etiqueta();
-        txtTotalNc = new Vista.Estilos.Componentes.CampoTexto();
+        lbObservaciones = new Vista.Estilos.Componentes.Etiqueta();
+        sepCliente = new javax.swing.JSeparator();
+        sepColumnas = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtObservaciones = new javax.swing.JTextArea();
-        lbIva = new Vista.Estilos.Componentes.Etiqueta();
-        cmbPorcentajeIva = new Vista.Estilos.Componentes.CampoLista();
-        lbCodigo2 = new Vista.Estilos.Componentes.Etiqueta();
-        txtIvaEfectivo = new Vista.Estilos.Componentes.CampoTexto();
-        jPanel7 = new Vista.Estilos.Componentes.PanelTarjeta();
-        btnAnular = new Vista.Estilos.Componentes.BotonAccion();
-        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
-        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
-        btnReimprimir = new Vista.Estilos.Componentes.BotonAccion();
-        jPanel5 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jPanel5 = new javax.swing.JPanel();
         txtTotal = new Vista.Estilos.Componentes.Etiqueta();
         lbSubtotal1 = new Vista.Estilos.Componentes.Etiqueta();
         txtSubTotal = new Vista.Estilos.Componentes.Etiqueta();
@@ -230,23 +293,28 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         txtTotalImpoconsumo = new Vista.Estilos.Componentes.Etiqueta();
         txtRtf = new Vista.Estilos.Componentes.Etiqueta();
         txtRiva = new Vista.Estilos.Componentes.Etiqueta();
+        lbReteIva = new Vista.Estilos.Componentes.Etiqueta();
+        lbRtf = new Vista.Estilos.Componentes.Etiqueta();
+        scrProductos = new javax.swing.JScrollPane();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
+        jPanel7 = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        btnInformacionAdicional = new Vista.Estilos.Componentes.BotonAccion();
+        pnlCantidades = new javax.swing.JPanel();
         lbTotalDescuento1 = new Vista.Estilos.Componentes.Etiqueta();
         txtCantUnidades = new Vista.Estilos.Componentes.Etiqueta();
         lbTotalDescuento2 = new Vista.Estilos.Componentes.Etiqueta();
         txtCantProductos = new Vista.Estilos.Componentes.Etiqueta();
-        lbReteIva = new Vista.Estilos.Componentes.Etiqueta();
-        lbRtf = new Vista.Estilos.Componentes.Etiqueta();
+        sepTotalPie = new javax.swing.JSeparator();
+        lbTotalPie = new Vista.Estilos.Componentes.Etiqueta();
         pnlInvisible = new javax.swing.JPanel();
         txtBodega = new Vista.Estilos.Componentes.CampoTexto();
         txtIdSistema = new Vista.Estilos.Componentes.CampoTexto();
         txtBodega2 = new Vista.Estilos.Componentes.CampoTexto();
         txtRtfPorc = new Vista.Estilos.Componentes.CampoTexto();
-        jScrollPane12 = new javax.swing.JScrollPane();
-        tblComprobantes = new Vista.Estilos.Componentes.TablaEstilo();
-        lbVendedor3 = new Vista.Estilos.Componentes.Etiqueta();
-        cmbConcepto = new Vista.Estilos.Componentes.CampoLista();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -272,6 +340,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             }
         });
 
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
         jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 jPanel1MouseEntered(evt);
@@ -287,189 +356,21 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 jPanel1FocusGained(evt);
             }
         });
-        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel4.setBackground(new java.awt.Color(251, 252, 253));
 
-
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        lbNit.setText("CC/Nit:");
-
-        txtNit.setEditable(false);
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtNit.setName("CC/NIT"); // NOI18N
-        txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtNitKeyReleased(evt);
-            }
-        });
-
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        lbNit1.setText("Telefono:");
-
-        txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtTelefono.setName("CC/NIT"); // NOI18N
-        txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtTelefonoKeyReleased(evt);
-            }
-        });
-
-        txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtNombre.setName("Nombre"); // NOI18N
-        txtNombre.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtNombreActionPerformed(evt);
-            }
-        });
-
-        txtVendedor.setEditable(false);
-        txtVendedor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtVendedor.setName("Vendedor"); // NOI18N
-
-        lbVendedor.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbVendedor.setText("Vendedor:");
-
-        lbDireccion1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDireccion1.setText("Nombre:");
-
-        cmbVendedor.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                cmbVendedorMouseClicked(evt);
-            }
-        });
-
-        lbVendedor1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbVendedor1.setText("Vendedor NC:");
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbDireccion1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(5, 5, 5)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(txtNit, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE)
-                                .addGap(21, 21, 21)
-                                .addComponent(lbNit1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(txtNombre)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbVendedor1, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cmbVendedor, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtVendedor))))
-                .addGap(12, 12, 12))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtTelefono, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lbNit, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lbNit1)
-                        .addComponent(txtNit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(3, 3, 3)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbDireccion1))
-                .addGap(3, 3, 3)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtVendedor)
-                    .addComponent(lbVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(3, 3, 3)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbVendedor1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
-        tblProductos.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "Codigo", "Descripción", "Valor/Unit", "Cantidad", "Subtotal", "Descuento", "%", "Iva", "Total", "Plu", "Cant", "CantInicial", "DescInicial", "Imei", "idProd"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, true, false, false, false, false, false, true, false, false, false, true, true
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        tblProductos.setComponentPopupMenu(jPopupMenu1);
-        tblProductos.setRowHeight(24);
-        tblProductos.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-        tblProductos.getTableHeader().setReorderingAllowed(false);
-        tblProductos.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tblProductosMouseClicked(evt);
-            }
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                tblProductosMouseEntered(evt);
-            }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                tblProductosMouseReleased(evt);
-            }
-        });
-        tblProductos.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                tblProductosKeyReleased(evt);
-            }
-        });
-        scrProductos.setViewportView(tblProductos);
-        if (tblProductos.getColumnModel().getColumnCount() > 0) {
-            tblProductos.getColumnModel().getColumn(0).setMinWidth(100);
-            tblProductos.getColumnModel().getColumn(0).setPreferredWidth(100);
-            tblProductos.getColumnModel().getColumn(0).setMaxWidth(100);
-            tblProductos.getColumnModel().getColumn(3).setMinWidth(80);
-            tblProductos.getColumnModel().getColumn(3).setPreferredWidth(80);
-            tblProductos.getColumnModel().getColumn(3).setMaxWidth(80);
-            tblProductos.getColumnModel().getColumn(9).setMinWidth(0);
-            tblProductos.getColumnModel().getColumn(9).setPreferredWidth(0);
-            tblProductos.getColumnModel().getColumn(9).setMaxWidth(0);
-            tblProductos.getColumnModel().getColumn(10).setMinWidth(0);
-            tblProductos.getColumnModel().getColumn(10).setPreferredWidth(0);
-            tblProductos.getColumnModel().getColumn(10).setMaxWidth(0);
-            tblProductos.getColumnModel().getColumn(11).setMinWidth(0);
-            tblProductos.getColumnModel().getColumn(11).setPreferredWidth(0);
-            tblProductos.getColumnModel().getColumn(11).setMaxWidth(0);
-            tblProductos.getColumnModel().getColumn(12).setMinWidth(0);
-            tblProductos.getColumnModel().getColumn(12).setPreferredWidth(0);
-            tblProductos.getColumnModel().getColumn(12).setMaxWidth(0);
-        }
-
         jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
         lbCargar.setBackground(new java.awt.Color(204, 204, 204));
-        lbCargar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        lbCargar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbCargar.setText("FACTURA *");
         lbCargar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbCargar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbCargar.setText("NÚMERO DE FACTURA *");
+        lbCargar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbCargar.setOpaque(true);
 
-        txtFactura.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtFactura.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtFactura.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtFactura.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFacturaKeyReleased(evt);
@@ -477,92 +378,81 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         });
 
         lbFacturaNo.setBackground(new java.awt.Color(204, 204, 204));
-        lbFacturaNo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbFacturaNo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbFacturaNo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbFacturaNo.setText("Nota credito");
-        lbFacturaNo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbFacturaNo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbFacturaNo.setOpaque(true);
 
-        lbNoNC.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        lbNoNC.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbNoNC.setForeground(new java.awt.Color(255, 0, 0));
         lbNoNC.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNoNC.setText("3");
-        lbNoNC.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbNoNC.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
 
-        rdReembolsarSi.setBackground(new java.awt.Color(255, 255, 255));
-        buttonGroup1.add(rdReembolsarSi);
-        rdReembolsarSi.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        rdReembolsarSi.setText("SI");
+        lbCodigo1.setBackground(new java.awt.Color(204, 204, 204));
+        lbCodigo1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbCodigo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbCodigo1.setText("VALOR NOTA CRÉDITO RESTANTE");
+        lbCodigo1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbCodigo1.setOpaque(true);
 
-        rdReembolsarNo.setBackground(new java.awt.Color(255, 255, 255));
-        buttonGroup1.add(rdReembolsarNo);
-        rdReembolsarNo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        rdReembolsarNo.setSelected(true);
-        rdReembolsarNo.setText("NO");
-
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        jLabel3.setText("¿Reembolso Dinero?");
-
-        rdPos.setText("NOTA CRÉDITO POS");
+        txtTotalNc.setEditable(false);
+        txtTotalNc.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtTotalNc.setText("0");
+        txtTotalNc.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txtTotalNc.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTotalNcKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtTotalNcKeyTyped(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(rdReembolsarSi, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(rdReembolsarNo)
-                        .addGap(66, 66, 66))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbCargar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(5, 5, 5)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addGap(1, 1, 1)
-                                .addComponent(lbFacturaNo, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(lbNoNC, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(rdPos)))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbCargar, javax.swing.GroupLayout.DEFAULT_SIZE, 183, Short.MAX_VALUE)
+                    .addComponent(txtFactura, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbCodigo1, javax.swing.GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE)
+                    .addComponent(txtTotalNc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbFacturaNo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbNoNC, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(0, 0, 0)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(rdReembolsarSi, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(rdReembolsarNo, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbFacturaNo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lbCargar, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lbCargar, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbCodigo1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, 0)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtFactura)
-                    .addComponent(lbNoNC, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(rdPos, javax.swing.GroupLayout.PREFERRED_SIZE, 22, Short.MAX_VALUE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(txtFactura, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtTotalNc, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbNoNC, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
+        jPanel6.setTitulo("Nota crédito por valor");
 
         lbCodigo.setBackground(new java.awt.Color(204, 204, 204));
-        lbCodigo.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCodigo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbCodigo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbCodigo.setText("EFECTIVO");
-        lbCodigo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbCodigo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbCodigo.setOpaque(true);
 
-        txtValorEfectivo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtValorEfectivo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorEfectivo.setText("0");
+        txtValorEfectivo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtValorEfectivo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtValorEfectivoKeyReleased(evt);
@@ -573,50 +463,22 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         });
 
         lbCreditos.setBackground(new java.awt.Color(204, 204, 204));
-        lbCreditos.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCreditos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbCreditos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbCreditos.setText("TOTAL");
-        lbCreditos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbCreditos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbCreditos.setOpaque(true);
 
         txtValorTotal.setEditable(false);
-        txtValorTotal.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtValorTotal.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorTotal.setText("0");
-
-        lbCodigo1.setBackground(new java.awt.Color(204, 204, 204));
-        lbCodigo1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        lbCodigo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbCodigo1.setText("NC RESTANTE");
-        lbCodigo1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        lbCodigo1.setOpaque(true);
-
-        txtTotalNc.setEditable(false);
-        txtTotalNc.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        txtTotalNc.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTotalNc.setText("0");
-        txtTotalNc.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtTotalNcKeyReleased(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                txtTotalNcKeyTyped(evt);
-            }
-        });
-
-        txtObservaciones.setColumns(20);
-        txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
-        txtObservaciones.setLineWrap(true);
-        txtObservaciones.setRows(2);
-        txtObservaciones.setDisabledTextColor(new java.awt.Color(0, 0, 0));
-        txtObservaciones.setEnabled(false);
-        jScrollPane1.setViewportView(txtObservaciones);
+        txtValorTotal.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
         lbIva.setBackground(new java.awt.Color(204, 204, 204));
-        lbIva.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        lbIva.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbIva.setText("% Iva");
         lbIva.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbIva.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbIva.setText("%");
+        lbIva.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbIva.setOpaque(true);
 
         cmbPorcentajeIva.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "5", "16", "19" }));
@@ -627,18 +489,36 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         });
 
         lbCodigo2.setBackground(new java.awt.Color(204, 204, 204));
-        lbCodigo2.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        lbCodigo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbCodigo2.setText("VALOR IVA");
         lbCodigo2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbCodigo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbCodigo2.setText("VALOR IMPUESTO");
+        lbCodigo2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbCodigo2.setOpaque(true);
 
         txtIvaEfectivo.setEditable(false);
-        txtIvaEfectivo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtIvaEfectivo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtIvaEfectivo.setText("0");
         txtIvaEfectivo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtIvaEfectivo.setEnabled(false);
+        txtIvaEfectivo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+
+        lbTipoImpuesto.setBackground(new java.awt.Color(204, 204, 204));
+        lbTipoImpuesto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbTipoImpuesto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbTipoImpuesto.setText("IMPUESTO");
+        lbTipoImpuesto.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbTipoImpuesto.setOpaque(true);
+
+        cmbTipoImpuesto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "IVA", "IMPOCONSUMO" }));
+        cmbTipoImpuesto.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbTipoImpuestoItemStateChanged(evt);
+            }
+        });
+
+        lbAlerta.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lbAlerta.setForeground(new java.awt.Color(192, 57, 43));
+        lbAlerta.setText(" ");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -646,28 +526,27 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1)
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(cmbPorcentajeIva, 0, 52, Short.MAX_VALUE)
-                            .addComponent(lbIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtValorEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbCodigo2, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtIvaEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbCreditos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbCodigo1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtTotalNc, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbTipoImpuesto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cmbTipoImpuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cmbPorcentajeIva, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbCodigo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtValorEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbCodigo2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtIvaEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbCreditos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(lbAlerta, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
                 .addContainerGap())
         );
         jPanel6Layout.setVerticalGroup(
@@ -677,291 +556,64 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lbCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbTipoImpuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lbIva, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbCodigo2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(cmbPorcentajeIva, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(txtValorEfectivo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE))
-                            .addComponent(txtIvaEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
+                            .addComponent(lbCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbCodigo2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbCreditos, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lbCreditos, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbCodigo1, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtTotalNc, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(5, 5, 5)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 72, Short.MAX_VALUE)
+                            .addComponent(cmbTipoImpuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbPorcentajeIva, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtValorEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtIvaEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtValorTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(lbAlerta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
+        pnlDatosAdicionales.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnAnular.setText("ANULAR ");
-        btnAnular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAnularActionPerformed(evt);
-            }
-        });
+        lbNit.setText("CC/Nit:");
+        lbNit.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        btnGuardar.setText("GUARDAR");
-        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGuardarActionPerformed(evt);
-            }
-        });
-
-        btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnLimpiarActionPerformed(evt);
-            }
-        });
-
-        btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnReimprimirActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnReimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(5, 5, 5)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAnular)
-                    .addComponent(btnGuardar)
-                    .addComponent(btnLimpiar)
-                    .addComponent(btnReimprimir))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-
-        txtTotal.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
-        txtTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        txtTotal.setText("Total: 0");
-
-        lbSubtotal1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbSubtotal1.setText("Subtotal:");
-
-        txtSubTotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtSubTotal.setText("0");
-
-        txtIva3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtIva3.setText("IVA:");
-
-        txtTotalIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtTotalIva.setText("0");
-
-        lbTotalDescuento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbTotalDescuento.setText("Descuentos:");
-        lbTotalDescuento.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                lbTotalDescuentoMouseClicked(evt);
-            }
-        });
-
-        txtTotalDescuentos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtTotalDescuentos.setText("0");
-
-        lbImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbImpoconsumo.setText("Impoconsumo:");
-
-        txtTotalImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtTotalImpoconsumo.setText("0");
-
-        txtRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtRtf.setText("0");
-
-        txtRiva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtRiva.setText("0");
-
-        lbTotalDescuento1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbTotalDescuento1.setText("N° Unit:");
-        lbTotalDescuento1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                lbTotalDescuento1MouseClicked(evt);
-            }
-        });
-
-        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtCantUnidades.setText("0");
-        txtCantUnidades.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtCantUnidadesMouseClicked(evt);
-            }
-        });
-
-        lbTotalDescuento2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbTotalDescuento2.setText("N° Prod:");
-        lbTotalDescuento2.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                lbTotalDescuento2MouseClicked(evt);
-            }
-        });
-
-        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        txtCantProductos.setText("0");
-        txtCantProductos.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtCantProductosMouseClicked(evt);
-            }
-        });
-
-        lbReteIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbReteIva.setText("Rete Iva:");
-
-        lbRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        lbRtf.setText("RtF:");
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(lbSubtotal1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtIva3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbTotalDescuento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbTotalDescuento1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbTotalDescuento2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtTotalIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtSubTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtTotalDescuentos, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtCantUnidades, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtCantProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(lbImpoconsumo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(lbReteIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(0, 7, Short.MAX_VALUE))
-                            .addComponent(lbRtf, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtTotalImpoconsumo, javax.swing.GroupLayout.DEFAULT_SIZE, 94, Short.MAX_VALUE)
-                            .addComponent(txtRiva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtRtf, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addContainerGap())
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(0, 0, 0)
-                .addComponent(txtTotal)
-                .addGap(3, 3, 3)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lbImpoconsumo)
-                            .addComponent(txtTotalImpoconsumo, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(3, 3, 3)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtRiva)
-                            .addComponent(lbReteIva)))
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtSubTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbSubtotal1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(3, 3, 3)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtTotalIva)
-                            .addComponent(txtIva3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(3, 3, 3)
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbTotalDescuento)
-                            .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(txtRtf, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(lbRtf))
-                            .addComponent(txtTotalDescuentos))))
-                .addGap(3, 3, 3)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lbTotalDescuento1)
-                    .addComponent(txtCantUnidades))
-                .addGap(3, 3, 3)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lbTotalDescuento2)
-                    .addComponent(txtCantProductos))
-                .addGap(5, 5, 5))
-        );
-
-        txtBodega.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        txtBodega.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtBodega.addKeyListener(new java.awt.event.KeyAdapter() {
+        txtNit.setEditable(false);
+        txtNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtNit.setName("CC/NIT"); // NOI18N
+        txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtBodegaKeyReleased(evt);
+                txtNitKeyReleased(evt);
             }
         });
 
-        txtIdSistema.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        txtIdSistema.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtIdSistema.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtIdSistemaKeyReleased(evt);
+        txtNombre.setEditable(false);
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtNombre.setName("Nombre"); // NOI18N
+        txtNombre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNombreActionPerformed(evt);
             }
         });
 
-        txtBodega2.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        txtBodega2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtBodega2.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtBodega2KeyReleased(evt);
+        txtVendedor.setEditable(false);
+        txtVendedor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtVendedor.setName("Vendedor"); // NOI18N
+
+        lbVendedor.setText("Vendedor:");
+        lbVendedor.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        lbDireccion1.setText("Nombre:");
+        lbDireccion1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        cmbVendedor.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                cmbVendedorMouseClicked(evt);
             }
         });
 
-        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
-        javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
-        pnlInvisible.setLayout(pnlInvisibleLayout);
-        pnlInvisibleLayout.setHorizontalGroup(
-            pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlInvisibleLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(txtBodega, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtIdSistema, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtBodega2, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtRtfPorc, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        pnlInvisibleLayout.setVerticalGroup(
-            pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlInvisibleLayout.createSequentialGroup()
-                .addGap(5, 5, 5)
-                .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtBodega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtIdSistema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtBodega2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtRtfPorc, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addGap(5, 5, 5))
-        );
+        lbVendedor1.setText("Vendedor NC:");
+        lbVendedor1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        tblComprobantes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         tblComprobantes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, "NOTA CRÉDITO ELECTRÓNICA",  new Boolean(true)},
@@ -1007,11 +659,475 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             tblComprobantes.getColumnModel().getColumn(2).setMaxWidth(20);
         }
 
-        lbVendedor3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
         lbVendedor3.setText("Concepto:");
+        lbVendedor3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbConcepto.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SELECCIONAR CONCEPTO...", "DEVOLUCION_BIENES", "ANULACION_FACTURA", "REBAJA_APLICADA", "AJUSTE_PRECIO", "OTROS" }));
+        cmbConcepto.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+
+        rdReembolsarSi.setBackground(new java.awt.Color(255, 255, 255));
+        buttonGroup1.add(rdReembolsarSi);
+        rdReembolsarSi.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        rdReembolsarSi.setText("SI");
+
+        rdReembolsarNo.setBackground(new java.awt.Color(255, 255, 255));
+        buttonGroup1.add(rdReembolsarNo);
+        rdReembolsarNo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        rdReembolsarNo.setSelected(true);
+        rdReembolsarNo.setText("NO");
+
+        jLabel3.setText("¿Reembolso Dinero?");
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        rdPos.setText("NOTA CRÉDITO POS");
+
+        lbObservaciones.setText("Observaciones");
+        lbObservaciones.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        sepCliente.setForeground(new java.awt.Color(221, 226, 232));
+
+        sepColumnas.setForeground(new java.awt.Color(221, 226, 232));
+        sepColumnas.setOrientation(javax.swing.SwingConstants.VERTICAL);
+
+        txtObservaciones.setColumns(20);
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        txtObservaciones.setLineWrap(true);
+        txtObservaciones.setRows(2);
+        txtObservaciones.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtObservaciones.setEnabled(false);
+        jScrollPane1.setViewportView(txtObservaciones);
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+
+        txtTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        txtTotal.setText("Total: 0");
+        txtTotal.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
+
+        lbSubtotal1.setText("Subtotal:");
+        lbSubtotal1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtSubTotal.setText("0");
+        txtSubTotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtIva3.setText("IVA:");
+        txtIva3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtTotalIva.setText("0");
+        txtTotalIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        lbTotalDescuento.setText("Descuentos:");
+        lbTotalDescuento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbTotalDescuento.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lbTotalDescuentoMouseClicked(evt);
+            }
+        });
+
+        txtTotalDescuentos.setText("0");
+        txtTotalDescuentos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        lbImpoconsumo.setText("Impoconsumo:");
+        lbImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtTotalImpoconsumo.setText("0");
+        txtTotalImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtRtf.setText("0");
+        txtRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtRiva.setText("0");
+        txtRiva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        lbReteIva.setText("Rete Iva:");
+        lbReteIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        lbRtf.setText("RtF:");
+        lbRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lbSubtotal1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtIva3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbImpoconsumo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbTotalDescuento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbReteIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbRtf, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtSubTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotalIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotalImpoconsumo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotalDescuentos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtRiva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtRtf, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap())
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(3, 3, 3)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbSubtotal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSubTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtIva3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalIva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbImpoconsumo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalImpoconsumo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbTotalDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalDescuentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbReteIva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtRiva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbRtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtRtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(5, 5, 5))
+        );
+
+        javax.swing.GroupLayout pnlDatosAdicionalesLayout = new javax.swing.GroupLayout(pnlDatosAdicionales);
+        pnlDatosAdicionales.setLayout(pnlDatosAdicionalesLayout);
+        pnlDatosAdicionalesLayout.setHorizontalGroup(
+            pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lbDireccion1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, 90, Short.MAX_VALUE))
+                        .addGap(9, 9, 9)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtVendedor, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(sepCliente)
+                    .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(lbObservaciones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 351, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(sepColumnas, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15)
+                .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lbVendedor1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, Short.MAX_VALUE)
+                            .addComponent(lbVendedor3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbConcepto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(rdReembolsarSi, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(rdReembolsarNo))
+                    .addComponent(rdPos)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(15, 15, 15))
+        );
+        pnlDatosAdicionalesLayout.setVerticalGroup(
+            pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(sepColumnas)
+                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtNit, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE))
+                        .addGap(3, 3, 3)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lbDireccion1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
+                        .addGap(3, 3, 3)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
+                            .addComponent(lbVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(5, 5, 5)
+                        .addComponent(sepCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lbObservaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(3, 3, 3)
+                        .addComponent(jScrollPane1))
+                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lbVendedor1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(3, 3, 3)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lbVendedor3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(10, 10, 10)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(rdReembolsarSi, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(rdReembolsarNo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(5, 5, 5)
+                        .addComponent(rdPos, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 10, Short.MAX_VALUE)))
+                .addGap(10, 10, 10))
+        );
+
+        tblProductos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Codigo", "Descripción", "Valor/Unit", "Cantidad", "Subtotal", "Descuento", "%", "Iva", "Total", "Plu", "Cant", "CantInicial", "DescInicial", "Imei", "idProd"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, true, false, false, false, false, false, true, false, false, false, true, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblProductos.setComponentPopupMenu(jPopupMenu1);
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        tblProductos.setRowHeight(24);
+        tblProductos.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        tblProductos.getTableHeader().setReorderingAllowed(false);
+        tblProductos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblProductosMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                tblProductosMouseEntered(evt);
+            }
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                tblProductosMouseReleased(evt);
+            }
+        });
+        tblProductos.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tblProductosKeyReleased(evt);
+            }
+        });
+        scrProductos.setViewportView(tblProductos);
+        if (tblProductos.getColumnModel().getColumnCount() > 0) {
+            tblProductos.getColumnModel().getColumn(0).setMinWidth(100);
+            tblProductos.getColumnModel().getColumn(0).setPreferredWidth(100);
+            tblProductos.getColumnModel().getColumn(0).setMaxWidth(100);
+            tblProductos.getColumnModel().getColumn(3).setMinWidth(80);
+            tblProductos.getColumnModel().getColumn(3).setPreferredWidth(80);
+            tblProductos.getColumnModel().getColumn(3).setMaxWidth(80);
+            tblProductos.getColumnModel().getColumn(9).setMinWidth(0);
+            tblProductos.getColumnModel().getColumn(9).setPreferredWidth(0);
+            tblProductos.getColumnModel().getColumn(9).setMaxWidth(0);
+            tblProductos.getColumnModel().getColumn(10).setMinWidth(0);
+            tblProductos.getColumnModel().getColumn(10).setPreferredWidth(0);
+            tblProductos.getColumnModel().getColumn(10).setMaxWidth(0);
+            tblProductos.getColumnModel().getColumn(11).setMinWidth(0);
+            tblProductos.getColumnModel().getColumn(11).setPreferredWidth(0);
+            tblProductos.getColumnModel().getColumn(11).setMaxWidth(0);
+            tblProductos.getColumnModel().getColumn(12).setMinWidth(0);
+            tblProductos.getColumnModel().getColumn(12).setPreferredWidth(0);
+            tblProductos.getColumnModel().getColumn(12).setMaxWidth(0);
+        }
+
+        btnGuardar.setText("GUARDAR");
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
+
+        btnLimpiar.setText("LIMPIAR");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
+        btnInformacionAdicional.setText("INFORMACIÓN ADICIONAL");
+        btnInformacionAdicional.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnInformacionAdicionalActionPerformed(evt);
+            }
+        });
+
+        pnlCantidades.setOpaque(false);
+
+        lbTotalDescuento1.setText("Unidades:");
+        lbTotalDescuento1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbTotalDescuento1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lbTotalDescuento1MouseClicked(evt);
+            }
+        });
+
+        txtCantUnidades.setText("0");
+        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        txtCantUnidades.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtCantUnidadesMouseClicked(evt);
+            }
+        });
+
+        lbTotalDescuento2.setText("Productos:");
+        lbTotalDescuento2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbTotalDescuento2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lbTotalDescuento2MouseClicked(evt);
+            }
+        });
+
+        txtCantProductos.setText("0");
+        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        txtCantProductos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtCantProductosMouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout pnlCantidadesLayout = new javax.swing.GroupLayout(pnlCantidades);
+        pnlCantidades.setLayout(pnlCantidadesLayout);
+        pnlCantidadesLayout.setHorizontalGroup(
+            pnlCantidadesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCantidadesLayout.createSequentialGroup()
+                .addGroup(pnlCantidadesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbTotalDescuento2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbTotalDescuento1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnlCantidadesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtCantUnidades, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
+                    .addComponent(txtCantProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 0, 0))
+        );
+        pnlCantidadesLayout.setVerticalGroup(
+            pnlCantidadesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlCantidadesLayout.createSequentialGroup()
+                .addGroup(pnlCantidadesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbTotalDescuento1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCantUnidades, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(pnlCantidadesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbTotalDescuento2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCantProductos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+
+        sepTotalPie.setForeground(new java.awt.Color(221, 226, 232));
+        sepTotalPie.setOrientation(javax.swing.SwingConstants.VERTICAL);
+
+        lbTotalPie.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lbTotalPie.setText("TOTAL $ 0");
+        lbTotalPie.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 289, Short.MAX_VALUE)
+                .addComponent(pnlCantidades, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(sepTotalPie, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(lbTotalPie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addGap(5, 5, 5)
+                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addComponent(lbTotalPie, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(sepTotalPie)
+                    .addComponent(pnlCantidades, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel7Layout.createSequentialGroup()
+                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
+
+        txtBodega.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtBodega.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txtBodega.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBodegaKeyReleased(evt);
+            }
+        });
+
+        txtIdSistema.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtIdSistema.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txtIdSistema.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtIdSistemaKeyReleased(evt);
+            }
+        });
+
+        txtBodega2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtBodega2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        txtBodega2.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBodega2KeyReleased(evt);
+            }
+        });
+
+        javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
+        pnlInvisible.setLayout(pnlInvisibleLayout);
+        pnlInvisibleLayout.setHorizontalGroup(
+            pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlInvisibleLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(txtBodega, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtIdSistema, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtBodega2, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtRtfPorc, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlInvisibleLayout.setVerticalGroup(
+            pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlInvisibleLayout.createSequentialGroup()
+                .addGap(5, 5, 5)
+                .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtBodega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtIdSistema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtBodega2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtRtfPorc, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGap(5, 5, 5))
+        );
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -1020,46 +1136,29 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(pnlInvisible, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(scrProductos)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
+                    .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlInvisible, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addComponent(lbVendedor3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 246, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(pnlDatosAdicionales, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(5, 5, 5)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jScrollPane12, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lbVendedor3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addComponent(pnlDatosAdicionales, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 235, Short.MAX_VALUE)
-                .addGap(8, 8, 8)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 239, Short.MAX_VALUE)
+                .addGap(5, 5, 5)
+                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(5, 5, 5)
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlInvisible, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -1303,28 +1402,22 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_tblProductosMouseEntered
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-        String vendedor = SeleccionEmpleado.nombre(cmbVendedor.getSelectedItem());
-
-        if (esFacturacionElectronica()) {
-            if (CUFE_FACTURA_ELECTRONICA.isEmpty()) {
-                alertas.alert("No se puede generar nota crédito electrónica a una factura sin cufe");
-                return;
-            }
-
-            ModeloContacto datosCliente = instancias.getSql().getDatosTercero(txtIdSistema.getText());
-
-            Object[] datosValidacion = new Object[]{cmbConcepto.getSelectedIndex() == 0, txtObservaciones.getText()};
-            if (!squemaFacturacionElectronica.validaciones_facturacionElectronica(datosCliente, vendedor, datosValidacion, false, true)) {
-                return;
-            }
+        if (tblProductos.isEditing()) {
+            tblProductos.getCellEditor().stopCellEditing();
         }
 
-        String tipoFacturacion = "";
-        if (esFacturacionElectronica()) {
-            tipoFacturacion = Constantes.FACTURACION_ELECTRONICA;
+        if (txtNombre.getText().equals("")) {
+            ControladorAlertas.alertFail("Cargue una factura");
+            txtFactura.requestFocus();
+            return;
         }
 
-        if (!squemaFacturacion.validaciones_detalle_facturacion(tblProductos, tipoFacturacion, TipoDocumento.NOTA_CREDITO.getValor())) {
+        actualizarAlerta();
+        if (!alertaValorNotaCredito().isEmpty()) {
+            return;
+        }
+
+        if (!mostrarDatosAdicionales(true)) {
             return;
         }
 
@@ -1354,7 +1447,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         txtNit.setText("");
         txtNombre.setText("");
         txtVendedor.setText("");
-        txtTelefono.setText("");
         txtValorEfectivo.setText(this.simbolo + " 0");
         txtTotalNc.setText(this.simbolo + " 0");
         txtTotalImpoconsumo.setText(this.simbolo + " 0");
@@ -1364,6 +1456,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         txtRtf.setText(this.simbolo + " 0");
         txtIvaEfectivo.setText(this.simbolo + " 0");
         txtObservaciones.setText("");
+        lbAlerta.setText(" ");
 
         DefaultTableModel y = (DefaultTableModel) tblProductos.getModel();
 
@@ -1410,98 +1503,55 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
-    private void btnAnularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularActionPerformed
-        String consecutivo = "NC-" + metodos.msgIngresarEnter(this, "Documento a anular");
+    private void btnInformacionAdicionalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInformacionAdicionalActionPerformed
+        mostrarDatosAdicionales(false);
+        txtFactura.requestFocus();
+    }//GEN-LAST:event_btnInformacionAdicionalActionPerformed
 
-        boolean anulado = instancias.getSql().getDocumentoAnulado("bdNc", "Where id ='" + consecutivo + "' ");
-        if (anulado) {
-            ControladorAlertas.alertFail("El documento esta anulado");
-            return;
+    private boolean mostrarDatosAdicionales(boolean solicitarConfirmacion) {
+        Vista.Productos.VistaDatosIngreso modal = new Vista.Productos.VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, "Nota crédito",
+                solicitarConfirmacion, lbFacturaNo, lbNoNC);
+        if (solicitarConfirmacion) {
+            modal.alConfirmar(this::validarDatosNotaCredito);
+        }
+        return modal.mostrar();
+    }
+
+    private boolean validarDatosNotaCredito() {
+        if (tblProductos.getRowCount() == 0 && big.getMoneda(txtValorEfectivo.getText()).compareTo(BigDecimal.ZERO) <= 0) {
+            ControladorAlertas.alertFail("No hay producto ni valor en efectivo");
+            return false;
         }
 
-        if (!instancias.getSql().estaSinUtilizar(consecutivo)) {
-            ControladorAlertas.alertFail("La nota credito ya ha sido usada");
-            return;
-        }
-
-        if (ControladorAlertas.option("¿Anular esta nota credito?")) {
-
-            if (!instancias.getSql().anularDocumento(consecutivo, "bdNc")) {
-                ControladorAlertas.alertFail("Hubo un problema al anular la nota credito");
+        if (instancias.getConfiguraciones().isFacturaElectronica()) {
+            if (txtNit.getText().equals("1010")) {
+                ControladorAlertas.alert("No se puede realizar la NC a este cliente");
+                return false;
             }
 
-            if (!instancias.getSql().descontarNc(consecutivo, "0")) {
-                ControladorAlertas.alertFail("Hubo un problema al anular la nota credito");
+            if (txtObservaciones.getText().trim().isEmpty()) {
+                ControladorAlertas.alert("Debe ingresar la observación de la nota credito");
+                return false;
+            }
+        }
+
+        if (esFacturacionElectronica()) {
+            if (CUFE_FACTURA_ELECTRONICA == null || CUFE_FACTURA_ELECTRONICA.isEmpty()) {
+                alertas.alert("No se puede generar nota crédito electrónica a una factura sin cufe");
+                return false;
             }
 
-            Object[][] notasCredito = instancias.getSql().getNotasCredito(consecutivo);
-
-            for (int i = 0; i < notasCredito.length; i++) {
-
-                ModeloProducto producto = daoProducto.obtenerDatosProducto(notasCredito[i][1].toString(), Bodegas.predeterminada());
-                double cantidad;
-                double inventario;
-                double fisicoInventario;
-
-                try {
-                    cantidad = producto.getNotaCredito().doubleValue();
-                } catch (Exception e) {
-                    cantidad = 0;
-                }
-
-                try {
-                    inventario = producto.getInventario().doubleValue();
-                } catch (Exception e) {
-                    inventario = 0;
-                }
-
-                try {
-                    fisicoInventario = producto.getFisicoInventario().doubleValue();
-                } catch (Exception e) {
-                    fisicoInventario = producto.getInventario().doubleValue();
-                }
-
-                if ("EFECTIVO".equals(producto.getCodigo())) {
-
-                } else {
-                    inventario = inventario - Double.parseDouble(notasCredito[i][6].toString().substring(1, notasCredito[i][6].toString().length()));
-                    fisicoInventario = fisicoInventario - Double.parseDouble(notasCredito[i][6].toString().substring(1, notasCredito[i][6].toString().length()));
-                    double total = cantidad - Double.parseDouble(notasCredito[i][6].toString().substring(1, notasCredito[i][6].toString().length()));
-
-                    String inventario1 = String.valueOf(df.format(inventario)).replace(".", ",");
-                    String fisicoInventario1 = String.valueOf(df.format(fisicoInventario)).replace(".", ",");
-                    String total1 = String.valueOf(df.format(total)).replace(".", ",");
-
-                    daoInventario.modificarInventario("nc", total1, notasCredito[i][1].toString(), "bdProductos");
-                    daoInventario.modificarInventario("inventario", inventario1, notasCredito[i][1].toString(), "bdProductos");
-                    daoInventario.modificarInventario("fisicoInventario", fisicoInventario1, notasCredito[i][1].toString(), "bdProductos");
-                }
+            ModeloContacto datosCliente = instancias.getSql().getDatosTercero(txtIdSistema.getText());
+            String vendedor = SeleccionEmpleado.nombre(cmbVendedor.getSelectedItem());
+            Object[] datosValidacion = new Object[]{cmbConcepto.getSelectedIndex() == 0, txtObservaciones.getText()};
+            if (!squemaFacturacionElectronica.validaciones_facturacionElectronica(datosCliente, vendedor, datosValidacion, false, true)) {
+                return false;
             }
-
-            ControladorAlertas.alertSuccess("Nota credito anulada con éxito");
-        }
-    }//GEN-LAST:event_btnAnularActionPerformed
-
-    private void btnReimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReimprimirActionPerformed
-        String consecutivo = "NC-" + metodos.msgIngresarEnter(this, "Documento a reimprimir");
-
-        boolean anulado = false;
-        try {
-            anulado = instancias.getSql().getDocumentoAnulado("bdNc", "Where id ='" + consecutivo + "' ");
-        } catch (Exception e) {
-            ControladorAlertas.alert("La nota credito no existe");
-            return;
         }
 
-        if (anulado) {
-            ControladorAlertas.alertFail("Este documento se encuentra anulado");
-            return;
-        }
-
-        ndNc nodoNc = instancias.getSql().getDatosNotaCredito(consecutivo);
-        String infoEmpresa = metodosGenerales.convertToMultiline(instancias.getInformacionEmpresaReimpresion() + "" + nodoNc.getResolucion());
-        new GeneradorReporteNotaCredito(instancias).ver_Nc(consecutivo, "", infoEmpresa);
-    }//GEN-LAST:event_btnReimprimirActionPerformed
+        String tipoFacturacion = esFacturacionElectronica() ? Constantes.FACTURACION_ELECTRONICA : "";
+        return squemaFacturacion.validaciones_detalle_facturacion(tblProductos, tipoFacturacion, TipoDocumento.NOTA_CREDITO.getValor());
+    }
 
     private void txtTotalNcKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTotalNcKeyReleased
         // TODO add your handling code here:
@@ -1514,10 +1564,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNombreActionPerformed
-
-    private void txtTelefonoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTelefonoKeyReleased
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtTelefonoKeyReleased
 
     private void txtBodegaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBodegaKeyReleased
         // TODO add your handling code here:
@@ -1559,6 +1605,13 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         calcularValorEfectivo();
     }//GEN-LAST:event_cmbPorcentajeIvaItemStateChanged
 
+    private void cmbTipoImpuestoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbTipoImpuestoItemStateChanged
+        if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+            cargarTarifasEfectivo();
+            calcularValorEfectivo();
+        }
+    }//GEN-LAST:event_cmbTipoImpuestoItemStateChanged
+
     private void tblComprobantesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblComprobantesMouseClicked
         for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
             tblComprobantes.setValueAt(false, i, 2);
@@ -1584,14 +1637,16 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_tblComprobantesMouseExited
 
     private void calcularValorEfectivo() {
-        BigDecimal iva = big.getMoneda(txtValorEfectivo.getText()).multiply(big.getBigDecimal(cmbPorcentajeIva.getSelectedItem())).
-                divide(big.getBigDecimal("100"), 2, RoundingMode.HALF_UP);
-        txtIvaEfectivo.setText(big.setMoneda(iva));
-
-        txtValorTotal.setText(big.setMoneda(((big.getBigDecimal(cmbPorcentajeIva.getSelectedItem()).divide(big.getBigDecimal("100")))
-                .multiply(big.getMoneda(txtValorEfectivo.getText()))).add(big.getMoneda(txtValorEfectivo.getText()))));
+        BigDecimal impuesto = impuestoEfectivo();
+        txtIvaEfectivo.setText(big.setMoneda(impuesto));
+        txtValorTotal.setText(big.setMoneda(big.getMoneda(txtValorEfectivo.getText()).add(impuesto)));
 
         cargarTotales();
+    }
+
+    private BigDecimal impuestoEfectivo() {
+        return big.getMoneda(txtValorEfectivo.getText()).multiply(big.getBigDecimal(porcentajeEfectivo()))
+                .divide(big.getBigDecimal(100), 2, RoundingMode.HALF_UP);
     }
 
     private boolean esFacturacionElectronica() {
@@ -1659,72 +1714,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         tblProductos.setModel(instancias.getSql().getRegistrosVentasPlu(nodo.getFactura()));
 
         txtBodega.setText(nodo.getBodega());
-        tblProductos.getColumnModel().getColumn(0).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(0).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(0).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(2).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(2).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(2).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(3).setMinWidth(30);
-        tblProductos.getColumnModel().getColumn(3).setPreferredWidth(50);
-        tblProductos.getColumnModel().getColumn(3).setMaxWidth(60);
-        tblProductos.getColumnModel().getColumn(4).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(4).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(4).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(5).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(5).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(5).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(6).setMinWidth(40);
-        tblProductos.getColumnModel().getColumn(6).setPreferredWidth(40);
-        tblProductos.getColumnModel().getColumn(6).setMaxWidth(40);
-        tblProductos.getColumnModel().getColumn(7).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(7).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(7).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(8).setMinWidth(45);
-        tblProductos.getColumnModel().getColumn(8).setPreferredWidth(45);
-        tblProductos.getColumnModel().getColumn(8).setMaxWidth(45);
-        tblProductos.getColumnModel().getColumn(9).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(9).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(9).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(10).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(10).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(10).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(11).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(11).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(11).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(12).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(12).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(12).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(13).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(13).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(13).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(14).setMinWidth(100);
-        tblProductos.getColumnModel().getColumn(14).setPreferredWidth(120);
-        tblProductos.getColumnModel().getColumn(14).setMaxWidth(150);
-        tblProductos.getColumnModel().getColumn(15).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(15).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(15).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(16).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(16).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(16).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(17).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(17).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(17).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(18).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(18).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(18).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(19).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(19).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(19).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(20).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(20).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(20).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(21).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(21).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(21).setMaxWidth(0);
-        tblProductos.getColumnModel().getColumn(22).setMinWidth(0);
-        tblProductos.getColumnModel().getColumn(22).setPreferredWidth(0);
-        tblProductos.getColumnModel().getColumn(22).setMaxWidth(0);
+        configurarColumnasProductos();
 
         for (int i = 0; i < tblProductos.getRowCount(); i++) {
             tblProductos.setValueAt(big.setMoneda(big.getBigDecimal((String) tblProductos.getValueAt(i, 2))), i, 2);
@@ -1754,7 +1744,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
 
         if (nodoCliente.getNombre() != null) {
             txtNombre.setText(nodoCliente.getNombre());
-            txtTelefono.setText(nodoCliente.getTelefono());
         }
 
         if (Constantes.FACTURACION_ELECTRONICA_POS.equals(nodo.getTipoComprobante())) {
@@ -1776,8 +1765,8 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     }
 
     public Object[] getOcultarIva() {
-        return new Object[]{tblProductos, lbReteIva, txtRiva, cmbPorcentajeIva, txtTotalIva, lbRtf, txtRtf, txtTotalImpoconsumo,
-            lbImpoconsumo};
+        return new Object[]{null, lbReteIva, txtRiva, txtTotalIva, lbRtf, txtRtf, txtTotalImpoconsumo,
+            lbImpoconsumo, lbTipoImpuesto, cmbTipoImpuesto, lbIva, cmbPorcentajeIva, lbCodigo2, txtIvaEfectivo};
     }
 
     private String obtenerPrefijoNotaCredito() {
@@ -1910,14 +1899,16 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         modeloIndividual.setCodigoArticulo("EFECTIVO");
         modeloIndividual.setEstandarProducto("UNSPSC");
         modeloIndividual.setDescripcionArticulo("EFECTIVO");
-        modeloIndividual.setPorcentajeIva(big.getBigDecimal(cmbPorcentajeIva.getSelectedItem().toString()));
-        modeloIndividual.setPorcentajeConsumo(BigDecimal.ZERO);
+        boolean esImpoconsumo = esImpoconsumoEfectivo();
+        BigDecimal porcentaje = big.getBigDecimal(porcentajeEfectivo());
+        modeloIndividual.setPorcentajeIva(esImpoconsumo ? BigDecimal.ZERO : porcentaje);
+        modeloIndividual.setPorcentajeConsumo(esImpoconsumo ? porcentaje : BigDecimal.ZERO);
         modeloIndividual.setCantidad("1");
         modeloIndividual.setPrecioUnitario(big.getMoneda(txtValorEfectivo.getText()));
         modeloIndividual.setValorTotalArticulo(big.getMoneda(txtValorEfectivo.getText()));
-        BigDecimal valorIva = big.getMoneda(txtValorEfectivo.getText()).multiply(big.getBigDecimal(cmbPorcentajeIva.getSelectedItem())).divide(big.getBigDecimal(100), 2, RoundingMode.HALF_UP);
-        modeloIndividual.setValorIva(valorIva);
-        modeloIndividual.setValorConsumo(BigDecimal.ZERO);
+        BigDecimal valorIva = impuestoEfectivo();
+        modeloIndividual.setValorIva(esImpoconsumo ? BigDecimal.ZERO : valorIva);
+        modeloIndividual.setValorConsumo(esImpoconsumo ? valorIva : BigDecimal.ZERO);
         modeloIndividual.setUnidadMedida("UNIDAD");
         modeloIndividual.setValorTotalBruto(big.getMoneda(txtValorEfectivo.getText()));
         modeloIndividual.setValorTotalImpuestosRetenciones(big.getMoneda(txtValorEfectivo.getText()).add(valorIva));
@@ -1930,8 +1921,8 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         Object[][] impuestosProducto = new Object[1][4];
         impuestosProducto[0][0] = big.getMoneda(txtValorEfectivo.getText());
         impuestosProducto[0][1] = valorIva;
-        impuestosProducto[0][2] = formatoDosDecimales.format(Integer.parseInt(cmbPorcentajeIva.getSelectedItem().toString())).replace(",", ".");
-        impuestosProducto[0][3] = "IVA";
+        impuestosProducto[0][2] = formatoDosDecimales.format(porcentajeEfectivo()).replace(",", ".");
+        impuestosProducto[0][3] = esImpoconsumo ? "INC" : "IVA";
 
         modeloIndividual.setImpuestosProducto(impuestosProducto);
 
@@ -2151,11 +2142,11 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             }
         }
 
-        if (big.getMoneda(txtValorEfectivo.getText()).compareTo(BigDecimal.ZERO) > 0) {
-            int ivaSeleccionado = Integer.parseInt(cmbPorcentajeIva.getSelectedItem().toString());
-            if (ivaSeleccionado != 0 && !ivas.contains(ivaSeleccionado)) {
-                ivas.add(ivaSeleccionado);
-            }
+        boolean hayEfectivo = big.getMoneda(txtValorEfectivo.getText()).compareTo(BigDecimal.ZERO) > 0;
+        int porcentajeSeleccionado = porcentajeEfectivo();
+        List<Integer> destinoEfectivo = esImpoconsumoEfectivo() ? impoconsumos : ivas;
+        if (hayEfectivo && porcentajeSeleccionado != 0 && !destinoEfectivo.contains(porcentajeSeleccionado)) {
+            destinoEfectivo.add(porcentajeSeleccionado);
         }
 
         Object[][] informacionImpuestoIva = new Object[ivas.size()][4];
@@ -2173,8 +2164,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                 }
             }
 
-            if (big.getMoneda(txtValorEfectivo.getText()).compareTo(BigDecimal.ZERO) > 0
-                    && ivas.get(i) == Integer.parseInt(cmbPorcentajeIva.getSelectedItem().toString())) {
+            if (hayEfectivo && !esImpoconsumoEfectivo() && ivas.get(i) == porcentajeSeleccionado) {
                 subtotal = subtotal.add(big.getMoneda(txtValorEfectivo.getText()));
                 impuesto = impuesto.add(big.getMoneda(txtIvaEfectivo.getText()));
             }
@@ -2193,6 +2183,11 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
                     subtotal = subtotal.add(big.getMoneda(tblProductos.getValueAt(j, 4).toString()));
                     impuesto = impuesto.add(big.getMoneda(tblProductos.getValueAt(j, 9).toString()));
                 }
+            }
+
+            if (hayEfectivo && esImpoconsumoEfectivo() && impoconsumos.get(i) == porcentajeSeleccionado) {
+                subtotal = subtotal.add(big.getMoneda(txtValorEfectivo.getText()));
+                impuesto = impuesto.add(big.getMoneda(txtIvaEfectivo.getText()));
             }
 
             informacionImpuestoImpoconsumo[i][0] = subtotal;
@@ -2317,14 +2312,17 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
 
         if (!txtValorTotal.getText().equals(this.simbolo + " 0")) {
             ModeloProducto nodo = daoProducto.obtenerDatosProducto("EFECTIVO", Bodegas.predeterminada());
+            boolean esImpoconsumo = esImpoconsumoEfectivo();
+            BigDecimal impuesto = big.getMoneda(txtIvaEfectivo.getText()).multiply(big.getBigDecimal("-1"));
+            String porcentaje = String.valueOf(porcentajeEfectivo());
             Object vectVenta[] = {
                 nodoCaja.getFactura() + " NC", nodo.getIdSistema(),
                 big.getMoneda(txtValorEfectivo.getText()).multiply(big.getBigDecimal("-1")), "-" + 1, big.getMoneda("0"),
-                big.getMoneda(txtValorTotal.getText()).add(big.getMoneda(txtIvaEfectivo.getText())).multiply(big.getBigDecimal("-1")),
-                big.getMoneda(txtIvaEfectivo.getText()).multiply(big.getBigDecimal("-1")),
+                big.getMoneda(txtValorTotal.getText()).multiply(big.getBigDecimal("-1")),
+                esImpoconsumo ? BigDecimal.ZERO : impuesto,
                 big.getMoneda(txtValorEfectivo.getText()).multiply(big.getBigDecimal("-1")), "NC-" + lbNoNC.getText(),
-                big.getBigDecimal("0"), "0", "EFECTIVO", "1", "1", "REALIZADO", cmbPorcentajeIva.getSelectedItem().toString(),
-                "", big.getMoneda("0"), "", "", "", "", "0", "0"
+                big.getBigDecimal("0"), "0", "EFECTIVO", "1", "1", "REALIZADO", esImpoconsumo ? "0" : porcentaje,
+                "", big.getMoneda("0"), "", "", "", "", esImpoconsumo ? porcentaje : "0", esImpoconsumo ? impuesto : BigDecimal.ZERO
             };
 
             ndNotasCredito nodoVent = metodos.llenarNotasCredito(vectVenta);
@@ -2368,11 +2366,11 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
 
         btnLimpiarActionPerformed(null);
 
-        if (ControladorAlertas.option("¿Desea imprimir?")) {
-            String infoEmpresa = metodosGenerales.convertToMultiline(instancias.getInformacionEmpresaReimpresion() + "" + nodo.getResolucion());
-            new GeneradorReporteNotaCredito(instancias).ver_Nc(factura, observaciones, infoEmpresa);
-        }
-        //System.out.println("como fueque");
+        String infoEmpresa = metodosGenerales.convertToMultiline(instancias.getInformacionEmpresaReimpresion() + "" + nodo.getResolucion());
+        GeneradorReporteNotaCredito generador = new GeneradorReporteNotaCredito(instancias);
+        new Impresiones.Documentos.ServicioImpresionDocumentos().imprimir(Impresiones.Documentos.TipoDocumentoImpresion.NOTA_CREDITO,
+                (copia, imprimirDirecto) -> generador.imprimirNotaCredito(factura, observaciones, infoEmpresa,
+                        Impresiones.Documentos.ServicioImpresionDocumentos.etiquetaCopia(copia), imprimirDirecto));
         txtFactura.setText("");
     }
 
@@ -2420,16 +2418,19 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             total = total.add(big.getMoneda(String.valueOf(tblProductos.getValueAt(i, 10))));
         }
 
-        //Le agregamos lo de efectivo
-        BigDecimal ivaEfectivo = BigDecimal.ZERO;
+        BigDecimal impuestoEfectivo = BigDecimal.ZERO;
         try {
-            ivaEfectivo = big.getMoneda(txtIvaEfectivo.getText());
+            impuestoEfectivo = big.getMoneda(txtIvaEfectivo.getText());
         } catch (Exception e) {
         }
 
         subtotal = subtotal.add(big.getMoneda(txtValorEfectivo.getText()));
         total = total.add(big.getMoneda(txtValorTotal.getText()));
-        iva = iva.add(ivaEfectivo);
+        if (esImpoconsumoEfectivo()) {
+            impoconsumo = impoconsumo.add(impuestoEfectivo);
+        } else {
+            iva = iva.add(impuestoEfectivo);
+        }
 
         if (this.porcentajeReteFuente.compareTo(BigDecimal.ZERO) > 0) {
             txtRtf.setText(big.setMonedaExacta(subtotal.multiply(this.porcentajeReteFuente).divide(big.getBigDecimal(100), 2, RoundingMode.HALF_UP)));
@@ -2444,29 +2445,52 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         txtTotalImpoconsumo.setText(big.setMoneda(impoconsumo));
         txtTotalDescuentos.setText(big.setMoneda(descuentos));
         txtTotal.setText("Total: " + big.setMoneda(total));
+        BigDecimal unidades = BigDecimal.ZERO;
+        for (int fila = 0; fila < tblProductos.getRowCount(); fila++) {
+            unidades = unidades.add(big.getBigDecimal(String.valueOf(tblProductos.getValueAt(fila, 3)).replace(",", ".")));
+        }
+        txtCantProductos.setText(String.valueOf(tblProductos.getRowCount()));
+        txtCantUnidades.setText(Utilidades.formatearCantidadVista(unidades));
+        actualizarAlerta();
+    }
+
+    private String alertaValorNotaCredito() {
+        if (txtNombre.getText().isEmpty()) {
+            return "";
+        }
+        if (big.getMoneda(txtTotal.getText().replace("Total: ", "")).compareTo(big.getMoneda(txtTotalNc.getText())) <= 0) {
+            return "";
+        }
+        Object[][] nc = instancias.getSql().getDatosNc("FACT-" + txtFactura.getText());
+        return nc.length > 0 ? "El valor supera el restante de notas crédito de la factura" : "Valor mayor al de la factura";
+    }
+
+    private void actualizarAlerta() {
+        String alerta = alertaValorNotaCredito();
+        lbAlerta.setText(alerta.isEmpty() ? " " : alerta);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private Vista.Estilos.Componentes.BotonAccion btnAnular;
     private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnInformacionAdicional;
     private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
-    private Vista.Estilos.Componentes.BotonAccion btnReimprimir;
     private javax.swing.ButtonGroup buttonGroup1;
     private Vista.Estilos.Componentes.CampoLista cmbConcepto;
     private Vista.Estilos.Componentes.CampoLista cmbListas;
     private Vista.Estilos.Componentes.CampoLista cmbPorcentajeIva;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoImpuesto;
     private Vista.Estilos.Componentes.CampoLista cmbVendedor;
     private Vista.Estilos.Componentes.Etiqueta jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
     private javax.swing.JPanel jPanel4;
-    private Vista.Estilos.Componentes.PanelTarjeta jPanel5;
+    private javax.swing.JPanel jPanel5;
     private Vista.Estilos.Componentes.PanelTarjeta jPanel6;
     private Vista.Estilos.Componentes.PanelTarjeta jPanel7;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane12;
+    private javax.swing.JLabel lbAlerta;
     private Vista.Estilos.Componentes.Etiqueta lbCargar;
     private Vista.Estilos.Componentes.Etiqueta lbCodigo;
     private Vista.Estilos.Componentes.Etiqueta lbCodigo1;
@@ -2477,17 +2501,21 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.Etiqueta lbImpoconsumo;
     private Vista.Estilos.Componentes.Etiqueta lbIva;
     private Vista.Estilos.Componentes.Etiqueta lbNit;
-    private Vista.Estilos.Componentes.Etiqueta lbNit1;
     private Vista.Estilos.Componentes.Etiqueta lbNoNC;
+    private Vista.Estilos.Componentes.Etiqueta lbObservaciones;
     private Vista.Estilos.Componentes.Etiqueta lbReteIva;
     private Vista.Estilos.Componentes.Etiqueta lbRtf;
     private Vista.Estilos.Componentes.Etiqueta lbSubtotal1;
+    private Vista.Estilos.Componentes.Etiqueta lbTipoImpuesto;
     private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento;
     private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento1;
     private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento2;
+    private Vista.Estilos.Componentes.Etiqueta lbTotalPie;
     private Vista.Estilos.Componentes.Etiqueta lbVendedor;
     private Vista.Estilos.Componentes.Etiqueta lbVendedor1;
     private Vista.Estilos.Componentes.Etiqueta lbVendedor3;
+    private javax.swing.JPanel pnlCantidades;
+    private javax.swing.JPanel pnlDatosAdicionales;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
@@ -2496,6 +2524,9 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private javax.swing.JRadioButton rdReembolsarSi;
     private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JScrollPane scrProductos;
+    private javax.swing.JSeparator sepCliente;
+    private javax.swing.JSeparator sepColumnas;
+    private javax.swing.JSeparator sepTotalPie;
     private Vista.Estilos.Componentes.TablaEstilo tblComprobantes;
     private Vista.Estilos.Componentes.TablaEstilo tblProductos;
     private Vista.Estilos.Componentes.CampoTexto txtBodega;
@@ -2513,7 +2544,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.Etiqueta txtRtf;
     private Vista.Estilos.Componentes.CampoTexto txtRtfPorc;
     private Vista.Estilos.Componentes.Etiqueta txtSubTotal;
-    private Vista.Estilos.Componentes.CampoTexto txtTelefono;
     private Vista.Estilos.Componentes.Etiqueta txtTotal;
     private Vista.Estilos.Componentes.Etiqueta txtTotalDescuentos;
     private Vista.Estilos.Componentes.Etiqueta txtTotalImpoconsumo;

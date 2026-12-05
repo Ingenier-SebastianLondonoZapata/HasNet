@@ -244,7 +244,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -257,7 +257,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -275,7 +275,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnModificar.setBackground(new java.awt.Color(93, 173, 226));
-        btnModificar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnModificar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnModificar.setText("MODIFICAR");
         btnModificar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -288,7 +288,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnConfirmar.setBackground(new java.awt.Color(46, 204, 113));
-        btnConfirmar.setFont(new java.awt.Font("Calibri", 1, 15)); // NOI18N
+        btnConfirmar.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         btnConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnConfirmar.setText("CONFIRMAR");
         btnConfirmar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -301,7 +301,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnFinalizar.setBackground(new java.awt.Color(46, 204, 113));
-        btnFinalizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnFinalizar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnFinalizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnFinalizar.setText("FINALIZAR");
         btnFinalizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -314,7 +314,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnCancelar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnCancelar.setText("CANCELAR");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -327,7 +327,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnFacturar.setBackground(new java.awt.Color(46, 204, 113));
-        btnFacturar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnFacturar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnFacturar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/historia.png"))); // NOI18N
         btnFacturar.setText("FACTURAR");
         btnFacturar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -340,7 +340,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnPasarOrden.setBackground(new java.awt.Color(204, 204, 204));
-        btnPasarOrden.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnPasarOrden.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnPasarOrden.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/historia.png"))); // NOI18N
         btnPasarOrden.setText("PASAR ORDEN");
         btnPasarOrden.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -353,7 +353,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         btnInasistencia.setBackground(new java.awt.Color(241, 148, 138));
-        btnInasistencia.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnInasistencia.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnInasistencia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnInasistencia.setText("NO VINO");
         btnInasistencia.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -409,7 +409,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbltipodoc.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbltipodoc.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbltipodoc.setText("Tipo documento:");
         lbltipodoc.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -417,19 +417,19 @@ public class infInfoAgenda extends javax.swing.JDialog {
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel3.setText("Nombre Completo:");
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel2.setText("Telefono:");
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel4.setText("Fecha Nac. :");
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel5.setText("Edad:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtId.setName("Tipo Documento"); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -439,17 +439,17 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         txtpNombre.setEditable(false);
-        txtpNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtpNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtpNombre.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtpNombre.setName("Primer Nombre"); // NOI18N
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtTelefono.setName("Telefono"); // NOI18N
 
         txtfechaNacimiento.setEditable(false);
-        txtfechaNacimiento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtfechaNacimiento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtfechaNacimiento.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtfechaNacimiento.setName("Telefono"); // NOI18N
         txtfechaNacimiento.addActionListener(new java.awt.event.ActionListener() {
@@ -459,29 +459,29 @@ public class infInfoAgenda extends javax.swing.JDialog {
         });
 
         txtEdad.setEditable(false);
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEdad.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtEdad.setName("Telefono"); // NOI18N
 
         txtNota.setEditable(false);
         txtNota.setColumns(20);
-        txtNota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNota.setLineWrap(true);
         txtNota.setRows(2);
         txtNota.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNota.setEnabled(false);
         jScrollPane1.setViewportView(txtNota);
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel6.setText("Cel:");
 
         txtCelular.setEditable(false);
-        txtCelular.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCelular.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCelular.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtCelular.setName("Telefono"); // NOI18N
 
         btnBuscarPaciente.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscarPaciente.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscarPaciente.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscarPaciente.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscarPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscarPaciente.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -615,22 +615,22 @@ public class infInfoAgenda extends javax.swing.JDialog {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        lblNuevaFecha.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lblNuevaFecha.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblNuevaFecha.setText("Nueva fecha:");
 
-        lblMedicoNuevo.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lblMedicoNuevo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblMedicoNuevo.setText("Nuevo encargado:");
 
-        jLabel9.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel9.setText("Estado:");
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel8.setText("Hora cita:");
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel7.setText("Servicio:");
 
-        jLabel12.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel12.setText("Observación");
 
@@ -640,7 +640,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
         e1.printStackTrace();
     }
-    dtNuevaCita.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+    dtNuevaCita.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
     dtNuevaCita.addCommitListener(new datechooser.events.CommitListener() {
         public void onCommit(datechooser.events.CommitEvent evt) {
             dtNuevaCitaOnCommit(evt);
@@ -652,7 +652,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         }
     });
 
-    cmbMedicoNuevo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    cmbMedicoNuevo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     cmbMedicoNuevo.setName("Nuevo Medico"); // NOI18N
     cmbMedicoNuevo.addItemListener(new java.awt.event.ItemListener() {
         public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -661,7 +661,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     });
 
     txtEstado.setEditable(false);
-    txtEstado.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txtEstado.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txtEstado.setText("Registrada");
     txtEstado.setDisabledTextColor(new java.awt.Color(51, 51, 51));
     txtEstado.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -670,7 +670,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         }
     });
 
-    txthora.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txthora.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txthora.setToolTipText("00:00");
     txthora.setDisabledTextColor(new java.awt.Color(51, 51, 51));
     txthora.setName("Hora Cita"); // NOI18N
@@ -690,7 +690,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         }
     });
 
-    txtIdMotivo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txtIdMotivo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txtIdMotivo.setDisabledTextColor(new java.awt.Color(51, 51, 51));
     txtIdMotivo.addKeyListener(new java.awt.event.KeyAdapter() {
         public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -699,7 +699,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     });
 
     txtmotivo.setEditable(false);
-    txtmotivo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txtmotivo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txtmotivo.setDisabledTextColor(new java.awt.Color(51, 51, 51));
     txtmotivo.setName("Motivo Consulta"); // NOI18N
     txtmotivo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -709,7 +709,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     });
 
     txtObservaciones.setColumns(20);
-    txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txtObservaciones.setLineWrap(true);
     txtObservaciones.setRows(2);
     txtObservaciones.setText(" ");
@@ -718,7 +718,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     jScrollPane2.setViewportView(txtObservaciones);
 
     btnBuscarHoras.setBackground(new java.awt.Color(204, 204, 204));
-    btnBuscarHoras.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    btnBuscarHoras.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     btnBuscarHoras.setForeground(new java.awt.Color(255, 255, 255));
     btnBuscarHoras.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
     btnBuscarHoras.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -732,7 +732,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     });
 
     btnBuscarProductos.setBackground(new java.awt.Color(204, 204, 204));
-    btnBuscarProductos.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    btnBuscarProductos.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     btnBuscarProductos.setForeground(new java.awt.Color(255, 255, 255));
     btnBuscarProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
     btnBuscarProductos.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -819,7 +819,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
             .addContainerGap())
     );
 
-    jLabel13.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+    jLabel13.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
     jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
     jLabel13.setText("X");
     jLabel13.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -828,7 +828,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
         }
     });
 
-    tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    tblRegistros.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
         new Object [][] {
             {"No vino", null},
@@ -865,7 +865,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
     lbFoto.setPreferredSize(new java.awt.Dimension(200, 200));
     lbFoto.setRequestFocusEnabled(false);
 
-    txtEncargado.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+    txtEncargado.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
     txtEncargado.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
     txtEncargado.setText("ENCARGADO");
 

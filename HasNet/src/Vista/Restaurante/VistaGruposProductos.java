@@ -114,12 +114,12 @@ public class VistaGruposProductos extends JDialog {
         panel.setBorder(BorderFactory.createEmptyBorder(14, 12, 14, 16));
 
         lblGrupo = new JLabel("Seleccione un grupo");
-        lblGrupo.setFont(new Font("Century Gothic", Font.BOLD, 22));
+        lblGrupo.setFont(new Font("Arial", Font.BOLD, 22));
         lblGrupo.setHorizontalAlignment(SwingConstants.CENTER);
         lblGrupo.setForeground(new Color(50, 50, 60));
 
         txtBuscar = new JTextField();
-        txtBuscar.setFont(new Font("Century Gothic", Font.PLAIN, 17));
+        txtBuscar.setFont(new Font("Arial", Font.PLAIN, 17));
         txtBuscar.setPreferredSize(new Dimension(0, 38));
         txtBuscar.addKeyListener(new KeyAdapter() {
             @Override
@@ -156,9 +156,9 @@ public class VistaGruposProductos extends JDialog {
         };
 
         JTable tabla = new JTable(modeloProductos);
-        tabla.setFont(new Font("Century Gothic", Font.PLAIN, 17));
+        tabla.setFont(new Font("Arial", Font.PLAIN, 17));
         tabla.setRowHeight(38);
-        tabla.getTableHeader().setFont(new Font("Century Gothic", Font.BOLD, 13));
+        tabla.getTableHeader().setFont(new Font("Arial", Font.BOLD, 13));
         tabla.getTableHeader().setReorderingAllowed(false);
         tabla.setSelectionBackground(new Color(52, 152, 219, 60));
         tabla.setGridColor(new Color(230, 230, 235));
@@ -214,7 +214,7 @@ public class VistaGruposProductos extends JDialog {
 
     private JPanel construirBotones() {
         btnCargar = new JButton("CARGAR");
-        btnCargar.setFont(new Font("Century Gothic", Font.BOLD, 17));
+        btnCargar.setFont(new Font("Arial", Font.BOLD, 17));
         btnCargar.setBackground(new Color(46, 204, 113));
         btnCargar.setForeground(Color.BLACK);
         btnCargar.setFocusPainted(false);
@@ -228,7 +228,7 @@ public class VistaGruposProductos extends JDialog {
         });
 
         JButton btnMenos = new JButton("-1");
-        btnMenos.setFont(new Font("Century Gothic", Font.BOLD, 15));
+        btnMenos.setFont(new Font("Arial", Font.BOLD, 15));
         btnMenos.setPreferredSize(new Dimension(70, 48));
         btnMenos.setFocusPainted(false);
         btnMenos.addActionListener(new ActionListener() {

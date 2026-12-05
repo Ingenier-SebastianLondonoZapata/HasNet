@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cuadreCajaDocumentos" pageWidth="565" pageHeight="7200" columnWidth="565" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0">
+	<parameter name="idCuadre" class="java.lang.String"/>
+	<parameter name="simbolo" class="java.lang.String"/>
+	<parameter name="cadenaDecimales" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT x.grupo, x.documento, x.terminal, x.formaPago, x.total
+FROM (
+    SELECT 1 AS grupo,
+        CONVERT(d.factura USING utf8) AS documento,
+        CONVERT(IFNULL(d.terminal, '') USING utf8) AS terminal,
+        CONVERT(CASE WHEN d.tipoDocumento = 'separe' THEN CONCAT_WS(' + ', IF(d.efectivoGeneral > 0, 'Efectivo', NULL), IF(d.targetaGeneral > 0, 'Tarjeta', NULL), IF(d.chequeGeneral > 0, 'Cheque', NULL), IF(d.ncGeneral > 0, 'Nota crédito', NULL))
+             WHEN d.credito = 0 THEN IFNULL(NULLIF(CONCAT_WS(' + ', IF(d.efectivoGeneral > 0, 'Efectivo', NULL), IF(d.targetaGeneral + IFNULL(d.tarjetaCredito, 0) > 0, 'Tarjeta', NULL), IF(d.chequeGeneral > 0, 'Cheque', NULL), IF(d.ncGeneral > 0, 'Nota crédito', NULL)), ''), 'Efectivo')
+             WHEN d.sisteCredito = 1 THEN 'Sistecrédito'
+             ELSE 'Crédito' END USING utf8) AS formaPago,
+        CAST(d.totalGeneral AS DECIMAL(18,2)) AS total,
+        d.idDocumento AS orden
+    FROM bdDocumentos d
+    WHERE d.red = $P{idCuadre} AND d.tipoDocumento IN ('facturacion', 'notaDebito', 'separe')
+    UNION ALL
+    SELECT 2, CONVERT(a.factura USING utf8), CONVERT(IFNULL(a.terminal, '') USING utf8),
+        CONVERT(CONCAT_WS(' + ', IF(a.efectivo > 0, 'Efectivo', NULL), IF(a.targeta > 0, 'Tarjeta', NULL), IF(a.cheque > 0, 'Cheque', NULL), IF(a.nc > 0, 'Nota crédito', NULL)) USING utf8),
+        CAST(a.total AS DECIMAL(18,2)), a.id
+    FROM bdAbonos a
+    WHERE a.red = $P{idCuadre}
+    UNION ALL
+    SELECT 3, CONVERT(n.Id USING utf8), CONVERT(IFNULL(n.terminal, '') USING utf8),
+        CONVERT(IF(n.reembolsar = 1, 'NC reembolsada', 'NC no reembolsada') USING utf8),
+        CAST(n.valor AS DECIMAL(18,2)), 0
+    FROM bdNc n
+    WHERE n.cuadre = $P{idCuadre}
+    UNION ALL
+    SELECT 4, CONVERT(e.Id USING utf8), CONVERT(IFNULL(e.terminal, '') USING utf8),
+        CONVERT(CONCAT('Gasto: ', IFNULL(NULLIF(CONCAT_WS(' + ', IF(e.efectivo > 0, 'Efectivo', NULL), IF(e.banco > 0, 'Tarjeta', NULL), IF(e.cheque > 0, 'Cheque', NULL), IF(0 > 0, 'Nota crédito', NULL)), ''), 'Efectivo')) USING utf8),
+        CAST(e.total AS DECIMAL(18,2)), 0
+    FROM bdEgreso e
+    WHERE e.cuadre = $P{idCuadre}
+) x
+ORDER BY x.grupo, x.orden, LENGTH(x.documento), x.documento]]>
+	</queryString>
+	<field name="grupo" class="java.lang.Long"/>
+	<field name="documento" class="java.lang.String"/>
+	<field name="terminal" class="java.lang.String"/>
+	<field name="formaPago" class="java.lang.String"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<variable name="cantidad" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{documento}]]></variableExpression>
+	</variable>
+	<columnHeader>
+		<band height="34" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="8" width="565" height="14" forecolor="#FFFFFF" mode="Opaque" backcolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[DETALLE DE DOCUMENTOS DEL CUADRE]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="22" width="565" height="12" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="22" width="140" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="140" y="22" width="130" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Terminal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="270" y="22" width="175" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Forma de pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="445" y="22" width="120" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="12" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="565" height="12" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="140" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{documento}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="130" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terminal} == null ? "" : $F{terminal}.replaceFirst("^TERM-", "TERMINAL-")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="270" y="0" width="175" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{formaPago}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="445" y="0" width="120" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{total} == null ? java.math.BigDecimal.ZERO : $F{total})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="13" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="0" width="565" height="13" backcolor="#2C3E50"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#2C3E50"/></graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="445" height="13" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["DOCUMENTOS: " + $V{cantidad}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

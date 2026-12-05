@@ -149,9 +149,9 @@ public class VistaProductosCambio extends javax.swing.JDialog {
         encabezado.setBackground(COLOR_ENCABEZADO);
         encabezado.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 22, 16, 22));
 
-        lbEncabezado.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 12));
+        lbEncabezado.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 12));
         lbEncabezado.setForeground(COLOR_ENCABEZADO_SECUNDARIO);
-        lbProducto.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 22));
+        lbProducto.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 22));
         lbProducto.setForeground(java.awt.Color.WHITE);
         lbProducto.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
 
@@ -185,7 +185,7 @@ public class VistaProductosCambio extends javax.swing.JDialog {
                 javax.swing.BorderFactory.createLineBorder(COLOR_BORDE),
                 javax.swing.BorderFactory.createEmptyBorder(10, 14, 10, 14)));
         pnlTarjetaProducto.add(etiquetaSeccion("PRODUCTO DEL DISEÑO"), java.awt.BorderLayout.NORTH);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 17));
+        txtNombre.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 17));
         txtNombre.setForeground(COLOR_ENCABEZADO);
         pnlTarjetaProducto.add(txtNombre, java.awt.BorderLayout.CENTER);
         pnlTarjetaProducto.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
@@ -281,7 +281,7 @@ public class VistaProductosCambio extends javax.swing.JDialog {
     private void estilizarBoton(javax.swing.JButton boton, java.awt.Color fondo, java.awt.Color texto) {
         boton.setBackground(fondo);
         boton.setForeground(texto);
-        boton.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14));
+        boton.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 14));
         boton.setFocusPainted(false);
         boton.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 8, 16));
         boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
@@ -407,7 +407,7 @@ public class VistaProductosCambio extends javax.swing.JDialog {
         txtNombre = new javax.swing.JLabel();
         lbRelacionados = new javax.swing.JLabel();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -428,11 +428,11 @@ public class VistaProductosCambio extends javax.swing.JDialog {
             }
         });
 
-        lbSeleccionados.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbSeleccionados.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbSeleccionados.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbSeleccionados.setText("Seleccionado");
 
-        tblListado.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblListado.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblListado.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -472,7 +472,7 @@ public class VistaProductosCambio extends javax.swing.JDialog {
             tblListado.getColumnModel().getColumn(2).setMaxWidth(130);
         }
 
-        txtCod.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtCod.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtCod.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtCod.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCod.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -482,7 +482,7 @@ public class VistaProductosCambio extends javax.swing.JDialog {
         });
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setToolTipText("Ctrl+I");
@@ -502,15 +502,15 @@ public class VistaProductosCambio extends javax.swing.JDialog {
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
-        lbProducto.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbProducto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbProducto.setText("NOMBRE PRODUCTO");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtNombre.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         txtNombre.setText("NOMBRE PRODUCTO SELECCIONADO");
 
-        lbRelacionados.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRelacionados.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRelacionados.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbRelacionados.setText("Relacionados");
 

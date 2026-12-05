@@ -146,7 +146,7 @@
                     <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1" />
+                          <Font name="Arial" size="16" style="1" />
                         </Property>
                         <Property name="text" type="java.lang.String" value="Cliente:" />
                       </Properties>
@@ -154,7 +154,7 @@
                     <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtCliente">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0" />
+                          <Font name="Arial" size="14" style="0" />
                         </Property>
                       </Properties>
                       <Events>
@@ -165,7 +165,7 @@
                     <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbVendedor6">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1" />
+                          <Font name="Arial" size="16" style="1" />
                         </Property>
                         <Property name="text" type="java.lang.String" value="Mes a facturar:" />
                       </Properties>
@@ -173,7 +173,7 @@
                     <Component class="Vista.Estilos.Componentes.CampoLista" name="cmbMes">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0" />
+                          <Font name="Arial" size="14" style="0" />
                         </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="13">
@@ -299,7 +299,7 @@
                     <Component class="Vista.Estilos.Componentes.CampoLista" name="cmbClientes">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0" />
+                          <Font name="Arial" size="14" style="0" />
                         </Property>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                           <StringArray count="0" />
@@ -317,7 +317,7 @@
                     <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbAbono">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1" />
+                          <Font name="Arial" size="16" style="1" />
                         </Property>
                         <Property name="horizontalAlignment" type="int" value="2" />
                         <Property name="text" type="java.lang.String" value="Lote No." />
@@ -326,7 +326,7 @@
                     <Component class="Vista.Estilos.Componentes.Etiqueta" name="txtLote">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Tahoma" size="18" style="1" />
+                          <Font name="Arial" size="18" style="1" />
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="0" green="0" red="ff" type="rgb" />
@@ -437,7 +437,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="jLabel1">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="16" style="1" />
+                      <Font name="Arial" size="16" style="1" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Plazo:" />
                   </Properties>
@@ -445,7 +445,7 @@
                 <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtDiasPlazo">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Tahoma" size="14" style="1" />
+                      <Font name="Arial" size="14" style="1" />
                     </Property>
                     <Property name="horizontalAlignment" type="int" value="0" />
                   </Properties>
@@ -453,7 +453,7 @@
                 <Component class="datechooser.beans.DateChooserCombo" name="txtFechaFactura">
                   <Properties>
                     <Property name="dch_combo_fieldFont" type="java.awt.Font" editor="datechooser.beans.editor.font.SimpleFontEditor">
-                      <SerializedValue value="-84,-19,0,5,115,114,0,13,106,97,118,97,46,97,119,116,46,70,111,110,116,-59,-95,53,-26,-52,-34,86,115,3,0,6,73,0,25,102,111,110,116,83,101,114,105,97,108,105,122,101,100,68,97,116,97,86,101,114,115,105,111,110,70,0,9,112,111,105,110,116,83,105,122,101,73,0,4,115,105,122,101,73,0,5,115,116,121,108,101,76,0,20,102,82,101,113,117,101,115,116,101,100,65,116,116,114,105,98,117,116,101,115,116,0,21,76,106,97,118,97,47,117,116,105,108,47,72,97,115,104,116,97,98,108,101,59,76,0,4,110,97,109,101,116,0,18,76,106,97,118,97,47,108,97,110,103,47,83,116,114,105,110,103,59,120,112,0,0,0,1,65,64,0,0,0,0,0,12,0,0,0,0,112,116,0,14,67,101,110,116,117,114,121,32,71,111,116,104,105,99,120" />
+                      <SerializedValue value="-84,-19,0,5,115,114,0,13,106,97,118,97,46,97,119,116,46,70,111,110,116,-59,-95,53,-26,-52,-34,86,115,3,0,6,73,0,25,102,111,110,116,83,101,114,105,97,108,105,122,101,100,68,97,116,97,86,101,114,115,105,111,110,70,0,9,112,111,105,110,116,83,105,122,101,73,0,4,115,105,122,101,73,0,5,115,116,121,108,101,76,0,20,102,82,101,113,117,101,115,116,101,100,65,116,116,114,105,98,117,116,101,115,116,0,21,76,106,97,118,97,47,117,116,105,108,47,72,97,115,104,116,97,98,108,101,59,76,0,4,110,97,109,101,116,0,18,76,106,97,118,97,47,108,97,110,103,47,83,116,114,105,110,103,59,120,112,0,0,0,1,65,64,0,0,0,0,0,12,0,0,0,0,112,116,0,5,65,114,105,97,108,120" />
                     </Property>
                   </Properties>
                   <Events>
@@ -532,7 +532,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="jLabel3">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="16" style="0" />
+                      <Font name="Arial" size="16" style="0" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Identificación:" />
                   </Properties>
@@ -540,7 +540,7 @@
                 <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtId">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="13" style="1" />
+                      <Font name="Arial" size="13" style="1" />
                     </Property>
                   </Properties>
                   <Events>
@@ -556,7 +556,7 @@
                       <ComponentRef name="buttonGroup1" />
                     </Property>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="12" style="0" />
+                      <Font name="Arial" size="12" style="0" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Solo pendientes" />
                   </Properties>
@@ -567,7 +567,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="jLabel4">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="16" style="0" />
+                      <Font name="Arial" size="16" style="0" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Nombre:" />
                   </Properties>
@@ -575,7 +575,7 @@
                 <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNombre">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="13" style="1" />
+                      <Font name="Arial" size="13" style="1" />
                     </Property>
                   </Properties>
                   <Events>
@@ -591,7 +591,7 @@
                       <ComponentRef name="buttonGroup1" />
                     </Property>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="12" style="0" />
+                      <Font name="Arial" size="12" style="0" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Todos" />
                   </Properties>
@@ -609,7 +609,7 @@
                     <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblClientes">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="14" style="0" />
+                          <Font name="Arial" size="14" style="0" />
                         </Property>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                           <Table columnCount="11" rowCount="0">
@@ -702,7 +702,7 @@
                       <ComponentRef name="buttonGroup1" />
                     </Property>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="12" style="0" />
+                      <Font name="Arial" size="12" style="0" />
                     </Property>
                     <Property name="selected" type="boolean" value="true" />
                     <Property name="text" type="java.lang.String" value="Ninguno" />
@@ -714,7 +714,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbAbono1">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="12" style="1" />
+                      <Font name="Arial" size="12" style="1" />
                     </Property>
                     <Property name="horizontalAlignment" type="int" value="0" />
                     <Property name="text" type="java.lang.String" value="Cant Registros:" />
@@ -724,7 +724,7 @@
                   <Properties>
                     <Property name="editable" type="boolean" value="false" />
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="12" style="0" />
+                      <Font name="Arial" size="12" style="0" />
                     </Property>
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="0" green="0" red="ff" type="rgb" />

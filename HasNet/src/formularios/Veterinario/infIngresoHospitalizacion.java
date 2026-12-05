@@ -42,6 +42,8 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
 
         initComponents();
 
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal);
+
         Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
         dimBarra = Barra.getPreferredSize();
         Barra.setSize(0, 0);
@@ -128,7 +130,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblHospitalizacion.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblHospitalizacion.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblHospitalizacion.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -162,10 +164,10 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon3.setText("CC/NIT:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setName("Descripción"); // NOI18N
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -178,11 +180,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Cliente:");
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Cliente"); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -190,11 +192,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon2.setText("Telefono:");
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setName("Descripción"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -202,10 +204,10 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon.setText("Codigo:");
 
-        txtCodigoMascota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigoMascota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigoMascota.setName("Descripción"); // NOI18N
         txtCodigoMascota.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -218,11 +220,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon4.setText("Mascota:");
 
         txtMascota.setEditable(false);
-        txtMascota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtMascota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtMascota.setName("Nombre Mascota"); // NOI18N
         txtMascota.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -230,7 +232,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon17.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon17.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon17.setText("Observaciones:");
 
         txtObservacion.setColumns(20);
@@ -239,7 +241,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         jScrollPane2.setViewportView(txtObservacion);
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -252,7 +254,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         });
 
         btnNuevo.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO");
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -265,7 +267,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         });
 
         btnBuscMascota.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscMascota.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscMascota.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscMascota.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscMascota.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscMascota.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -279,7 +281,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -293,7 +295,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         });
 
         btnInforme.setBackground(new java.awt.Color(247, 220, 111));
-        btnInforme.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnInforme.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnInforme.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnInforme.setText("IMP. INFORME");
         btnInforme.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -390,11 +392,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon6.setText("Fecha Entrada:");
 
         txtfEntrada.setEditable(false);
-        txtfEntrada.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtfEntrada.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtfEntrada.setText("12/12/2018");
         txtfEntrada.setName("Descripción"); // NOI18N
         txtfEntrada.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -403,11 +405,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon10.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon10.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon10.setText("Total días:");
 
         txtDias.setEditable(false);
-        txtDias.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtDias.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtDias.setText("0");
         txtDias.setName("Descripción"); // NOI18N
         txtDias.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -416,14 +418,14 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon8.setText("Total horas:");
 
-        lbRazon11.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon11.setText("Hora:");
 
         txthEntrada.setEditable(false);
-        txthEntrada.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txthEntrada.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txthEntrada.setName("Descripción"); // NOI18N
         txthEntrada.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -432,7 +434,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         });
 
         txtHoras.setEditable(false);
-        txtHoras.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtHoras.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtHoras.setText("0");
         txtHoras.setName("Descripción"); // NOI18N
         txtHoras.addActionListener(new java.awt.event.ActionListener() {
@@ -446,11 +448,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon15.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbRazon15.setText("TOTAL A PAGAR:");
 
         txtTotal.setEditable(false);
-        txtTotal.setFont(new java.awt.Font("Century Gothic", 1, 26)); // NOI18N
+        txtTotal.setFont(new java.awt.Font("Arial", 1, 26)); // NOI18N
         txtTotal.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotal.setText("0");
         txtTotal.setName("Descripción"); // NOI18N
@@ -462,11 +464,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
-        lbRazon12.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon12.setText("Valor por día:");
 
         txtValorDia.setEditable(false);
-        txtValorDia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtValorDia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtValorDia.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorDia.setText("0");
         txtValorDia.setName("Descripción"); // NOI18N
@@ -476,11 +478,11 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon7.setText("Valor por hora:");
 
         txtValorHora.setEditable(false);
-        txtValorHora.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtValorHora.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtValorHora.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorHora.setText("0");
         txtValorHora.setName("Descripción"); // NOI18N
@@ -568,7 +570,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         );
 
         btnControlMedico.setBackground(new java.awt.Color(0, 0, 0));
-        btnControlMedico.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnControlMedico.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnControlMedico.setForeground(new java.awt.Color(255, 255, 255));
         btnControlMedico.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/historia.png"))); // NOI18N
         btnControlMedico.setText("DETALLADO");
@@ -583,7 +585,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         });
 
         txtIdSistema.setEditable(false);
-        txtIdSistema.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdSistema.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdSistema.setName("Descripción"); // NOI18N
         txtIdSistema.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -732,7 +734,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
         txtCodigoMascota.setEditable(true);
 //        txtCodProducto.setEditable(true);
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(0, 0, 0));
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
@@ -995,7 +997,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
                 cargarTotales();
 
                 btnGuardar.setBackground(new java.awt.Color(255, 153, 153));
-                btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+                btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
                 btnGuardar.setForeground(new java.awt.Color(0, 0, 0));
                 btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/salida.png"))); // NOI18N
                 btnGuardar.setText("SALIDA");
@@ -1023,7 +1025,7 @@ public class infIngresoHospitalizacion extends javax.swing.JInternalFrame {
                 this.codigo = (String) null;
 
                 btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-                btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+                btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
                 btnGuardar.setForeground(new java.awt.Color(0, 0, 0));
                 btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
                 btnGuardar.setText("GUARDAR");

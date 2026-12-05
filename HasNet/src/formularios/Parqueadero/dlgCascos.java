@@ -120,7 +120,7 @@ public class dlgCascos extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblCascos.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        tblCascos.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         tblCascos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -150,7 +150,7 @@ public class dlgCascos extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -179,7 +179,7 @@ public class dlgCascos extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        txtCascos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCascos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);

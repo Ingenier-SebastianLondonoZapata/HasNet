@@ -18,7 +18,7 @@
 			<textField>
 				<reportElement x="17" y="84" width="188" height="76"/>
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
-					<font fontName="Century Gothic" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{info}]]></textFieldExpression>
 			</textField>
@@ -29,42 +29,42 @@
 			<staticText>
 				<reportElement x="16" y="168" width="189" height="15"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Recogida Parcial]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="17" y="191" width="70" height="15"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Fecha:]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="87" y="191" width="118" height="15"/>
 				<textElement>
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{fecha}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="17" y="206" width="70" height="15"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Usuario:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="17" y="221" width="70" height="15"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Terminal:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="13" y="268" width="83" height="18"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Valor: ]]></text>
 			</staticText>
@@ -74,7 +74,7 @@
 			<textField>
 				<reportElement x="87" y="206" width="118" height="15"/>
 				<textElement>
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{usuario}]]></textFieldExpression>
 			</textField>
@@ -84,35 +84,35 @@
 			<textField>
 				<reportElement x="87" y="221" width="118" height="15"/>
 				<textElement>
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{terminal}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="96" y="268" width="118" height="18"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{valor}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="40" y="343" width="128" height="13"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Firma]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="12" y="250" width="84" height="18"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Valor Anterior: ]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="96" y="250" width="118" height="18"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="12"/>
+					<font fontName="Arial" size="12"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[$P{valorAntes}]]></textFieldExpression>
 			</textField>

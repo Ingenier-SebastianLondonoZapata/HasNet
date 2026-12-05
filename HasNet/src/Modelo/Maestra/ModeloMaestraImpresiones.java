@@ -5,10 +5,18 @@ public class ModeloMaestraImpresiones {
     private boolean previsualizarFactura, previsualizarOServicio, previsualizarCotizacion, previsualizarPlanSepare,
             previsualizarPedido, previsualizarComanda, previsualizarPrefactura, preguntarCopiasFactura, preguntarCopiasOServicio,
             preguntarCopiasCotizacion, preguntarCopiasPlanSepare, preguntarCopiasPedido, preguntarCopiasComanda, preguntarCopiasPrefactura,
-            imprimirHora, imprimirRetenciones, imprimirImpoconsumo, imprimirRecodiga, imprimirCuadreFiscal, impresionPorGrupo;
+            imprimirHora, imprimirRetenciones, imprimirImpoconsumo, imprimirRecodiga, imprimirCuadreFiscal, impresionPorGrupo,
+            preguntarCopiasGasto, preguntarCopiasAbono;
+
+    private boolean previsualizarGasto = true, previsualizarAbono = true, previsualizarNotaDebito = true, previsualizarNotaCredito = true;
+
+    private boolean preguntarCopiasNotaDebito, preguntarCopiasNotaCredito;
+
+    private int numeroCopiasAbono = 0, numeroCopiasNotaDebito = 0, numeroCopiasNotaCredito = 0;
 
     private int numeroCopiasFactura = 0, numeroCopiasOrdenServicio = 0, numeroCopiasCotizacion = 0,
-            numeroCopiasPlanSepare = 0, numeroCopiasPedido = 0, numeroCopiasComanda = 0, numeroCopiasPrefactura = 0;
+            numeroCopiasPlanSepare = 0, numeroCopiasPedido = 0, numeroCopiasComanda = 0, numeroCopiasPrefactura = 0,
+            numeroCopiasGasto = 0;
 
     private String impresoraPos, impresoraMediaCarta, impresoraCarta, impresoraComanda, impresoraPrefactura,
             tipoPredeterminado, mostrarUbicacion, formatoImpresion, piePagina, informacionLegal, anexoFactura, anexoOrdenServicio,
@@ -216,6 +224,118 @@ public class ModeloMaestraImpresiones {
 
     public void setNumeroCopiasPrefactura(String s) {
         setNumeroCopiasPrefactura(parsear(s));
+    }
+
+    public boolean isPrevisualizarGasto() {
+        return previsualizarGasto;
+    }
+
+    public void setPrevisualizarGasto(boolean previsualizarGasto) {
+        this.previsualizarGasto = previsualizarGasto;
+    }
+
+    public boolean isPreguntarCopiasGasto() {
+        return preguntarCopiasGasto;
+    }
+
+    public void setPreguntarCopiasGasto(boolean preguntarCopiasGasto) {
+        this.preguntarCopiasGasto = preguntarCopiasGasto;
+    }
+
+    public int getNumeroCopiasGasto() {
+        return numeroCopiasGasto;
+    }
+
+    public void setNumeroCopiasGasto(int n) {
+        this.numeroCopiasGasto = Math.max(0, n);
+    }
+
+    public void setNumeroCopiasGasto(String s) {
+        setNumeroCopiasGasto(parsear(s));
+    }
+
+    public boolean isPrevisualizarAbono() {
+        return previsualizarAbono;
+    }
+
+    public void setPrevisualizarAbono(boolean previsualizarAbono) {
+        this.previsualizarAbono = previsualizarAbono;
+    }
+
+    public boolean isPreguntarCopiasAbono() {
+        return preguntarCopiasAbono;
+    }
+
+    public void setPreguntarCopiasAbono(boolean preguntarCopiasAbono) {
+        this.preguntarCopiasAbono = preguntarCopiasAbono;
+    }
+
+    public int getNumeroCopiasAbono() {
+        return numeroCopiasAbono;
+    }
+
+    public void setNumeroCopiasAbono(int n) {
+        this.numeroCopiasAbono = Math.max(0, n);
+    }
+
+    public void setNumeroCopiasAbono(String s) {
+        setNumeroCopiasAbono(parsear(s));
+    }
+
+    public boolean isPrevisualizarNotaDebito() {
+        return previsualizarNotaDebito;
+    }
+
+    public void setPrevisualizarNotaDebito(boolean previsualizarNotaDebito) {
+        this.previsualizarNotaDebito = previsualizarNotaDebito;
+    }
+
+    public boolean isPreguntarCopiasNotaDebito() {
+        return preguntarCopiasNotaDebito;
+    }
+
+    public void setPreguntarCopiasNotaDebito(boolean preguntarCopiasNotaDebito) {
+        this.preguntarCopiasNotaDebito = preguntarCopiasNotaDebito;
+    }
+
+    public int getNumeroCopiasNotaDebito() {
+        return numeroCopiasNotaDebito;
+    }
+
+    public void setNumeroCopiasNotaDebito(int n) {
+        this.numeroCopiasNotaDebito = Math.max(0, n);
+    }
+
+    public void setNumeroCopiasNotaDebito(String s) {
+        setNumeroCopiasNotaDebito(parsear(s));
+    }
+
+    public boolean isPrevisualizarNotaCredito() {
+        return previsualizarNotaCredito;
+    }
+
+    public void setPrevisualizarNotaCredito(boolean previsualizarNotaCredito) {
+        this.previsualizarNotaCredito = previsualizarNotaCredito;
+    }
+
+    public boolean isPreguntarCopiasNotaCredito() {
+        return preguntarCopiasNotaCredito;
+    }
+
+    public void setPreguntarCopiasNotaCredito(boolean preguntarCopiasNotaCredito) {
+        this.preguntarCopiasNotaCredito = preguntarCopiasNotaCredito;
+    }
+
+    public int getNumeroCopiasNotaCredito() {
+        return numeroCopiasNotaCredito;
+    }
+
+    public void setNumeroCopiasNotaCredito(int n) {
+        this.numeroCopiasNotaCredito = Math.max(0, n);
+    }
+
+    public void setNumeroCopiasNotaCredito(String s) {
+        setNumeroCopiasNotaCredito(parsear(s));
     }
 
     public String getImpresoraPos() {

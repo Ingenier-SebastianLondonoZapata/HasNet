@@ -67,22 +67,22 @@ public class dlgLavadosPendientes extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("LAVADOS PENDIENTES");
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("ID:");
 
-        txtFiltroId.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtFiltroId.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtFiltroId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFiltroIdKeyReleased(evt);
             }
         });
 
-        tblTraslados.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblTraslados.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblTraslados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -131,11 +131,11 @@ public class dlgLavadosPendientes extends javax.swing.JDialog {
             tblTraslados.getColumnModel().getColumn(4).setMaxWidth(85);
         }
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("PLACA:");
 
-        txtPlaca.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtPlaca.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPlacaKeyReleased(evt);
@@ -145,7 +145,7 @@ public class dlgLavadosPendientes extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnFinalizar.setBackground(new java.awt.Color(204, 204, 204));
-        btnFinalizar.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnFinalizar.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnFinalizar.setText("SELECCIONAR");
         btnFinalizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

@@ -48,10 +48,48 @@ public final class CatalogoMigraciones {
             new Migracion("2026.11.26-reporte-compras-detallado-numero-con-prefijo",
                     "CREATE OR REPLACE VIEW repIngresosDetallado AS " + Consultas.REPORTE_COMPRAS_DETALLADO),
             new Migracion("2026.11.29-eliminar-vista-estado-cuotas-creditos",
-                    "DROP VIEW IF EXISTS estadoCuotasCreditos")
+                    "DROP VIEW IF EXISTS estadoCuotasCreditos"),
+            new Migracion("2026.12.01-impoconsumo-egresos",
+                    "ALTER TABLE bdEgresoCods ADD COLUMN IF NOT EXISTS tipoImpuesto VARCHAR(20) CHARACTER SET utf8 NOT NULL DEFAULT 'IVA'",
+                    "ALTER TABLE bdEgreso ADD COLUMN IF NOT EXISTS impoconsumo DECIMAL(18,0) NOT NULL DEFAULT 0",
+                    "CREATE OR REPLACE VIEW egresos AS " + Consultas.EGRESOS),
+            new Migracion("2026.12.02-impresion-gastos",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS previsualizarGasto TINYINT(1) NOT NULL DEFAULT 1",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS preguntarCopiasGasto TINYINT(1) NOT NULL DEFAULT 0",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS numeroCopiasGasto INT(11) NOT NULL DEFAULT 0"),
+            new Migracion("2026.12.03-cuadre-anuladas-y-separes",
+                    "UPDATE bdDocumentos SET cuadreAnulacion = NULL WHERE anulada = 0 AND cuadreAnulacion IS NOT NULL AND cuadreAnulacion <> ''",
+                    "UPDATE bdDocumentos SET estadoGeneral = 'PENDIENTE' WHERE tipoDocumento = 'separe' AND estadoGeneral = 'REALIZADO'"),
+            new Migracion("2026.12.03-impresion-abonos",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS previsualizarAbono TINYINT(1) NOT NULL DEFAULT 1",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS preguntarCopiasAbono TINYINT(1) NOT NULL DEFAULT 0",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS numeroCopiasAbono INT(11) NOT NULL DEFAULT 0"),
+            new Migracion("2026.12.03-bases-sin-denominaciones",
+                    "ALTER TABLE bdBaseCuadreCaja DROP COLUMN IF EXISTS `50mil`, DROP COLUMN IF EXISTS `20mil`, DROP COLUMN IF EXISTS `10mil`, "
+                    + "DROP COLUMN IF EXISTS `5mil`, DROP COLUMN IF EXISTS `2mil`, DROP COLUMN IF EXISTS `1mil`, DROP COLUMN IF EXISTS `1000pesos`, "
+                    + "DROP COLUMN IF EXISTS `500pesos`, DROP COLUMN IF EXISTS `200pesos`, DROP COLUMN IF EXISTS `100pesos`, DROP COLUMN IF EXISTS `50pesos`"),
+            new Migracion("2026.12.04-impresion-notas",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS previsualizarNotaDebito TINYINT(1) NOT NULL DEFAULT 1",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS preguntarCopiasNotaDebito TINYINT(1) NOT NULL DEFAULT 0",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS numeroCopiasNotaDebito INT(11) NOT NULL DEFAULT 0",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS previsualizarNotaCredito TINYINT(1) NOT NULL DEFAULT 1",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS preguntarCopiasNotaCredito TINYINT(1) NOT NULL DEFAULT 0",
+                    "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS numeroCopiasNotaCredito INT(11) NOT NULL DEFAULT 0"),
+            new Migracion("2026.12.04-permisos-nota-debito",
+                    "UPDATE bdUsuario SET notasDebito = 1 WHERE notasCredito = 1",
+                    "UPDATE bdUsuario SET reporteNotasDebito = 1 WHERE reporteNotasCredito = 1")
     ));
 
     public static final class Consultas {
+
+        public static final String EGRESOS = "SELECT c.egreso AS egreso, e.nit AS nit, e.razon AS razon, e.telefono AS telefono, "
+                + "e.direccion AS direccion, e.total AS total, e.subtotal AS subtotal, e.iva AS iva, e.impoconsumo AS impoconsumo, "
+                + "e.cred1 AS cred1, e.cred2 AS cred2, e.deb1 AS deb1, e.deb2 AS deb2, e.cheque AS cheque, e.banco AS banco, "
+                + "e.efectivo AS efectivo, e.fecha AS fecha, c.codigo AS codigo, c.descripcion AS descripcion, c.valor AS valor, "
+                + "ce.concepto AS concepto, c.codigoUsuario AS codigoUsuario, c.subtotal AS sub, c.iva AS ivaa, "
+                + "c.tipoImpuesto AS tipoImpuesto, c.factura AS factura, e.egreso AS egreso1, SUBSTR(e.egreso, 5) AS egreso2 "
+                + "FROM bdEgreso e LEFT JOIN bdEgresoCods c ON c.egreso = e.Id "
+                + "LEFT JOIN codsEgresos ce ON c.codigo = ce.codigo";
 
         private static final String FACTOR = "IF(d.Id IS NULL OR td.totalDetalle IS NULL OR td.totalDetalle = 0, 1, d.cantidadComprada / td.totalDetalle)";
 

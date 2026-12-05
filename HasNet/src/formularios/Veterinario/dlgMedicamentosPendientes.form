@@ -85,7 +85,7 @@
         <Component class="javax.swing.JLabel" name="jLabel7">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="24" style="1"/>
+              <Font name="Arial" size="24" style="1"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="X"/>
@@ -137,7 +137,7 @@
                 <Component class="javax.swing.JTable" name="tblPendientes">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="18" style="0"/>
+                      <Font name="Arial" size="18" style="0"/>
                     </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="7" rowCount="0">
@@ -243,7 +243,7 @@
                 <Component class="javax.swing.JLabel" name="lbTitulo">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Century Gothic" size="24" style="0"/>
+                      <Font name="Arial" size="24" style="0"/>
                     </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value=" "/>
@@ -351,7 +351,7 @@
                           <Properties>
                             <Property name="columns" type="int" value="20"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="13" style="0"/>
+                              <Font name="Arial" size="13" style="0"/>
                             </Property>
                             <Property name="rows" type="int" value="3"/>
                             <Property name="text" type="java.lang.String" value="NOTA:"/>
@@ -365,7 +365,7 @@
                           <Color blue="71" green="cc" red="2e" type="rgb"/>
                         </Property>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Calibri" size="16" style="1"/>
+                          <Font name="Arial" size="16" style="1"/>
                         </Property>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                           <Image iconType="3" name="/imagenes/comun/guardar.png"/>
@@ -387,7 +387,7 @@
                     <Component class="javax.swing.JLabel" name="lbNit2">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Arial" size="18" style="0"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Horas establecida:"/>
                       </Properties>
@@ -395,7 +395,7 @@
                     <Component class="javax.swing.JTextField" name="txtMedicamento">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Arial" size="16" style="0"/>
                         </Property>
                         <Property name="enabled" type="boolean" value="false"/>
                         <Property name="name" type="java.lang.String" value="combo" noResource="true"/>
@@ -410,7 +410,7 @@
                     <Component class="javax.swing.JLabel" name="lbProducto">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Arial" size="18" style="0"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Medicamento:"/>
                       </Properties>
@@ -424,7 +424,7 @@
                           <Color blue="cc" green="cc" red="cc" type="rgb"/>
                         </Property>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="1"/>
+                          <Font name="Arial" size="16" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -453,7 +453,7 @@
                     <Component class="javax.swing.JLabel" name="lbProducto1">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="18" style="0"/>
+                          <Font name="Arial" size="18" style="0"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Cant:"/>
                       </Properties>
@@ -464,7 +464,7 @@
                     <Component class="javax.swing.JTextField" name="txtCant">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Arial" size="16" style="0"/>
                         </Property>
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="text" type="java.lang.String" value="1"/>
@@ -481,7 +481,7 @@
                     <Component class="javax.swing.JTextField" name="txtId">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Arial" size="16" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="combo" noResource="true"/>
                       </Properties>
@@ -503,7 +503,7 @@
                           <Properties>
                             <Property name="columns" type="int" value="20"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="13" style="0"/>
+                              <Font name="Arial" size="13" style="0"/>
                             </Property>
                             <Property name="lineWrap" type="boolean" value="true"/>
                             <Property name="rows" type="int" value="3"/>
@@ -520,7 +520,7 @@
                     <Component class="javax.swing.JTextField" name="txtHora">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Arial" size="16" style="0"/>
                         </Property>
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="disabledTextColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
@@ -546,7 +546,7 @@
                     <Component class="javax.swing.JTextField" name="txtIdHosp">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Arial" size="16" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="combo" noResource="true"/>
                       </Properties>
@@ -560,7 +560,7 @@
                     <Component class="javax.swing.JTextField" name="txtCod">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Century Gothic" size="16" style="0"/>
+                          <Font name="Arial" size="16" style="0"/>
                         </Property>
                         <Property name="name" type="java.lang.String" value="combo" noResource="true"/>
                       </Properties>
@@ -621,7 +621,7 @@
                         <Component class="javax.swing.JLabel" name="jLabel2">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="24" style="0"/>
+                              <Font name="Arial" size="24" style="0"/>
                             </Property>
                             <Property name="horizontalAlignment" type="int" value="0"/>
                             <Property name="text" type="java.lang.String" value="&#xbf; APLICAR NUEVAMENTE EL MEDICAMENTO EL D&#xcd;A DE MA&#xd1;ANA ?"/>
@@ -636,7 +636,7 @@
                               <ComponentRef name="buttonGroup1"/>
                             </Property>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="36" style="0"/>
+                              <Font name="Arial" size="36" style="0"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="SI"/>
                             <Property name="horizontalAlignment" type="int" value="0"/>
@@ -651,7 +651,7 @@
                               <ComponentRef name="buttonGroup1"/>
                             </Property>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Century Gothic" size="36" style="0"/>
+                              <Font name="Arial" size="36" style="0"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="NO"/>
                             <Property name="horizontalAlignment" type="int" value="0"/>
@@ -668,7 +668,7 @@
         <Component class="javax.swing.JLabel" name="jLabel1">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="30" style="1"/>
+              <Font name="Arial" size="30" style="1"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="PENDIENTES POR APLICAR"/>

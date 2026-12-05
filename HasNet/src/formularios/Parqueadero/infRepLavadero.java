@@ -92,10 +92,10 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("CC/Nit:");
 
-        lbNit12.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit12.setText("Empleado:");
 
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -116,10 +116,10 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
             }
         });
 
-        lbBodega.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbBodega.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbBodega.setText("Servicio:");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 txtCodigoKeyPressed(evt);
@@ -129,7 +129,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
             }
         });
 
-        lbBodega1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbBodega1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbBodega1.setText("Estado:");
 
         cmbEstados.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "PENDIENTE", "PAGADO" }));
@@ -184,7 +184,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
 
         btnAggProv.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProv.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProv.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProv.setForeground(new java.awt.Color(255, 255, 255));
         btnAggProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProv.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -195,7 +195,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         });
 
         btnRemProv.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProv.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProv.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProv.setForeground(new java.awt.Color(153, 0, 0));
         btnRemProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProv.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -206,7 +206,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         });
 
         btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -217,7 +217,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         });
 
         btnRemCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemCliente.setForeground(new java.awt.Color(153, 0, 0));
         btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -228,7 +228,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         });
 
         btnAggProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProd.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProd.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProd.setForeground(new java.awt.Color(255, 255, 255));
         btnAggProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -239,7 +239,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         });
 
         btnRemProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProd.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProd.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProd.setForeground(new java.awt.Color(153, 0, 0));
         btnRemProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -290,11 +290,11 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
 
-        cmbCientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbCientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        cmbProveedor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbProveedor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        cmbProducto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbProducto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
@@ -322,24 +322,24 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
 
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit10.setText("Fecha final");
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit13.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit13.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit13.setText("Versión:");
 
         btnImpresa.setBackground(new java.awt.Color(255, 255, 255));
-        btnImpresa.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnImpresa.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnImpresa.setSelected(true);
         btnImpresa.setText("En pantalla");
         btnImpresa.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         btnImpresa.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
-        lbNit14.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit14.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit14.setText("Fecha inicial:");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
@@ -387,7 +387,7 @@ public class infRepLavadero extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton6.setBackground(new java.awt.Color(46, 204, 113));
-        jButton6.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jButton6.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jButton6.setText("Generar");
         jButton6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton6.addActionListener(new java.awt.event.ActionListener() {

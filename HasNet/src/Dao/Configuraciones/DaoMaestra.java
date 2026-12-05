@@ -159,8 +159,12 @@ public class DaoMaestra {
                 + "tipoPredeterminado, mostrarUbicacion, "
                 + "imprimirHora, imprimirRetenciones, imprimirImpoconsumo, imprimirRecodiga, imprimirCuadreFiscal, "
                 + "impresionPorGrupo, formatoImpresion, "
-                + "piePagina, informacionLegal, anexoFactura, anexoOrdenServicio, tipoImpresion"
-                + ") VALUES (1, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+                + "piePagina, informacionLegal, anexoFactura, anexoOrdenServicio, tipoImpresion, "
+                + "previsualizarGasto, preguntarCopiasGasto, numeroCopiasGasto, "
+                + "previsualizarAbono, preguntarCopiasAbono, numeroCopiasAbono, "
+                + "previsualizarNotaDebito, preguntarCopiasNotaDebito, numeroCopiasNotaDebito, "
+                + "previsualizarNotaCredito, preguntarCopiasNotaCredito, numeroCopiasNotaCredito"
+                + ") VALUES (1, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
                 + " ON DUPLICATE KEY UPDATE "
                 + "previsualizarFactura=VALUES(previsualizarFactura), previsualizarOServicio=VALUES(previsualizarOServicio), "
                 + "previsualizarCotizacion=VALUES(previsualizarCotizacion), previsualizarPlanSepare=VALUES(previsualizarPlanSepare), "
@@ -183,7 +187,15 @@ public class DaoMaestra {
                 + "formatoImpresion=VALUES(formatoImpresion), "
                 + "piePagina=VALUES(piePagina), informacionLegal=VALUES(informacionLegal), "
                 + "anexoFactura=VALUES(anexoFactura), anexoOrdenServicio=VALUES(anexoOrdenServicio), "
-                + "tipoImpresion=VALUES(tipoImpresion)";
+                + "tipoImpresion=VALUES(tipoImpresion), "
+                + "previsualizarGasto=VALUES(previsualizarGasto), preguntarCopiasGasto=VALUES(preguntarCopiasGasto), "
+                + "numeroCopiasGasto=VALUES(numeroCopiasGasto), "
+                + "previsualizarAbono=VALUES(previsualizarAbono), preguntarCopiasAbono=VALUES(preguntarCopiasAbono), "
+                + "numeroCopiasAbono=VALUES(numeroCopiasAbono), "
+                + "previsualizarNotaDebito=VALUES(previsualizarNotaDebito), preguntarCopiasNotaDebito=VALUES(preguntarCopiasNotaDebito), "
+                + "numeroCopiasNotaDebito=VALUES(numeroCopiasNotaDebito), "
+                + "previsualizarNotaCredito=VALUES(previsualizarNotaCredito), preguntarCopiasNotaCredito=VALUES(preguntarCopiasNotaCredito), "
+                + "numeroCopiasNotaCredito=VALUES(numeroCopiasNotaCredito)";
         try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
             int i = 1;
             stmt.setBoolean(i++, imp.isPrevisualizarFactura());
@@ -226,6 +238,18 @@ public class DaoMaestra {
             stmt.setString(i++, imp.getAnexoFactura());
             stmt.setString(i++, imp.getAnexoOrdenServicio());
             stmt.setString(i++, imp.getTipoImpresion());
+            stmt.setBoolean(i++, imp.isPrevisualizarGasto());
+            stmt.setBoolean(i++, imp.isPreguntarCopiasGasto());
+            stmt.setInt(i++, imp.getNumeroCopiasGasto());
+            stmt.setBoolean(i++, imp.isPrevisualizarAbono());
+            stmt.setBoolean(i++, imp.isPreguntarCopiasAbono());
+            stmt.setInt(i++, imp.getNumeroCopiasAbono());
+            stmt.setBoolean(i++, imp.isPrevisualizarNotaDebito());
+            stmt.setBoolean(i++, imp.isPreguntarCopiasNotaDebito());
+            stmt.setInt(i++, imp.getNumeroCopiasNotaDebito());
+            stmt.setBoolean(i++, imp.isPrevisualizarNotaCredito());
+            stmt.setBoolean(i++, imp.isPreguntarCopiasNotaCredito());
+            stmt.setInt(i++, imp.getNumeroCopiasNotaCredito());
             stmt.executeUpdate();
             return true;
         } catch (SQLException e) {
@@ -329,7 +353,11 @@ public class DaoMaestra {
                 + "tipoPredeterminado, mostrarUbicacion, "
                 + "imprimirHora, imprimirRetenciones, imprimirImpoconsumo, imprimirRecodiga, imprimirCuadreFiscal, "
                 + "impresionPorGrupo, formatoImpresion, "
-                + "piePagina, informacionLegal, anexoFactura, anexoOrdenServicio, tipoImpresion "
+                + "piePagina, informacionLegal, anexoFactura, anexoOrdenServicio, tipoImpresion, "
+                + "previsualizarGasto, preguntarCopiasGasto, numeroCopiasGasto, "
+                + "previsualizarAbono, preguntarCopiasAbono, numeroCopiasAbono, "
+                + "previsualizarNotaDebito, preguntarCopiasNotaDebito, numeroCopiasNotaDebito, "
+                + "previsualizarNotaCredito, preguntarCopiasNotaCredito, numeroCopiasNotaCredito "
                 + "FROM bdMaestraImpresiones WHERE Id = 1";
         try (PreparedStatement stmt = conexion().prepareStatement(sql);
                 ResultSet rs = stmt.executeQuery()) {
@@ -377,6 +405,18 @@ public class DaoMaestra {
             imp.setAnexoFactura(rs.getString("anexoFactura"));
             imp.setAnexoOrdenServicio(rs.getString("anexoOrdenServicio"));
             imp.setTipoImpresion(rs.getString("tipoImpresion"));
+            imp.setPrevisualizarGasto(rs.getBoolean("previsualizarGasto"));
+            imp.setPreguntarCopiasGasto(rs.getBoolean("preguntarCopiasGasto"));
+            imp.setNumeroCopiasGasto(rs.getInt("numeroCopiasGasto"));
+            imp.setPrevisualizarAbono(rs.getBoolean("previsualizarAbono"));
+            imp.setPreguntarCopiasAbono(rs.getBoolean("preguntarCopiasAbono"));
+            imp.setNumeroCopiasAbono(rs.getInt("numeroCopiasAbono"));
+            imp.setPrevisualizarNotaDebito(rs.getBoolean("previsualizarNotaDebito"));
+            imp.setPreguntarCopiasNotaDebito(rs.getBoolean("preguntarCopiasNotaDebito"));
+            imp.setNumeroCopiasNotaDebito(rs.getInt("numeroCopiasNotaDebito"));
+            imp.setPrevisualizarNotaCredito(rs.getBoolean("previsualizarNotaCredito"));
+            imp.setPreguntarCopiasNotaCredito(rs.getBoolean("preguntarCopiasNotaCredito"));
+            imp.setNumeroCopiasNotaCredito(rs.getInt("numeroCopiasNotaCredito"));
             return imp;
         } catch (SQLException e) {
             System.err.println("Error al obtener impresiones maestras: " + e.getMessage());

@@ -91,8 +91,9 @@ public class CatalogoMenu {
 
     private List<OpcionMenu> tesoreria() {
         Opciones o = new Opciones();
-        o.agregar(OpcionMenu.de("GASTOS", instancias::getEgresos));
-        o.agregar(OpcionMenu.de("CUADRE CAJA", instancias::getCaja).titulo("CUADRE DE CAJA"));
+        o.agregar(OpcionMenu.de("GASTOS", instancias::getGastos));
+        o.agregar(OpcionMenu.de("CUADRE CAJA", instancias::getCaja).titulo("CUADRE DE CAJA")
+                .despuesDeAbrir(() -> instancias.getCaja().actualizar()));
         o.agregar(OpcionMenu.de("REPORTES", instancias::getReportesTesoreria).titulo("REPORTES DE TESORERÍA"));
         return o.lista();
     }

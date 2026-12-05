@@ -47,6 +47,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
     public dlgAgregarProductosHistorial(java.awt.Frame parent, boolean modal, String conse, String cliente, String mascota) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtValor);
 
         this.setLocationRelativeTo(null);
         this.setTitle("Productos adicionales al servicio...");
@@ -141,7 +142,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         lbDireccion5 = new javax.swing.JLabel();
         txtGenero = new javax.swing.JTextField();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -158,10 +159,10 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         pnlFormulario.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         pnlFormulario.setPreferredSize(new java.awt.Dimension(835, 801));
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit5.setText("Cant:");
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -240,7 +241,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             tblProductos.getColumnModel().getColumn(14).setMaxWidth(0);
         }
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCant.setText("1");
         txtCant.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -257,10 +258,10 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit.setText("Productos:");
 
-        txtCodProducto.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCodProducto.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCodProducto.setName("combo"); // NOI18N
         txtCodProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -274,7 +275,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         });
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -287,11 +288,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbTitulo5.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
+        lbTitulo5.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
         lbTitulo5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTitulo5.setText("Historial de compras");
 
-        tblViejo.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        tblViejo.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         tblViejo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -369,15 +370,15 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             tblViejo.getColumnModel().getColumn(14).setMaxWidth(0);
         }
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         lbNit8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbNit8.setText("TOTAL:");
 
-        txtValor.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtValor.setText("0");
 
-        lbTitulo6.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        lbTitulo6.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbTitulo6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo6.setText("X");
         lbTitulo6.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -389,7 +390,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton2.setBackground(new java.awt.Color(0, 204, 102));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jButton2.setText("GUARDAR ");
         jButton2.setBorder(null);
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -399,7 +400,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         });
 
         btnSalir.setBackground(new java.awt.Color(255, 153, 153));
-        btnSalir.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnSalir.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnSalir.setText("CANCELAR");
         btnSalir.setBorder(null);
         btnSalir.addActionListener(new java.awt.event.ActionListener() {
@@ -432,12 +433,12 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Propietario", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Propietario", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("Cedula:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtId.setEnabled(false);
         txtId.setName("Codigo"); // NOI18N
@@ -447,11 +448,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Nombre:");
 
         txtNombrePropietario.setEditable(false);
-        txtNombrePropietario.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombrePropietario.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombrePropietario.setName("Nombre"); // NOI18N
         txtNombrePropietario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -464,11 +465,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit3.setText("Telefono:");
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setName("Codigo"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -517,12 +518,12 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         );
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Codigo:");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCodigo.setEnabled(false);
         txtCodigo.setName("Codigo"); // NOI18N
@@ -532,11 +533,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Nombre:");
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Nombre"); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -544,11 +545,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion6.setText("Raza:");
 
         txtRaza.setEditable(false);
-        txtRaza.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRaza.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRaza.setName("Edad"); // NOI18N
         txtRaza.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -564,11 +565,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion5.setText("Genero:");
 
         txtGenero.setEditable(false);
-        txtGenero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtGenero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtGenero.setName("Edad"); // NOI18N
         txtGenero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

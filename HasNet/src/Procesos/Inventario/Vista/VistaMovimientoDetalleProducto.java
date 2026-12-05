@@ -471,7 +471,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         txtCant1 = new Vista.Estilos.Componentes.CampoTexto();
         dtFVence = new SelectorFechaAdaptable();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -519,7 +519,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
             }
         });
         tblDetalle.setComponentPopupMenu(jPopupMenu1);
-        tblDetalle.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        tblDetalle.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblDetalle.setRowHeight(30);
         tblDetalle.getTableHeader().setReorderingAllowed(false);
         tblDetalle.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -545,7 +545,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
 
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("DETALLADO DEL PRODUCTO:");
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         btnCargarRegistros.setText("Cargar");
         btnCargarRegistros.addActionListener(new java.awt.event.ActionListener() {
@@ -557,10 +557,10 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         pnlImei.setBackground(new java.awt.Color(251, 252, 253));
 
         lbImei.setText("Imei:");
-        lbImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbImei.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtImei.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtImei.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtImei.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtImei.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtImeiKeyReleased(evt);
@@ -575,10 +575,10 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         lbColor1.setText("Color:");
-        lbColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbColor1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtColor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtColor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtColor.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtColorKeyReleased(evt);
@@ -619,9 +619,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         pnlBuscadorColorTalla.setTitulo("Buscador");
 
         lbFiltro1.setText("Filtro 1:");
-        lbFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbFiltro1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        txtFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFiltro1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFiltro1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFiltro1KeyReleased(evt);
@@ -629,9 +629,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         lbFiltro2.setText("Filtro 2:");
-        lbFiltro2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbFiltro2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        txtFiltro2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFiltro2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFiltro2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFiltro2KeyReleased(evt);
@@ -639,9 +639,9 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         lbFiltro3.setText("Filtro 3:");
-        lbFiltro3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbFiltro3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        txtFiltro3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFiltro3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFiltro3.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtFiltro3KeyReleased(evt);
@@ -686,10 +686,10 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         pnlColor.setBackground(new java.awt.Color(251, 252, 253));
 
         lbColor.setText("Color:");
-        lbColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbColor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtColor1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtColor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtColor1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtColor1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtColor1ActionPerformed(evt);
@@ -709,7 +709,7 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCant.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtCantKeyTyped(evt);
@@ -720,13 +720,13 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         jLabel6.setText("Cantidad:");
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         lbTalla.setText("Talla:");
-        lbTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbTalla.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtTalla.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTalla.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTalla.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTalla.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtTallaKeyTyped(evt);
@@ -776,13 +776,13 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         pnlFechaLote.setBackground(new java.awt.Color(251, 252, 253));
 
         jLabel1.setText("Fecha de vencimiento:");
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         jLabel2.setText("Número lote:");
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtLote.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtLote.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtLote.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtLote.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtLoteKeyReleased(evt);
@@ -797,10 +797,10 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         jLabel3.setText("Cantidad:");
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtTemp.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTemp.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTemp.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTemp.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtTempKeyReleased(evt);
@@ -808,10 +808,10 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         });
 
         jLabel4.setText("Temperatura:");
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtCant1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtCant1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCant1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCant1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCant1KeyReleased(evt);

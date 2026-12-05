@@ -100,7 +100,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("TRASLADOS ENTRE BODEGAS N°");
 
@@ -111,7 +111,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        tblTraslados.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblTraslados.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblTraslados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -164,7 +164,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             tblTraslados.getColumnModel().getColumn(7).setMaxWidth(50);
         }
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel1.setText("COD:");
 
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -173,7 +173,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText("ORDEN:");
 
         txtOrden.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -182,7 +182,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel6.setText("F.ENTREGA:");
 
         txtAviso.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -191,10 +191,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel5.setText("AVISO:");
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel3.setText("DESCRIPCIÓN:");
 
         txtDescripcion.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -211,10 +211,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
 
         jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel8.setText("CLIENTE:");
 
-        txtCliente.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCliente.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCliente.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCliente.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCliente.setEnabled(false);
@@ -224,10 +224,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel7.setText("DÍAS DE PLAZO:");
 
-        txtDias.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtDias.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtDias.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDias.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -235,10 +235,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel9.setText("NIT:");
 
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNit.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtNit.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNit.setEnabled(false);
@@ -248,10 +248,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel10.setText("BODEGA:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNombre.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.setEnabled(false);
@@ -310,11 +310,11 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
         jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
         txtObservaciones.setColumns(20);
-        txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtObservaciones.setRows(3);
         jScrollPane2.setViewportView(txtObservaciones);
 
-        jLabel11.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("OBSERVACIONES");
 

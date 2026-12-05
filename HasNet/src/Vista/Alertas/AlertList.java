@@ -144,7 +144,7 @@ public final class AlertList extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 364, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
@@ -262,12 +262,12 @@ public final class AlertList extends javax.swing.JDialog {
             if (isSelected) {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getSelectionBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 18);
+                Font font = new Font("Arial", Font.PLAIN, 18);
                 setFont(font);
             } else {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 18);
+                Font font = new Font("Arial", Font.PLAIN, 18);
                 setFont(font);
             }
 

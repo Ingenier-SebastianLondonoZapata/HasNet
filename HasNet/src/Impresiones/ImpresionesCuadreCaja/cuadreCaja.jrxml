@@ -1,227 +1,1127 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="612" pageHeight="792" columnWidth="532" leftMargin="40" rightMargin="40" topMargin="15" bottomMargin="15" uuid="befc8a1d-bf38-45d9-9a6a-ce689ddf0462">
-	<property name="ireport.zoom" value="1.7715610000000015"/>
-	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cuadreCaja" pageWidth="595" pageHeight="792" columnWidth="565" leftMargin="15" rightMargin="15" topMargin="15" bottomMargin="15">
+	<style name="est_difEfectivo" forecolor="#27AE60">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difEfectivo} != null && $F{difEfectivo}.signum() < 0)]]></conditionExpression>
+			<style forecolor="#C0392B"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difEfectivo} != null && $F{difEfectivo}.signum() > 0)]]></conditionExpression>
+			<style forecolor="#E67E22"/>
+		</conditionalStyle>
+	</style>
+	<style name="est_difCheque" forecolor="#27AE60">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difCheque} != null && $F{difCheque}.signum() < 0)]]></conditionExpression>
+			<style forecolor="#C0392B"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difCheque} != null && $F{difCheque}.signum() > 0)]]></conditionExpression>
+			<style forecolor="#E67E22"/>
+		</conditionalStyle>
+	</style>
+	<style name="est_difTarjeta" forecolor="#27AE60">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difTarjeta} != null && $F{difTarjeta}.signum() < 0)]]></conditionExpression>
+			<style forecolor="#C0392B"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difTarjeta} != null && $F{difTarjeta}.signum() > 0)]]></conditionExpression>
+			<style forecolor="#E67E22"/>
+		</conditionalStyle>
+	</style>
+	<style name="est_difNc" forecolor="#27AE60">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difNc} != null && $F{difNc}.signum() < 0)]]></conditionExpression>
+			<style forecolor="#C0392B"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difNc} != null && $F{difNc}.signum() > 0)]]></conditionExpression>
+			<style forecolor="#E67E22"/>
+		</conditionalStyle>
+	</style>
+	<style name="est_difTotal" forecolor="#27AE60">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difTotal} != null && $F{difTotal}.signum() < 0)]]></conditionExpression>
+			<style forecolor="#C0392B"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{difTotal} != null && $F{difTotal}.signum() > 0)]]></conditionExpression>
+			<style forecolor="#E67E22"/>
+		</conditionalStyle>
+	</style>
 	<parameter name="idCuadre" class="java.lang.String"/>
-	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
-		<defaultValueExpression><![CDATA["E:\\ESTANDAR 1.9.3.1 - CUADRE FISCAL\\src\\reportes\\ejemplo\\"]]></defaultValueExpression>
-	</parameter>
-	<parameter name="urlImagen" class="java.io.InputStream"/>
 	<parameter name="info" class="java.lang.String"/>
 	<parameter name="hora" class="java.lang.String"/>
 	<parameter name="simbolo" class="java.lang.String"/>
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
+	<parameter name="urlImagen" class="java.io.InputStream"/>
 	<queryString>
-		<![CDATA[select * from cuadreCajaFiscal where id=$P{idCuadre}]]>
+		<![CDATA[SELECT
+    c.Id AS Id,
+    CAST(SUBSTR(c.Id, 8, 100) AS CHAR) AS numero,
+    c.fecha AS fecha,
+    c.hora AS hora,
+    c.usuario AS usuario,
+    c.terminal AS terminal,
+    u.nombre AS nombre,
+    CAST(c.base AS DECIMAL(18,2)) AS base,
+    CAST(c.efectivo AS DECIMAL(18,2)) AS efectivo,
+    CAST(c.cheque AS DECIMAL(18,2)) AS cheque,
+    CAST(c.tarjeta AS DECIMAL(18,2)) AS tarjeta,
+    CAST(c.nc AS DECIMAL(18,2)) AS nc,
+    CAST(c.recogida AS DECIMAL(18,2)) AS recogida,
+    CAST(c.propinas AS DECIMAL(18,2)) AS propinas,
+    CAST(c.gasto AS DECIMAL(18,2)) AS gasto,
+    CAST(c.totalncReembolsadas AS DECIMAL(18,2)) AS ncReembolsadas,
+    CAST(c.efectivoSistema - c.base + c.gasto + c.totalncReembolsadas AS DECIMAL(18,2)) AS efectivoRecibido,
+    CAST(c.efectivoSistema + c.propinas - c.recogida AS DECIMAL(18,2)) AS debeEfectivo,
+    CAST(c.chequeSistema AS DECIMAL(18,2)) AS debeCheque,
+    CAST(c.tarjetaSistema AS DECIMAL(18,2)) AS debeTarjeta,
+    CAST(c.ncSistema AS DECIMAL(18,2)) AS debeNc,
+    CAST(c.efectivoSistema + c.propinas - c.recogida + c.chequeSistema + c.tarjetaSistema + c.ncSistema AS DECIMAL(18,2)) AS debeTotal,
+    CAST(c.efectivo + c.cheque + c.tarjeta + c.nc AS DECIMAL(18,2)) AS totalContado,
+    CAST(c.efectivo - (c.efectivoSistema + c.propinas - c.recogida) AS DECIMAL(18,2)) AS difEfectivo,
+    CAST(c.cheque - c.chequeSistema AS DECIMAL(18,2)) AS difCheque,
+    CAST(c.tarjeta - c.tarjetaSistema AS DECIMAL(18,2)) AS difTarjeta,
+    CAST(c.nc - c.ncSistema AS DECIMAL(18,2)) AS difNc,
+    CAST((c.efectivo + c.cheque + c.tarjeta + c.nc) - (c.efectivoSistema + c.propinas - c.recogida + c.chequeSistema + c.tarjetaSistema + c.ncSistema) AS DECIMAL(18,2)) AS difTotal,
+    CAST(c.totalContado AS DECIMAL(18,2)) AS ventasContado,
+    CAST(c.totalCredito AS DECIMAL(18,2)) AS ventasCredito,
+    CAST(c.sisteCredito AS DECIMAL(18,2)) AS ventasSistecredito,
+    CAST(c.totalVenta AS DECIMAL(18,2)) AS totalVentas,
+    CAST(c.abonosCartera AS DECIMAL(18,2)) AS abonosCartera,
+    CAST(c.abonosSepare AS DECIMAL(18,2)) AS abonosSepare,
+    CAST(c.totalAbonos AS DECIMAL(18,2)) AS totalAbonos,
+    CAST(c.totalCuotaInicial AS DECIMAL(18,2)) AS cuotasIniciales,
+    CAST(c.ncRealizadas - c.totalncReembolsadas AS DECIMAL(18,2)) AS ncNoReembolsadas,
+    CAST(c.totalFactSepares AS DECIMAL(18,2)) AS planSepares,
+    CAST(c.ventasDomi AS DECIMAL(18,2)) AS ventasDomicilio,
+    CAST(c.itemDomi AS DECIMAL(18,2)) AS productoDomicilio,
+    CAST(IFNULL(rt.sumaIva, 0) AS DECIMAL(18,2)) AS retencionIva,
+    CAST(IFNULL(rt.sumaFuente, 0) AS DECIMAL(18,2)) AS retencionFuente
+FROM bdcuadre c
+    LEFT JOIN bdusuario u ON u.usuario = c.usuario
+    LEFT JOIN (SELECT SUM(IF(d.rtIva > 0, d.rtIva, 0)) AS sumaIva, SUM(IF(d.rtFuente > 0, d.rtFuente, 0)) AS sumaFuente
+               FROM bdDocumentos d
+               WHERE d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.red = $P{idCuadre}) rt ON 1 = 1
+WHERE c.Id = $P{idCuadre}]]>
 	</queryString>
 	<field name="Id" class="java.lang.String"/>
-	<field name="fecha" class="java.sql.Timestamp"/>
-	<field name="terminal" class="java.lang.String"/>
+	<field name="numero" class="java.lang.String"/>
 	<field name="hora" class="java.lang.String"/>
 	<field name="usuario" class="java.lang.String"/>
+	<field name="terminal" class="java.lang.String"/>
 	<field name="nombre" class="java.lang.String"/>
+	<field name="fecha" class="java.sql.Date"/>
 	<field name="base" class="java.math.BigDecimal"/>
+	<field name="efectivo" class="java.math.BigDecimal"/>
+	<field name="cheque" class="java.math.BigDecimal"/>
+	<field name="tarjeta" class="java.math.BigDecimal"/>
+	<field name="nc" class="java.math.BigDecimal"/>
+	<field name="recogida" class="java.math.BigDecimal"/>
+	<field name="propinas" class="java.math.BigDecimal"/>
+	<field name="gasto" class="java.math.BigDecimal"/>
+	<field name="ncReembolsadas" class="java.math.BigDecimal"/>
+	<field name="efectivoRecibido" class="java.math.BigDecimal"/>
+	<field name="debeEfectivo" class="java.math.BigDecimal"/>
+	<field name="debeCheque" class="java.math.BigDecimal"/>
+	<field name="debeTarjeta" class="java.math.BigDecimal"/>
+	<field name="debeNc" class="java.math.BigDecimal"/>
+	<field name="debeTotal" class="java.math.BigDecimal"/>
+	<field name="totalContado" class="java.math.BigDecimal"/>
+	<field name="difEfectivo" class="java.math.BigDecimal"/>
+	<field name="difCheque" class="java.math.BigDecimal"/>
+	<field name="difTarjeta" class="java.math.BigDecimal"/>
+	<field name="difNc" class="java.math.BigDecimal"/>
+	<field name="difTotal" class="java.math.BigDecimal"/>
+	<field name="ventasContado" class="java.math.BigDecimal"/>
+	<field name="ventasCredito" class="java.math.BigDecimal"/>
+	<field name="ventasSistecredito" class="java.math.BigDecimal"/>
+	<field name="totalVentas" class="java.math.BigDecimal"/>
+	<field name="abonosCartera" class="java.math.BigDecimal"/>
+	<field name="abonosSepare" class="java.math.BigDecimal"/>
+	<field name="totalAbonos" class="java.math.BigDecimal"/>
+	<field name="cuotasIniciales" class="java.math.BigDecimal"/>
+	<field name="ncNoReembolsadas" class="java.math.BigDecimal"/>
+	<field name="planSepares" class="java.math.BigDecimal"/>
+	<field name="ventasDomicilio" class="java.math.BigDecimal"/>
+	<field name="productoDomicilio" class="java.math.BigDecimal"/>
+	<field name="retencionIva" class="java.math.BigDecimal"/>
+	<field name="retencionFuente" class="java.math.BigDecimal"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="165" splitType="Stretch">
-			<staticText>
-				<reportElement x="53" y="49" width="100" height="0" uuid="3d156007-d674-44c7-9fdb-8e6ece018185"/>
-				<text><![CDATA[Static text]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="0" y="94" width="532" height="20" uuid="c6226ad2-abd6-498c-bbce-63b90b32e97a"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[INFORME DE 	CUADRE DE CAJA]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="2" y="114" width="90" height="17" uuid="a9023d4d-c164-42d9-bb2f-cee4ca0f26b9"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[FECHA INFORME:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="2" y="131" width="90" height="15" uuid="30187c7f-1b5b-45cd-89a7-475ae763c1aa"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[CAJERO:]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="276" y="114" width="59" height="17" uuid="ab64434c-5482-4d1c-bf50-ad0f2d1815a8">
-					<printWhenExpression><![CDATA[$P{hora}.toString().equalsIgnoreCase("SI")]]></printWhenExpression>
-				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[HORA:]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="335" y="114" width="100" height="17" uuid="329afcee-c3a8-4248-9e67-f40e48182a71">
-					<printWhenExpression><![CDATA[$P{hora}.toString().equalsIgnoreCase("SI")]]></printWhenExpression>
-				</reportElement>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{hora}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="276" y="131" width="59" height="15" uuid="773b5912-9f16-4fbc-b7ea-3503cf43a573"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[USUARIO:]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="335" y="131" width="144" height="15" uuid="1bd6ff43-3a09-4d25-bc69-cb322744075f"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{usuario}]]></textFieldExpression>
-			</textField>
-			<textField pattern="dd/MM/yyyy">
-				<reportElement x="92" y="114" width="100" height="17" uuid="cde7a36f-d8d1-45bf-982f-756be7603f6b"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="92" y="131" width="100" height="15" uuid="6b813b2b-5d84-423c-9796-8d14a7afa81a"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{terminal}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="2" y="146" width="190" height="17" uuid="d919bc9f-54f0-481a-a77e-52b6cb83eeeb"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[RESUMEN OPERACIONES:]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="435" y="114" width="97" height="17" uuid="eabc4fa2-3c0d-4aaa-8ec1-8ae8c1e1914f"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle" markup="styled">
-					<font fontName="Arial" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["<b>ID:</b> "+$F{Id}]]></textFieldExpression>
-			</textField>
-			<image>
-				<reportElement x="42" y="0" width="149" height="67" uuid="855313f4-2c7b-4982-98fa-9d51f3cbc357"/>
+		<band height="521" splitType="Stretch">
+			<rectangle>
+				<reportElement x="452" y="20" width="104" height="20" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="452" y="40" width="104" height="20" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="423" y="79" width="56" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="479" y="79" width="85" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="423" y="92" width="56" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="479" y="92" width="85" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="423" y="105" width="56" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="479" y="105" width="85" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="423" y="118" width="56" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="479" y="118" width="85" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<image isUsingCache="true">
+				<reportElement mode="Opaque" x="10" y="3" width="142" height="76" backcolor="#FFFFFF"/>
 				<imageExpression><![CDATA[$P{urlImagen}]]></imageExpression>
 			</image>
-			<textField>
-				<reportElement x="191" y="0" width="273" height="91" uuid="087b1ba9-efc7-4085-8a42-aff4d7c0a6fd"/>
-				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
-					<font fontName="Arial" size="10" isBold="true"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="146" y="0" width="279" height="93" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{info}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="276" y="146" width="59" height="16" uuid="c47e6cb9-0895-488c-8d24-4f11aed97840"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[BASE:]]></text>
-			</staticText>
-			<textField pattern="">
-				<reportElement x="335" y="146" width="144" height="16" uuid="f4d5e472-95b8-403b-945b-dce77e8cd0bc"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{base})]]></textFieldExpression>
-			</textField>
-		</band>
-	</title>
-	<columnHeader>
-		<band splitType="Stretch"/>
-	</columnHeader>
-	<detail>
-		<band height="16" splitType="Stretch">
-			<subreport>
-				<reportElement x="0" y="0" width="532" height="14" uuid="9a69406a-640d-411e-8ddc-cb89e31f4d92"/>
-				<subreportParameter name="cadenaDecimales">
-					<subreportParameterExpression><![CDATA[$P{cadenaDecimales}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="simbolo">
-					<subreportParameterExpression><![CDATA[$P{simbolo}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="idCuadre">
-					<subreportParameterExpression><![CDATA[$P{idCuadre}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["Impresiones/ImpresionesCuadreCaja/cuadreFiscalVentas.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-		<band height="14">
-			<subreport>
-				<reportElement x="0" y="0" width="532" height="12" uuid="89fe4d97-34d9-443c-9d49-cb9f410b3bbd"/>
-				<subreportParameter name="cadenaDecimales">
-					<subreportParameterExpression><![CDATA[$P{cadenaDecimales}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="simbolo">
-					<subreportParameterExpression><![CDATA[$P{simbolo}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="idCuadre">
-					<subreportParameterExpression><![CDATA[$P{idCuadre}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["Impresiones/ImpresionesCuadreCaja/cuadreFiscalAbonos.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-		<band height="14">
-			<subreport>
-				<reportElement x="0" y="0" width="532" height="12" uuid="0ce3b49c-3124-4a48-800a-2e9c24e09ec8"/>
-				<subreportParameter name="cadenaDecimales">
-					<subreportParameterExpression><![CDATA[$P{cadenaDecimales}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="simbolo">
-					<subreportParameterExpression><![CDATA[$P{simbolo}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="idCuadre">
-					<subreportParameterExpression><![CDATA[$P{idCuadre}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["Impresiones/ImpresionesCuadreCaja/cuadreFiscalPagosCajero.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
-	</detail>
-	<columnFooter>
-		<band splitType="Stretch"/>
-	</columnFooter>
-	<pageFooter>
-		<band splitType="Stretch"/>
-	</pageFooter>
-	<lastPageFooter>
-		<band height="68">
-			<staticText>
-				<reportElement x="4" y="48" width="244" height="20" uuid="41f1b8ee-be12-4281-ad97-42182b34fb47"/>
+				<reportElement x="453" y="20" width="103" height="20" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Cuadre No.]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="452" y="40" width="103" height="20" forecolor="#C0392B"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="10" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="423" y="79" width="56" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="479" y="79" width="85" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha} == null ? "" : new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{fecha})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="423" y="92" width="56" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Hora]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="479" y="92" width="85" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SI".equalsIgnoreCase($P{hora}) ? $F{hora} : ""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="423" y="105" width="56" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Usuario]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="479" y="105" width="85" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{usuario}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="423" y="118" width="56" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Terminal]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="479" y="118" width="85" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{terminal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="100" width="400" height="16" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[INFORME DE CUADRE DE CAJA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="118" width="50" height="13" forecolor="#5F6B77"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Cajero:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="50" y="118" width="360" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre} == null || $F{nombre}.trim().isEmpty() ? $F{usuario} : $F{nombre}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="140" width="275" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[MOVIMIENTOS DEL DÍA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="156" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="156" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Ventas de contado]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="156" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ventasContado})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="169" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="169" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Ventas a crédito]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="169" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ventasCredito})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="182" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="182" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Ventas a sistecrédito]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="182" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ventasSistecredito})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="195" width="275" height="13" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="195" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[TOTAL VENTAS]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="195" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalVentas})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="208" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="208" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Abonos cartera]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="208" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{abonosCartera})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="221" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="221" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Abonos plan separe]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="221" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{abonosSepare})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="234" width="275" height="13" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="234" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[TOTAL ABONOS]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="234" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalAbonos})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="247" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="247" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Cuotas iniciales]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="247" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{cuotasIniciales})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="260" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="260" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Gastos]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="260" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{gasto})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="273" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="273" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Notas crédito reembolsadas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="273" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ncReembolsadas})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="286" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="286" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Notas crédito no reembolsadas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="286" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ncNoReembolsadas})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="299" width="275" height="13" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="299" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[INFORMATIVOS (no suman a la caja)]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="312" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="312" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Plan separes generados]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="312" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{planSepares})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="325" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="325" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Ventas por domicilio]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="325" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ventasDomicilio})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="338" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="338" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Producto domicilio]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="338" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{productoDomicilio})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="351" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="351" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Retención IVA]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="351" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{retencionIva})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="364" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="364" width="180" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Retención en la fuente]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="180" y="364" width="95" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{retencionFuente})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="290" y="140" width="275" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#27AE60"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[CUADRE POR MEDIO DE PAGO]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="290" y="156" width="275" height="14" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="156" width="65" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Medio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="355" y="156" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Debe haber]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="425" y="156" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Contó]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="495" y="156" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Diferencia]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="290" y="170" width="275" height="14" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="170" width="65" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Efectivo]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="355" y="170" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{debeEfectivo})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="425" y="170" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{efectivo})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="495" y="170" width="70" height="14" style="est_difEfectivo"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{difEfectivo})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="184" width="275" height="14" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="184" width="65" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Cheque]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="355" y="184" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{debeCheque})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="425" y="184" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{cheque})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="495" y="184" width="70" height="14" style="est_difCheque"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{difCheque})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="198" width="275" height="14" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="198" width="65" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Tarjeta]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="355" y="198" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{debeTarjeta})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="425" y="198" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{tarjeta})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="495" y="198" width="70" height="14" style="est_difTarjeta"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{difTarjeta})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="212" width="275" height="14" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="212" width="65" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Nota crédito]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="355" y="212" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{debeNc})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="425" y="212" width="70" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{nc})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="495" y="212" width="70" height="14" style="est_difNc"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{difNc})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="226" width="275" height="15" backcolor="#2C3E50"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#2C3E50"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="226" width="65" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="355" y="226" width="70" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{debeTotal})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="425" y="226" width="70" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalContado})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="495" y="226" width="70" height="15" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{difTotal})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="290" y="251" width="275" height="16" forecolor="#FFFFFF" mode="Opaque" backcolor="#245A81"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[¿DE DÓNDE SALE EL EFECTIVO QUE DEBE HABER?]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="290" y="267" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="267" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(+) Base de caja]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="267" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{base})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="280" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="280" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(+) Efectivo recibido (ventas, abonos y cuotas)]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="280" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{efectivoRecibido})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="293" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="293" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(+) Propinas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="293" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{propinas})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="306" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="306" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(-) Gastos pagados]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="306" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{gasto})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="319" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="319" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(-) Notas crédito reembolsadas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="319" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ncReembolsadas})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="332" width="275" height="13" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="332" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(-) Recogidas parciales]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="332" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{recogida})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="290" y="345" width="275" height="13" backcolor="#E4E8EC"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="290" y="345" width="185" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[(=) EFECTIVO QUE DEBE HABER EN CAJA]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="475" y="345" width="90" height="13" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{debeEfectivo})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="391" width="565" height="58" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="8" y="397" width="210" height="20" forecolor="#006600" mode="Opaque" backcolor="#CCFFCC">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{difTotal} != null && $F{difTotal}.signum() == 0)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="10" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CUADRE DE CAJA CORRECTO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="8" y="397" width="210" height="20" forecolor="#990000" mode="Opaque" backcolor="#FFCCCC">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{difTotal} != null && $F{difTotal}.signum() < 0)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="10" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ATENCIÓN: FALTANTE"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="8" y="397" width="210" height="20" forecolor="#B06000" mode="Opaque" backcolor="#FFECCC">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{difTotal} != null && $F{difTotal}.signum() > 0)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="10" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ATENCIÓN: SOBRANTE"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="8" y="421" width="210" height="22" style="est_difTotal"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Diferencia: " + new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{difTotal})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="230" y="397" width="330" height="12" forecolor="#5F6B77"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[TOTAL CONTADO EN LETRAS]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="230" y="409" width="330" height="34" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Vista.Estilos.TotalEnLetras.enLetras($F{totalContado} == null ? "0" : $F{totalContado}.setScale(0, java.math.RoundingMode.HALF_UP).toPlainString())]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="10" y="496" width="240" height="1" forecolor="#2C3E50"/>
+			</line>
+			<line>
+				<reportElement x="315" y="496" width="240" height="1" forecolor="#2C3E50"/>
+			</line>
+			<staticText>
+				<reportElement x="10" y="497" width="240" height="14" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
 				<text><![CDATA[FIRMA CAJERO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="283" y="48" width="244" height="20" uuid="8c4a6a33-5b17-4f99-8a0b-e43a4d7e93a1"/>
+				<reportElement x="315" y="497" width="240" height="14" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
 				<text><![CDATA[FIRMA RESPONSABLE]]></text>
 			</staticText>
-			<line>
-				<reportElement x="4" y="47" width="244" height="1" uuid="51f417bb-1977-4530-9e6a-b14649e4a4b6"/>
-			</line>
-			<line>
-				<reportElement x="283" y="47" width="244" height="1" uuid="2406b593-3163-4958-8f02-661857dfc58e"/>
-			</line>
 		</band>
-	</lastPageFooter>
+	</title>
+	<detail>
+		<band height="14">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="565" height="12"/>
+				<subreportParameter name="idCuadre">
+					<subreportParameterExpression><![CDATA[$P{idCuadre}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="simbolo">
+					<subreportParameterExpression><![CDATA[$P{simbolo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="cadenaDecimales">
+					<subreportParameterExpression><![CDATA[$P{cadenaDecimales}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["Impresiones/ImpresionesCuadreCaja/cuadreCajaDocumentos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
 	<summary>
 		<band splitType="Stretch"/>
 	</summary>

@@ -20,7 +20,7 @@ public final class EstiloReporte {
     public static final Color FONDO = Color.WHITE;
     public static final Color FONDO_PAGINA = new Color(243, 245, 248);
     public static final Color SECCION = new Color(48, 84, 150);
-    public static final Font TITULO_SECCION = new Font("Century Gothic", Font.BOLD, 13);
+    public static final Font TITULO_SECCION = new Font("Arial", Font.BOLD, 13);
     public static final int ANCHO_TARJETA = 880;
     public static final int ANCHO_ETIQUETA = 170;
     public static final Color BORDE = new Color(200, 205, 212);
@@ -28,11 +28,11 @@ public final class EstiloReporte {
     public static final Color BOTON_GENERAR = new Color(46, 204, 113);
     public static final Color CHIP_FONDO = new Color(232, 240, 254);
     public static final Color CHIP_TEXTO = new Color(25, 70, 140);
-    public static final Font TITULO = new Font("Century Gothic", Font.BOLD, 18);
-    public static final Font ETIQUETA = new Font("Century Gothic", Font.BOLD, 14);
-    public static final Font CAMPO = new Font("Century Gothic", Font.PLAIN, 14);
-    public static final Font CHIP = new Font("Century Gothic", Font.PLAIN, 12);
-    public static final Font BOTON = new Font("Century Gothic", Font.BOLD, 15);
+    public static final Font TITULO = new Font("Arial", Font.BOLD, 18);
+    public static final Font ETIQUETA = new Font("Arial", Font.BOLD, 14);
+    public static final Font CAMPO = new Font("Arial", Font.PLAIN, 14);
+    public static final Font CHIP = new Font("Arial", Font.PLAIN, 12);
+    public static final Font BOTON = new Font("Arial", Font.BOLD, 15);
     public static final int ALTO_CAMPO = 28;
     public static final int ANCHO_CAMPO = 240;
     private static final int TAMANO_ICONO = 18;

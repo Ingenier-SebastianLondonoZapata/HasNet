@@ -21,7 +21,6 @@ import clases.metodosGenerales;
 import Modelo.Productos.FilaImportacionRechazada;
 import Modelo.Productos.ModeloProducto;
 import Modelo.Productos.ResultadoImportacionProductos;
-import Modelo.Maestra.modeloConfiguracion;
 import Procesos.Inventario.Servicio.ServicioActualizacionPonderado;
 import Procesos.Productos.Servicio.ServicioImportacionProductos;
 import Utilidades.PanelZoomImagen;
@@ -49,8 +48,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JFileChooser;
@@ -302,7 +299,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         btnCargarPlantilla = new Vista.Estilos.Componentes.BotonAccion();
         btnCargarImagenProductos = new Vista.Estilos.Componentes.BotonAccion();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -400,7 +397,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
                 .addContainerGap())
         );
 
-        jTabbedPane1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        jTabbedPane1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         pnlDatosProducto.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -777,7 +774,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         );
 
 
-        txtIvaCompra.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtIvaCompra.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtIvaCompra.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtIvaCompra.setText("0");
         txtIvaCompra.setEnabled(false);
@@ -796,10 +793,10 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDepartamento3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDepartamento3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDepartamento3.setText("Ultimo Costo:");
 
-        txtCosto.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCosto.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCosto.setText("0");
         txtCosto.setName("Costo"); // NOI18N
         txtCosto.addActionListener(new java.awt.event.ActionListener() {
@@ -813,11 +810,11 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDepartamento1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDepartamento1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDepartamento1.setText("Costo Ponderado:");
 
         txtCosto1.setEditable(false);
-        txtCosto1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCosto1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCosto1.setName("Costo"); // NOI18N
         txtCosto1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -830,10 +827,10 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDepartamento2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbDepartamento2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDepartamento2.setText("Utilidad Minima:");
 
-        txtMinima.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtMinima.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtMinima.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMinima.setText("20");
         txtMinima.addActionListener(new java.awt.event.ActionListener() {
@@ -854,7 +851,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         });
 
         txtUtilidad1.setEditable(false);
-        txtUtilidad1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtUtilidad1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtUtilidad1.setName("Utilidad"); // NOI18N
         txtUtilidad1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -871,7 +868,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         });
 
         txtUtilidad2.setEditable(false);
-        txtUtilidad2.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtUtilidad2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtUtilidad2.setName("IVA"); // NOI18N
         txtUtilidad2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -882,7 +879,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtMaximo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtMaximo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtMaximo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMaximo.setText("30");
         txtMaximo.addActionListener(new java.awt.event.ActionListener() {
@@ -902,13 +899,13 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDepartamento4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbDepartamento4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDepartamento4.setText("Utilidad Máxima:");
 
-        lbCupo1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbCupo1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCupo1.setText("Punto minimo:");
 
-        txtMinimo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtMinimo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtMinimo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMinimo.setName("Punto minimo"); // NOI18N
         txtMinimo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -920,7 +917,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbImpoCompra.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbImpoCompra.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbImpoCompra.setText("Impoconsumo:");
         lbImpoCompra.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -928,7 +925,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbIvaCompra.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbIvaCompra.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbIvaCompra.setText("IVA:");
         lbIvaCompra.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -936,7 +933,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtImpoconsumoCompra.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtImpoconsumoCompra.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtImpoconsumoCompra.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtImpoconsumoCompra.setText("0");
         txtImpoconsumoCompra.setEnabled(false);
@@ -955,10 +952,10 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbTelefono3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbTelefono3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTelefono3.setText("Porcentaje ganancia del servicio:");
 
-        txtPorcentaje.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtPorcentaje.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtPorcentaje.setName("Subgrupo"); // NOI18N
         txtPorcentaje.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1256,7 +1253,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
 
         jPanel7.setTitulo("Códigos relacionados");
 
-        tblProductosUnificados.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblProductosUnificados.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblProductosUnificados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -1294,7 +1291,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
         });
 
         txtCodUnificar.setEditable(false);
-        txtCodUnificar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodUnificar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodUnificar.setName("Codigo"); // NOI18N
         txtCodUnificar.setToolTipText("Escriba un código que no pertenezca a ningún producto y presione Enter o AGREGAR");
         txtCodUnificar.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1306,7 +1303,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbCiudad8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCiudad8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCiudad8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbCiudad8.setText("Código:");
 
@@ -1365,7 +1362,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
 
         jTabbedPane1.addTab("Información relacionada", pnlInformacionRelacionada);
 
-        txtIdSistema.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        txtIdSistema.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         txtIdSistema.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtIdSistema.setDisabledTextColor(new java.awt.Color(255, 51, 0));
         txtIdSistema.setEnabled(false);
@@ -1379,7 +1376,7 @@ public class VistaProductos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtProveedor.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        txtProveedor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         txtProveedor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtProveedor.setDisabledTextColor(new java.awt.Color(255, 51, 0));
         txtProveedor.setEnabled(false);

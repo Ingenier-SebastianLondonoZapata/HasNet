@@ -13,7 +13,7 @@
         <MenuItem class="javax.swing.JMenuItem" name="popBorrar">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Calibri" size="14" style="1"/>
+              <Font name="Arial" size="14" style="1"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/imagenes/comun/eliminar-cancelar-icono-4935-16.png"/>
@@ -148,7 +148,7 @@
             <Component class="javax.swing.JLabel" name="lbNit10">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Bell MT" size="36" style="1"/>
+                  <Font name="Arial" size="36" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="text" type="java.lang.String" value="AUTORIZACION SERVICIOS"/>
@@ -341,7 +341,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon2">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Tipo De Documento:"/>
                   </Properties>
@@ -390,7 +390,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon5">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Fecha De Nacimiento:"/>
                   </Properties>
@@ -398,7 +398,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon1">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="No. Identificaci&#xf3;n:"/>
                   </Properties>
@@ -406,7 +406,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon3">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Nombre Y Apellidos:"/>
                   </Properties>
@@ -414,7 +414,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon23">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Direcci&#xf3;n:"/>
                   </Properties>
@@ -432,7 +432,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon24">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Telefono:"/>
                   </Properties>
@@ -451,7 +451,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon25">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Departamento:"/>
                   </Properties>
@@ -475,7 +475,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon28">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Municipio:"/>
                   </Properties>
@@ -483,7 +483,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon29">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Telefono Celular:"/>
                   </Properties>
@@ -502,7 +502,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon30">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Correo Electronico:"/>
                   </Properties>
@@ -520,7 +520,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon31">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Cobertura Salud:"/>
                   </Properties>
@@ -554,7 +554,7 @@
                       <Color blue="cc" green="ff" red="cc" type="rgb"/>
                     </Property>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Calibri" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                       <Image iconType="3" name="/imagenes/comun/cliente.png"/>
@@ -710,7 +710,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon9">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Nombre:"/>
                   </Properties>
@@ -728,7 +728,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon10">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Tipo:"/>
                   </Properties>
@@ -769,7 +769,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon11">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Numero Id:"/>
                   </Properties>
@@ -780,7 +780,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon12">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Codigo:"/>
                   </Properties>
@@ -798,7 +798,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon13">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Direcci&#xf3;n:"/>
                   </Properties>
@@ -816,7 +816,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon14">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Telefono:"/>
                   </Properties>
@@ -834,7 +834,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon15">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Indicativo: "/>
                   </Properties>
@@ -842,7 +842,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon16">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Numero:"/>
                   </Properties>
@@ -870,7 +870,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon17">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Departamento:"/>
                   </Properties>
@@ -885,7 +885,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon20">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Municipio:"/>
                   </Properties>
@@ -893,7 +893,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon21">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Entidad a la que se le solicita autorizaci&#xf3;n:"/>
                   </Properties>
@@ -906,7 +906,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon22">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Codigo:"/>
                   </Properties>
@@ -926,7 +926,7 @@
             <Component class="javax.swing.JLabel" name="lbNit">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Bell MT" size="16" style="1"/>
+                  <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Numero Solicitud:"/>
               </Properties>
@@ -1103,7 +1103,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon32">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Origen de la atenci&#xf3;n:"/>
                   </Properties>
@@ -1130,7 +1130,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon33">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Tipo de servicios solicitados:"/>
                   </Properties>
@@ -1153,7 +1153,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon34">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Prioridad de la atenci&#xf3;n:"/>
                   </Properties>
@@ -1191,7 +1191,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon35">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Ubicaci&#xf3;n del Paciente al momento de la solicitud de autorizacion:"/>
                   </Properties>
@@ -1216,7 +1216,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon36">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Servicio:"/>
                   </Properties>
@@ -1229,7 +1229,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon37">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Cama:"/>
                   </Properties>
@@ -1242,7 +1242,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon38">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Manejo Integral Seg&#xfa;n Gu&#xed;a:"/>
                   </Properties>
@@ -1252,7 +1252,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon39">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="CUP:"/>
                   </Properties>
@@ -1268,7 +1268,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon40">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Cantidad:"/>
                   </Properties>
@@ -1281,7 +1281,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon41">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Descripci&#xf3;n:"/>
                   </Properties>
@@ -1344,7 +1344,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon42">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Justificaci&#xf3;n cl&#xed;nica:"/>
                   </Properties>
@@ -1432,7 +1432,7 @@
                     <Component class="javax.swing.JLabel" name="lbEmail18">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Bell MT" size="16" style="1"/>
+                          <Font name="Arial" size="16" style="1"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Principal:"/>
                       </Properties>
@@ -1467,7 +1467,7 @@
                     <Component class="javax.swing.JLabel" name="lbEmail19">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Bell MT" size="16" style="1"/>
+                          <Font name="Arial" size="16" style="1"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Relacionado:"/>
                       </Properties>
@@ -1475,7 +1475,7 @@
                     <Component class="javax.swing.JLabel" name="lbEmail26">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Bell MT" size="16" style="1"/>
+                          <Font name="Arial" size="16" style="1"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Relacionado:"/>
                       </Properties>
@@ -1593,7 +1593,7 @@
                 <Component class="javax.swing.JLabel" name="lbEmail20">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Nombre del que solicita:"/>
                   </Properties>
@@ -1606,7 +1606,7 @@
                 <Component class="javax.swing.JLabel" name="lbEmail21">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Tel&#xe9;fono:"/>
                   </Properties>
@@ -1614,7 +1614,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon43">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Indicativo: "/>
                   </Properties>
@@ -1632,7 +1632,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon44">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Numero:"/>
                   </Properties>
@@ -1650,7 +1650,7 @@
                 <Component class="javax.swing.JLabel" name="lbRazon45">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Extensi&#xf3;n:"/>
                   </Properties>
@@ -1668,7 +1668,7 @@
                 <Component class="javax.swing.JLabel" name="lbEmail22">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Cargo y actividad:"/>
                   </Properties>
@@ -1681,7 +1681,7 @@
                 <Component class="javax.swing.JLabel" name="lbEmail23">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1"/>
+                      <Font name="Arial" size="16" style="1"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Tel&#xe9;fono celular:"/>
                   </Properties>
@@ -1704,7 +1704,7 @@
                   <Color blue="99" green="99" red="0" type="rgb"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Calibri" size="16" style="1"/>
+                  <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1731,7 +1731,7 @@
                   <Color blue="ff" green="66" red="66" type="rgb"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Calibri" size="16" style="1"/>
+                  <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1758,7 +1758,7 @@
                   <Color blue="cc" green="cc" red="cc" type="rgb"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Calibri" size="16" style="1"/>
+                  <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1785,7 +1785,7 @@
                   <Color blue="cc" green="cc" red="cc" type="rgb"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Calibri" size="16" style="1"/>
+                  <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="ff" green="ff" red="ff" type="rgb"/>

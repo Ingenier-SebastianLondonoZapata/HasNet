@@ -8,7 +8,7 @@ import javax.swing.JLabel;
 public class Etiqueta extends JLabel {
 
     private static final String FUENTE = "Arial";
-    private static final String FUENTE_TITULOS = "Century Gothic";
+    private static final String FUENTE_TITULOS = "Arial";
 
     public Etiqueta() {
         super();

@@ -38,11 +38,17 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
     public VistaSeleccionarPLU(java.awt.Frame parent, boolean modal, String base) {
         super(parent, modal);
         initComponents();
+        ajustarAnchoPantalla();
         this.setLocationRelativeTo(null);
         baseUtilizada = base;
         tblRegistros.setDefaultRenderer(Object.class, new RenderizadorPlu());
         configurarEditorIngresar();
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+    }
+
+    private void ajustarAnchoPantalla() {
+        java.awt.Rectangle pantalla = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.max(getWidth(), pantalla.width - 40), getHeight());
     }
 
     private ActionListener accion(final String opc, final JDialog ventana) {
@@ -79,7 +85,6 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Seleccionar PLU");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -96,6 +101,7 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
                 return canEdit [columnIndex];
             }
         });
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setRowHeight(24);
         tblRegistros.setSelectionBackground(new java.awt.Color(0, 0, 0));
         tblRegistros.getTableHeader().setReorderingAllowed(false);
@@ -112,9 +118,9 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(2).setMinWidth(100);
             tblRegistros.getColumnModel().getColumn(2).setPreferredWidth(120);
             tblRegistros.getColumnModel().getColumn(2).setMaxWidth(170);
-            tblRegistros.getColumnModel().getColumn(3).setMinWidth(100);
-            tblRegistros.getColumnModel().getColumn(3).setPreferredWidth(110);
-            tblRegistros.getColumnModel().getColumn(3).setMaxWidth(160);
+            tblRegistros.getColumnModel().getColumn(3).setMinWidth(160);
+            tblRegistros.getColumnModel().getColumn(3).setPreferredWidth(240);
+            tblRegistros.getColumnModel().getColumn(3).setMaxWidth(400);
             tblRegistros.getColumnModel().getColumn(4).setMinWidth(95);
             tblRegistros.getColumnModel().getColumn(4).setPreferredWidth(100);
             tblRegistros.getColumnModel().getColumn(4).setMaxWidth(120);
@@ -124,10 +130,10 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(6).setMinWidth(95);
             tblRegistros.getColumnModel().getColumn(6).setPreferredWidth(105);
             tblRegistros.getColumnModel().getColumn(6).setMaxWidth(130);
+            tblRegistros.getColumnModel().getColumn(7).setResizable(false);
             tblRegistros.getColumnModel().getColumn(7).setMinWidth(0);
             tblRegistros.getColumnModel().getColumn(7).setPreferredWidth(0);
             tblRegistros.getColumnModel().getColumn(7).setMaxWidth(0);
-            tblRegistros.getColumnModel().getColumn(7).setResizable(false);
         }
 
         btnIngresar.setText("Ingresar");
@@ -155,9 +161,9 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnIngresar)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
         );
 
@@ -193,6 +199,9 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
                         instancias.getVistaAjusteInventario().setPlu(false);
                         instancias.getVistaAjusteInventario().cargarProducto(codigo, cantidadAIngresar, numeroPlu, "", "", "", "", "", "", "");
                         break;
+                    case "inventarioInicial":
+                        instancias.getInventarioInicial().cargarProductoPlu(codigo, cantidadAIngresar, numeroPlu);
+                        break;
                     case "trasladoInterno":
                         instancias.getTrasladosInternos().setPlu(false);
                         instancias.getTrasladosInternos().cargarProducto(codigo, cantidadAIngresar, numeroPlu, "", "", "", "", "", "", "");
@@ -209,9 +218,25 @@ public class VistaSeleccionarPLU extends javax.swing.JDialog {
     }//GEN-LAST:event_btnIngresarActionPerformed
 
     private void tblRegistrosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRegistrosMouseClicked
+        int fila = tblRegistros.rowAtPoint(evt.getPoint());
+        if (fila < 0) {
+            return;
+        }
+
         if (evt.getClickCount() == 2) {
-            tblRegistros.setValueAt("1", tblRegistros.getSelectedRow(), 6);
+            if (tblRegistros.isEditing()) {
+                tblRegistros.getCellEditor().cancelCellEditing();
+            }
+            tblRegistros.setValueAt("1", fila, 6);
             btnIngresarActionPerformed(null);
+            return;
+        }
+
+        if (tblRegistros.columnAtPoint(evt.getPoint()) != 6 || !tblRegistros.isEditing()) {
+            tblRegistros.changeSelection(fila, 6, false, false);
+            if (tblRegistros.editCellAt(fila, 6) && tblRegistros.getEditorComponent() != null) {
+                tblRegistros.getEditorComponent().requestFocusInWindow();
+            }
         }
     }//GEN-LAST:event_tblRegistrosMouseClicked
 

@@ -25,9 +25,17 @@ public class GeneradorReporteAbono extends GeneradorReporteBase {
     }
 
     public void verAbonoFormato(String abono, String tipo, String formato) {
+        verAbonoFormato(abono, tipo, formato, false);
+    }
+
+    public void imprimirAbono(String abono, String tipo, boolean imprimirDirecto) {
+        verAbonoFormato(abono, tipo, formatoPredeterminado(), imprimirDirecto);
+    }
+
+    private void verAbonoFormato(String abono, String tipo, String formato, boolean imprimirDirecto) {
         Map<String, Object> parametros = parametrosBase(tipo);
         parametros.put("abono", abono);
-        ejecutar("abonoNuevo" + sufijo(formato), parametros);
+        ejecutar("abonoNuevo" + sufijo(formato), parametros, imprimirDirecto);
     }
 
     public void verPago(String pago, String tipo) {
@@ -35,9 +43,17 @@ public class GeneradorReporteAbono extends GeneradorReporteBase {
     }
 
     public void verPago(String pago, String tipo, String formato) {
+        verPago(pago, tipo, formato, false);
+    }
+
+    public void imprimirPago(String pago, String tipo, boolean imprimirDirecto) {
+        verPago(pago, tipo, formatoPredeterminado(), imprimirDirecto);
+    }
+
+    private void verPago(String pago, String tipo, String formato, boolean imprimirDirecto) {
         Map<String, Object> parametros = parametrosBase(tipo);
         parametros.put("pago", pago);
-        ejecutar("pagoNuevo" + sufijo(formato), parametros);
+        ejecutar("pagoNuevo" + sufijo(formato), parametros, imprimirDirecto);
     }
 
     private static String sufijo(String formato) {

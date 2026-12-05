@@ -21,6 +21,7 @@ public class FiltroOpcion extends FiltroReporte {
 
     private final Supplier<List<OpcionFiltro>> opciones;
     private int indicePorDefecto;
+    private Supplier<String> valorPorDefecto;
     private final List<JRadioButton> radios = new ArrayList<>();
     private JComboBox<OpcionFiltro> combo;
     private List<OpcionFiltro> cargadas = Collections.emptyList();
@@ -40,6 +41,23 @@ public class FiltroOpcion extends FiltroReporte {
         return this;
     }
 
+    public FiltroOpcion porDefectoValor(Supplier<String> valor) {
+        this.valorPorDefecto = valor;
+        return this;
+    }
+
+    private int indiceInicial() {
+        String valor = valorPorDefecto == null ? null : valorPorDefecto.get();
+        if (valor != null) {
+            for (int i = 0; i < cargadas.size(); i++) {
+                if (valor.trim().equalsIgnoreCase(String.valueOf(cargadas.get(i).getValor()).trim())) {
+                    return i;
+                }
+            }
+        }
+        return indicePorDefecto;
+    }
+
     @Override
     public JComponent crearComponente() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
@@ -47,14 +65,15 @@ public class FiltroOpcion extends FiltroReporte {
         cargadas = opciones.get();
         radios.clear();
         combo = null;
+        int indiceSeleccionado = indiceInicial();
 
         if (cargadas.size() > MAXIMO_RADIOS) {
             combo = EstiloReporte.combo();
             for (OpcionFiltro opcion : cargadas) {
                 combo.addItem(opcion);
             }
-            if (indicePorDefecto < cargadas.size()) {
-                combo.setSelectedIndex(indicePorDefecto);
+            if (indiceSeleccionado < cargadas.size()) {
+                combo.setSelectedIndex(indiceSeleccionado);
             }
             panel.add(combo);
             return panel;
@@ -63,7 +82,7 @@ public class FiltroOpcion extends FiltroReporte {
         ButtonGroup grupo = new ButtonGroup();
         for (int i = 0; i < cargadas.size(); i++) {
             JRadioButton radio = EstiloReporte.radio(cargadas.get(i).getEtiqueta());
-            radio.setSelected(i == indicePorDefecto);
+            radio.setSelected(i == indiceSeleccionado);
             grupo.add(radio);
             radios.add(radio);
             panel.add(radio);

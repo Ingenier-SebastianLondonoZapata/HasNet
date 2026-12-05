@@ -17,6 +17,7 @@ public enum TipoDocumento {
     CREDITO("credito", ""),
     NOTA_DEBITO("notaDebito", "ND"),
     NOTA_CREDITO("notaCredito", ""),
+    ANULAR_NOTA_CREDITO("anularNotaCredito", ""),
     AJUSTE_ENTRADA("ajusteEntrada", ""),
     ANULAR_AJUSTE_ENTRADA("anularAjusteEntrada", ""),
     AJUSTE_SALIDA("ajusteSalida", ""),

@@ -56,7 +56,7 @@ public class VistaListasPrecio extends JPanel {
     public VistaListasPrecio() {
         super(new BorderLayout(0, 6));
 
-        tabla.setFont(new Font("Century Gothic", Font.PLAIN, 12));
+        tabla.setFont(new Font("Arial", Font.PLAIN, 12));
         tabla.setRowHeight(24);
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabla.getTableHeader().setReorderingAllowed(false);

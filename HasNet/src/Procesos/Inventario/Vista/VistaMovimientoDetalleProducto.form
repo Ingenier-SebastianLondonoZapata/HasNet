@@ -13,7 +13,7 @@
         <MenuItem class="javax.swing.JMenuItem" name="popBorrar">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Calibri" size="14" style="1"/>
+              <Font name="Arial" size="14" style="1"/>
             </Property>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/imagenes/comun/eliminar-cancelar-icono-4935-16.png"/>
@@ -183,7 +183,7 @@
                   <ComponentRef name="jPopupMenu1"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="16" style="0"/>
+                  <Font name="Arial" size="16" style="0"/>
                 </Property>
                 <Property name="rowHeight" type="int" value="30"/>
                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
@@ -201,7 +201,7 @@
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="DETALLADO DEL PRODUCTO:"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="16" style="1"/>
+              <Font name="Arial" size="16" style="1"/>
             </Property>
           </Properties>
         </Component>
@@ -261,7 +261,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Imei:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -269,7 +269,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -290,7 +290,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Color:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -298,7 +298,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -354,14 +354,14 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Filtro 1:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFiltro1">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -372,14 +372,14 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Filtro 2:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFiltro2">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -390,14 +390,14 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Filtro 3:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFiltro3">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -467,7 +467,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Color:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -475,7 +475,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -497,7 +497,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -509,7 +509,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cantidad:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -517,7 +517,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Talla:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -525,7 +525,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -607,7 +607,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Fecha de vencimiento:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -615,7 +615,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="N&#xfa;mero lote:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -623,7 +623,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -644,7 +644,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cantidad:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -652,7 +652,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>
@@ -663,7 +663,7 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Temperatura:"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
             </Component>
@@ -671,7 +671,7 @@
               <Properties>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="14" style="0"/>
+                  <Font name="Arial" size="14" style="0"/>
                 </Property>
               </Properties>
               <Events>

@@ -128,6 +128,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
     public VistaIngreso(String tipo) {
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal, txtTotalInformacion);
 
         instancias = Instancias.getInstancias();
         simbolo = instancias.getSimbolo();
@@ -369,7 +370,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         btnImportarExcel1 = new Vista.Estilos.Componentes.BotonAccion();
         btnImportarExcel2 = new Vista.Estilos.Componentes.BotonAccion();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -387,7 +388,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         });
 
 
-        txtCodigoProducto.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtCodigoProducto.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtCodigoProducto.setName("combo"); // NOI18N
         txtCodigoProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -400,7 +401,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbProducto.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto.setText("Producto:");
         lbProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -415,7 +416,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbProducto2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProducto2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto2.setText("Cantidad:");
         lbProducto2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -423,7 +424,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        txtCantidad.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCantidad.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCantidad.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidad.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCantidad.setEnabled(false);
@@ -448,7 +449,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbCargar.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbCargar.setText("Cargar compra:");
 
-        txtCargarCompra.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        txtCargarCompra.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCargarCompra.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCargarCompra.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCargarCompra.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -457,7 +458,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbVendedor1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbVendedor1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbVendedor1.setText("Descuento general:");
         lbVendedor1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -661,24 +662,24 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        etiqTotal.setFont(new java.awt.Font("Century Gothic", 1, 22)); // NOI18N
+        etiqTotal.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         etiqTotal.setText("Total:");
 
-        txtTotal.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
+        txtTotal.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
         txtTotal.setText("0");
 
-        lbNumero1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNumero1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumero1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNumero1.setText("Cant Productos:");
 
-        lbNumero2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNumero2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumero2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNumero2.setText("Cant Unidades:");
 
-        txtCantProductos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantProductos.setText("0");
 
-        txtCantUnidades.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantUnidades.setText("0");
 
         btnInformacionAdicional.setText("INFORMACIÓN ADICIONAL");
@@ -756,7 +757,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         ));
         jScrollPane3.setViewportView(tblDetalle);
 
-        txtVencimiento.setFieldFont(new java.awt.Font("Dialog", java.awt.Font.PLAIN, 12));
+        txtVencimiento.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
@@ -791,14 +792,14 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         pnlDatosAdicionales.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbNoFactura.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNoFactura.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNoFactura.setForeground(new java.awt.Color(255, 0, 0));
         lbNoFactura.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNoFactura.setText("3");
         lbNoFactura.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         lbFacturaNo.setBackground(new java.awt.Color(204, 204, 204));
-        lbFacturaNo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbFacturaNo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbFacturaNo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbFacturaNo.setText("Ingreso No.");
         lbFacturaNo.setOpaque(true);
@@ -809,7 +810,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Nit:");
 
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit.setName("CC/NIT"); // NOI18N
         txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -821,7 +822,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbNombre.setText("Proveedor:");
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Nombre"); // NOI18N
 
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
@@ -835,7 +836,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbNombre1.setText("Teléfono:");
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setName("Nombre"); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -881,7 +882,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbNumero3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNumero3.setText("Tipo Impresión");
 
-        cmbTipoImpresion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        cmbTipoImpresion.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoImpresion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "CARTA", "MEDIA CARTA", "POS" }));
         cmbTipoImpresion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -889,7 +890,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        tblComprobantes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblComprobantes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblComprobantes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -965,7 +966,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbFechaFactura.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbFechaFactura.setText("Fecha Factura");
 
-        txtFechaFactura.setFieldFont(new java.awt.Font("Dialog", java.awt.Font.PLAIN, 12));
+        txtFechaFactura.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFechaFactura.addCommitListener(new datechooser.events.CommitListener() {
             public void onCommit(datechooser.events.CommitEvent evt) {
                 txtFechaFacturaOnCommit(evt);
@@ -976,7 +977,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbTipo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTipo.setText("Tipo");
 
-        cmbTipo.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        cmbTipo.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         cmbTipo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "FACTURA", "DOC. EQUIVALENTE", "OTRO INGRESO" }));
         cmbTipo.setName("Tipo"); // NOI18N
         cmbTipo.addItemListener(new java.awt.event.ItemListener() {
@@ -998,7 +999,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbDiasPlazo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbDiasPlazo.setText("Días Plazo");
 
-        txtDiasPlazo.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDiasPlazo.setToolTipText("Días de plazo para pagar esta factura.");
         txtDiasPlazo.setName("Plazo"); // NOI18N
@@ -1016,7 +1017,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        txtNumero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNumero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNumero.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNumero.setToolTipText("Número de factura del ingreso.");
         txtNumero.setName("Número Factura"); // NOI18N
@@ -1026,7 +1027,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbProducto1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbProducto1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbProducto1.setText("Observaciones");
         lbProducto1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1035,7 +1036,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         });
 
         txtObservaciones.setColumns(20);
-        txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtObservaciones.setLineWrap(true);
         txtObservaciones.setRows(2);
         txtObservaciones.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1349,21 +1350,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 return;
             }
 
-            ModeloContacto datosVendedor = DATOS_CLIENTE_CARGADO == null ? new ModeloContacto() : DATOS_CLIENTE_CARGADO;
-            if (!squemaCompras.validacionesCompra(datosVendedor, tipoProceso, txtNumero.getText(), cmbTipo.getSelectedItem().toString(), txtDiasPlazo.getText())) {
-                return;
-            }
-
-            if (Constantes.esDocumentoSoporte(obtenerTipoComprobante()) && tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
-                if (!squemaDocumentoSoporte.validacionesDocumentoSoporte(datosVendedor, false)) {
-                    return;
-                }
-            }
-
-            if (!squemaCompras.validacionesDetalleCompra(tblProductos, obtenerTipoComprobante(), tipoProceso)) {
-                return;
-            }
-
             if (!ControladorAlertas.option("¿Desea continuar?")) {
                 return;
             }
@@ -1398,7 +1384,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             if (null == consecutivoResolucion) {
                 return;
             }
-            if (!saltarPasos && contado && !instancias.getEgresos().validarVigenciaComprobante()) {
+            if (!saltarPasos && contado && !instancias.getGastos().validarVigenciaComprobante()) {
                 return;
             }
 
@@ -1436,10 +1422,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         if (!saltarPasos && tipoProceso.equals("ingreso")) {
             if (contado) {
                 String tipo = new dlgTipoEgreso(null, true).seleccionar();
-                instancias.getEgresos().setSaltarPasos(true);
+                instancias.getGastos().setSaltarPasos(true);
                 if (!tipo.equals("")) {
                     BigDecimal subtotal = big.getMoneda(txtTotal.getText()).subtract(big.getMoneda(txtTotalIva.getText()));
-                    instancias.getEgresos().cargarEgreso(txtNit.getText(), big.getMoneda(txtTotal.getText()), txtNumero.getText(),
+                    instancias.getGastos().cargarEgreso(txtNit.getText(), big.getMoneda(txtTotal.getText()), txtNumero.getText(),
                             "PAGOS PROVEEDORES", "CANCELACION FACTURA", tipo, ingreso, big.getMoneda(txtTotalIva.getText()), subtotal,
                             BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, "registrandoCompra");
                 }
@@ -1978,9 +1964,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         Vista.Estilos.EstiloFormulario.valor(txtCantProductos, 14);
 
         etiqTotal.setText("TOTAL");
-        etiqTotal.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14));
+        etiqTotal.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 14));
         etiqTotal.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
-        txtTotal.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 24));
+        txtTotal.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
         txtTotal.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
         txtTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
     }
@@ -2499,8 +2485,26 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }
 
     private boolean mostrarDatosAdicionales(boolean solicitarConfirmacion) {
-        return new VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, nombreDocumento(), solicitarConfirmacion,
-                lbFacturaNo, lbNoFactura).mostrar();
+        VistaDatosIngreso modal = new VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, nombreDocumento(), solicitarConfirmacion,
+                lbFacturaNo, lbNoFactura);
+        if (solicitarConfirmacion) {
+            modal.alConfirmar(this::validarDatosCompra);
+        }
+        return modal.mostrar();
+    }
+
+    private boolean validarDatosCompra() {
+        ModeloContacto datosVendedor = DATOS_CLIENTE_CARGADO == null ? new ModeloContacto() : DATOS_CLIENTE_CARGADO;
+        if (!squemaCompras.validacionesCompra(datosVendedor, tipoProceso, txtNumero.getText(), cmbTipo.getSelectedItem().toString(), txtDiasPlazo.getText())) {
+            return false;
+        }
+
+        if (Constantes.esDocumentoSoporte(obtenerTipoComprobante()) && tipoProceso.equals(TipoDocumento.COMPRA.getValor())
+                && !squemaDocumentoSoporte.validacionesDocumentoSoporte(datosVendedor, false)) {
+            return false;
+        }
+
+        return squemaCompras.validacionesDetalleCompra(tblProductos, obtenerTipoComprobante(), tipoProceso);
     }
 
     private String nombreDocumento() {

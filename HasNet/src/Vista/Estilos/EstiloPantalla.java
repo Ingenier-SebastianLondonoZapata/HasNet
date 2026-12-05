@@ -32,7 +32,7 @@ import javax.swing.text.JTextComponent;
 public final class EstiloPantalla {
 
     private static final String FUENTE = "Arial";
-    private static final String FUENTE_TITULOS = "Century Gothic";
+    private static final String FUENTE_TITULOS = "Arial";
     private static final String[] PREFIJOS_LIBRERIAS = {"datechooser.", "com.", "org.", "net.", "de.", "sun.", "jdk."};
 
     private EstiloPantalla() {

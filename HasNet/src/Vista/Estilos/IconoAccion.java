@@ -13,7 +13,7 @@ public final class IconoAccion implements Icon {
 
     public enum Tipo {
         DESCARGAR, IMPORTAR, DOCUMENTO, GUARDAR, LIMPIAR, BUSCAR, AGREGAR, IMPRIMIR, EDITAR, LISTA, BLOQUEAR,
-        IMAGEN, PRESENTACIONES, ANTERIOR, SIGUIENTE
+        IMAGEN, PRESENTACIONES, ANTERIOR, SIGUIENTE, AYUDA
     }
 
     private static final int TAMANO = 16;
@@ -132,6 +132,14 @@ public final class IconoAccion implements Icon {
                     break;
                 case SIGUIENTE:
                     g2.drawPolyline(new int[]{6, 11, 6}, new int[]{3, 8, 13}, 3);
+                    break;
+                case AYUDA:
+                    g2.fillOval(1, 1, 14, 14);
+                    g2.setColor(java.awt.Color.WHITE);
+                    g2.setStroke(new BasicStroke(1.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                    g2.drawArc(5, 3, 6, 6, 160, -250);
+                    g2.drawLine(8, 9, 8, 10);
+                    g2.fillOval(7, 11, 2, 2);
                     break;
                 default:
                     documento(g2);

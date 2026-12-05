@@ -84,7 +84,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("ORDEN DE SERVICIO");
 
@@ -134,25 +134,25 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Concepto:");
 
-        lbRazon.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Causa Externa:");
 
-        lbRazon5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Finalidad:");
 
-        lbRazon11.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon11.setText("Descripción Servicio:");
 
-        lbRazon13.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon13.setText("Ambito Procedimiento:");
 
-        lbRazon14.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon14.setText("Personal que atiende:");
 
-        lbRazon15.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon15.setText("Forma:");
 
         cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consultas", "Procedimientos de diagnósticos", "Procedimientos terapéuticos no quirúrgicos", "Procedimientos terapéuticos quirúrgicos", "Procedimientos de promoción y prevención", "Estancias", "Honorarios", "Derechos de sala", "Materiales e insumos", "Banco de sangre", "Prótesis y órtesis", "Medicamentos POS", "Medicamentos no POS", "Traslado de pacientes" }));
@@ -218,7 +218,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon19.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon19.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon19.setText("Valor:");
 
         txtValor.setEditable(false);
@@ -237,7 +237,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon23.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon23.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon23.setText("Tipo:");
 
         rdProcedimiento.setBackground(new java.awt.Color(255, 255, 255));
@@ -264,7 +264,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon25.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon25.setText("Acto quirurgico:");
 
         cmbActoQuirurgico.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Unico o unilateral", "Múltiple o bilateral, misma vía, diferente especialidad", "Múltiple o bilateral, misma vía, igual especialidad", "Múltiple o bilateral, diferente vía, diferente especialidad", "Múltiple o bilateral, diferente vía, igual especialidad" }));
@@ -285,7 +285,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon28.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon28.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon28.setText("Codigo Consulta:");
 
         cmbCodigoConsulta.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consulta de Medicina General electiva", "Consulta de Medicina Especializada electiva", "Consulta de Medicina General de control", "Consulta de Medicina Especializada de control" }));
@@ -297,7 +297,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
         });
 
         btnGuardar1.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR       ");

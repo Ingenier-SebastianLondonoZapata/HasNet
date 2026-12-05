@@ -229,6 +229,15 @@ public class ModeloResumenCuadre {
         return efectivo.subtract(notasCreditoReembolsadas).subtract(gastosRegistrados);
     }
 
+    public BigDecimal getEfectivoEnCaja() {
+        return base.add(efectivo).add(propinas).subtract(gastosRegistrados)
+                .subtract(notasCreditoReembolsadas).subtract(recogidaPendiente);
+    }
+
+    public BigDecimal getTotalEsperado() {
+        return getEfectivoEnCaja().add(cheque).add(tarjeta).add(notasCreditoRecibidas);
+    }
+
     public int getContContado() {
         return contContado;
     }

@@ -64,12 +64,12 @@ public class VistaDevuelta extends javax.swing.JDialog {
             }
         });
 
-        lbEtiqueta2.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        lbEtiqueta2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbEtiqueta2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbEtiqueta2.setText("DEVUELTA");
 
         txtCambio.setEditable(false);
-        txtCambio.setFont(new java.awt.Font("Century Gothic", 1, 48)); // NOI18N
+        txtCambio.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
         txtCambio.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCambio.setText("0");
         txtCambio.addKeyListener(new java.awt.event.KeyAdapter() {

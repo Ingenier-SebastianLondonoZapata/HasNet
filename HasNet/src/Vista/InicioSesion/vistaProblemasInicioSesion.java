@@ -43,7 +43,7 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(204, 204, 204));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
-        btnSalida.setFont(new java.awt.Font("Arial Black", 0, 36)); // NOI18N
+        btnSalida.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         btnSalida.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         btnSalida.setText("<");
         btnSalida.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -52,7 +52,7 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
             }
         });
 
-        tblUsuarios.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblUsuarios.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblUsuarios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -97,10 +97,10 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
         lbGato.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/InicioSesion/lineaRecuperarPassword.jpg"))); // NOI18N
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         btnCambiar.setBackground(new java.awt.Color(46, 204, 113));
-        btnCambiar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnCambiar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnCambiar.setText("CAMBIAR ESTADO");
         btnCambiar.setEnabled(false);
         btnCambiar.addActionListener(new java.awt.event.ActionListener() {

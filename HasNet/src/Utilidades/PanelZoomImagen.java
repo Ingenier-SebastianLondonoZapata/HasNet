@@ -55,7 +55,7 @@ public class PanelZoomImagen extends JPanel {
         scroll.getHorizontalScrollBar().setUnitIncrement(20);
         scroll.setWheelScrollingEnabled(false);
 
-        lbMensaje.setFont(new Font("Century Gothic", Font.PLAIN, 16));
+        lbMensaje.setFont(new Font("Arial", Font.PLAIN, 16));
         lbZoom.setPreferredSize(new Dimension(60, 26));
 
         controles.setBackground(Color.WHITE);

@@ -104,12 +104,12 @@ public class infContraremision extends javax.swing.JInternalFrame {
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon9.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbRazon9.setText("DESCRIPCIÓN DE HALLAZGOS");
 
         txtHallazgos.setColumns(20);
-        txtHallazgos.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtHallazgos.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtHallazgos.setLineWrap(true);
         txtHallazgos.setRows(1);
         txtHallazgos.setName("Descripcion"); // NOI18N
@@ -120,12 +120,12 @@ public class infContraremision extends javax.swing.JInternalFrame {
         });
         jScrollPane3.setViewportView(txtHallazgos);
 
-        lbRazon11.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbRazon11.setText("TRATAMIENTO Y CONDUCTA");
 
         txtTratamiento.setColumns(20);
-        txtTratamiento.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtTratamiento.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtTratamiento.setLineWrap(true);
         txtTratamiento.setRows(1);
         txtTratamiento.setName("Descripcion"); // NOI18N
@@ -137,7 +137,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
         jScrollPane5.setViewportView(txtTratamiento);
 
         txtRecomendaciones.setColumns(20);
-        txtRecomendaciones.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtRecomendaciones.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtRecomendaciones.setLineWrap(true);
         txtRecomendaciones.setRows(1);
         txtRecomendaciones.setName("Descripcion"); // NOI18N
@@ -148,15 +148,15 @@ public class infContraremision extends javax.swing.JInternalFrame {
         });
         jScrollPane6.setViewportView(txtRecomendaciones);
 
-        lbRazon12.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbRazon12.setText("RECOMENDACIONES");
 
-        lbRazon13.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbRazon13.setText("DIAGNÓSTICO ");
 
-        txtCie1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCie1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCie1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCie1.setEnabled(false);
         txtCie1.setName("Cie"); // NOI18N
@@ -171,7 +171,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
             }
         });
 
-        txtDiagnostico1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDiagnostico1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDiagnostico1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDiagnostico1.setEnabled(false);
         txtDiagnostico1.setName("Diagnostico"); // NOI18N
@@ -181,7 +181,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCie2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCie2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCie2.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCie2.setEnabled(false);
         txtCie2.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -198,7 +198,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
             }
         });
 
-        txtDiagnostico2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDiagnostico2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDiagnostico2.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDiagnostico2.setEnabled(false);
         txtDiagnostico2.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -207,13 +207,13 @@ public class infContraremision extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon14.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon14.setText("1.");
 
-        lbRazon15.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon15.setText("2.");
 
-        jLabel12.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel12.setText("Volver");
         jLabel12.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -232,16 +232,16 @@ public class infContraremision extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit5.setText("Tipo Impresión:");
 
         buttonGroup1.add(rbtCarta);
-        rbtCarta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rbtCarta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rbtCarta.setSelected(true);
         rbtCarta.setText("Carta");
 
         buttonGroup1.add(rbtMediacarta);
-        rbtMediacarta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rbtMediacarta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rbtMediacarta.setText("Media carta");
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
@@ -341,7 +341,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -359,7 +359,7 @@ public class infContraremision extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros2.setBackground(new java.awt.Color(247, 220, 111));
-        btnBuscTerceros2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnBuscTerceros2.setText("REIMPRIMIR");
         btnBuscTerceros2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

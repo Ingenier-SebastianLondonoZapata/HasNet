@@ -14,6 +14,7 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
     public dlgRecogidaParcial(java.awt.Frame parent, boolean modal, String opc) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal);
 
         instancias = Instancias.getInstancias();
         metodos = new metodosGenerales();
@@ -51,10 +52,10 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
         setUndecorated(true);
 
 
-        lbValor.setFont(new java.awt.Font("Century Gothic", 0, 28)); // NOI18N
+        lbValor.setFont(new java.awt.Font("Arial", 0, 28)); // NOI18N
         lbValor.setText("VALOR BASE:");
 
-        txtTotal.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtTotal.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtTotal.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotal.setText("0");
         txtTotal.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -78,7 +79,7 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
             }
         });
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("Base del día");
 
@@ -146,7 +147,7 @@ public class dlgRecogidaParcial extends javax.swing.JDialog {
                     break;
                 case "cajaBase":
                     instancias.getSql().agregarBaseCuadreDeCaja(new Object[]{instancias.getTerminal(), instancias.getUsuario(),
-                        metodos.fechaConsulta(metodosGenerales.fecha()), true, "", "", "", "", "", "", "", "", "", "", ""},
+                        metodos.fechaConsulta(metodosGenerales.fecha()), true, "CUADRE-" + instancias.getSql().getNumConsecutivo("CUADRE")[0]},
                             new Object[]{big.getMoneda(txtTotal.getText())});
                     ControladorAlertas.alertSuccess("Base registrada con exito");
                     instancias.getCaja().actualizar();

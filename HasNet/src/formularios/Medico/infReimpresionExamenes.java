@@ -80,10 +80,10 @@ public class infReimpresionExamenes extends javax.swing.JFrame {
 
         jTextField2.setEditable(false);
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel2.setText("Paciente:");
 
-        tblTabla.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblTabla.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblTabla.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -110,7 +110,7 @@ public class infReimpresionExamenes extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblTabla);
 
         jButton1.setBackground(new java.awt.Color(204, 204, 204));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         jButton1.setText("SELECCIONAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

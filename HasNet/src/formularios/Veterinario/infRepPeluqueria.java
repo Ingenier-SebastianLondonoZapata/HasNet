@@ -76,10 +76,10 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("A cargo:");
 
-        lbNit7.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit7.setText("CC/Nit:");
 
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -129,7 +129,7 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
         btnAggPaciente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggPaciente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggPaciente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggPaciente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggPaciente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -140,7 +140,7 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
         });
 
         btnRemPaciente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemPaciente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemPaciente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemPaciente.setForeground(new java.awt.Color(153, 0, 0));
         btnRemPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemPaciente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -151,7 +151,7 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
         });
 
         btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -162,7 +162,7 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
         });
 
         btnRemCliente1.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemCliente1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemCliente1.setForeground(new java.awt.Color(153, 0, 0));
         btnRemCliente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -229,29 +229,29 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         rdRegistradas.setBackground(new java.awt.Color(255, 255, 255));
-        rdRegistradas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdRegistradas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdRegistradas.setSelected(true);
         rdRegistradas.setText("Registradas");
 
         rdReAgendadas.setBackground(new java.awt.Color(255, 255, 255));
-        rdReAgendadas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdReAgendadas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdReAgendadas.setSelected(true);
         rdReAgendadas.setText("Reagendada");
 
         rdConfirmada.setBackground(new java.awt.Color(255, 255, 255));
-        rdConfirmada.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdConfirmada.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdConfirmada.setText("Confirmada");
 
         rdAtendido.setBackground(new java.awt.Color(255, 255, 255));
-        rdAtendido.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdAtendido.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdAtendido.setText("Atendido");
 
         rdCancelada.setBackground(new java.awt.Color(255, 255, 255));
-        rdCancelada.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdCancelada.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdCancelada.setText("Cancelada");
 
         rdNoVino.setBackground(new java.awt.Color(255, 255, 255));
-        rdNoVino.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdNoVino.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdNoVino.setText("No vino");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -289,15 +289,15 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit8.setText("Fecha inicial:");
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit9.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit9.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit9.setText("Fecha final:");
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -329,7 +329,7 @@ public class infRepPeluqueria extends javax.swing.JInternalFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton2.setBackground(new java.awt.Color(46, 204, 113));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jButton2.setText("Generar");
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.addActionListener(new java.awt.event.ActionListener() {

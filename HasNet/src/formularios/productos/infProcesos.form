@@ -79,7 +79,7 @@
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit10">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Bell MT" size="36" style="1" />
+                  <Font name="Arial" size="36" style="1" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
                 <Property name="text" type="java.lang.String" value="PROCESOS" />
@@ -154,7 +154,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTelefono">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1" />
+                      <Font name="Arial" size="16" style="1" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Unidad de medida:   *" />
                   </Properties>
@@ -162,7 +162,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCelular">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1" />
+                      <Font name="Arial" size="16" style="1" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Observaciones:" />
                   </Properties>
@@ -170,7 +170,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbRazon">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1" />
+                      <Font name="Arial" size="16" style="1" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Nombre:                    *" />
                   </Properties>
@@ -178,7 +178,7 @@
                 <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNit">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Bell MT" size="16" style="1" />
+                      <Font name="Arial" size="16" style="1" />
                     </Property>
                     <Property name="text" type="java.lang.String" value="Codigo:                      *" />
                   </Properties>

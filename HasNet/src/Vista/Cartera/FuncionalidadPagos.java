@@ -67,10 +67,10 @@ public class FuncionalidadPagos {
             String consecutivoEgreso, MediosPagoAbono medios) {
 
         String tipo = new dlgTipoEgreso(null, true).seleccionar();
-        instancias.getEgresos().setSaltarPasos(true);
+        instancias.getGastos().setSaltarPasos(true);
 
         if (!tipo.equals("")) {
-            instancias.getEgresos().cargarEgreso(tercero, total, documentos, CODIGO_EGRESO, concepto, tipo,
+            instancias.getGastos().cargarEgreso(tercero, total, documentos, CODIGO_EGRESO, concepto, tipo,
                     consecutivoEgreso, BigDecimal.ZERO, BigDecimal.ZERO, medios.getEfectivo(), medios.getTarjeta(),
                     medios.getCheque(), BigDecimal.ZERO, BigDecimal.ZERO, "registrandoPago");
         }

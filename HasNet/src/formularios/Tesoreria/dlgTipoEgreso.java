@@ -45,7 +45,7 @@ public class dlgTipoEgreso extends javax.swing.JDialog {
             }
         });
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("¿Generar egreso?");
 

@@ -25,7 +25,7 @@ public class TextoCargando extends JComponent {
     private long inicio = System.currentTimeMillis();
 
     public TextoCargando() {
-        setFont(new Font("Century Gothic", Font.BOLD, 30));
+        setFont(new Font("Arial", Font.BOLD, 30));
         setOpaque(false);
         temporizador = new Timer(30, e -> repaint());
     }

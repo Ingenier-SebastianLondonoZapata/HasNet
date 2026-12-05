@@ -159,23 +159,23 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("CITOQUIMICO DE ORINA");
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon6.setText("Sexo:");
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("EPS:");
 
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Telefono:");
 
-        txtRemitido.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtRemitido.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtRemitido.setName("Fecha De Nacimiento"); // NOI18N
         txtRemitido.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -187,7 +187,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         });
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtTelefono.setName("Tipo De Documento"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -199,7 +199,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         });
 
         txtNombres.setEditable(false);
-        txtNombres.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNombres.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNombres.setName("Nombre Y Apellidos"); // NOI18N
         txtNombres.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -215,7 +215,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtIdentificacion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtIdentificacion.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtIdentificacion.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtIdentificacion.setEnabled(false);
         txtIdentificacion.setName("No. Identificacion"); // NOI18N
@@ -228,11 +228,11 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Remitido por:");
 
         txtNumeroOrden.setEditable(false);
-        txtNumeroOrden.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNumeroOrden.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNumeroOrden.setName("Edad"); // NOI18N
         txtNumeroOrden.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -248,11 +248,11 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Identificación:");
 
         txtEps.setEditable(false);
-        txtEps.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEps.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEps.setName("Sexo"); // NOI18N
         txtEps.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -263,14 +263,14 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon3.setText("Paciente:");
 
-        lbRazon7.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon7.setText("N. Registro:");
 
         txtSexo.setEditable(false);
-        txtSexo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtSexo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtSexo.setName("Estado Civil"); // NOI18N
         txtSexo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -281,11 +281,11 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("Edad");
 
         txtEdad.setEditable(false);
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEdad.setName("Edad"); // NOI18N
         txtEdad.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -374,7 +374,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         btnImprimir.setBackground(new java.awt.Color(0, 153, 153));
-        btnImprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnImprimir.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnImprimir.setForeground(new java.awt.Color(255, 255, 255));
         btnImprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnImprimir.setText("RE-IMPRIMIR");
@@ -393,7 +393,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR   ");
@@ -412,7 +412,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(0, 153, 153));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
@@ -461,7 +461,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         txtTecnica.setRows(3);
         jScrollPane2.setViewportView(txtTecnica);
 
-        lbNit15.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit15.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit15.setText("TECNICA");
 
@@ -469,7 +469,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         txtObservaciones.setRows(3);
         jScrollPane3.setViewportView(txtObservaciones);
 
-        lbNit16.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit16.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit16.setText("OBSERVACIONES");
 
@@ -508,92 +508,92 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         lbNit17.setBackground(new java.awt.Color(204, 204, 204));
-        lbNit17.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbNit17.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbNit17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit17.setText(" FISICO QUIMICO");
         lbNit17.setOpaque(true);
 
-        lbNit23.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit23.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit23.setText("COLOR");
 
-        cmbColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbColor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbColor.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Amarillo", "Ambar" }));
 
-        lbNit24.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit24.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit24.setText("ASPECTO");
 
-        cmbAspecto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbAspecto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbAspecto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Normal", "Turbio", "Ligeramente turbio" }));
 
-        lbNit25.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit25.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit25.setText("DENSIDAD");
 
-        cmbDensidad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbDensidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbDensidad.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "1000", "1005", "1010", "1015", "1020", "1025", " " }));
 
-        lbNit26.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit26.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit26.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit26.setText("PH");
 
-        cmbPh.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbPh.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbPh.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "5", "5.5", "6", "6.5", "7", "7.5", "8", "8.5", " " }));
 
-        lbNit27.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit27.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit27.setText("PROTEINAS");
 
-        cmbProteinas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbProteinas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbProteinas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "Trazas", "+", "++", "+++", "++++", " " }));
 
-        lbNit28.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit28.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit28.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit28.setText("GLUCOSA");
 
-        cmbGlucosa.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbGlucosa.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbGlucosa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "Trazas", "+", "++", "+++", "++++", " " }));
 
-        lbNit29.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit29.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit29.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit29.setText("CUERPOS CETONICOS");
 
-        cmbCuerposCetonicos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbCuerposCetonicos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbCuerposCetonicos.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "Trazas", "+", "++", "+++", "++++", " " }));
 
-        lbNit30.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit30.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit30.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit30.setText("BILIRRUBINAS");
 
-        cmbBilirrubinas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbBilirrubinas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbBilirrubinas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "+", "++", "+++" }));
 
-        cmbSangreOculta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbSangreOculta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbSangreOculta.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "Trazas", "+", "++", "+++" }));
 
-        lbNit31.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit31.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit31.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit31.setText("SANGRE OCULTA");
 
-        cmbUrobilinogeno.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbUrobilinogeno.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbUrobilinogeno.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "+", "++", "+++" }));
 
-        lbNit32.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit32.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit32.setText("UROBILINOGENO");
 
-        cmbNitritos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbNitritos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbNitritos.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "Positivo" }));
 
-        lbNit33.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit33.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit33.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit33.setText("NITRITOS");
 
-        cmbLeucocitos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbLeucocitos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbLeucocitos.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Negativo", "+", "++", "+++" }));
 
-        lbNit34.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit34.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit34.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit34.setText("LEUCOCITOS");
 
@@ -695,61 +695,61 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         lbNit18.setBackground(new java.awt.Color(204, 204, 204));
-        lbNit18.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbNit18.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbNit18.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit18.setText(" SEDIMENTO");
         lbNit18.setOpaque(true);
 
-        lbNit35.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit35.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit35.setText("CELULAS EPITELIALES ALTAS");
 
-        lbNit36.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit36.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit36.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit36.setText("CELULAS EPITELIALES BAJAS");
 
-        lbNit37.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit37.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit37.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit37.setText("LEUCOCITOS");
 
-        lbNit38.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit38.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit38.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit38.setText("ERITROCITOS");
 
-        lbNit39.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit39.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit39.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit39.setText("FILAMENTO MUCOSO");
 
-        cmbFilamento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbFilamento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbFilamento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Cantidad media", "Cantidad escasa", "Cantidad abundante", " " }));
 
-        lbNit40.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit40.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit40.setText("BACTERIAS");
 
-        cmbBacterias.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbBacterias.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbBacterias.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Ausente", "Abundantes" }));
 
-        lbNit41.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit41.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit41.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit41.setText("ACUMULOS LEUCOCITARIOS");
 
-        cmbAcumulos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbAcumulos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbAcumulos.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Blanco" }));
 
-        lbNit42.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit42.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit42.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit42.setText("CRISTALES");
 
-        lbNit43.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit43.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit43.setText("CILINDROS");
 
-        lbNit44.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit44.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit44.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNit44.setText("OTROS");
 
-        txtEpitelialesAltas.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEpitelialesAltas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEpitelialesAltas.setName("Edad"); // NOI18N
         txtEpitelialesAltas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -760,7 +760,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtEpitelialesBajas.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEpitelialesBajas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEpitelialesBajas.setName("Edad"); // NOI18N
         txtEpitelialesBajas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -771,7 +771,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtLeucocitos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtLeucocitos.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtLeucocitos.setName("Edad"); // NOI18N
         txtLeucocitos.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -782,7 +782,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtEritrocitos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEritrocitos.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEritrocitos.setName("Edad"); // NOI18N
         txtEritrocitos.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -793,7 +793,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCristales.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCristales.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCristales.setName("Edad"); // NOI18N
         txtCristales.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -804,7 +804,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCilindros.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCilindros.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCilindros.setName("Edad"); // NOI18N
         txtCilindros.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -815,7 +815,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtOtros.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtOtros.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtOtros.setName("Edad"); // NOI18N
         txtOtros.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -911,7 +911,7 @@ public class infCitoquimico extends javax.swing.JInternalFrame {
         );
 
         jLabel10.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_1.png"))); // NOI18N
         jLabel10.setText("VOLVER A LA CONSULTA");

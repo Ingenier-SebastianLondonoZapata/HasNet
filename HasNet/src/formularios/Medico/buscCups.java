@@ -80,14 +80,14 @@ public class buscCups extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd1.setSelected(true);
         rd1.setText("Descripción");
 
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd2.setText("Codigo");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -99,7 +99,7 @@ public class buscCups extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -133,7 +133,7 @@ public class buscCups extends javax.swing.JDialog {
         jScrollPane1.setViewportView(tblRegistros);
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

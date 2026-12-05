@@ -7,7 +7,9 @@ import Enums.TipoDocumento;
 import Utilidades.Contactos.Bodegas;
 import Modelo.Inventario.DetalleProducto;
 import Modelo.Inventario.LineaInventarioInicial;
+import Modelo.Productos.ModeloListaPrecio;
 import Modelo.Productos.ModeloProducto;
+import Modelo.Productos.ResultadoPluProducto;
 import Modelo.Inventario.LineaImportacionInventarioInicial;
 import Modelo.Inventario.ResultadoImportacionInventarioInicial;
 import Procesos.Inventario.Servicio.ServicioImportacionInventarioInicial;
@@ -71,6 +73,9 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
     private static final int COL_TOTAL = 5;
     private static final int COL_DETALLE = 6;
     private static final int COL_ID = 7;
+    private static final int COL_PLU = 8;
+    private static final int COL_FACTOR = 9;
+    private static final int COL_CANT2 = 10;
     private static final int MAXIMO_ERRORES_MOSTRADOS = 60;
 
     private final DaoProducto daoProducto = new DaoProducto();
@@ -140,7 +145,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
 
         pnlInventarioInicial.setBackground(new java.awt.Color(251, 252, 253));
 
-        txtProducto1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        txtProducto1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtProducto1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtProducto1.setDisabledTextColor(new java.awt.Color(255, 0, 0));
         txtProducto1.setEnabled(false);
@@ -228,17 +233,17 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
 
         pnlCargarProducto.setTitulo("Cargar producto");
 
-        lbCantidad.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCantidad.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCantidad.setText("Cantidad:");
 
-        txtCantidad.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCantidad.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCantidad.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidad.setText("1");
         txtCantidad.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCantidad.setEnabled(false);
         txtCantidad.setName("combo"); // NOI18N
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel2.setText("Codigo:");
         jLabel2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -246,7 +251,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             }
         });
 
-        txtProducto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtProducto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtProducto.setName("Codigo"); // NOI18N
         txtProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -401,7 +406,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
      */
     private void construirInterfaz() {
         modeloInventario = new DefaultTableModel(new Object[][]{},
-                new String[]{"Código", "Descripción", "Tipo", "Cantidad", "Costo unidad", "Total costo", "Detalle", "idSistema"}) {
+                new String[]{"Código", "Descripción", "Tipo", "Cantidad", "Costo unidad", "Total costo", "Detalle", "idSistema", "plu", "factor", "cant2"}) {
                     @Override
                     public boolean isCellEditable(int fila, int columna) {
                         if (columna == COL_COSTO) {
@@ -412,7 +417,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
                 };
 
         tblInventario = new JTable(modeloInventario);
-        tblInventario.setFont(new Font("Century Gothic", Font.PLAIN, 14));
+        tblInventario.setFont(new Font("Arial", Font.PLAIN, 14));
         tblInventario.setRowHeight(26);
         tblInventario.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblInventario.getTableHeader().setReorderingAllowed(false);
@@ -422,9 +427,11 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         for (int i = 0; i < anchos.length; i++) {
             tblInventario.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
         }
-        tblInventario.getColumnModel().getColumn(COL_ID).setMinWidth(0);
-        tblInventario.getColumnModel().getColumn(COL_ID).setPreferredWidth(0);
-        tblInventario.getColumnModel().getColumn(COL_ID).setMaxWidth(0);
+        for (int columna : new int[]{COL_TIPO, COL_ID, COL_PLU, COL_FACTOR, COL_CANT2}) {
+            tblInventario.getColumnModel().getColumn(columna).setMinWidth(0);
+            tblInventario.getColumnModel().getColumn(columna).setPreferredWidth(0);
+            tblInventario.getColumnModel().getColumn(columna).setMaxWidth(0);
+        }
 
         modeloInventario.addTableModelListener(new TableModelListener() {
             @Override
@@ -520,10 +527,10 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         conteos.add(lbProductos);
 
         JLabel etiquetaTotal = new JLabel("COSTO TOTAL");
-        etiquetaTotal.setFont(new Font("Century Gothic", Font.BOLD, 14));
+        etiquetaTotal.setFont(new Font("Arial", Font.BOLD, 14));
         etiquetaTotal.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
         Vista.Estilos.EstiloFormulario.marcar(etiquetaTotal);
-        lbCostoGeneral.setFont(new Font("Century Gothic", Font.BOLD, 24));
+        lbCostoGeneral.setFont(new Font("Arial", Font.BOLD, 24));
         lbCostoGeneral.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
         Vista.Estilos.EstiloFormulario.marcar(lbCostoGeneral);
 
@@ -563,7 +570,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         JButton boton = new JButton(texto);
         boton.setBackground(fondo);
         boton.setForeground(Color.WHITE);
-        boton.setFont(new Font("Century Gothic", Font.BOLD, 14));
+        boton.setFont(new Font("Arial", Font.BOLD, 14));
         boton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         return boton;
     }
@@ -607,6 +614,10 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             return;
         }
 
+        if (seleccionarPlu(nodo, codigo, Utilidades.convertirBigDecimal(txtCantidad.getText()))) {
+            return;
+        }
+
         String error = agregarProducto(nodo, Utilidades.convertirBigDecimal(txtCantidad.getText()), true);
         if (error != null) {
             if (error.contains("inactivo")) {
@@ -638,6 +649,9 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             if (cantidad.signum() <= 0) {
                 cantidad = cantidadEstablecida;
             }
+            if (seleccionarPlu(nodo, codigo, cantidad)) {
+                continue;
+            }
             // con varios productos no se abre el detalle uno por uno: se llena desde "Ver detalle" de cada fila
             String error = agregarProducto(nodo, cantidad, productos.length == 1);
             if (error != null) {
@@ -650,7 +664,58 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         }
     }
 
+    private boolean seleccionarPlu(ModeloProducto nodo, String codigoDigitado, BigDecimal cantidad) {
+        if (!DetalleTipoProducto.obtenerTipoProducto(nodo.getTipoProducto()).isEmpty() || !daoProducto.productoConPlu(nodo)) {
+            return false;
+        }
+
+        txtProducto.setText("");
+        for (ModeloListaPrecio lista : nodo.getListasPlu()) {
+            if (codigoDigitado != null && codigoDigitado.equalsIgnoreCase(lista.getCodigo())) {
+                cargarProductoPlu(nodo.getIdSistema(), cantidad, lista.getNumeroLista());
+                return true;
+            }
+        }
+
+        VistaSeleccionarPLU seleccion = new VistaSeleccionarPLU(null, true, "bdProductos");
+        seleccion.setInstancias(instancias, nodo.getIdSistema());
+        seleccion.setOpc("inventarioInicial");
+        seleccion.setLocationRelativeTo(null);
+        seleccion.setVisible(true);
+        return true;
+    }
+
+    public void cargarProductoPlu(String codigo, BigDecimal cantidad, int numeroPlu) {
+        ModeloProducto nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
+        if (nodo.getIdSistema() == null || cantidad == null || cantidad.signum() <= 0) {
+            return;
+        }
+
+        int fila = buscarFila(nodo.getIdSistema(), numeroPlu);
+        if (fila >= 0) {
+            modeloInventario.setValueAt(Utilidades.formatearCantidadVista(cantidadDeFila(fila).add(cantidad)), fila, COL_CANTIDAD);
+            recalcularFila(fila);
+            tblInventario.setRowSelectionInterval(fila, fila);
+            txtProducto.requestFocus();
+            return;
+        }
+
+        ResultadoPluProducto plu = daoProducto.obtenerDatosPluProducto(nodo, numeroPlu);
+        String error = agregarProducto(nodo, cantidad, false, numeroPlu, plu.getCantidadPlu(), plu.getCodigoLista(), plu.getDescripcion());
+        if (error != null) {
+            ControladorAlertas.alert(error);
+            return;
+        }
+        txtProducto.requestFocus();
+    }
+
     private String agregarProducto(ModeloProducto nodo, BigDecimal cantidadInicial, boolean abrirDetalle) {
+        return agregarProducto(nodo, cantidadInicial, abrirDetalle, ModeloListaPrecio.LISTA_PRINCIPAL, BigDecimal.ONE,
+                nodo.getCodigo(), nodo.getDescripcion());
+    }
+
+    private String agregarProducto(ModeloProducto nodo, BigDecimal cantidadInicial, boolean abrirDetalle, int plu,
+            BigDecimal unidadesPorPresentacion, String codigo, String descripcion) {
         String id = nodo.getIdSistema();
 
         if (instancias.getSql().getProdActivo(id)) {
@@ -658,8 +723,9 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             return "Este producto esta inactivo";
         }
 
-        if (productosCargados.containsKey(id)) {
-            seleccionarFila(id);
+        int filaExistente = buscarFila(id, plu);
+        if (filaExistente >= 0) {
+            tblInventario.setRowSelectionInterval(filaExistente, filaExistente);
             txtProducto.setText("");
             return "El producto ya está en la lista";
         }
@@ -685,7 +751,8 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         String tipo = DetalleTipoProducto.obtenerTipoProducto(nodo.getTipoProducto());
         BigDecimal cantidad = tipo.isEmpty() ? cantidadInicial : BigDecimal.ZERO;
         productosCargados.put(id, nodo);
-        agregarFila(nodo, tipo, cantidad, costo);
+        agregarFila(nodo, tipo, cantidad, costo.multiply(unidadesPorPresentacion), plu, unidadesPorPresentacion, codigo,
+                descripcion == null || descripcion.isEmpty() ? nodo.getDescripcion() : descripcion);
         txtProducto.setText("");
         txtCantidad.setText(DatosMaestra.getCantidadEstablecidaAlCargar());
 
@@ -711,15 +778,44 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
     }
 
     private void agregarFila(ModeloProducto producto, String tipo, BigDecimal cantidad, BigDecimal costo) {
+        agregarFila(producto, tipo, cantidad, costo, ModeloListaPrecio.LISTA_PRINCIPAL, BigDecimal.ONE, producto.getCodigo(), producto.getDescripcion());
+    }
+
+    private void agregarFila(ModeloProducto producto, String tipo, BigDecimal cantidad, BigDecimal costo, int plu,
+            BigDecimal unidadesPorPresentacion, String codigo, String descripcion) {
         recalculando = true;
         try {
-            modeloInventario.addRow(new Object[]{producto.getCodigo(), producto.getDescripcion(), tipo,
+            modeloInventario.addRow(new Object[]{codigo, descripcion, tipo,
                 Utilidades.formatearCantidadVista(cantidad), big.setMoneda(costo), big.setMoneda(cantidad.multiply(costo)),
-                tipo.isEmpty() ? "" : "Ver detalle", producto.getIdSistema()});
+                tipo.isEmpty() ? "" : "Ver detalle", producto.getIdSistema(), plu, unidadesPorPresentacion,
+                Utilidades.formatearCantidadVista(cantidad.multiply(unidadesPorPresentacion))});
         } finally {
             recalculando = false;
         }
         actualizarTotales();
+    }
+
+    private int buscarFila(String idSistema, int plu) {
+        for (int i = 0; i < modeloInventario.getRowCount(); i++) {
+            if (idSistema.equals(String.valueOf(modeloInventario.getValueAt(i, COL_ID))) && pluDeFila(i) == plu) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private int pluDeFila(int fila) {
+        Object valor = modeloInventario.getValueAt(fila, COL_PLU);
+        return valor instanceof Integer ? (Integer) valor : ModeloListaPrecio.LISTA_PRINCIPAL;
+    }
+
+    private BigDecimal unidadesPorPresentacionDeFila(int fila) {
+        Object valor = modeloInventario.getValueAt(fila, COL_FACTOR);
+        return valor instanceof BigDecimal ? (BigDecimal) valor : BigDecimal.ONE;
+    }
+
+    private BigDecimal unidadesDeFila(int fila) {
+        return cantidadDeFila(fila).multiply(unidadesPorPresentacionDeFila(fila));
     }
 
     private void seleccionarFila(String idSistema) {
@@ -741,7 +837,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
 
     private void configurarBorradoFilas() {
         javax.swing.JMenuItem borrar = new javax.swing.JMenuItem("Borrar");
-        borrar.setFont(new Font("Calibri", Font.BOLD, 14));
+        borrar.setFont(new Font("Arial", Font.BOLD, 14));
         borrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png")));
         borrar.addActionListener(new java.awt.event.ActionListener() {
             @Override
@@ -788,9 +884,11 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         }
 
         String id = String.valueOf(modeloInventario.getValueAt(fila, COL_ID));
-        eliminarRegistros(id);
-        productosCargados.remove(id);
         modeloInventario.removeRow(fila);
+        if (buscarFila(id) < 0) {
+            eliminarRegistros(id);
+            productosCargados.remove(id);
+        }
         actualizarTotales();
     }
 
@@ -830,6 +928,7 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             modeloInventario.setValueAt(Utilidades.formatearCantidadVista(cantidad), fila, COL_CANTIDAD);
             modeloInventario.setValueAt(big.setMoneda(costo), fila, COL_COSTO);
             modeloInventario.setValueAt(big.setMoneda(cantidad.multiply(costo)), fila, COL_TOTAL);
+            modeloInventario.setValueAt(Utilidades.formatearCantidadVista(unidadesDeFila(fila)), fila, COL_CANT2);
         } finally {
             recalculando = false;
         }
@@ -842,9 +941,8 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
         BigDecimal costoGeneral = BigDecimal.ZERO;
 
         for (int i = 0; i < modeloInventario.getRowCount(); i++) {
-            BigDecimal cantidad = cantidadDeFila(i);
-            unidades = unidades.add(cantidad);
-            costoGeneral = costoGeneral.add(cantidad.multiply(costoDeFila(i)));
+            unidades = unidades.add(cantidadDeFila(i));
+            costoGeneral = costoGeneral.add(cantidadDeFila(i).multiply(costoDeFila(i)));
         }
 
         lbUnidades.setText(Utilidades.formatearCantidadVista(unidades));
@@ -1061,7 +1159,8 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
                 continue;
             }
 
-            LineaInventarioInicial linea = new LineaInventarioInicial(productosCargados.get(id), cantidad, costo);
+            LineaInventarioInicial linea = new LineaInventarioInicial(productosCargados.get(id), cantidad, costo, pluDeFila(i),
+                    unidadesPorPresentacionDeFila(i), String.valueOf(modeloInventario.getValueAt(i, COL_DESCRIPCION)));
             lineas.add(linea);
             costoGeneral = costoGeneral.add(linea.getTotalCosto());
         }

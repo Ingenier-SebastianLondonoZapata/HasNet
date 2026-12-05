@@ -33,6 +33,7 @@ public class dlgParqueo extends javax.swing.JDialog {
     public dlgParqueo(java.awt.Frame parent, boolean modal, String servicio, String codigo, String parqueadero) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotalPagar);
 
         this.setLocationRelativeTo(null);
         this.setTitle("SERVICIO: " + servicio);
@@ -129,12 +130,12 @@ public class dlgParqueo extends javax.swing.JDialog {
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
 
         lbNit13.setBackground(new java.awt.Color(255, 255, 255));
-        lbNit13.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lbNit13.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit13.setText("PLACA");
 
         txtPlaca.setBackground(new java.awt.Color(204, 204, 204));
-        txtPlaca.setFont(new java.awt.Font("Century Gothic", 1, 110)); // NOI18N
+        txtPlaca.setFont(new java.awt.Font("Arial", 1, 110)); // NOI18N
         txtPlaca.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -149,12 +150,12 @@ public class dlgParqueo extends javax.swing.JDialog {
         });
 
         lbServicio8.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio8.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbServicio8.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbServicio8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbServicio8.setText("Autorizar a:");
         lbServicio8.setOpaque(true);
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtNombre.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -165,28 +166,28 @@ public class dlgParqueo extends javax.swing.JDialog {
 
         pnlPago.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtFechaEntrada.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtFechaEntrada.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtFechaEntrada.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtFechaEntrada.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtFechaEntrada.setEnabled(false);
 
-        txtCascos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCascos.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCascos.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCascos.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCascos.setEnabled(false);
 
-        txtHoraEntrada.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtHoraEntrada.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtHoraEntrada.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtHoraEntrada.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtHoraEntrada.setEnabled(false);
 
         lbCascos.setBackground(new java.awt.Color(255, 255, 255));
-        lbCascos.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbCascos.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbCascos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbCascos.setText("CASCOS");
         lbCascos.setOpaque(true);
 
-        txtFechaSalida.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtFechaSalida.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtFechaSalida.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtFechaSalida.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtFechaSalida.setEnabled(false);
@@ -194,30 +195,30 @@ public class dlgParqueo extends javax.swing.JDialog {
         jSeparator3.setForeground(new java.awt.Color(0, 0, 0));
 
         lbServicio4.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbServicio4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbServicio4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbServicio4.setText("Fecha entrada:");
         lbServicio4.setOpaque(true);
 
         lbServicio5.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbServicio5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbServicio5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbServicio5.setText("Fecha salida:");
         lbServicio5.setOpaque(true);
 
         lbServicio1.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbServicio1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbServicio1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbServicio1.setText("Hora entrada:");
         lbServicio1.setOpaque(true);
 
         lbServicio3.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbServicio3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbServicio3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbServicio3.setText("Hora salida:");
         lbServicio3.setOpaque(true);
 
-        txtTotalPagar.setFont(new java.awt.Font("Century Gothic", 0, 30)); // NOI18N
+        txtTotalPagar.setFont(new java.awt.Font("Arial", 0, 30)); // NOI18N
         txtTotalPagar.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotalPagar.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTotalPagar.setEnabled(false);
@@ -228,17 +229,17 @@ public class dlgParqueo extends javax.swing.JDialog {
         });
 
         lbServicio7.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio7.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
+        lbServicio7.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         lbServicio7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbServicio7.setText("A PAGAR:");
         lbServicio7.setOpaque(true);
 
-        txtHoraSalida.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtHoraSalida.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtHoraSalida.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtHoraSalida.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtHoraSalida.setEnabled(false);
 
-        txtTotalEstadia.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtTotalEstadia.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtTotalEstadia.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotalEstadia.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTotalEstadia.setEnabled(false);
@@ -246,13 +247,13 @@ public class dlgParqueo extends javax.swing.JDialog {
         jSeparator4.setForeground(new java.awt.Color(0, 0, 0));
 
         lbServicio6.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio6.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbServicio6.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbServicio6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbServicio6.setText("ESTADÍA:");
         lbServicio6.setOpaque(true);
 
         lbVigencia.setBackground(new java.awt.Color(102, 255, 102));
-        lbVigencia.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbVigencia.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbVigencia.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbVigencia.setText("Este vehiculo tiene una mensualidad vigente");
         lbVigencia.setOpaque(true);
@@ -379,9 +380,9 @@ public class dlgParqueo extends javax.swing.JDialog {
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
         pnlPlazo.setBackground(new java.awt.Color(255, 255, 255));
-        pnlPlazo.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Plazo", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
+        pnlPlazo.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Plazo", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
 
-        txtDiasPlazo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDiasPlazo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDiasPlazo.addActionListener(new java.awt.event.ActionListener() {
@@ -416,7 +417,7 @@ public class dlgParqueo extends javax.swing.JDialog {
         );
 
         pnlCascos.setBackground(new java.awt.Color(255, 255, 255));
-        pnlCascos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Cascos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
+        pnlCascos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Cascos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
 
         btnCascos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/parqueadero/casco.png"))); // NOI18N
         btnCascos.addActionListener(new java.awt.event.ActionListener() {

@@ -95,7 +95,7 @@ public final class verLogo extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("NOMBRE DE LA IMAGEN");
 

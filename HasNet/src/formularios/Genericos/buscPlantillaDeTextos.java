@@ -86,7 +86,7 @@ public class buscPlantillaDeTextos extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", null, "Celular"},
@@ -135,15 +135,15 @@ public class buscPlantillaDeTextos extends javax.swing.JDialog {
         });
 
         grupoFiltros.add(rd2);
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd2.setSelected(true);
         rd2.setText("Nombre");
 
         grupoFiltros.add(rd1);
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd1.setText("Descripción");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);

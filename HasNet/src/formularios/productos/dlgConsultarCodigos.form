@@ -140,7 +140,7 @@
         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lblNombre">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="22" style="1" />
+              <Font name="Arial" size="22" style="1" />
             </Property>
             <Property name="horizontalAlignment" type="int" value="0" />
             <Property name="text" type="java.lang.String" value="NOMBRE" />
@@ -194,7 +194,7 @@
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lblValor">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="26" style="1" />
+                  <Font name="Arial" size="26" style="1" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
               </Properties>
@@ -299,7 +299,7 @@
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lblTotal">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Century Gothic" size="26" style="1" />
+                  <Font name="Arial" size="26" style="1" />
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="60" green="ae" red="27" type="rgb" />

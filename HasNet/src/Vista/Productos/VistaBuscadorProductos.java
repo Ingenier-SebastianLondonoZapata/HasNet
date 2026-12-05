@@ -115,7 +115,7 @@ public final class VistaBuscadorProductos extends javax.swing.JDialog {
         lbBuscador1.setText("Filtrar por:");
         lbBuscador.setText("Código");
         Vista.Estilos.EstiloFormulario.etiqueta(lbBuscador1);
-        lbBuscador.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 13));
+        lbBuscador.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 13));
         lbBuscador.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
         lbBuscador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbBuscador.setPreferredSize(new java.awt.Dimension(110, 34));

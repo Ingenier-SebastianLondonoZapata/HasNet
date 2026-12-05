@@ -127,7 +127,7 @@
 			<textField>
 				<reportElement x="153" y="0" width="279" height="69" uuid="d42151e1-5cac-4443-97b3-81cd6d52fc89"/>
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
-					<font fontName="Calibri" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{info}]]></textFieldExpression>
 			</textField>

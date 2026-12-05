@@ -66,20 +66,20 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("# NOMBRE MEDICAMENTO");
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         txtNota.setColumns(20);
-        txtNota.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtNota.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtNota.setRows(2);
         txtNota.setText("NOTA:");
         jScrollPane2.setViewportView(txtNota);
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -91,12 +91,12 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit2.setText("Horas establecidas:");
 
-        cmbHoras.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        cmbHoras.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
 
-        txtMedicamento.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        txtMedicamento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtMedicamento.setName("combo"); // NOI18N
         txtMedicamento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -117,7 +117,7 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        lbProducto.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbProducto.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbProducto.setText("Medicamento:");
         lbProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -126,7 +126,7 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
         });
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -139,7 +139,7 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        lbProducto1.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbProducto1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbProducto1.setText("Cant:");
         lbProducto1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -147,7 +147,7 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCant.setText("1");
         txtCant.setName("combo"); // NOI18N
@@ -173,7 +173,7 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtId.setName("combo"); // NOI18N
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -250,7 +250,7 @@ public class dlgAplicacionMedicamentos extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        lbNit4.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbNit4.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbNit4.setText("X");
         lbNit4.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {

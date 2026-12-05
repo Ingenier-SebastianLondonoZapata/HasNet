@@ -576,6 +576,54 @@ public class DatosMaestra {
         return impresiones != null ? String.valueOf(impresiones.getNumeroCopiasPrefactura()) : "0";
     }
 
+    public static boolean isPrevisualizarGasto() {
+        return impresiones == null || impresiones.isPrevisualizarGasto();
+    }
+
+    public static boolean isPreguntarCopiasGasto() {
+        return impresiones != null && impresiones.isPreguntarCopiasGasto();
+    }
+
+    public static String getNumeroCopiasGasto() {
+        return impresiones != null ? String.valueOf(impresiones.getNumeroCopiasGasto()) : "0";
+    }
+
+    public static boolean isPrevisualizarAbono() {
+        return impresiones == null || impresiones.isPrevisualizarAbono();
+    }
+
+    public static boolean isPreguntarCopiasAbono() {
+        return impresiones != null && impresiones.isPreguntarCopiasAbono();
+    }
+
+    public static String getNumeroCopiasAbono() {
+        return impresiones != null ? String.valueOf(impresiones.getNumeroCopiasAbono()) : "0";
+    }
+
+    public static boolean isPrevisualizarNotaDebito() {
+        return impresiones == null || impresiones.isPrevisualizarNotaDebito();
+    }
+
+    public static boolean isPreguntarCopiasNotaDebito() {
+        return impresiones != null && impresiones.isPreguntarCopiasNotaDebito();
+    }
+
+    public static String getNumeroCopiasNotaDebito() {
+        return impresiones != null ? String.valueOf(impresiones.getNumeroCopiasNotaDebito()) : "0";
+    }
+
+    public static boolean isPrevisualizarNotaCredito() {
+        return impresiones == null || impresiones.isPrevisualizarNotaCredito();
+    }
+
+    public static boolean isPreguntarCopiasNotaCredito() {
+        return impresiones != null && impresiones.isPreguntarCopiasNotaCredito();
+    }
+
+    public static String getNumeroCopiasNotaCredito() {
+        return impresiones != null ? String.valueOf(impresiones.getNumeroCopiasNotaCredito()) : "0";
+    }
+
     // ── Impresoras ──────────────────────────────────────────────────────────
     public static String getImpresoraPos() {
         return impresiones != null ? s(impresiones.getImpresoraPos()) : "";

@@ -52,6 +52,10 @@ public class ServicioCuadreCaja {
         return resumen;
     }
 
+    public Modelo.Tesoreria.ModeloPendientesCuadre pendientesAnteriores(String fecha, String usuario) {
+        return daoCuadreCaja.obtenerPendientesAnteriores(fecha, usuario);
+    }
+
     public boolean marcarDocumentosCuadrados(String documento, String fecha, String usuario) {
         return daoCuadreCaja.marcarDocumentosCuadrados(documento, fecha, usuario);
     }

@@ -100,7 +100,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
 
         jPanel6.setTitulo("Filtros");
 
-        tblResultados.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        tblResultados.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblResultados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -141,7 +141,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         jPanel1.setTitulo("Menu");
 
         buttonGroup1.add(rdGeneral);
-        rdGeneral.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdGeneral.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdGeneral.setSelected(true);
         rdGeneral.setText("General");
         rdGeneral.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -152,7 +152,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         });
 
         buttonGroup1.add(rdPorGrupos);
-        rdPorGrupos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdPorGrupos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdPorGrupos.setText("Grupos");
         rdPorGrupos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         rdPorGrupos.addItemListener(new java.awt.event.ItemListener() {
@@ -162,7 +162,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         });
 
         buttonGroup1.add(rdCantidadesProductos);
-        rdCantidadesProductos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdCantidadesProductos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdCantidadesProductos.setText("Mayor venta cantidades de productos");
         rdCantidadesProductos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         rdCantidadesProductos.addItemListener(new java.awt.event.ItemListener() {
@@ -172,7 +172,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         });
 
         buttonGroup1.add(rdPorMes);
-        rdPorMes.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdPorMes.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdPorMes.setText("Productos por mes");
         rdPorMes.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         rdPorMes.addItemListener(new java.awt.event.ItemListener() {
@@ -182,7 +182,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         });
 
         buttonGroup1.add(rdValoresProductos);
-        rdValoresProductos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdValoresProductos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdValoresProductos.setText("Valores de venta de Productos");
         rdValoresProductos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         rdValoresProductos.addItemListener(new java.awt.event.ItemListener() {
@@ -192,7 +192,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         });
 
         buttonGroup1.add(rdPorCliente);
-        rdPorCliente.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdPorCliente.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdPorCliente.setText("Clientes");
         rdPorCliente.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         rdPorCliente.addItemListener(new java.awt.event.ItemListener() {
@@ -207,7 +207,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
         });
 
         buttonGroup1.add(rdPorVendedor);
-        rdPorVendedor.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rdPorVendedor.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rdPorVendedor.setText("Vendedor");
         rdPorVendedor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         rdPorVendedor.addItemListener(new java.awt.event.ItemListener() {
@@ -275,14 +275,14 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
 
         pnlPrincipal.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtCodGrupo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodGrupo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodGrupo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCodGrupoKeyReleased(evt);
             }
         });
 
-        lbFiltro.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbFiltro.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbFiltro.setText("Grupo:");
 
         btnRemGrupo.setText("REMOVER ");
@@ -343,7 +343,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
 
         pnlCombos.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbFiltro1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbFiltro1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbFiltro1.setText("Mes:");
 
         btnRemGrupo1.setText("REMOVER ");
@@ -353,7 +353,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
             }
         });
 
-        cmbFiltro1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbFiltro1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbFiltro1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbFiltro1ActionPerformed(evt);
@@ -367,7 +367,7 @@ public class infIndicadoresVentas extends javax.swing.JPanel {
             }
         });
 
-        cmbFiltro.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbFiltro.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         jSeparator3.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);

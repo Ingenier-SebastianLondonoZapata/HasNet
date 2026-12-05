@@ -110,7 +110,7 @@ public final class DisenoBuscador {
     }
 
     private JPanel construirSelector() {
-        lbFiltroActual.setFont(new Font("Century Gothic", Font.BOLD, 13));
+        lbFiltroActual.setFont(new Font("Arial", Font.BOLD, 13));
         lbFiltroActual.setForeground(EstiloModal.ENCABEZADO);
         lbFiltroActual.setHorizontalAlignment(SwingConstants.CENTER);
         lbFiltroActual.setPreferredSize(new Dimension(120, 34));

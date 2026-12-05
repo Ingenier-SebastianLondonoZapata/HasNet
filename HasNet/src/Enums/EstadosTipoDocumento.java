@@ -5,7 +5,8 @@ public enum EstadosTipoDocumento {
     PENDIENTE("PENDIENTE"),
     DISPONIBLE("DISPONIBLE"),
     FACTURADA("FACTURADA"),
-    ANULADA("ANULADA");
+    ANULADA("ANULADA"),
+    REALIZADO("REALIZADO");
 
     private final String nombre;
 

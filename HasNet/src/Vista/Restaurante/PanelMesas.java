@@ -171,19 +171,19 @@ public class PanelMesas extends JPanel {
 
         if (mesa.isOcupada()) {
             // Nombre
-            g2.setFont(new Font("Century Gothic", Font.BOLD, 13));
+            g2.setFont(new Font("Arial", Font.BOLD, 13));
             FontMetrics fm = g2.getFontMetrics();
             g2.drawString(nombre, x + (CARD_W - fm.stringWidth(nombre)) / 2, y + 86);
 
             // Total
-            g2.setFont(new Font("Century Gothic", Font.PLAIN, 11));
+            g2.setFont(new Font("Arial", Font.PLAIN, 11));
             fm = g2.getFontMetrics();
             String totalStr = big.setMonedaExacta(mesa.getTotal());
             g2.drawString(totalStr, x + (CARD_W - fm.stringWidth(totalStr)) / 2, y + 102);
 
             // Turno
             if (mesa.getTurno() != null && !mesa.getTurno().isEmpty() && Integer.parseInt(mesa.getTurno()) > 0) {
-                g2.setFont(new Font("Century Gothic", Font.PLAIN, 10));
+                g2.setFont(new Font("Arial", Font.PLAIN, 10));
                 fm = g2.getFontMetrics();
                 g2.setColor(tipo == TipoPanel.SUPERMERCADO
                         ? new Color(255, 230, 190)   // durazno cálido
@@ -193,12 +193,12 @@ public class PanelMesas extends JPanel {
             }
         } else {
             // Nombre
-            g2.setFont(new Font("Century Gothic", Font.BOLD, 13));
+            g2.setFont(new Font("Arial", Font.BOLD, 13));
             FontMetrics fm = g2.getFontMetrics();
             g2.drawString(nombre, x + (CARD_W - fm.stringWidth(nombre)) / 2, y + 90);
 
             // Estado
-            g2.setFont(new Font("Century Gothic", Font.PLAIN, 10));
+            g2.setFont(new Font("Arial", Font.PLAIN, 10));
             fm = g2.getFontMetrics();
             g2.setColor(tipo == TipoPanel.SUPERMERCADO
                     ? new Color(190, 225, 255)   // azul claro

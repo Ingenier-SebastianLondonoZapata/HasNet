@@ -7,6 +7,7 @@ import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import java.util.function.BooleanSupplier;
 import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -18,6 +19,7 @@ import javax.swing.KeyStroke;
 public class VistaDatosIngreso extends JDialog {
 
     private boolean confirmado = false;
+    private BooleanSupplier validacion;
 
     public VistaDatosIngreso(Frame parent, JPanel panelDatos, String documento, boolean solicitarConfirmacion) {
         this(parent, panelDatos, documento, solicitarConfirmacion, null, null);
@@ -61,12 +63,20 @@ public class VistaDatosIngreso extends JDialog {
         setLocationRelativeTo(null);
     }
 
+    public VistaDatosIngreso alConfirmar(BooleanSupplier validacion) {
+        this.validacion = validacion;
+        return this;
+    }
+
     public boolean mostrar() {
         setVisible(true);
         return confirmado;
     }
 
     private void confirmar() {
+        if (validacion != null && !validacion.getAsBoolean()) {
+            return;
+        }
         confirmado = true;
         dispose();
     }

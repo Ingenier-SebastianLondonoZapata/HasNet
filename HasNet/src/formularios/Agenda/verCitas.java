@@ -111,7 +111,7 @@ public class verCitas extends javax.swing.JDialog {
 
         jTextField2.setEditable(false);
 
-        jLabel2.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel2.setText("Cliente:");
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(

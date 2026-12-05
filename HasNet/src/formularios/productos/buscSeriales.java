@@ -125,11 +125,11 @@ public final class buscSeriales extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("PRODUCTOS CON SERIALES");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", null, null},
@@ -175,7 +175,7 @@ public final class buscSeriales extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(2).setMaxWidth(150);
         }
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);

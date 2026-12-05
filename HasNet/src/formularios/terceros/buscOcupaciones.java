@@ -78,7 +78,7 @@ public class buscOcupaciones extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -108,7 +108,7 @@ public class buscOcupaciones extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
 
-        txtDescripcion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDescripcion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDescripcion.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtDescripcionMouseClicked(evt);

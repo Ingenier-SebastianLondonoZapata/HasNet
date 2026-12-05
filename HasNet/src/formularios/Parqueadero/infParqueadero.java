@@ -76,7 +76,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         tblParqueo = new javax.swing.JTable();
         txtPlaca = new javax.swing.JTextField();
 
-        popModificar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popModificar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar pequeño.png"))); // NOI18N
         popModificar.setText("Modificar");
         popModificar.addActionListener(new java.awt.event.ActionListener() {
@@ -100,9 +100,9 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Disponiblidad", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14), new java.awt.Color(0, 0, 0))); // NOI18N
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Disponiblidad", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14), new java.awt.Color(0, 0, 0))); // NOI18N
 
-        tblCupo.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        tblCupo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblCupo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -137,12 +137,12 @@ public class infParqueadero extends javax.swing.JInternalFrame {
             tblCupo.getColumnModel().getColumn(2).setMaxWidth(50);
         }
 
-        btnCascos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnCascos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnCascos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/parqueadero/casco.png"))); // NOI18N
         btnCascos.setText(" DISPONIBLES (1) ");
 
         btnGuardar3.setBackground(new java.awt.Color(204, 204, 204));
-        btnGuardar3.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar3.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnGuardar3.setText("REFRESCAR PÁG");
@@ -183,7 +183,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblServicios.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        tblServicios.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblServicios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -236,9 +236,9 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         );
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Dentro del parqueadero", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
+        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Dentro del parqueadero", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
 
-        tblParqueo.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        tblParqueo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblParqueo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -291,7 +291,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         }
 
         txtPlaca.setBackground(new java.awt.Color(204, 204, 204));
-        txtPlaca.setFont(new java.awt.Font("Century Gothic", 1, 110)); // NOI18N
+        txtPlaca.setFont(new java.awt.Font("Arial", 1, 110)); // NOI18N
         txtPlaca.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {

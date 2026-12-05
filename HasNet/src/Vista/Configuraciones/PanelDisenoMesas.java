@@ -177,7 +177,7 @@ public class PanelDisenoMesas extends JPanel {
         g2.drawLine(cx, cy - 12, cx, cy + 12);
 
         // Texto "Agregar mesa"
-        g2.setFont(new Font("Century Gothic", Font.PLAIN, 9));
+        g2.setFont(new Font("Arial", Font.PLAIN, 9));
         FontMetrics fm = g2.getFontMetrics();
         g2.setColor(new Color(160, 175, 195));
         String hint = "Agregar mesa";
@@ -211,12 +211,12 @@ public class PanelDisenoMesas extends JPanel {
 
         // Nombre
         g2.setColor(Color.WHITE);
-        g2.setFont(new Font("Century Gothic", Font.BOLD, 12));
+        g2.setFont(new Font("Arial", Font.BOLD, 12));
         FontMetrics fm = g2.getFontMetrics();
         g2.drawString(nombre, x + (CELL_W - fm.stringWidth(nombre)) / 2, y + 74);
 
         // Pista "Clic para quitar"
-        g2.setFont(new Font("Century Gothic", Font.PLAIN, 9));
+        g2.setFont(new Font("Arial", Font.PLAIN, 9));
         fm = g2.getFontMetrics();
         g2.setColor(new Color(195, 255, 215));
         String hint = "Clic para quitar";

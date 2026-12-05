@@ -91,7 +91,7 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -129,11 +129,11 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
             tblProductos.getColumnModel().getColumn(5).setMaxWidth(140);
         }
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("AUMENTO DE VALOR");
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel1.setText("ID:");
 
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -142,7 +142,7 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel4.setText("IDENTIFICACIÓN:");
 
         txtIdentificacion.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -151,7 +151,7 @@ public class dlgAumentoFacturaAutomatica extends javax.swing.JDialog {
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel6.setText("NOMBRE:");
 
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {

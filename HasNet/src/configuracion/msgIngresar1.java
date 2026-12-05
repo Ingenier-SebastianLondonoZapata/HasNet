@@ -45,13 +45,13 @@ public class msgIngresar1 extends javax.swing.JDialog {
             }
         });
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/nota.png"))); // NOI18N
         lbTitulo.setText("DOCUMENTO");
 
         jButton1.setBackground(new java.awt.Color(255, 153, 153));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton1.setText("CANCELAR");
         jButton1.setBorder(null);
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -61,7 +61,7 @@ public class msgIngresar1 extends javax.swing.JDialog {
         });
 
         btnAceptar.setBackground(new java.awt.Color(0, 204, 102));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        btnAceptar.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         btnAceptar.setText("ACEPTAR");
         btnAceptar.setBorder(null);
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
@@ -70,7 +70,7 @@ public class msgIngresar1 extends javax.swing.JDialog {
             }
         });
 
-        txtTexto.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        txtTexto.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         txtTexto.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTexto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {

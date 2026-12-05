@@ -70,25 +70,25 @@ public class botones extends JLabel implements MouseListener {
 
         super.paint(g);
         g.setColor(Color.black);
-//        g.setFont(new Font("aasd", Font.BOLD, opciones(0)[0]));
+//        g.setFont(new Font("Arial", Font.BOLD, opciones(0)[0]));
 
         if (opc == 0) {
             g.drawString(" ", opciones(0)[0], opciones(0)[2]);
         } else {
             if (dato.length() == 1) {
-                g.setFont(new Font("aasd", Font.BOLD, opciones(1)[0]));
+                g.setFont(new Font("Arial", Font.BOLD, opciones(1)[0]));
                 g.drawString(dato, opciones(1)[1], opciones(1)[2]);
             } else if (dato.length() == 2) {
-                g.setFont(new Font("aasd", Font.BOLD, opciones(2)[0]));
+                g.setFont(new Font("Arial", Font.BOLD, opciones(2)[0]));
                 g.drawString(dato, opciones(2)[1], opciones(2)[2]);
             } else if (dato.length() == 3) {
-                g.setFont(new Font("aasd", Font.BOLD, opciones(3)[0]));
+                g.setFont(new Font("Arial", Font.BOLD, opciones(3)[0]));
                 g.drawString(dato, opciones(3)[1], opciones(3)[2]);
             } else if (dato.length() == 4) {
-                g.setFont(new Font("aasd", Font.BOLD, opciones(4)[0]));
+                g.setFont(new Font("Arial", Font.BOLD, opciones(4)[0]));
                 g.drawString(dato, opciones(4)[1], opciones(4)[2]);
             } else if (dato.length() == 5) {
-                g.setFont(new Font("aasd", Font.BOLD, opciones(5)[0]));
+                g.setFont(new Font("Arial", Font.BOLD, opciones(5)[0]));
                 g.drawString(dato, opciones(5)[1], opciones(5)[2]);
             }
         }

@@ -93,10 +93,12 @@ public class squemaEgresos extends javax.swing.JPanel {
                 errores_validacion.add("El costo del producto '" + descripcionProducto + "' debe ser mayor a " + simboloMoneda + "0");
             }
 
-            int porcentajeIva = Integer.parseInt(tablaEgresos.getValueAt(i, 4).toString());
-            if (!Constantes.TARIFAS_IVAS_PERMITIDOS.contains(porcentajeIva)) {
-                errores_validacion.add("El IVA " + porcentajeIva + "% del concepto '" + descripcionProducto + "' no es válido. "
-                        + "Los permitidos son: " + Constantes.TARIFAS_IVAS_PERMITIDOS.toString());
+            int porcentajeImpuesto = Integer.parseInt(tablaEgresos.getValueAt(i, 5).toString());
+            boolean esImpoconsumo = "IMPOCONSUMO".equals(tablaEgresos.getValueAt(i, 4));
+            List<Integer> permitidos = esImpoconsumo ? Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS : Constantes.TARIFAS_IVAS_PERMITIDOS;
+            if (!permitidos.contains(porcentajeImpuesto)) {
+                errores_validacion.add("El " + (esImpoconsumo ? "impoconsumo " : "IVA ") + porcentajeImpuesto + "% del concepto '" + descripcionProducto + "' no es válido. "
+                        + "Los permitidos son: " + permitidos.toString());
             }
 
             if (Constantes.esDocumentoSoporte(tipoComprobante)) {

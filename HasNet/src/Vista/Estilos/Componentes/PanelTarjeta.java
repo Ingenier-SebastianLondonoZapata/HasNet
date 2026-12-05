@@ -37,7 +37,7 @@ public class PanelTarjeta extends JPanel {
         }
         TitledBorder conTitulo = BorderFactory.createTitledBorder(linea, titulo);
         conTitulo.setTitleColor(EstiloModal.TEXTO_SECUNDARIO);
-        conTitulo.setTitleFont(new Font("Century Gothic", Font.BOLD, 13));
+        conTitulo.setTitleFont(new Font("Arial", Font.BOLD, 13));
         setBorder(conTitulo);
     }
 }

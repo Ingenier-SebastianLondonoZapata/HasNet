@@ -89,7 +89,7 @@
         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbValor">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="28" style="0" />
+              <Font name="Arial" size="28" style="0" />
             </Property>
             <Property name="text" type="java.lang.String" value="VALOR BASE:" />
           </Properties>
@@ -97,7 +97,7 @@
         <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtTotal">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="24" style="0" />
+              <Font name="Arial" size="24" style="0" />
             </Property>
             <Property name="horizontalAlignment" type="int" value="0" />
             <Property name="text" type="java.lang.String" value="0" />
@@ -128,7 +128,7 @@
         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTitulo">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="28" style="1" />
+              <Font name="Arial" size="28" style="1" />
             </Property>
             <Property name="horizontalAlignment" type="int" value="0" />
             <Property name="text" type="java.lang.String" value="Base del día" />

@@ -2769,15 +2769,17 @@ public class metodosGenerales {
 
         for (int indice = 0; indice < componentesPorFormulario.length; indice++) {
             Object[] componentes = componentesPorFormulario[indice];
-            if (componentes == null || componentes.length == 0 || !(componentes[0] instanceof JTable)) {
+            if (componentes == null || componentes.length == 0) {
                 continue;
             }
 
-            JTable tablaProductos = (JTable) componentes[0];
-            boolean ocultarImpoconsumo = preciosConImpuestos || indice == 0;
-            establecerAnchoColumna(tablaProductos, 5, descuentoValor ? 0 : 70, descuentoValor ? 0 : 70, descuentoValor ? 0 : 70);
-            establecerAnchoColumna(tablaProductos, 6, descuentoValor ? 100 : 0, descuentoValor ? 100 : 0, descuentoValor ? 100 : 0);
-            establecerAnchoColumna(tablaProductos, 8, ocultarImpoconsumo ? 0 : 80, ocultarImpoconsumo ? 0 : 100, ocultarImpoconsumo ? 0 : 130);
+            if (componentes[0] instanceof JTable) {
+                JTable tablaProductos = (JTable) componentes[0];
+                boolean ocultarImpoconsumo = preciosConImpuestos || indice == 0;
+                establecerAnchoColumna(tablaProductos, 5, descuentoValor ? 0 : 70, descuentoValor ? 0 : 70, descuentoValor ? 0 : 70);
+                establecerAnchoColumna(tablaProductos, 6, descuentoValor ? 100 : 0, descuentoValor ? 100 : 0, descuentoValor ? 100 : 0);
+                establecerAnchoColumna(tablaProductos, 8, ocultarImpoconsumo ? 0 : 80, ocultarImpoconsumo ? 0 : 100, ocultarImpoconsumo ? 0 : 130);
+            }
             ocultarItems(conIva, componentes);
         }
 

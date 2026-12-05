@@ -10,9 +10,10 @@
 	<parameter name="cadenaDecimales" class="java.lang.String">
 		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
 	</parameter>
-	<queryString><![CDATA[SELECT * FROM (SELECT p.contrato AS factura, d.vendedor AS vendedor, d.cliente AS cliente, t.nombre AS nombre, d.fechaFactura AS fechaFactura, (SELECT cx.vencimiento FROM bdcxc cx WHERE cx.factura2 = d.factura AND cx.tipo IN ('FACT', 'SEPARE') AND cx.estado <> 'CANCELADA' ORDER BY cx.Id LIMIT 1) AS vencimiento, p.valorAprovado AS valorAprovado, LEFT(p.interes, 1000) AS interes2, p.totalInteres AS totalInteres, p.cuotas AS cuotas, (SELECT SUM(c.totalAbono) FROM bdcuota c WHERE c.contrato = p.contrato) AS SumaDetotalAbono, IFNULL(cc.CuentaDetotal2, '0') AS cuotasAbonadas, IFNULL(ca.CuentaDeestado, '0') AS cuotasAtrasadas FROM bdprestamo p INNER JOIN bdDocumentos d ON d.factura = p.factura2 AND d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.anulada = 0 LEFT JOIN bdterceros t ON t.idSistema = d.cliente LEFT JOIN contcuentas3 cc ON cc.contrato = p.contrato LEFT JOIN contatrasadas3 ca ON ca.contrato = p.contrato WHERE EXISTS (SELECT 1 FROM bdcuota c WHERE c.contrato = p.contrato)) consultaCuentasPagadas2 $P!{cliente} ORDER BY factura ASC]]></queryString>
+	<queryString><![CDATA[SELECT * FROM (SELECT p.contrato AS factura, d.vendedor AS vendedor, d.cliente AS cliente, t.id AS cedula, t.nombre AS nombre, d.fechaFactura AS fechaFactura, (SELECT cx.vencimiento FROM bdcxc cx WHERE cx.factura2 = d.factura AND cx.tipo IN ('FACT', 'SEPARE') AND cx.estado <> 'CANCELADA' ORDER BY cx.Id LIMIT 1) AS vencimiento, p.valorAprovado AS valorAprovado, LEFT(p.interes, 1000) AS interes2, p.totalInteres AS totalInteres, p.cuotas AS cuotas, (SELECT SUM(c.totalAbono) FROM bdcuota c WHERE c.contrato = p.contrato) AS SumaDetotalAbono, IFNULL(cc.CuentaDetotal2, '0') AS cuotasAbonadas, IFNULL(ca.CuentaDeestado, '0') AS cuotasAtrasadas FROM bdprestamo p INNER JOIN bdDocumentos d ON d.factura = p.factura2 AND d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.anulada = 0 LEFT JOIN bdterceros t ON t.idSistema = d.cliente LEFT JOIN contcuentas3 cc ON cc.contrato = p.contrato LEFT JOIN contatrasadas3 ca ON ca.contrato = p.contrato WHERE EXISTS (SELECT 1 FROM bdcuota c WHERE c.contrato = p.contrato)) consultaCuentasPagadas2 $P!{cliente} ORDER BY factura ASC]]></queryString>
 	<field name="factura" class="java.lang.String"/>
 	<field name="cliente" class="java.lang.String"/>
+	<field name="cedula" class="java.lang.String"/>
 	<field name="nombre" class="java.lang.String"/>
 	<field name="vendedor" class="java.lang.String"/>
 	<field name="fechaFactura" class="java.sql.Timestamp"/>
@@ -252,7 +253,7 @@
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{cedula}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="165" y="0" width="190" height="15" uuid="27f9f4d0-4697-4e7f-ac54-481ccca97957"/>

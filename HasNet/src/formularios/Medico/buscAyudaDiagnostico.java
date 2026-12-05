@@ -55,12 +55,12 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
             if (isSelected) {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getSelectionBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 20);
+                Font font = new Font("Arial", Font.PLAIN, 20);
                 setFont(font);
             } else {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 20);
+                Font font = new Font("Arial", Font.PLAIN, 20);
                 setFont(font);
             }
 
@@ -119,7 +119,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         btnEste2.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste2.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        btnEste2.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         btnEste2.setText("REGISTRAR");
         btnEste2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -138,7 +138,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -177,7 +177,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
         }
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

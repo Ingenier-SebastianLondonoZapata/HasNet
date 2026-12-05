@@ -57,6 +57,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     public VistaInformacionAdicional(java.awt.Frame parent, boolean modal, BigDecimal valor, Instancias instancias, String cliente, BigDecimal valorNeto) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal, txtTotalDinero, txtTotalGeneral);
         setResizable(false);
         this.setLocationRelativeTo(null);
         this.valorTotal = valor;
@@ -175,6 +176,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             javax.swing.JComponent etiquetaNumero, javax.swing.JComponent numero) {
         super(parent, true);
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal, txtTotalDinero, txtTotalGeneral);
         setResizable(false);
         this.soloInformacion = true;
         setTitle("Información adicional");
@@ -497,7 +499,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbCheque8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCheque8.setText("Tarjeta crédito:");
 
-        txtTarjetaCredito.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtTarjetaCredito.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtTarjetaCredito.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtTarjetaCredito.setText("0");
         txtTarjetaCredito.setName("Cheque"); // NOI18N
@@ -594,7 +596,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
-        txtPorcPropina.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtPorcPropina.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtPorcPropina.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPorcPropina.setText("0");
         txtPorcPropina.setName("Cheque"); // NOI18N

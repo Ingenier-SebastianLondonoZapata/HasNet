@@ -426,6 +426,8 @@ public class iFactura {
             parametros.clear();
             parametros.put("cliente", sql);
             parametros.put("encabezado", encabezado);
+            parametros.put("simbolo", instancia.getSimbolo());
+            parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
 
             IniciarReporte ini = new IniciarReporte(parametros, reporte, false, true, instancia);
             vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
@@ -449,8 +451,6 @@ public class iFactura {
             parametros.clear();
             parametros.put("cliente", sql);
             parametros.put("encabezado", encabezado);
-            parametros.put("simbolo", instancia.getSimbolo());
-            parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
 
             if (instancia.getRegimen().equals("")) {
                 parametros.put("regimen", "");
@@ -846,17 +846,6 @@ public class iFactura {
             parametros.put("encabezado", encabezado);
             parametros.put("simbolo", instancia.getSimbolo());
             parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
-//            parametros.put("50mil", mostradorBilletes(mil50));
-//            parametros.put("20mil", mostradorBilletes(mil20));
-//            parametros.put("10mil", mostradorBilletes(mil10));
-//            parametros.put("5mil", mostradorBilletes(mil5));
-//            parametros.put("2mil", mostradorBilletes(mil2));
-//            parametros.put("1mil", mostradorBilletes(mil1));
-//            parametros.put("Mil", mostradorBilletes(Mil));
-//            parametros.put("500", mostradorBilletes(pesos500));
-//            parametros.put("200", mostradorBilletes(pesos200));
-//            parametros.put("100", mostradorBilletes(pesos100));
-//            parametros.put("50", mostradorBilletes(pesos50));
 
             IniciarReporte ini = new IniciarReporte(parametros, reporte, false, true, instancia);
             vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
@@ -1170,6 +1159,8 @@ public class iFactura {
             parametros.clear();
             parametros.put("cliente", sql);
             parametros.put("encabezado", encabezado);
+            parametros.put("simbolo", instancia.getSimbolo());
+            parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
 
             IniciarReporte ini = new IniciarReporte(parametros, reporte, false, true, instancia);
             vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);

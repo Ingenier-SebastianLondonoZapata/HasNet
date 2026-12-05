@@ -97,7 +97,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblIncluye.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblIncluye.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblIncluye.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -144,7 +144,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         btnGuardar1.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -157,7 +157,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
         });
 
         btnNuevo1.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo1.setText("NUEVO");
         btnNuevo1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -173,7 +173,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
         txtDescripcion.setRows(3);
         jScrollPane1.setViewportView(txtDescripcion);
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit2.setText("Descripción");
 
@@ -182,7 +182,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
 
         txtNombre.setName("Nombre Grupo"); // NOI18N
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit3.setText("Nombre:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

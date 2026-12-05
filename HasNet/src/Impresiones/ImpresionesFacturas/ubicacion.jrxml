@@ -106,14 +106,14 @@
 <staticText>
 				<reportElement positionType="Float" x="0" y="0" width="94" height="14" uuid="92b56a3e-7d3b-4874-bf53-31a12b52f515"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Factura de venta No:]]></text>
 			</staticText>
 <textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="98" y="0" width="39" height="14" forecolor="#FF0000" uuid="4bfc21bd-e42c-400c-ab96-38dc9269ca37"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{factura}]]></textFieldExpression>
 			</textField>
@@ -123,14 +123,14 @@
 <textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="66" y="0" width="135" height="14" uuid="84b1a48c-21aa-409d-80e0-2cb2268325f9"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{vendedor}]]></textFieldExpression>
 			</textField>
 <staticText>
 				<reportElement positionType="Float" x="0" y="0" width="66" height="14" uuid="06dfd12c-4617-4448-a0fe-00067b65be0c"/>
 				<textElement>
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Vendedor:]]></text>
 			</staticText>
@@ -140,14 +140,14 @@
 <textField pattern="" isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="66" y="0" width="135" height="15" uuid="696d6313-6508-4191-ad23-4b337e143a72"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fechaFactura}]]></textFieldExpression>
 			</textField>
 <staticText>
 				<reportElement positionType="Float" x="0" y="0" width="66" height="14" uuid="02339eae-d26e-46fb-9d45-0f168f3baf0c"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9" isBold="true"/>
+					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Fecha factura:]]></text>
 			</staticText>
@@ -155,14 +155,14 @@
 <staticText>
 				<reportElement positionType="Float" x="16" y="65" width="96" height="14" uuid="ad63428b-fbe1-4ed6-bb3a-24b6ddabb049"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Producto]]></text>
 			</staticText>
 <staticText>
 				<reportElement positionType="Float" x="115" y="65" width="30" height="14" uuid="263b497e-fa63-46b4-96ef-a1bcf1497ca2"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Cant]]></text>
 			</staticText>
@@ -175,7 +175,7 @@
 <staticText>
 				<reportElement positionType="Float" x="148" y="65" width="67" height="14" uuid="a1c8abe3-f12d-4c5c-b25e-34d75e6e7254"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Ubicacion]]></text>
 			</staticText>
@@ -195,21 +195,21 @@
 			<textField isStretchWithOverflow="true">
 				<reportElement stretchType="RelativeToTallestObject" x="16" y="1" width="96" height="11" uuid="dd749596-f581-4aff-8fa9-d29e5e7d4bdc"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="8"/>
+					<font fontName="Arial" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.####">
 				<reportElement stretchType="RelativeToTallestObject" x="115" y="1" width="30" height="11" uuid="77fb6c6d-be25-452e-857e-a9957804b008"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="8"/>
+					<font fontName="Arial" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cant2}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToTallestObject" x="148" y="1" width="67" height="11" uuid="d6d3c4fb-7fc4-4cce-abe3-d1eebdcf1b96"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="8"/>
+					<font fontName="Arial" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ubicacion1}]]></textFieldExpression>
 			</textField>

@@ -47,7 +47,7 @@ public final class EstiloModal {
     public static final Color LINEA_TABLA = new Color(226, 231, 237);
 
     private static final String FUENTE = "Arial";
-    private static final String FUENTE_TITULOS = "Century Gothic";
+    private static final String FUENTE_TITULOS = "Arial";
     private static final String MARCA_ESTILIZADO = "estiloModalAplicado";
 
     private EstiloModal() {

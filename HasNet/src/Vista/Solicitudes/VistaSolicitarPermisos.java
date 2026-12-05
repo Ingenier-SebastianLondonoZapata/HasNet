@@ -178,15 +178,15 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
-        lbMensaje.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        lbMensaje.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         lbMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje.setText("#mensaje");
 
         pnlSolicitudPermiso.setBackground(new java.awt.Color(255, 255, 255));
-        pnlSolicitudPermiso.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Solicitar permiso", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        pnlSolicitudPermiso.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Solicitar permiso", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnSolicitarPermiso.setBackground(new java.awt.Color(0, 204, 102));
-        btnSolicitarPermiso.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnSolicitarPermiso.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnSolicitarPermiso.setText("SOLICITAR");
         btnSolicitarPermiso.setBorder(null);
         btnSolicitarPermiso.addActionListener(new java.awt.event.ActionListener() {
@@ -196,7 +196,7 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
         });
 
         jButton1.setBackground(new java.awt.Color(255, 153, 153));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jButton1.setText("CANCELAR");
         jButton1.setBorder(null);
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -206,7 +206,7 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
         });
 
         txtNota.setColumns(20);
-        txtNota.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtNota.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtNota.setLineWrap(true);
         txtNota.setRows(5);
         txtNota.setToolTipText("Nota");
@@ -241,10 +241,10 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
         );
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Permiso del administrador", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Permiso del administrador", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnSolicitarPermisoContrasenha.setBackground(new java.awt.Color(0, 204, 102));
-        btnSolicitarPermisoContrasenha.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnSolicitarPermisoContrasenha.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnSolicitarPermisoContrasenha.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnSolicitarPermisoContrasenha.setBorder(null);
         btnSolicitarPermisoContrasenha.addActionListener(new java.awt.event.ActionListener() {
@@ -253,7 +253,7 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
             }
         });
 
-        jPasswordField1.setFont(new java.awt.Font("Tahoma", 0, 28)); // NOI18N
+        jPasswordField1.setFont(new java.awt.Font("Arial", 0, 28)); // NOI18N
         jPasswordField1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -280,18 +280,18 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel3.setText("TIPO DE SOLICITUD:");
 
-        txtTipo.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        txtTipo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         txtTipo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTipo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTipo.setEnabled(false);
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbTitulo.setText("VALOR A SOLICITAR:");
 
-        txtValor.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtValor.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtValor.setEnabled(false);
@@ -327,7 +327,7 @@ public class VistaSolicitarPermisos extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        lbMensaje1.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbMensaje1.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbMensaje1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje1.setText("X");
         lbMensaje1.addMouseListener(new java.awt.event.MouseAdapter() {

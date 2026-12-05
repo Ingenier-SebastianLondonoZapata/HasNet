@@ -90,7 +90,7 @@ public final class dlgNovedad extends javax.swing.JDialog {
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnEste.setText("CONFIRMAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -116,24 +116,24 @@ public final class dlgNovedad extends javax.swing.JDialog {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText(" NOVEDAD");
 
-        lbTituloMedico.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbTituloMedico.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbTituloMedico.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTituloMedico.setText("El medico(a) ");
 
-        lbMedico.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        lbMedico.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbMedico.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMedico.setText("SEBASTIAN LONDOÑO ZAPATA");
 
-        lbTelefono4.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbTelefono4.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbTelefono4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTelefono4.setText("Nota");
 
         txtNota.setColumns(20);
-        txtNota.setFont(new java.awt.Font("Century Gothic", 2, 18)); // NOI18N
+        txtNota.setFont(new java.awt.Font("Arial", 2, 18)); // NOI18N
         txtNota.setLineWrap(true);
         txtNota.setRows(3);
         txtNota.setWrapStyleWord(true);
@@ -141,12 +141,12 @@ public final class dlgNovedad extends javax.swing.JDialog {
         txtNota.setEnabled(false);
         jScrollPane1.setViewportView(txtNota);
 
-        lbTelefono5.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbTelefono5.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbTelefono5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTelefono5.setText("Horario de bloqueo");
 
         lbFecha.setColumns(20);
-        lbFecha.setFont(new java.awt.Font("Century Gothic", 2, 18)); // NOI18N
+        lbFecha.setFont(new java.awt.Font("Arial", 2, 18)); // NOI18N
         lbFecha.setLineWrap(true);
         lbFecha.setRows(1);
         lbFecha.setWrapStyleWord(true);

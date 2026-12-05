@@ -185,7 +185,7 @@ public class PanelGrupos extends JPanel {
 
         // Texto centrado con word-wrap
         g2.setColor(Color.WHITE);
-        g2.setFont(new Font("Century Gothic", Font.BOLD, 14));
+        g2.setFont(new Font("Arial", Font.BOLD, 14));
         dibujarTexto(g2, g.getNombre(), x, y, CARD_W, CARD_H);
     }
 

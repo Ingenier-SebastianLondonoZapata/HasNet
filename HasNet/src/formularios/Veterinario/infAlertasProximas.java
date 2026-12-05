@@ -73,7 +73,7 @@ public class infAlertasProximas extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -113,18 +113,18 @@ public class infAlertasProximas extends javax.swing.JInternalFrame {
     } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
         e1.printStackTrace();
     }
-    dtFecha.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 16));
+    dtFecha.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 16));
     dtFecha.addCommitListener(new datechooser.events.CommitListener() {
         public void onCommit(datechooser.events.CommitEvent evt) {
             dtFechaOnCommit(evt);
         }
     });
 
-    jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    jLabel1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     jLabel1.setText("FECHA:");
 
     btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-    btnGuardar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    btnGuardar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
     btnGuardar.setText("GUARDAR");
     btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -142,7 +142,7 @@ public class infAlertasProximas extends javax.swing.JInternalFrame {
     });
 
     jButton3.setBackground(new java.awt.Color(241, 148, 138));
-    jButton3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    jButton3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     jButton3.setText("REPORTES");
     jButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     jButton3.addActionListener(new java.awt.event.ActionListener() {
@@ -151,7 +151,7 @@ public class infAlertasProximas extends javax.swing.JInternalFrame {
         }
     });
 
-    cmbTipo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+    cmbTipo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
     cmbTipo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "PELUQUERIA", "VACUNACIÓN" }));
     cmbTipo.addItemListener(new java.awt.event.ItemListener() {
         public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -159,7 +159,7 @@ public class infAlertasProximas extends javax.swing.JInternalFrame {
         }
     });
 
-    jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    jLabel2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
     jLabel2.setText("TIPO:");
 

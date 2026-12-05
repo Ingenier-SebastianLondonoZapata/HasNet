@@ -19,6 +19,8 @@ public final class ReportesTesoreria {
     private static final String TIPO_GASTO = "tipoGasto";
     private static final String ESTADO = "estadoRegistro";
     private static final String ANULADOS = "anulados";
+    private static final String PROPINAS_ANULADAS = "propinasAnuladas";
+    private static final String INCLUIR_ANULADAS = "incluir";
 
     private ReportesTesoreria() {
     }
@@ -95,9 +97,15 @@ public final class ReportesTesoreria {
 
     public static DefinicionReporte propinas() {
         return new DefinicionReporte("Reporte de propinas")
-                .accion("Generar", "Reporte de propinas", s -> instancias().getReporte().verRepPropinas(new CondicionSql()
-                .y("totalPropina > 0")
-                .entreFechas("fechaFactura", s.getFechaInicial(), s.getFechaFinal())
-                .where(), s.encabezadoFechas("Propinas")));
+                .filtro(FiltroOpcion.de(PROPINAS_ANULADAS, "Facturas anuladas",
+                        new OpcionFiltro("Incluir", INCLUIR_ANULADAS), new OpcionFiltro("No incluir", "excluir")))
+                .accion("Generar", "Reporte de propinas", s -> {
+                    boolean incluirAnuladas = INCLUIR_ANULADAS.equals(s.valor(PROPINAS_ANULADAS));
+                    instancias().getReporte().verRepPropinas(new CondicionSql()
+                            .y("totalPropina > 0")
+                            .ySi(!incluirAnuladas, "d.anulada = 0")
+                            .entreFechas("fechaFactura", s.getFechaInicial(), s.getFechaFinal())
+                            .where(), s.encabezadoFechas(incluirAnuladas ? "Propinas" : "Propinas (sin anuladas)"));
+                });
     }
 }

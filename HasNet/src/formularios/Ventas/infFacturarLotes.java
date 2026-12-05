@@ -110,10 +110,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Cliente:");
 
-        txtCliente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCliente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 txtClienteKeyPressed(evt);
@@ -123,10 +123,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        lbVendedor6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbVendedor6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbVendedor6.setText("Mes a facturar:");
 
-        cmbMes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbMes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }));
         cmbMes.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -199,7 +199,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
 
-        cmbClientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbClientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         jButton2.setText("GENERAR");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -208,11 +208,11 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        lbAbono.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbAbono.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbAbono.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbAbono.setText("Lote No.");
 
-        txtLote.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        txtLote.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtLote.setForeground(new java.awt.Color(255, 0, 0));
         txtLote.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtLote.setText("1");
@@ -315,13 +315,13 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel1.setText("Plazo:");
 
-        txtDiasPlazo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        txtFechaFactura.setFieldFont(new java.awt.Font("Century Gothic", java.awt.Font.PLAIN, 12));
+        txtFechaFactura.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFechaFactura.addCommitListener(new datechooser.events.CommitListener() {
             public void onCommit(datechooser.events.CommitEvent evt) {
                 txtFechaFacturaOnCommit(evt);
@@ -367,10 +367,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
         );
 
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel3.setText("Identificación:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtIdKeyReleased(evt);
@@ -379,7 +379,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         chkPendientes.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkPendientes);
-        chkPendientes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        chkPendientes.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkPendientes.setText("Solo pendientes");
         chkPendientes.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -387,10 +387,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel4.setText("Nombre:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtNombreKeyReleased(evt);
@@ -399,7 +399,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         chkTodos.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkTodos);
-        chkTodos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        chkTodos.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkTodos.setText("Todos");
         chkTodos.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -407,7 +407,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        tblClientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblClientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -466,7 +466,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         chkNinguno.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkNinguno);
-        chkNinguno.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        chkNinguno.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkNinguno.setSelected(true);
         chkNinguno.setText("Ninguno");
         chkNinguno.addItemListener(new java.awt.event.ItemListener() {
@@ -475,12 +475,12 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        lbAbono1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbAbono1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbAbono1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbAbono1.setText("Cant Registros:");
 
         txtCantidadRegistros.setEditable(false);
-        txtCantidadRegistros.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCantidadRegistros.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCantidadRegistros.setForeground(new java.awt.Color(255, 0, 0));
         txtCantidadRegistros.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidadRegistros.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -787,7 +787,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 String infoEmpresa = metodosGenerales.convertToMultiline(instancias.getInformacionEmpresaReimpresion() + "\n" + (nodo == null ? "" : nodo.getResolucion()));
 
                 new GeneradorReporteFactura(instancias).ver_Factura("", infoEmpresa, instancias.getLegal(), encabezado, instancias.getPie(), tipo,
-                        factura[0].toString(), false, titulo, impresora, false);
+                        factura[0].toString(), false, titulo, impresora);
 
                 try {
                     Thread.sleep(2000);

@@ -96,10 +96,10 @@ public class nuevaMascota extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbTelefono.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbTelefono.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono.setText("Teléfono: ");
 
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTelefono.setEnabled(false);
         txtTelefono.setName("Teléfono"); // NOI18N
@@ -112,7 +112,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.setEnabled(false);
         txtNombre.setName("Razón social"); // NOI18N
@@ -122,10 +122,10 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon.setText("Razón social: ");
 
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit.setName("Nit"); // NOI18N
         txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -133,7 +133,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("CC/Nit: *");
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
@@ -181,11 +181,11 @@ public class nuevaMascota extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Mascota: *");
 
         txtCodigo.setEditable(false);
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setName("Codigo"); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -199,10 +199,10 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("Nombre: *");
 
-        txtNombreMascota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombreMascota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombreMascota.setName("Nombre"); // NOI18N
         txtNombreMascota.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -215,7 +215,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbDireccion2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion2.setText("F.Nacimiento:*");
 
         try {
@@ -223,7 +223,7 @@ public class nuevaMascota extends javax.swing.JDialog {
         } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
             e1.printStackTrace();
         }
-        txtFecha.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        txtFecha.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFecha.addSelectionChangedListener(new datechooser.events.SelectionChangedListener() {
             public void onSelectionChange(datechooser.events.SelectionChangedEvent evt) {
                 txtFechaOnSelectionChange(evt);
@@ -235,17 +235,17 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbTelefono1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbTelefono1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTelefono1.setText("Especie: *");
 
-        cmbEspecie.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbEspecie.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbEspecie.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Perro", "Gato", "Ave" }));
 
-        lbTelefono2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbTelefono2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono2.setText("Raza:");
 
         txtRaza.setBackground(new java.awt.Color(255, 204, 204));
-        txtRaza.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRaza.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRaza.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtRazaKeyReleased(evt);
@@ -304,7 +304,7 @@ public class nuevaMascota extends javax.swing.JDialog {
         );
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -317,7 +317,7 @@ public class nuevaMascota extends javax.swing.JDialog {
         });
 
         btnEliminar.setBackground(new java.awt.Color(241, 148, 138));
-        btnEliminar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnEliminar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnEliminar.setText("CANCELAR");
         btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));

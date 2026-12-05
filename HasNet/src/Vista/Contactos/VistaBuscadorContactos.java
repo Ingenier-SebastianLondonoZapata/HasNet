@@ -85,7 +85,7 @@ public class VistaBuscadorContactos extends javax.swing.JDialog {
 
         javax.swing.JLabel lbFiltro = new javax.swing.JLabel("Filtrar por:");
         Vista.Estilos.EstiloFormulario.etiqueta(lbFiltro);
-        lbFiltroActual.setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 13));
+        lbFiltroActual.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 13));
         lbFiltroActual.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
         lbFiltroActual.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbFiltroActual.setPreferredSize(new java.awt.Dimension(110, 34));

@@ -75,7 +75,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("CONVENIOS");
 
@@ -92,16 +92,16 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("Nit:");
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Convenio:");
 
         txtDato2.setEditable(false);
 
         btnBuscTerceros.setBackground(new java.awt.Color(247, 196, 69));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/cliente.png"))); // NOI18N
         btnBuscTerceros.setText("CLIENTES      ");
@@ -114,7 +114,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon2.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Razon social:");
 
         txtRazon.setEditable(false);
@@ -128,7 +128,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Calibri", 1, 13)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         jLabel1.setText("Los porcentajes podran ser modificados, solo despues de guardar el convenio.");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
@@ -183,7 +183,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         btnActualizar1.setBackground(new java.awt.Color(0, 0, 0));
-        btnActualizar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnActualizar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnActualizar1.setForeground(new java.awt.Color(255, 255, 255));
         btnActualizar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar1.setText("MODIFICAR  ");
@@ -198,7 +198,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         });
 
         btnGuardar1.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR       ");
@@ -217,7 +217,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         });
 
         btnBuscar.setBackground(new java.awt.Color(204, 102, 255));
-        btnBuscar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnBuscar.setText("BUSCAR        ");
@@ -231,7 +231,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         });
 
         btnNuevo.setBackground(new java.awt.Color(255, 204, 51));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
         btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO         ");

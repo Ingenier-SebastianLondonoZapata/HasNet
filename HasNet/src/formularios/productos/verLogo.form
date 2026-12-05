@@ -76,7 +76,7 @@
         <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTitulo">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Century Gothic" size="16" style="1" />
+              <Font name="Arial" size="16" style="1" />
             </Property>
             <Property name="horizontalAlignment" type="int" value="0" />
             <Property name="text" type="java.lang.String" value="NOMBRE DE LA IMAGEN" />

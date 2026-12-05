@@ -96,15 +96,15 @@ public class buscPlaca1 extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         filtro.add(rd1);
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         rd1.setSelected(true);
         rd1.setText("Nombre");
 
         filtro.add(rd2);
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         rd2.setText("Placa");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -129,7 +129,7 @@ public class buscPlaca1 extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtIdActionPerformed(evt);
@@ -142,7 +142,7 @@ public class buscPlaca1 extends javax.swing.JDialog {
         });
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

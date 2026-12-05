@@ -238,7 +238,7 @@ public class VistaResolucion extends javax.swing.JDialog {
 
         pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTitulo.setText("Datos de la resolución");
 
         lbDescripcion.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
@@ -296,7 +296,7 @@ public class VistaResolucion extends javax.swing.JDialog {
         txtConsecutivo.setToolTipText("Número que tomará el próximo documento. Solo se puede aumentar; los números que se salten no se usarán.");
 
         btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnCancelar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnCancelar.setText("Cancelar");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
@@ -306,7 +306,7 @@ public class VistaResolucion extends javax.swing.JDialog {
         });
 
         btnAceptar.setBackground(new java.awt.Color(46, 204, 113));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnAceptar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnAceptar.setText("Guardar");
         btnAceptar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {

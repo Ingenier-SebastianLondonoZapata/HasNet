@@ -53,7 +53,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
 
         JTableHeader th;
         th = tblRegistros.getTableHeader();
-        Font fuente = new Font("Century Gothic", Font.BOLD, 18);
+        Font fuente = new Font("Arial", Font.BOLD, 18);
         th.setFont(fuente);
         lbFecha.setVisible(false);
         lbFecha1.setVisible(false);
@@ -109,7 +109,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbMedico.setFont(new java.awt.Font("Century Gothic", 1, 1)); // NOI18N
+        lbMedico.setFont(new java.awt.Font("Arial", 1, 1)); // NOI18N
         lbMedico.setForeground(new java.awt.Color(255, 255, 255));
         lbMedico.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMedico.setText("DOCTORES");
@@ -122,11 +122,11 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbTitulo1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbTitulo1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbTitulo1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo1.setText("DOCTORES");
 
-        tblDoctores.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        tblDoctores.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         tblDoctores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {""},
@@ -158,7 +158,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
         jScrollPane2.setViewportView(tblDoctores);
         tblDoctores.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -201,11 +201,11 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
             tblRegistros.getColumnModel().getColumn(3).setMaxWidth(0);
         }
 
-        lbFecha.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbFecha.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbFecha.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbFecha.setText(".");
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 25)); // NOI18N
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 25)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("AGENDA");
 
@@ -252,7 +252,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblRegistros1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblRegistros1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblRegistros1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -270,13 +270,13 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
         });
         jScrollPane4.setViewportView(tblRegistros1);
 
-        lbTitulo2.setFont(new java.awt.Font("Century Gothic", 1, 38)); // NOI18N
+        lbTitulo2.setFont(new java.awt.Font("Arial", 1, 38)); // NOI18N
         lbTitulo2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo2.setText("AGENDA");
 
         jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
 
-        lbFecha1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbFecha1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbFecha1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbFecha1.setText("jLabel1");
 
@@ -311,7 +311,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        dtFecha.setFont(new java.awt.Font("Century Gothic", 1, 19)); // NOI18N
+        dtFecha.setFont(new java.awt.Font("Arial", 1, 19)); // NOI18N
         dtFecha.addMouseWheelListener(new java.awt.event.MouseWheelListener() {
             public void mouseWheelMoved(java.awt.event.MouseWheelEvent evt) {
                 dtFechaMouseWheelMoved(evt);
@@ -323,7 +323,7 @@ public class infAgendaConsulta extends javax.swing.JInternalFrame {
             }
         });
 
-        lbTitulo4.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbTitulo4.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTitulo4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo4.setText("FECHA");
 

@@ -1,12 +1,10 @@
 package Vista.Cartera;
 
-import Dao.Ventas.DaoPlanSepare;
 import Controlador.Alertas.ControladorAlertas;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
 import Procesos.Facturacion.Vista.SelectorComprobanteFacturacion;
 import Procesos.Facturacion.Servicio.ServicioFacturacionDocumentos;
 import Impresiones.ImpresionesAbonos.GeneradorReporteAbono;
-import clases.Cartera.ndCxc;
 import Utilidades.DatosMaestra;
 import clases.Instancias;
 import clases.Ventas.ndGarantia;
@@ -93,6 +91,8 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
     public VistaAbonos() {
 
         initComponents();
+
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotalAbonos, txtTotalizado);
         configurarColoresRegistros();
         configurarTablaCuotas();
         tblCartera.setDefaultRenderer(Object.class, new cambiarColorTabla(10, 0));
@@ -485,7 +485,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbNit.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtNit.setEditable(false);
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit.setName("CC/NIT"); // NOI18N
         txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -500,7 +500,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbNombre.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("CC/NIT"); // NOI18N
         txtNombre.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -520,7 +520,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbValor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtValor.setEditable(false);
-        txtValor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtValor.setName("CC/NIT"); // NOI18N
         txtValor.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -629,7 +629,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbTituloMediosPago.setForeground(new java.awt.Color(120, 130, 140));
         lbTituloMediosPago.setText("MEDIOS DE PAGO");
-        lbTituloMediosPago.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        lbTituloMediosPago.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         lbTituloMediosPago.setPreferredSize(new java.awt.Dimension(10, 18));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -642,7 +642,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbTituloDeducciones.setForeground(new java.awt.Color(120, 130, 140));
         lbTituloDeducciones.setText("RETENCIONES, DESCUENTOS Y NÚMERO DE COMPROBANTE");
-        lbTituloDeducciones.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        lbTituloDeducciones.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         lbTituloDeducciones.setPreferredSize(new java.awt.Dimension(10, 18));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -671,7 +671,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
         jPanel9.add(lbEfectivo, gridBagConstraints);
 
-        txtEfectivo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEfectivo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEfectivo.setName("Efectivo"); // NOI18N
         txtEfectivo.setPreferredSize(new java.awt.Dimension(100, 28));
         txtEfectivo.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -709,7 +709,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
         jPanel9.add(lbEfectivo1, gridBagConstraints);
 
-        txtIva.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIva.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIva.setName("Efectivo"); // NOI18N
         txtIva.setPreferredSize(new java.awt.Dimension(100, 28));
         txtIva.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -734,7 +734,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 10, 0, 8);
         jPanel9.add(txtIva, gridBagConstraints);
 
-        txtIca.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIca.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIca.setName("Cheque"); // NOI18N
         txtIca.setPreferredSize(new java.awt.Dimension(100, 28));
         txtIca.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -767,7 +767,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
         jPanel9.add(lbCheque1, gridBagConstraints);
 
-        txtCheque.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCheque.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCheque.setName("Cheque"); // NOI18N
         txtCheque.setPreferredSize(new java.awt.Dimension(100, 28));
         txtCheque.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -813,7 +813,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
         jPanel9.add(lbTargeta, gridBagConstraints);
 
-        txtTargeta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTargeta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTargeta.setName("Tarjeta"); // NOI18N
         txtTargeta.setPreferredSize(new java.awt.Dimension(100, 28));
         txtTargeta.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -846,7 +846,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
         jPanel9.add(lbTargeta1, gridBagConstraints);
 
-        txtFuente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFuente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFuente.setName("Tarjeta"); // NOI18N
         txtFuente.setPreferredSize(new java.awt.Dimension(100, 28));
         txtFuente.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -866,7 +866,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
         jPanel9.add(txtFuente, gridBagConstraints);
 
-        txtOtro.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtOtro.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtOtro.setName("Nota credito"); // NOI18N
         txtOtro.setPreferredSize(new java.awt.Dimension(100, 28));
         txtOtro.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -899,7 +899,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
         jPanel9.add(lbNC1, gridBagConstraints);
 
-        txtNC.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNC.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNC.setName("Nota credito"); // NOI18N
         txtNC.setPreferredSize(new java.awt.Dimension(100, 28));
         txtNC.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -932,7 +932,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
         jPanel9.add(lbNC, gridBagConstraints);
 
-        txtDescuentos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDescuentos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDescuentos.setName("Nota credito"); // NOI18N
         txtDescuentos.setPreferredSize(new java.awt.Dimension(100, 28));
         txtDescuentos.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -978,7 +978,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(10, 0, 0, 8);
         jPanel9.add(lbComprobante, gridBagConstraints);
 
-        txtComprobante.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtComprobante.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtComprobante.setName("Comprobante"); // NOI18N
         txtComprobante.setPreferredSize(new java.awt.Dimension(10, 28));
         txtComprobante.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1112,7 +1112,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         );
 
         txtAbonado.setEditable(false);
-        txtAbonado.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtAbonado.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtAbonado.setName("CC/NIT"); // NOI18N
         txtAbonado.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -1132,7 +1132,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbPendiente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtPendiente.setEditable(false);
-        txtPendiente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtPendiente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPendiente.setName("CC/NIT"); // NOI18N
         txtPendiente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -1229,7 +1229,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
             }
         ));
-        tblCartera.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblCartera.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblCartera.setRowHeight(24);
         tblCartera.getTableHeader().setReorderingAllowed(false);
         tblCartera.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1247,13 +1247,13 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         lbAbono.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbAbono.setText("Abono No.");
-        lbAbono.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbAbono.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         txtNoAbono.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         txtNoAbono.setForeground(new java.awt.Color(255, 0, 0));
         txtNoAbono.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtNoAbono.setText("3");
-        txtNoAbono.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        txtNoAbono.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
 
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
         pnlFormulario.setLayout(pnlFormularioLayout);
@@ -1323,7 +1323,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 17)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
         tblRegistros.setRowHeight(24);
         tblRegistros.getTableHeader().setReorderingAllowed(false);
         tblRegistros.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1371,7 +1371,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbNit6.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
 
         cmbTipo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "CUENTAS POR COBRAR", "DOMICILIOS POR COBRAR", "CUENTAS POR PAGAR" }));
-        cmbTipo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        cmbTipo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         cmbTipo.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbTipoItemStateChanged(evt);
@@ -1388,7 +1388,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbVendedor.setText("Vendedor");
         lbVendedor.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtNombreFiltro.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNombreFiltro.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNombreFiltro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtNombreFiltroActionPerformed(evt);
@@ -1400,7 +1400,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtVendedorFiltro.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtVendedorFiltro.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtVendedorFiltro.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtVendedorFiltroKeyReleased(evt);
@@ -1416,14 +1416,14 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbNit2.setText("Número factura");
         lbNit2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtConsecutivo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtConsecutivo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtConsecutivo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtConsecutivoKeyReleased(evt);
             }
         });
 
-        txtDocumentoFiltro.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtDocumentoFiltro.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtDocumentoFiltro.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtDocumentoFiltroKeyReleased(evt);
@@ -1436,7 +1436,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbNit7.setText("Otro consecutivo");
         lbNit7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtConseManual.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtConseManual.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtConseManual.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtConseManualKeyReleased(evt);
@@ -1444,7 +1444,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "TODAS", "VENCIDA", "ALERTA", "OK" }));
-        jComboBox1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jComboBox1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jComboBox1.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 jComboBox1ItemStateChanged(evt);
@@ -1454,7 +1454,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbMes.setText("Mes");
         lbMes.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtMes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtMes.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtMes.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMesKeyReleased(evt);
@@ -1464,7 +1464,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbPlaca.setText("Placa");
         lbPlaca.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtPlaca.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtPlaca.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPlacaKeyReleased(evt);
@@ -1555,7 +1555,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         txtTotalizado.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         txtTotalizado.setText("TOTALIZADO DOMICILIOS: 0");
-        txtTotalizado.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        txtTotalizado.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -1614,22 +1614,22 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         txtTelefono.setName("Teléfono"); // NOI18N
 
         lbTelefono.setText("Teléfono");
-        lbTelefono.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTelefono.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbCelular.setText("Celular");
-        lbCelular.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCelular.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbRazon.setText("Nombre");
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtDireccion.setEditable(false);
         txtDireccion.setName("Dirección"); // NOI18N
 
         lbDireccion.setText("Dirección");
-        lbDireccion.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbDireccion.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbNit1.setText("Documento");
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtNombre1.setEditable(false);
         txtNombre1.setName("Razón social"); // NOI18N
@@ -1703,10 +1703,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         jPanel4.setTitulo("Datos del crédito");
 
         lbCelular1.setText("Fecha primer pago");
-        lbCelular1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCelular1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         lbRazon1.setText("Valor financiado");
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtValorAprovado.setEditable(false);
         txtValorAprovado.setName("Razón social"); // NOI18N
@@ -1720,13 +1720,13 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbTelefono3.setText("Número de cuotas");
-        lbTelefono3.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTelefono3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtCuotas.setEditable(false);
         txtCuotas.setText("0");
 
         lbDireccion3.setText("Interés por cuota (%)");
-        lbDireccion3.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbDireccion3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtInteres.setEditable(false);
         txtInteres.setText("0");
@@ -1742,19 +1742,19 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbTelefono5.setText("Cuotas pagadas");
-        lbTelefono5.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTelefono5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtCuotas1.setEditable(false);
         txtCuotas1.setText("0");
 
         lbNit12.setText("No. crédito");
-        lbNit12.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbNit12.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtContrato.setEditable(false);
         txtContrato.setName("Empresa"); // NOI18N
 
         lbRazon2.setText("Vendedor");
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtVendedor.setEditable(false);
         txtVendedor.setName("Razón social"); // NOI18N
@@ -1840,7 +1840,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblCuotas.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        tblCuotas.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         tblCuotas.setRowHeight(24);
         tblCuotas.getTableHeader().setReorderingAllowed(false);
         tblCuotas.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1861,10 +1861,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         pnlResumenCredito.setTitulo("Resumen del abono");
 
         lbDireccion4.setText("Saldo del crédito");
-        lbDireccion4.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        lbDireccion4.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
 
         txtTotalIntereses.setEditable(false);
-        txtTotalIntereses.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        txtTotalIntereses.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         txtTotalIntereses.setName("Dirección"); // NOI18N
         txtTotalIntereses.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1873,7 +1873,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbTelefono4.setText("Valor a abonar");
-        lbTelefono4.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        lbTelefono4.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         lbTelefono4.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbTelefono4KeyReleased(evt);
@@ -1882,7 +1882,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
         txtAbonar.setEditable(false);
         txtAbonar.setText("0");
-        txtAbonar.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        txtAbonar.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         txtAbonar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtAbonarActionPerformed(evt);
@@ -1968,10 +1968,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         jPanel8.setTitulo("Medios de pago");
 
         lbCreditoEfectivo.setText("Efectivo");
-        lbCreditoEfectivo.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCreditoEfectivo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtCreditoEfectivo.setText("$ 0");
-        txtCreditoEfectivo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCreditoEfectivo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCreditoEfectivo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMedioCreditoKeyReleased(evt);
@@ -1982,10 +1982,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbCreditoTarjeta.setText("Tarjeta");
-        lbCreditoTarjeta.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCreditoTarjeta.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtCreditoTarjeta.setText("$ 0");
-        txtCreditoTarjeta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCreditoTarjeta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCreditoTarjeta.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMedioCreditoKeyReleased(evt);
@@ -1996,10 +1996,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbCreditoCheque.setText("Cheque");
-        lbCreditoCheque.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCreditoCheque.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtCreditoCheque.setText("$ 0");
-        txtCreditoCheque.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCreditoCheque.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCreditoCheque.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMedioCreditoKeyReleased(evt);
@@ -2010,10 +2010,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
 
         lbCreditoNC.setText("Nota crédito");
-        lbCreditoNC.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbCreditoNC.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtCreditoNC.setText("$ 0");
-        txtCreditoNC.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCreditoNC.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCreditoNC.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMedioCreditoKeyReleased(evt);
@@ -2104,7 +2104,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
 
         txtFactura.setEditable(false);
-        txtFactura.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFactura.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFactura.setName("CC/NIT"); // NOI18N
         txtFactura.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -2127,7 +2127,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtBodega.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtBodega.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtBodega.setName("CC/NIT"); // NOI18N
         txtBodega.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -3631,17 +3631,10 @@ private void mostrarColumnaSeleccion(boolean visible) {
     }
 
     private void imprimirAbono(String referencia) {
-        if (!ControladorAlertas.option("¿Desea imprimir abono?")) {
-            return;
-        }
-
-        new GeneradorReporteAbono(instancias).verAbonoGeneral(referencia, "Original", instancias.getInformacionEmpresaCompleto());
-
-        if (!ControladorAlertas.option("¿Desea imprimir copia?")) {
-            return;
-        }
-
-        new GeneradorReporteAbono(instancias).verAbonoGeneral(referencia, "Copia", instancias.getInformacionEmpresaCompleto());
+        GeneradorReporteAbono generador = new GeneradorReporteAbono(instancias);
+        new Impresiones.Documentos.ServicioImpresionDocumentos().imprimir(Impresiones.Documentos.TipoDocumentoImpresion.ABONO,
+                (copia, imprimirDirecto) -> generador.imprimirAbono(referencia,
+                        Impresiones.Documentos.ServicioImpresionDocumentos.etiquetaCopia(copia), imprimirDirecto));
     }
 
     public void actualizarConsecutivo() {
@@ -4399,13 +4392,10 @@ private void mostrarColumnaSeleccion(boolean visible) {
     }
 
     private void imprimirPago(String pago) {
-        if (!ControladorAlertas.option("¿Desea imprimir el pago?")) {
-            return;
-        }
-        new GeneradorReporteAbono(instancias).verPago(pago, "Original");
-        if (ControladorAlertas.option("¿Desea imprimir copia?")) {
-            new GeneradorReporteAbono(instancias).verPago(pago, "Copia");
-        }
+        GeneradorReporteAbono generador = new GeneradorReporteAbono(instancias);
+        new Impresiones.Documentos.ServicioImpresionDocumentos().imprimir(Impresiones.Documentos.TipoDocumentoImpresion.ABONO,
+                (copia, imprimirDirecto) -> generador.imprimirPago(pago,
+                        Impresiones.Documentos.ServicioImpresionDocumentos.etiquetaCopia(copia), imprimirDirecto));
     }
 
     private void guardarPago() {
@@ -4425,7 +4415,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
 
         String pago = funcionalidadPagos.obtenerConsecutivoPago();
 
-        if (!instancias.getEgresos().validarVigenciaComprobante()) {
+        if (!instancias.getGastos().validarVigenciaComprobante()) {
             return;
         }
 
@@ -4470,7 +4460,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
         String pago = funcionalidadPagos.obtenerConsecutivoPago();
         ModeloContacto nodo = instancias.getSql().getDatosTercero(txtNit.getText());
 
-        if (!instancias.getEgresos().validarVigenciaComprobante()) {
+        if (!instancias.getGastos().validarVigenciaComprobante()) {
             return;
         }
 

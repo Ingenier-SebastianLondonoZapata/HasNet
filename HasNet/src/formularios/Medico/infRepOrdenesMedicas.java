@@ -81,35 +81,35 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Paciente:");
 
-        txtCliente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCliente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtClienteKeyReleased(evt);
             }
         });
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("EPS:");
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit3.setText("Medico atiende:");
 
-        cmbMedico.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        cmbMedico.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
-        lbPlaca.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbPlaca.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbPlaca.setText("Procedimiento:");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCodigoKeyReleased(evt);
             }
         });
 
-        txtProveedor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtProveedor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtProveedor.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtProveedorKeyReleased(evt);
@@ -158,7 +158,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
         btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -169,7 +169,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnRemCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemCliente.setForeground(new java.awt.Color(153, 0, 0));
         btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -180,7 +180,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnAggProd3.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProd3.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProd3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProd3.setForeground(new java.awt.Color(255, 255, 255));
         btnAggProd3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProd3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -191,7 +191,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnRemProd3.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProd3.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProd3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProd3.setForeground(new java.awt.Color(153, 0, 0));
         btnRemProd3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProd3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -202,7 +202,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnAggProd4.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProd4.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProd4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProd4.setForeground(new java.awt.Color(255, 255, 255));
         btnAggProd4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProd4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -213,7 +213,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnRemProd4.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProd4.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProd4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProd4.setForeground(new java.awt.Color(153, 0, 0));
         btnRemProd4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProd4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -224,7 +224,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnAggProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProd.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProd.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProd.setForeground(new java.awt.Color(255, 255, 255));
         btnAggProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -235,7 +235,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         });
 
         btnRemProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProd.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProd.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProd.setForeground(new java.awt.Color(153, 0, 0));
         btnRemProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -296,7 +296,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
-        cmbCientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbCientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
         jPanel11.setLayout(jPanel11Layout);
@@ -327,32 +327,32 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit8.setText("Fecha inicial:");
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit9.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit9.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit9.setText("Fecha final:");
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         chkHojaCalculo.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkHojaCalculo);
-        chkHojaCalculo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkHojaCalculo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkHojaCalculo.setText("Hoja de calculo");
         chkHojaCalculo.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkHojaCalculo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
         btnImpresa.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(btnImpresa);
-        btnImpresa.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnImpresa.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnImpresa.setSelected(true);
         btnImpresa.setText("En pantalla");
         btnImpresa.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         btnImpresa.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
-        lbNit11.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit11.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit11.setText("Versión:");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -397,7 +397,7 @@ public class infRepOrdenesMedicas extends javax.swing.JPanel {
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton2.setBackground(new java.awt.Color(46, 204, 113));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jButton2.setText("Generar");
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.addActionListener(new java.awt.event.ActionListener() {

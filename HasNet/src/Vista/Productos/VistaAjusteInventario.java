@@ -239,7 +239,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         lbNit3 = new Vista.Estilos.Componentes.Etiqueta();
         txtValor = new Vista.Estilos.Componentes.CampoTexto();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -286,14 +286,14 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
         lbProducto.setText("Producto:");
-        lbProducto.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbProductoKeyReleased(evt);
             }
         });
 
-        txtCodigoProducto.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        txtCodigoProducto.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtCodigoProducto.setName("combo"); // NOI18N
         txtCodigoProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -396,7 +396,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         }
 
         lbProducto1.setText("Cantidad:");
-        lbProducto1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProducto1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbProducto1KeyReleased(evt);
@@ -407,7 +407,7 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         txtCantidad.setText("1");
         txtCantidad.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCantidad.setEnabled(false);
-        txtCantidad.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCantidad.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCantidad.setName("combo"); // NOI18N
         txtCantidad.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -472,10 +472,10 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         });
 
         lbNit4.setText("Tipo ajuste:");
-        lbNit4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         cmbTipoAjuste.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ajustes Entrada", "Ajuste Salida" }));
-        cmbTipoAjuste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbTipoAjuste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbTipoAjuste.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbTipoAjusteItemStateChanged(evt);
@@ -483,20 +483,20 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         });
 
         lbNit5.setText("Ajuste #:");
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         lbNoFactura.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbNoFactura.setForeground(new java.awt.Color(255, 0, 0));
         lbNoFactura.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNoFactura.setText("3");
-        lbNoFactura.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNoFactura.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
 
         lbNit6.setText("Fecha ajuste:");
-        lbNit6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         txtFecha.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         txtFecha.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtFecha.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        txtFecha.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout pnlBotonesLayout = new javax.swing.GroupLayout(pnlBotones);
         pnlBotones.setLayout(pnlBotonesLayout);
@@ -545,26 +545,26 @@ public class VistaAjusteInventario extends javax.swing.JInternalFrame implements
         );
 
         lbProductos.setText("Productos:");
-        lbProductos.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbProductos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         lbCantProductos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbCantProductos.setText("0");
-        lbCantProductos.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCantProductos.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         lbUnidades.setText("Unidades:");
-        lbUnidades.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbUnidades.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         lbCantUnidades.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbCantUnidades.setText("0");
-        lbCantUnidades.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCantUnidades.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         lbNit3.setText("Valor ajuste:");
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         txtValor.setEditable(false);
         txtValor.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtValor.setText("0");
-        txtValor.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         javax.swing.GroupLayout pnlTotalesLayout = new javax.swing.GroupLayout(pnlTotales);
         pnlTotales.setLayout(pnlTotalesLayout);

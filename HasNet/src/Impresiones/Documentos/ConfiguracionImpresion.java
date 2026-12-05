@@ -37,6 +37,18 @@ public final class ConfiguracionImpresion {
             case PREFACTURA:
                 return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarPrefactura(),
                         DatosMaestra.isPreguntarCopiasPrefactura(), DatosMaestra.getNumeroCopiasPrefactura());
+            case GASTO:
+                return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarGasto(),
+                        DatosMaestra.isPreguntarCopiasGasto(), DatosMaestra.getNumeroCopiasGasto());
+            case ABONO:
+                return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarAbono(),
+                        DatosMaestra.isPreguntarCopiasAbono(), DatosMaestra.getNumeroCopiasAbono());
+            case NOTA_DEBITO:
+                return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarNotaDebito(),
+                        DatosMaestra.isPreguntarCopiasNotaDebito(), DatosMaestra.getNumeroCopiasNotaDebito());
+            case NOTA_CREDITO:
+                return new ConfiguracionImpresion(DatosMaestra.isPrevisualizarNotaCredito(),
+                        DatosMaestra.isPreguntarCopiasNotaCredito(), DatosMaestra.getNumeroCopiasNotaCredito());
             default:
                 throw new IllegalArgumentException("Tipo de documento sin configuración de impresión: " + tipo);
         }

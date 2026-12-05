@@ -67,7 +67,7 @@ public class DaoCuadreCaja {
         params.add(fecha);
         String sql = "SELECT s.factura, s.efectivoGeneral, s.targetaGeneral, s.chequeGeneral, "
                 + "s.ncGeneral, s.totalGeneral, s.terminal, s.comprobante "
-                + "FROM bdDocumentos s WHERE s.tipoDocumento = 'separe' AND s.estadoGeneral = 'PENDIENTE' "
+                + "FROM bdDocumentos s WHERE s.tipoDocumento = 'separe' AND (s.red IS NULL OR s.red = '') "
                 + "AND s.anulada = 0 AND s.fechaFactura = ?"
                 + filtroUsuario("s.usuario", usuario, params)
                 + " ORDER BY s.idDocumento";
@@ -198,6 +198,38 @@ public class DaoCuadreCaja {
      * devuelven las consultas obtener*), de forma atómica: si algo falla se revierte todo.
      * Con usuario null (cuadre de ADMIN) afecta a todos los usuarios; si no, solo los de ese usuario.
      */
+    public Modelo.Tesoreria.ModeloPendientesCuadre obtenerPendientesAnteriores(String fecha, String usuario) {
+        Modelo.Tesoreria.ModeloPendientesCuadre pendientes = new Modelo.Tesoreria.ModeloPendientesCuadre();
+        contarPendientes(pendientes, "facturas", "SELECT COUNT(*), MIN(f.fechaFactura) FROM bdDocumentos f "
+                + "LEFT JOIN bdDocumentos s ON s.tipoDocumento = 'separe' AND s.estado2 = f.factura "
+                + "WHERE f.tipoDocumento IN ('facturacion', 'notaDebito') AND f.estadoGeneral = 'PENDIENTE' "
+                + "AND f.anulada = 0 AND f.fechaFactura < ? AND s.idDocumento IS NULL", "f.usuario", fecha, usuario);
+        contarPendientes(pendientes, "planes separe", "SELECT COUNT(*), MIN(s.fechaFactura) FROM bdDocumentos s "
+                + "WHERE s.tipoDocumento = 'separe' AND (s.red IS NULL OR s.red = '') AND s.anulada = 0 AND s.fechaFactura < ?",
+                "s.usuario", fecha, usuario);
+        contarPendientes(pendientes, "abonos", "SELECT COUNT(*), MIN(a.fechaFactura) FROM bdAbonos a "
+                + "WHERE a.estado = 'PENDIENTE' AND a.anulada = 0 AND a.fechaFactura < ?", "a.usuario", fecha, usuario);
+        contarPendientes(pendientes, "notas crédito", "SELECT COUNT(*), MIN(n.fecha) FROM bdNc n "
+                + "WHERE n.anulada = 0 AND (n.cuadre IS NULL OR n.cuadre = '') AND n.fecha < ?", "n.usuario", fecha, usuario);
+        contarPendientes(pendientes, "gastos", "SELECT COUNT(*), MIN(DATE(e.fecha)) FROM bdEgreso e "
+                + "WHERE e.estado = 'PENDIENTE' AND e.anulada = 0 AND DATE(e.fecha) < ?", "e.usuario", fecha, usuario);
+        contarPendientes(pendientes, "recogidas parciales", "SELECT COUNT(*), MIN(DATE(r.fecha)) FROM bdRecogidaParcial r "
+                + "WHERE r.activo = 1 AND DATE(r.fecha) < ?", "r.usuario", fecha, usuario);
+        return pendientes;
+    }
+
+    private void contarPendientes(Modelo.Tesoreria.ModeloPendientesCuadre pendientes, String tipo, String sql,
+            String columnaUsuario, String fecha, String usuario) {
+        List<Object> params = new ArrayList<>();
+        params.add(fecha);
+        List<Object[]> filas = consultar(sql + filtroUsuario(columnaUsuario, usuario, params), params);
+        if (filas.isEmpty() || filas.get(0)[0] == null) {
+            return;
+        }
+        Object fechaMinima = filas.get(0)[1];
+        pendientes.agregar(tipo, numero(filas.get(0)[0]).intValue(), fechaMinima == null ? null : String.valueOf(fechaMinima));
+    }
+
     public boolean marcarDocumentosCuadrados(String documento, String fecha, String usuario) {
         boolean autoCommitPrevio = true;
         try {
@@ -212,8 +244,8 @@ public class DaoCuadreCaja {
                     + "AND f.anulada = 0 AND f.fechaFactura = ? AND s.idDocumento IS NULL",
                     "f.usuario", usuario, "", documento, fecha);
 
-            actualizar("UPDATE bdDocumentos s SET s.red = ?, s.estadoGeneral = 'REALIZADO' "
-                    + "WHERE s.tipoDocumento = 'separe' AND s.estadoGeneral = 'PENDIENTE' AND s.anulada = 0 AND s.fechaFactura = ?",
+            actualizar("UPDATE bdDocumentos s SET s.red = ? "
+                    + "WHERE s.tipoDocumento = 'separe' AND (s.red IS NULL OR s.red = '') AND s.anulada = 0 AND s.fechaFactura = ?",
                     "s.usuario", usuario, "", documento, fecha);
 
             actualizar("UPDATE bdAbonos a SET a.red = ?, a.estado = 'REALIZADO' "
@@ -230,7 +262,7 @@ public class DaoCuadreCaja {
 
             // Facturas anuladas ese día: se asocian al cuadre por el usuario que las anuló
             actualizar("UPDATE bdDocumentos f SET f.cuadreAnulacion = ? "
-                    + "WHERE f.tipoDocumento IN ('facturacion', 'notaDebito') AND f.fechaAnulacion = ? "
+                    + "WHERE f.tipoDocumento IN ('facturacion', 'notaDebito') AND f.anulada = 1 AND f.fechaAnulacion = ? "
                     + "AND (f.cuadreAnulacion IS NULL OR f.cuadreAnulacion = '')",
                     "f.usuarioAnula", usuario, "", documento, fecha);
 

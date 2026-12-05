@@ -92,12 +92,12 @@ public final class VistaMesas extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lblMesa.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        lblMesa.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         lblMesa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblMesa.setText("MESAS");
 
         jButton1.setBackground(new java.awt.Color(255, 255, 255));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/restaurante/FRESH.png"))); // NOI18N
         jButton1.setBorder(null);
         jButton1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
@@ -108,7 +108,7 @@ public final class VistaMesas extends javax.swing.JInternalFrame {
         });
 
         tblMesas.setBackground(new java.awt.Color(255, 0, 0));
-        tblMesas.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        tblMesas.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         tblMesas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 

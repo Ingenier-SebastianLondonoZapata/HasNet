@@ -33,10 +33,10 @@ public class GeneradorReporteFactura extends GeneradorReporteBase {
     }
 
     public void ver_Factura(String observaciones, String info, String legal, String tipo, String pie, String nombreReporte,
-            String facturaTerm, boolean imprimir, String titulo, String impresora, Boolean notaDebito) {
+            String facturaTerm, boolean imprimir, String titulo, String impresora) {
 
         DatosImpresionFactura datos = new DatosImpresionFactura()
-                .setTipoDocumento(Boolean.TRUE.equals(notaDebito) ? TipoDocumento.NOTA_DEBITO : TipoDocumento.FACTURACION)
+                .setTipoDocumento(TipoDocumento.FACTURACION)
                 .setFactura(facturaTerm)
                 .setNombreReporte(nombreReporte)
                 .setImpresora(impresora)
@@ -94,7 +94,7 @@ public class GeneradorReporteFactura extends GeneradorReporteBase {
         }
         switch (datos.getTipoDocumento()) {
             case NOTA_DEBITO:
-                return "Nota Debito No.";
+                return "Nota débito No.";
             case COTIZACION:
                 return "Cotización No.";
             case PEDIDO:

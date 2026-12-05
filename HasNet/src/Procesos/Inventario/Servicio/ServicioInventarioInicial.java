@@ -13,11 +13,15 @@ import clases.Instancias;
 import clases.metodosGenerales;
 import Dao.Productos.DaoProducto;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ServicioInventarioInicial {
@@ -57,22 +61,42 @@ public class ServicioInventarioInicial {
         }
 
         for (LineaInventarioInicial linea : lineas) {
-            guardarRegistros(linea);
+            daoInventarioInicial.insertarCompra(INGRESO_INICIAL, linea.getProducto().getIdSistema(), linea.getDescripcion(), linea.getUnidades(),
+                    linea.getCantidad(), linea.getPlu(), linea.getCostoUnidad(), linea.getCostoUnidadReal(), linea.getTotalCosto(), instancias.getUsuario());
         }
 
-        procesarMovimientos(lineas, detalles);
+        Map<String, LineaInventarioInicial> porProducto = agruparPorProducto(lineas);
+        for (LineaInventarioInicial linea : porProducto.values()) {
+            daoInventarioInicial.insertarInventarioInicial(linea.getProducto().getIdSistema(), linea.getCostoUnidad(), linea.getCantidad(),
+                    Bodegas.predeterminada());
+        }
+
+        procesarMovimientos(porProducto.values(), detalles);
 
         if (ingresoExistia) {
             daoInventarioInicial.actualizarTotalIngreso(INGRESO_INICIAL, metodosGenerales.hora());
         }
     }
 
-    private void guardarRegistros(LineaInventarioInicial linea) throws SQLException {
-        ModeloProducto producto = linea.getProducto();
+    private Map<String, LineaInventarioInicial> agruparPorProducto(List<LineaInventarioInicial> lineas) {
+        Map<String, ModeloProducto> productos = new LinkedHashMap<>();
+        Map<String, BigDecimal> unidades = new LinkedHashMap<>();
+        Map<String, BigDecimal> totales = new LinkedHashMap<>();
+        for (LineaInventarioInicial linea : lineas) {
+            String id = linea.getProducto().getIdSistema();
+            productos.put(id, linea.getProducto());
+            unidades.merge(id, linea.getUnidades(), BigDecimal::add);
+            totales.merge(id, linea.getTotalCosto(), BigDecimal::add);
+        }
 
-        daoInventarioInicial.insertarInventarioInicial(producto.getIdSistema(), linea.getCostoUnidad(), linea.getCantidad(), Bodegas.predeterminada());
-        daoInventarioInicial.insertarCompra(INGRESO_INICIAL, producto.getIdSistema(), producto.getDescripcion(), linea.getCantidad(),
-                linea.getCostoUnidad(), linea.getTotalCosto(), instancias.getUsuario());
+        Map<String, LineaInventarioInicial> agrupadas = new LinkedHashMap<>();
+        for (Map.Entry<String, ModeloProducto> entrada : productos.entrySet()) {
+            String id = entrada.getKey();
+            BigDecimal cantidad = unidades.get(id);
+            BigDecimal costo = cantidad.signum() == 0 ? BigDecimal.ZERO : totales.get(id).divide(cantidad, 2, RoundingMode.HALF_UP);
+            agrupadas.put(id, new LineaInventarioInicial(entrada.getValue(), cantidad, costo));
+        }
+        return agrupadas;
     }
 
     private void registrarCatalogos(List<DetalleProducto> detalles) throws SQLException {
@@ -100,7 +124,7 @@ public class ServicioInventarioInicial {
         }
     }
 
-    private void procesarMovimientos(List<LineaInventarioInicial> lineas, List<DetalleProducto> detalles) throws SQLException {
+    private void procesarMovimientos(Collection<LineaInventarioInicial> lineas, List<DetalleProducto> detalles) throws SQLException {
         String idBodega = Bodegas.predeterminada();
 
         List<MovimientoInventario> movimientos = new ArrayList<>();

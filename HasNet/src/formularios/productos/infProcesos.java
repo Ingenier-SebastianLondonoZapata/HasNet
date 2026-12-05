@@ -67,21 +67,21 @@ public class infProcesos extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("PROCESOS");
 
 
-        lbTelefono.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbTelefono.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTelefono.setText("Unidad de medida:   *");
 
-        lbCelular.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbCelular.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCelular.setText("Observaciones:");
 
-        lbRazon.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Nombre:                    *");
 
-        lbNit.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Codigo:                      *");
 
         txtNombre.setName("Nombre"); // NOI18N

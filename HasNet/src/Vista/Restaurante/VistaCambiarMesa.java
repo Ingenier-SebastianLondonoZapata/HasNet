@@ -63,12 +63,12 @@ public class VistaCambiarMesa extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
-        lblMesa.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lblMesa.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lblMesa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblMesa.setText("ESCOJA LA NUEVA MESA");
 
         tblMesas.setBackground(new java.awt.Color(255, 0, 0));
-        tblMesas.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        tblMesas.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         tblMesas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 

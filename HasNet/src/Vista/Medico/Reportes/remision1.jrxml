@@ -128,77 +128,77 @@
 				<textField pattern="EEEEE dd MMMMM yyyy">
 					<reportElement x="69" y="2" width="455" height="12" uuid="e39b039b-762d-4bc7-87d6-9c2eac1f81ae"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fechaConsulta}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="19" width="74" height="12" forecolor="#000000" backcolor="#CCCCCC" uuid="2349de18-c37e-407d-a9da-243617361502"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ Acompañante:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="140" y="46" width="53" height="12" forecolor="#000000" backcolor="#CCCCCC" uuid="647ce020-c3d1-4b8b-a2e0-af5c29a7a9fe"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Parentesco:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="2" width="64" height="12" forecolor="#000000" backcolor="#CCCCCC" uuid="6c5fe926-d784-4806-8b96-7efacb79bbb8"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ Consulta:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="196" y="46" width="188" height="12" uuid="c45161d3-bd0e-4e1d-89b2-f749eba26055"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{parentesco}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="195" y="33" width="295" height="12" uuid="bf0609e1-def7-4705-8025-f762099925b9"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{nombreResponsable}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="33" width="59" height="12" forecolor="#000000" backcolor="#CCCCCC" uuid="f6a57249-65de-423b-8a70-73d736cf0d69"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Documento:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="64" y="33" width="72" height="12" uuid="63194b00-533d-4099-bc13-16cde3d288e2"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{responsable}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="140" y="33" width="53" height="12" forecolor="#000000" backcolor="#CCCCCC" uuid="8d2a19b2-929e-4b01-a316-d0fa1f7f65f5"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Nombre:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="46" width="59" height="12" forecolor="#000000" backcolor="#CCCCCC" uuid="968ae73a-3750-4c6e-9b14-2430737c5e44"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Teléfono:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="65" y="46" width="72" height="12" uuid="2fd9c69d-132f-49de-bc32-e6871c1cddfc"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{telefonoResponsable}]]></textFieldExpression>
 				</textField>
@@ -208,14 +208,14 @@
 				<staticText>
 					<reportElement mode="Opaque" x="4" y="2" width="545" height="13" backcolor="#CCCCCC" uuid="f9734f4c-fa60-4cea-b7c3-aa5826c5923a"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ANAMNESIS (MOTIVO DE CONSULTA) :]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true">
 					<reportElement x="4" y="16" width="545" height="12" uuid="64e14fa3-93d2-4f1d-801c-543ccbdf95d7"/>
 					<textElement textAlignment="Justified" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{motivo}]]></textFieldExpression>
 				</textField>
@@ -225,14 +225,14 @@
 				<textField isStretchWithOverflow="true">
 					<reportElement x="5" y="16" width="544" height="12" uuid="9eb387d6-e067-439d-953c-8ddbd8de7bd9"/>
 					<textElement textAlignment="Justified" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{problemas}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="2" width="544" height="13" backcolor="#CCCCCC" uuid="c8aadc32-28d8-4c34-a274-b00b68c00ff9"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ENFERMEDAD ACTUAL]]></text>
 				</staticText>
@@ -243,140 +243,140 @@
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="0" width="543" height="14" backcolor="#CCCCCC" uuid="1a2d962d-4810-4bb4-a2ea-46eac1dc5673"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="11" isBold="true"/>
+						<font fontName="Arial" size="11" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ANTECEDENTES]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="6" y="50" width="542" height="13" backcolor="#CCCCCC" uuid="e89b0ad5-381b-4121-9ba1-bfc9cd822706"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[PERSONALES]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="5" y="18" width="544" height="13" backcolor="#CCCCCC" uuid="69b2fbb3-1f54-4c91-81b9-1eede1147b8d"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[FAMILIARES]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="5" y="32" width="544" height="12" uuid="fa336825-5775-4fe5-9e07-576ca9a45b78"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{familiar}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="67" width="74" height="13" backcolor="#CCCCCC" uuid="109b4524-380d-4b19-a077-8a8323fd9e3f"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Fumador:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="82" width="74" height="13" backcolor="#CCCCCC" uuid="ca59c296-5879-4119-9bef-cc5258465cd5"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Ingesta Alcohol:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="97" width="74" height="14" backcolor="#CCCCCC" uuid="fccece16-2e98-4855-8337-a54626865dc1"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Alergias:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="112" width="74" height="14" backcolor="#CCCCCC" uuid="b37c6e99-a7ee-4f80-a0d5-7ebb0d1062f1"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Toxicos:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="127" width="74" height="14" backcolor="#CCCCCC" uuid="78f05c97-27f9-4c9e-8efe-a60a86c48368"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Medicamentos:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="142" width="74" height="14" backcolor="#CCCCCC" uuid="8169b901-6285-4279-9d7f-a32678dc43a4"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Patologicos:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="172" width="74" height="14" backcolor="#CCCCCC" uuid="43b1cd23-858d-4851-82f4-09f6d3817a22"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Quirurgicos:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="157" width="74" height="14" backcolor="#CCCCCC" uuid="a76e50ce-a960-4ebb-abc4-cd5caad167dc"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Psiquiatricos:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="67" width="466" height="13" uuid="571fd84b-c13d-4a12-a59f-3f895254ebe9"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fumador}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="82" width="466" height="13" uuid="0daf2015-1c31-4995-9310-3d667ed1c389"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{ingesta}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="97" width="466" height="14" uuid="abe32e44-f824-4d0a-9aba-8e89c1e46145"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{alergias}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="112" width="466" height="14" uuid="c6192802-9fb7-45df-8552-72804416d330"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{toxicos}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="127" width="466" height="14" uuid="a42c71e8-01f1-45bd-aa20-10e0fce0ea88"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{medicamentos}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="142" width="466" height="14" uuid="198df897-5d56-4795-a51c-157a299b2931"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{patologicos}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="157" width="466" height="14" uuid="30978bc5-c38c-4469-bba3-2588fa92f5f0"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{psiquiatricos}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="172" width="466" height="14" uuid="654c7f98-a1ad-4e2e-8dfb-ae53a13096a3"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{quirurgicos}]]></textFieldExpression>
 				</textField>
@@ -410,7 +410,7 @@
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="82" y="187" width="466" height="14" uuid="a934c535-cf79-4b99-bd58-a0bf4865d967"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{nutricionales}]]></textFieldExpression>
 				</textField>
@@ -420,7 +420,7 @@
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="187" width="74" height="14" backcolor="#CCCCCC" uuid="33051ddf-5ea3-4358-9437-5027372a698d"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Habitos Nutricion:]]></text>
 				</staticText>
@@ -430,84 +430,84 @@
 				<staticText>
 					<reportElement mode="Opaque" x="356" y="20" width="84" height="12" backcolor="#CCCCCC" uuid="f9313643-060a-4a5f-9f53-4c107588174b"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Ult. Mestruacion:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
 					<reportElement x="442" y="20" width="95" height="12" uuid="d54443a0-b694-4348-8392-cbe124e15a7a"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{ultimaMenstruacion}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="20" width="79" height="12" backcolor="#CCCCCC" uuid="853ebd3c-9448-46a6-84a1-8940b8c6262e"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Ultima citologia:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
 					<reportElement x="86" y="20" width="84" height="12" uuid="197cfbd6-ffba-4b82-b067-a89324a49bd2"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{ultimaCitologia}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="65" width="84" height="12" backcolor="#CCCCCC" uuid="a0fe92e4-f111-496b-8bdb-2d9e43da2458"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Número de partos:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="93" y="65" width="456" height="12" uuid="4c121b41-2ef9-41ed-a33c-a2b54696ad06"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{partos}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="34" width="101" height="12" backcolor="#CCCCCC" uuid="dbc1bdc8-5229-40d0-97f8-c8d3f199d5df"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Resultados citologia:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="108" y="34" width="436" height="12" uuid="b0440067-e3da-4516-9602-c077fd3290aa"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{resultadosCitologia}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement positionType="Float" mode="Opaque" x="7" y="48" width="79" height="13" backcolor="#CCCCCC" uuid="88d1628a-8a1a-4010-a814-8d0f28ef3094"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Planificacion:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="87" y="48" width="462" height="13" uuid="976d0f7e-6382-4099-838d-59250d43e524"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{planificacion}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="172" y="20" width="94" height="12" backcolor="#CCCCCC" uuid="f4df3609-bdc2-4032-a5a4-a6177ce2eaee"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Fecha de menarca:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="269" y="20" width="83" height="12" uuid="c190be64-d242-44cf-9825-599dccacb6b7"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{menarca}]]></textFieldExpression>
 				</textField>
@@ -517,7 +517,7 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="3" width="541" height="14" backcolor="#CCCCCC" uuid="72ef2869-ec09-4dfa-8b15-7eb7a43797eb"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="11" isBold="true"/>
+						<font fontName="Arial" size="11" isBold="true"/>
 					</textElement>
 					<text><![CDATA[GINECOOBSTRETICOS]]></text>
 				</staticText>
@@ -527,14 +527,14 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="2" width="542" height="13" backcolor="#CCCCCC" uuid="e9989b51-3492-4dd5-8b75-f5b79e20912b"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[REVISIÓN POR SISTEMAS]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true">
 					<reportElement x="7" y="16" width="542" height="12" uuid="433cd83a-edad-47ba-93b6-71fdb885741a"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
 				</textField>
@@ -543,126 +543,126 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="2" width="538" height="13" backcolor="#CCCCCC" uuid="a656c95f-fbd4-46a3-9474-cc0d60e5902d"/>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[EXAMEN FISICO]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="369" y="56" width="74" height="12" backcolor="#CCCCCC" uuid="faedfb3b-af4e-4406-b26c-eac31c38e9c1"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Temperatura:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="444" y="56" width="100" height="12" uuid="0e6f3488-1a56-41ac-8123-6f91492e71d0"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{t}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="17" width="72" height="12" backcolor="#CCCCCC" uuid="94f762da-2cfb-488d-917e-104417aea977"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Peso (Kg):]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="79" y="17" width="100" height="12" uuid="c726e763-c93d-467b-82f0-edf6c3bd7a55"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{peso}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="79" y="30" width="100" height="12" uuid="0a9414f3-8c21-4d72-80d9-4a317f614d6b"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{talla}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="30" width="72" height="12" backcolor="#CCCCCC" uuid="df280762-3cbe-4ff9-b32d-8f82df7b0944"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Estatura:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="43" width="72" height="12" backcolor="#CCCCCC" uuid="0596117a-5a4c-480e-99e8-d78b7652cfec"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[IMC:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="79" y="43" width="100" height="12" uuid="2b9ed2ad-9d5e-4b0b-bf06-e0c8c5b1ae80"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fisico1}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="369" y="17" width="74" height="12" backcolor="#CCCCCC" uuid="ef63f68d-bc00-4d31-b426-921f5ff25f52"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Frec. Cardiaca:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="444" y="17" width="100" height="12" uuid="5ee750e7-651f-433d-997a-abcaee5ac8e0"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fc}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="369" y="30" width="74" height="12" backcolor="#CCCCCC" uuid="cb565cb6-ca68-4feb-a99c-34d91756e5f0"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Frec. Respiratoria:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="369" y="43" width="74" height="12" backcolor="#CCCCCC" uuid="e7a92989-de60-4f58-9b5b-25f08e9485c5"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Presión Arterial:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="444" y="30" width="100" height="12" uuid="468265fc-b987-421e-94f3-a2105af28e29"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fr}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="444" y="43" width="29" height="12" uuid="db414a6d-751d-4041-89f5-f728fccc2b19"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{pa}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="56" width="72" height="12" backcolor="#CCCCCC" uuid="7b379aa8-142c-4b5c-a583-88fcbfa404c1"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Tiene:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="79" y="56" width="274" height="12" uuid="f5bdf855-96da-4da1-9b93-165729c2c02f"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cefalico}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="473" y="43" width="30" height="12" uuid="67688417-29c4-4f27-ad5d-0adb19af745f"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{abdominal}]]></textFieldExpression>
 				</textField>
@@ -671,84 +671,84 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="6" width="72" height="12" backcolor="#CCCCCC" uuid="ab4db25a-cda6-4a74-9975-fc5977bef9b1"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[C/c]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="79" y="6" width="100" height="12" uuid="20544eec-8a8c-45b8-898a-82429a9eb944"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cc}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="79" y="18" width="100" height="12" uuid="ab7a69f2-c56d-473d-8988-54f635a722bd"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{torax}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="18" width="72" height="12" backcolor="#CCCCCC" uuid="a51c7651-ce5a-4baf-bad6-4fc1b4133df9"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Torax]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="203" y="18" width="72" height="12" backcolor="#CCCCCC" uuid="0b195a45-de2b-4c37-84e4-82bdf20d8427"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Extremidades]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="203" y="6" width="72" height="12" backcolor="#CCCCCC" uuid="c91ad087-8009-40bc-b8f5-f71b6bf99d98"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Abdomen]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="384" y="6" width="72" height="12" backcolor="#CCCCCC" uuid="22200035-c874-461b-809b-2dd58dcd636c"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Neurologico]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="384" y="18" width="72" height="12" backcolor="#CCCCCC" uuid="78065a18-0e13-4f94-b092-243dd22b88a2"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Piel y faneras]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="275" y="6" width="98" height="12" uuid="142e67d5-d749-4cb5-9e34-5d624b1a0d23"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{abdomen1}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="275" y="18" width="98" height="12" uuid="33b4475a-4370-4d57-8ae4-23dbc9d9a943"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{extremidades1}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="456" y="6" width="100" height="12" uuid="d02a00dd-d3f4-4ec3-92cb-bb945f547ba1"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{neurologico1}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="456" y="18" width="100" height="12" uuid="ddf8c74a-efde-4940-97c7-73d399939948"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{pielYfaneras}]]></textFieldExpression>
 				</textField>
@@ -758,21 +758,21 @@
 				<textField isStretchWithOverflow="true">
 					<reportElement x="112" y="17" width="430" height="12" uuid="384c4b84-e47c-462c-9275-4477e1d3fced"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie1}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="17" width="61" height="12" backcolor="#CCCCCC" uuid="692f2b84-7c11-4d5e-acfe-4aeb270e5d5b"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Principal:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="2" width="541" height="13" backcolor="#CCCCCC" uuid="d428da1d-e01f-4d08-85fc-d3e6311365a2"/>
 					<textElement textAlignment="Center" verticalAlignment="Top">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[DIAGNOSTICOS]]></text>
 				</staticText>
@@ -782,7 +782,7 @@
 				<textField>
 					<reportElement x="68" y="17" width="43" height="12" uuid="7a51690d-5f33-4c85-a955-27e7e866ca03"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie11}]]></textFieldExpression>
 				</textField>
@@ -792,14 +792,14 @@
 				<textField>
 					<reportElement x="113" y="1" width="430" height="12" uuid="d157f971-a792-4afe-a166-93388b56984a"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie2}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="1" width="61" height="12" backcolor="#CCCCCC" uuid="21eef846-4804-479f-a1f2-378ae49b4d93"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Relacionado:]]></text>
 				</staticText>
@@ -809,7 +809,7 @@
 				<textField>
 					<reportElement x="68" y="1" width="43" height="12" uuid="8ddb25e2-099d-4943-9af5-0fb02d1c7d7a"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie22}]]></textFieldExpression>
 				</textField>
@@ -819,14 +819,14 @@
 				<textField>
 					<reportElement x="113" y="2" width="430" height="12" uuid="8a75ee84-9671-42c7-89c2-7c65261fb175"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie3}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="1" width="62" height="12" backcolor="#CCCCCC" uuid="7851e448-d4f1-43b3-9b0e-78b8ea12c553"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Relacionado:]]></text>
 				</staticText>
@@ -836,7 +836,7 @@
 				<textField>
 					<reportElement x="69" y="1" width="41" height="12" uuid="5e31d395-1fd5-46c7-841d-3116563c72e4"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie33}]]></textFieldExpression>
 				</textField>
@@ -846,14 +846,14 @@
 				<textField>
 					<reportElement x="113" y="0" width="430" height="12" uuid="b9b60cbf-1fe7-41e4-971a-c8bd1f6449ae"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie4}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="0" width="62" height="12" backcolor="#CCCCCC" uuid="c35a4001-538e-4ec3-9b95-fd108f400d67"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="8" isBold="true"/>
+						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Complicación:]]></text>
 				</staticText>
@@ -863,7 +863,7 @@
 				<textField>
 					<reportElement x="69" y="0" width="41" height="12" uuid="4234a71d-4555-41da-8fb2-ce9b2b1c57f4"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cie44}]]></textFieldExpression>
 				</textField>
@@ -872,14 +872,14 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="3" width="136" height="12" backcolor="#CCCCCC" uuid="33784292-c983-4b2f-9272-507ae00e073f"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Diagnostico especializado:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="7" y="16" width="541" height="12" uuid="a98baebf-1bde-4470-bc79-edaba712116f"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{diagnosticoEspecializado}]]></textFieldExpression>
 				</textField>
@@ -901,14 +901,14 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="3" width="541" height="13" backcolor="#CCCCCC" uuid="33f525b0-c485-4c11-9c2d-08b9118d0b48"/>
 					<textElement textAlignment="Center" verticalAlignment="Top">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[RECOMENDACIONES]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true">
 					<reportElement x="7" y="18" width="541" height="12" uuid="78c13583-da76-4740-ad7b-bf8017551e27"/>
 					<textElement textAlignment="Justified">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{recomendaciones}]]></textFieldExpression>
 				</textField>
@@ -918,28 +918,28 @@
 				<staticText>
 					<reportElement mode="Opaque" x="6" y="5" width="542" height="13" backcolor="#CCCCCC" uuid="02790193-a09c-4ba9-92ce-4c0fc03885aa"/>
 					<textElement textAlignment="Center" verticalAlignment="Top">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[PROCEDIMIENTOS SUGERIDOS]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
 					<reportElement x="116" y="33" width="432" height="12" uuid="92559aff-f271-4f41-bbd2-9d554c151f48"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{descCup2}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="6" y="62" width="540" height="12" uuid="32a9ffda-bbc4-47e4-b421-d980150ae71b"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{observacionProcedimientos}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="6" y="49" width="163" height="13" backcolor="#CCCCCC" uuid="42c61352-2bc6-476d-a16d-02243fd99b49"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Observación del procedimiento:]]></text>
 				</staticText>
@@ -949,14 +949,14 @@
 				<staticText>
 					<reportElement mode="Opaque" x="6" y="20" width="61" height="12" backcolor="#CCCCCC" uuid="b9e9b78d-c60e-4658-8d69-41451d4c9fa6"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Principal:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="68" y="33" width="46" height="12" uuid="edadd4ce-9874-4743-b1ef-af833f702d99"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cup2}]]></textFieldExpression>
 				</textField>
@@ -966,21 +966,21 @@
 				<textField>
 					<reportElement x="68" y="20" width="46" height="12" uuid="338ed4ec-3671-4f37-ac3c-bd5c84c9135a"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cup1}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="6" y="33" width="61" height="12" backcolor="#CCCCCC" uuid="b2476249-8e94-4589-94ea-532e8a732486"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Relacionado:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="116" y="20" width="432" height="12" uuid="117a71bd-f473-4841-b050-0a473fd201fd"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{cup}]]></textFieldExpression>
 				</textField>
@@ -1012,7 +1012,7 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="3" width="540" height="13" backcolor="#CCCCCC" uuid="90882560-3c6c-4560-9794-4fee162e5143"/>
 					<textElement textAlignment="Center" verticalAlignment="Top">
-						<font fontName="Century Gothic" size="10" isBold="true"/>
+						<font fontName="Arial" size="10" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ EVOLUCIONES]]></text>
 				</staticText>
@@ -1027,14 +1027,14 @@
 				<textField pattern="EEEEE dd MMMMM yyyy">
 					<reportElement x="82" y="3" width="465" height="12" uuid="a569cf24-60b0-4c98-b78e-f3d85206a3df"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fechaSeguimiento}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="3" width="72" height="12" backcolor="#CCCCCC" uuid="a5563bf2-e7ac-4b39-899c-64740566afcb"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[ Fecha:]]></text>
 				</staticText>
@@ -1046,14 +1046,14 @@
 						<printWhenExpression><![CDATA[!$F{evolucion}.equalsIgnoreCase( "" )]]></printWhenExpression>
 					</reportElement>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{evolucion}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="1" width="72" height="12" backcolor="#CCCCCC" uuid="e9200688-a007-45e6-bf9b-832221b13e24"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Evolución:]]></text>
 				</staticText>
@@ -1066,56 +1066,56 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="15" width="72" height="12" backcolor="#CCCCCC" uuid="6ea07939-da76-4cf1-8019-332b1451a5ef"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Peso:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="2" width="72" height="12" backcolor="#CCCCCC" uuid="4792f0a2-84da-438a-9764-6fb72b49d456"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Temperatura:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="183" y="15" width="78" height="12" backcolor="#CCCCCC" uuid="a91e1273-a4cf-43c1-b2ff-ac78d7e110fc"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Presión Arterial:]]></text>
 				</staticText>
 				<staticText>
 					<reportElement mode="Opaque" x="183" y="2" width="78" height="12" backcolor="#CCCCCC" uuid="5cc20356-d056-4bfe-b278-d744fc2efc43"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Frec. Respiratoria:]]></text>
 				</staticText>
 				<textField>
 					<reportElement x="81" y="2" width="100" height="12" uuid="3851992f-bb69-4399-8398-8f1cfbdc5989"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{t2}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="81" y="15" width="100" height="12" uuid="8808c1e0-56c0-4713-b14b-84e0da96ae27"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{peso2}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="265" y="2" width="100" height="12" uuid="e745a1dd-d46a-414c-a3bb-90a207b77034"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fr2}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="265" y="15" width="100" height="12" uuid="623fd10d-69ff-4bd3-b38c-6cf12514cc42"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{pa2}]]></textFieldExpression>
 				</textField>
@@ -1125,14 +1125,14 @@
 				<staticText>
 					<reportElement mode="Opaque" x="7" y="2" width="72" height="12" backcolor="#CCCCCC" uuid="b81cebfb-efc4-42f0-b9d7-9e3a3d1d5678"/>
 					<textElement verticalAlignment="Top">
-						<font fontName="Century Gothic" size="9" isBold="true"/>
+						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Observaciones:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true">
 					<reportElement x="81" y="3" width="466" height="12" uuid="ac1e7efa-38e4-40cd-82ef-bd0d2e45c287"/>
 					<textElement>
-						<font fontName="Century Gothic" size="9"/>
+						<font fontName="Arial" size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{observaciones}]]></textFieldExpression>
 				</textField>
@@ -1174,35 +1174,35 @@
 			<textField>
 				<reportElement x="316" y="74" width="224" height="15" uuid="bf0ded53-a431-4bb1-8eef-8dd5244dafc7"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="429" y="90" width="111" height="15" uuid="3a0d7921-6d20-495a-a6e8-cb87f40066be"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{edad}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="429" y="58" width="111" height="15" uuid="a0424896-c3e8-4955-830d-0735002c526d"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="316" y="58" width="77" height="15" uuid="79c3a2df-1668-4f10-944f-d4b8ed68cf81"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{paciente}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="316" y="90" width="77" height="15" uuid="f78d3ff0-b7a7-40f7-a197-ed1fe7d88824"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{sexo}]]></textFieldExpression>
 			</textField>
@@ -1213,56 +1213,56 @@
 			<textField>
 				<reportElement x="316" y="27" width="224" height="15" uuid="e1411acc-0432-4566-af91-2342abdcfcac"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{apellidos}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Opaque" x="229" y="42" width="86" height="15" forecolor="#000000" backcolor="#CCCCCC" uuid="68afd76a-d579-45ed-8dde-e73679534938"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Nombre:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="229" y="58" width="86" height="15" forecolor="#000000" backcolor="#CCCCCC" uuid="3713290a-4956-4e11-9b92-6abf8528d58a"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Número de Id:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="229" y="74" width="86" height="15" forecolor="#000000" backcolor="#CCCCCC" uuid="ae249a8c-3d5b-4c43-9695-bfa2d258dc43"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Número Historia:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="393" y="58" width="34" height="15" forecolor="#000000" backcolor="#CCCCCC" uuid="beb7eb9f-b59a-4238-92d4-3e042ce3ef80"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Tipo:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="229" y="89" width="86" height="16" forecolor="#000000" backcolor="#CCCCCC" uuid="d2287113-06a4-4d59-ae8a-4bec3a30cc5b"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Sexo:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="393" y="90" width="34" height="15" forecolor="#000000" backcolor="#CCCCCC" uuid="86629f55-811c-4fb5-bbf6-3f05f20df90a"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Edad:]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="229" y="27" width="86" height="14" forecolor="#000000" backcolor="#CCCCCC" uuid="baba9413-1293-4a4e-b55f-36de47370f4d"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Apellidos:]]></text>
 			</staticText>
@@ -1296,14 +1296,14 @@
 			<textField>
 				<reportElement x="316" y="42" width="224" height="15" uuid="4c41de5b-d23e-45cb-88bf-6e8d4de8653e"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="9"/>
+					<font fontName="Arial" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Opaque" x="6" y="124" width="534" height="18" backcolor="#CCCCCC" uuid="5ad1983a-1477-4bb6-ba8c-9ccada002e73"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Century Gothic" size="14" isBold="true"/>
+					<font fontName="Arial" size="14" isBold="true"/>
 				</textElement>
 				<text><![CDATA[HISTORIA CLINICA]]></text>
 			</staticText>

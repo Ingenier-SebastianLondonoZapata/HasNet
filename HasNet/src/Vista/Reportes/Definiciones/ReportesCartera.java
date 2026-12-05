@@ -1,5 +1,6 @@
 package Vista.Reportes.Definiciones;
 
+import Dao.Documentos.ConsultaCartera;
 import Impresiones.ImpresionesReportes.GeneradorReporteDocumentos;
 import Modelo.Reportes.CondicionSql;
 import Modelo.Reportes.OpcionFiltro;
@@ -43,13 +44,12 @@ public final class ReportesCartera {
 
     public static List<EntradaReporte> entradas() {
         return Arrays.asList(
-                EntradaReporte.de(() -> usuario().isReporteCarteraCxC(), ReportesCartera::cuentasPendientes),
+                EntradaReporte.de(() -> usuario().isReporteCarteraCxC() || usuario().isReporteCreditos(), ReportesCartera::cuentasPendientes),
                 EntradaReporte.de(() -> usuario().isReporteAbonosCxC(), ReportesCartera::abonosCuentas),
-                EntradaReporte.de(() -> usuario().isReporteCreditos(), ReportesCartera::creditosPorCuotas),
                 EntradaReporte.de(() -> usuario().isReporteCarteraCxP(), ReportesCartera::pagosPendientes),
                 EntradaReporte.de(() -> usuario().isReporteAbonosCxP(), ReportesCartera::abonosPagos),
                 EntradaReporte.de(() -> usuario().isReporteNotasCredito(), ReportesCartera::notasCredito),
-                EntradaReporte.de(() -> usuario().isReporteNotasCredito(), ReportesCartera::notasDebito));
+                EntradaReporte.de(() -> usuario().isReporteNotasDebito(), ReportesCartera::notasDebito));
     }
 
     private static FiltroOpcion estadoRegistro(String etiquetaVigentes) {
@@ -60,13 +60,20 @@ public final class ReportesCartera {
         return ANULADOS.equals(seleccion.valor(ESTADO));
     }
 
+    private static final String CREDITOS = "repCreditos";
+
     private static List<OpcionFiltro> tiposCartera() {
         List<OpcionFiltro> tipos = new ArrayList<>();
-        tipos.add(new OpcionFiltro("Cartera", "repCartera"));
-        tipos.add(new OpcionFiltro("Plan separes", "repCarteraSepares"));
-        tipos.add(new OpcionFiltro("Domicilios", "repCarteraDomicilios"));
-        if (configuracion().isFacturacionLote()) {
-            tipos.add(new OpcionFiltro("Cuentas de cobro", "repCarteraCuentaCobro"));
+        if (usuario().isReporteCarteraCxC()) {
+            tipos.add(new OpcionFiltro("Cartera", "repCartera"));
+            tipos.add(new OpcionFiltro("Plan separes", "repCarteraSepares"));
+            tipos.add(new OpcionFiltro("Domicilios", "repCarteraDomicilios"));
+            if (configuracion().isFacturacionLote()) {
+                tipos.add(new OpcionFiltro("Cuentas de cobro", "repCarteraCuentaCobro"));
+            }
+        }
+        if (usuario().isReporteCreditos()) {
+            tipos.add(new OpcionFiltro("Créditos", CREDITOS));
         }
         return tipos;
     }
@@ -81,6 +88,10 @@ public final class ReportesCartera {
                 .filtro(FiltrosComunes.placa().visibleSi(() -> configuracion().isParqueadero()))
                 .accion("Generar", "Reporte cartera", s -> {
                     String tipo = s.valor(TIPO_CARTERA);
+                    if (CREDITOS.equals(tipo)) {
+                        generarCreditos(s);
+                        return;
+                    }
                     String condicion = new CondicionSql()
                             .ySi("repCarteraDomicilios".equals(tipo), "conseMesa <> 'SIN-CONSECUTIVO'")
                             .ySi("repCartera".equals(tipo), "conseMesa = 'SIN-CONSECUTIVO'")
@@ -97,7 +108,11 @@ public final class ReportesCartera {
     public static DefinicionReporte abonosCuentas() {
         return new DefinicionReporte("Reporte de abonos de cuentas")
                 .nota("Se filtra por la fecha del abono.")
-                .filtro(FiltroOpcion.de(ORIGEN, "Abonos de", new OpcionFiltro("Créditos", "repAbonos"), new OpcionFiltro("Separes", "repAbonosSepare")))
+                .filtro(FiltroOpcion.de(ORIGEN, "Abonos de",
+                        new OpcionFiltro("Todos", ConsultaCartera.ABONOS_TODOS),
+                        new OpcionFiltro("Facturas", ConsultaCartera.ABONOS_FACTURAS),
+                        new OpcionFiltro("Domicilios", ConsultaCartera.ABONOS_DOMICILIOS),
+                        new OpcionFiltro("Separes", ConsultaCartera.ABONOS_SEPARES)))
                 .filtro(estadoRegistro("No anulados"))
                 .filtro(FiltrosComunes.cliente())
                 .filtro(FiltrosComunes.terminal().visibleSi(() -> true).siOculto(Collections::emptyList))
@@ -115,16 +130,12 @@ public final class ReportesCartera {
                 });
     }
 
-    public static DefinicionReporte creditosPorCuotas() {
-        return new DefinicionReporte("Reporte de créditos por cuotas")
-                .nota("Contratos de crédito con su valor aprobado, cuotas abonadas y atrasadas.")
-                .filtro(FiltrosComunes.cliente())
-                .filtro(FiltrosComunes.vendedor())
-                .accion("Generar", "Reporte de creditos", s -> instancias().getReporte().ver_RepCreditos(new CondicionSql()
+    private static void generarCreditos(SeleccionReporte s) {
+        instancias().getReporte().ver_RepCreditos(new CondicionSql()
                 .en("cliente", s.valores(FiltrosComunes.CLIENTE))
                 .en("vendedor", s.valores(FiltrosComunes.VENDEDOR))
                 .entreFechas("fechaFactura", s.getFechaInicial(), s.getFechaFinal())
-                .where(), s.encabezadoFechas("Créditos")));
+                .where(), s.encabezadoFechas("Créditos"));
     }
 
     public static DefinicionReporte pagosPendientes() {

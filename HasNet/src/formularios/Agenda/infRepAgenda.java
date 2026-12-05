@@ -86,10 +86,10 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel1.setText("Si seleccionas un solo profesional el reporte de la agenda saldra en un formato especial para este.");
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel2.setText("NOTA:");
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
@@ -118,7 +118,7 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
         btnAggPaciente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggPaciente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggPaciente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggPaciente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggPaciente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -129,7 +129,7 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
         });
 
         btnRemPaciente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemPaciente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemPaciente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemPaciente.setForeground(new java.awt.Color(153, 0, 0));
         btnRemPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemPaciente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -140,7 +140,7 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
         });
 
         btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -151,7 +151,7 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
         });
 
         btnRemCliente1.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemCliente1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemCliente1.setForeground(new java.awt.Color(153, 0, 0));
         btnRemCliente1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -194,10 +194,10 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("Profesional:");
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit10.setText("Cliente:");
 
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -250,28 +250,28 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit8.setText("Fecha inicial:");
 
-        lbNit14.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit14.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit14.setText("Versión:");
 
         btnImpresa.setBackground(new java.awt.Color(255, 255, 255));
-        btnImpresa.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnImpresa.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnImpresa.setSelected(true);
         btnImpresa.setText("En pantalla");
         btnImpresa.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         btnImpresa.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit9.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit9.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit9.setText("Fecha final:");
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         chkExcel.setBackground(new java.awt.Color(255, 255, 255));
-        chkExcel.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkExcel.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkExcel.setText("Hoja de calculo");
         chkExcel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkExcel.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -279,29 +279,29 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
         rdRegistradas.setBackground(new java.awt.Color(255, 255, 255));
-        rdRegistradas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdRegistradas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdRegistradas.setSelected(true);
         rdRegistradas.setText("Registradas");
 
         rdReAgendadas.setBackground(new java.awt.Color(255, 255, 255));
-        rdReAgendadas.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdReAgendadas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdReAgendadas.setSelected(true);
         rdReAgendadas.setText("Reagendada");
 
         rdConfirmada.setBackground(new java.awt.Color(255, 255, 255));
-        rdConfirmada.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdConfirmada.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdConfirmada.setText("Confirmada");
 
         rdAtendido.setBackground(new java.awt.Color(255, 255, 255));
-        rdAtendido.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdAtendido.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdAtendido.setText("Atendido");
 
         rdNoVino.setBackground(new java.awt.Color(255, 255, 255));
-        rdNoVino.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdNoVino.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdNoVino.setText("No vino");
 
         rdCancelada.setBackground(new java.awt.Color(255, 255, 255));
-        rdCancelada.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdCancelada.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdCancelada.setText("Cancelada");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -371,7 +371,7 @@ public class infRepAgenda extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton4.setBackground(new java.awt.Color(46, 204, 113));
-        jButton4.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jButton4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jButton4.setText("IMPRIMIR");
         jButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton4.addActionListener(new java.awt.event.ActionListener() {

@@ -83,7 +83,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
         txtZonaOptica1 = new javax.swing.JTextField();
         jLabel17 = new javax.swing.JLabel();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
@@ -97,7 +97,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("     PAQUIMETRIA");
 
@@ -110,7 +110,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel13.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel13.setText("Volver");
         jLabel13.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -126,7 +126,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         btnGuardar2.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar2.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnGuardar2.setText("REIMPRIMIR");
@@ -140,7 +140,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR ");
@@ -154,7 +154,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(102, 102, 255));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR  ");
@@ -194,10 +194,10 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbDireccion40.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion40.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion40.setText("Nombre:");
 
-        lbDireccion23.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion23.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion23.setText("Medellín,");
 
         txtDia.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -211,7 +211,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion41.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion41.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion41.setText("Cedula:");
 
         txtCedula.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -230,14 +230,14 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion42.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion42.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion42.setText("de");
 
         txtMes.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMes.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtMes.setEnabled(false);
 
-        lbDireccion43.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion43.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion43.setText("del");
 
         txtAno.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -252,7 +252,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion44.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion44.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion44.setText("Doctor:");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -328,7 +328,7 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             .addGap(0, 478, Short.MAX_VALUE)
         );
 
-        jLabel22.setFont(new java.awt.Font("Bell MT", 1, 15)); // NOI18N
+        jLabel22.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel22.setText("CORNEAL THICKNESS CHART");
         jLabel22.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 4));
@@ -343,10 +343,10 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel11.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel11.setText("Ojo izquierdo");
 
-        jLabel14.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        jLabel14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel14.setText("Zona optica");
 
         txtZonaOptica.setName("Zona optica"); // NOI18N
@@ -395,12 +395,12 @@ public class infPaquimetria extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel15.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel15.setText("Zona optica");
 
         txtZonaOptica1.setName("Zona optica 1"); // NOI18N
 
-        jLabel17.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel17.setText("Ojo derecho");
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);

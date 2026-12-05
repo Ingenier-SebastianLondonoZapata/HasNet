@@ -37,7 +37,7 @@ public final class EstiloFormulario {
     public static final Color HOVER_SUAVE = new Color(238, 241, 245);
 
     private static final String FUENTE = "Arial";
-    private static final String FUENTE_TITULOS = "Century Gothic";
+    private static final String FUENTE_TITULOS = "Arial";
     private static final Color PRIMARIO_HOVER = new Color(39, 174, 96);
     private static final Color SECUNDARIO_HOVER = new Color(205, 209, 215);
 

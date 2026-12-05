@@ -95,24 +95,25 @@ public class DaoInventarioInicial extends AbstractDao {
         }
     }
 
-    public void insertarCompra(String idIngreso, String idSistema, String descripcion, BigDecimal cantidad, BigDecimal costoUnidad,
-            BigDecimal total, String usuario) throws SQLException {
+    public void insertarCompra(String idIngreso, String idSistema, String descripcion, BigDecimal unidades, BigDecimal presentaciones, int plu,
+            BigDecimal costoPresentacion, BigDecimal costoUnidad, BigDecimal total, String usuario) throws SQLException {
         String sql = "INSERT INTO " + Tablas.COMPRA.getNombre()
                 + " (ingreso, producto, cantidad, porIva, descripcion, plu, cant2, bodega, usuario, tipoDescuento, valor, descuento, total, iva,"
                 + " subtotal, valorPlu, impoconsumo, porcImpo)"
-                + " VALUES (?, ?, ?, 0, ?, '1', ?, '', ?, '', ?, 0, ?, 0, ?, ?, 0, 0)";
+                + " VALUES (?, ?, ?, 0, ?, ?, ?, '', ?, '', ?, 0, ?, 0, ?, ?, 0, 0)";
 
         try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
             ps.setString(1, idIngreso);
             ps.setString(2, idSistema);
-            ps.setBigDecimal(3, cantidad);
+            ps.setBigDecimal(3, unidades);
             ps.setString(4, descripcion);
-            ps.setBigDecimal(5, cantidad);
-            ps.setString(6, usuario);
-            ps.setBigDecimal(7, costoUnidad);
-            ps.setBigDecimal(8, total);
+            ps.setString(5, String.valueOf(plu));
+            ps.setBigDecimal(6, presentaciones);
+            ps.setString(7, usuario);
+            ps.setBigDecimal(8, costoPresentacion);
             ps.setBigDecimal(9, total);
-            ps.setBigDecimal(10, costoUnidad);
+            ps.setBigDecimal(10, total);
+            ps.setBigDecimal(11, costoUnidad);
             ps.executeUpdate();
         }
     }
