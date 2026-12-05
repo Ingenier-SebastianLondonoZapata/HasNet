@@ -57,7 +57,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Arial" size="9" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["NC " + ($F{Id} == null ? "" : String.valueOf($F{Id})) + "   " + ($F{fecha} == null ? "" : new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{fecha})) + " " + ($F{hora} == null ? "" : new java.text.SimpleDateFormat("h:mm a").format($F{hora})) + "   Cliente: " + ($F{idTercero} == null ? "" : String.valueOf($F{idTercero})) + " - " + ($F{nombre} == null ? "" : String.valueOf($F{nombre})) + "   Documento: " + ("SinIva".equals($P{regimen}) ? $F{factura} : $F{factura2})]]></textFieldExpression>
+					<textFieldExpression><![CDATA[($F{Id} == null ? "" : String.valueOf($F{Id})) + "   " + ($F{fecha} == null ? "" : new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{fecha})) + " " + ($F{hora} == null ? "" : new java.text.SimpleDateFormat("h:mm a").format($F{hora})) + "   Factura: " + ($F{factura2} == null ? "" : $F{factura2}) + "   Cliente: " + ($F{idTercero} == null || "0".equals($F{idTercero}.trim()) ? "" : $F{idTercero} + " - ") + ($F{nombre} == null ? "" : String.valueOf($F{nombre}))]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true" isStretchWithOverflow="true">
 					<reportElement x="0" y="21" width="765" height="13" uuid="ef76cce1-e1c0-4d05-8ea6-01d15d6a83bc" positionType="Float" stretchType="RelativeToTallestObject"/>
@@ -65,7 +65,7 @@
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Vendedor: " + ($F{vendedor} == null ? "" : $F{vendedor}) + "   Estado: " + (Boolean.TRUE.equals($F{reembolsar}) ? "Reembolsada" : ($F{restante} != null && $F{restante}.compareTo(BigDecimal.ZERO) == 0 ? "No reembolsada efectiva" : "No reembolsada"))]]></textFieldExpression>
+					<textFieldExpression><![CDATA[($F{vendedor} == null || $F{vendedor}.trim().isEmpty() ? "" : "Vendedor: " + $F{vendedor}.trim() + "   ") + "Estado: " + (Boolean.TRUE.equals($F{reembolsar}) ? "REEMBOLSADA" : ($F{restante} != null && $F{restante}.compareTo(BigDecimal.ONE) >= 0 ? "SALDO A FAVOR" : "APLICADA"))]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="0" y="35" width="90" height="18" uuid="2d3cf635-d2a8-41fc-a06b-72aeae8a915d" mode="Opaque" backcolor="#F7F7F7" positionType="Float"/>
@@ -173,7 +173,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Total NC " + $F{Id}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Total " + $F{Id}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
 					<reportElement x="515" y="0" width="85" height="17" uuid="c3e91bc1-7438-48ac-8ddb-5faf063b6a97"/>

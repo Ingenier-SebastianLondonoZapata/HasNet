@@ -159,12 +159,18 @@ public final class ReportesProductos {
                         new OpcionFiltro("Ajustes de salida", "Ajuste Salida")))
                 .filtro(FiltrosComunes.producto())
                 .filtro(FiltrosComunes.terminal())
-                .accion("Generar", "Reporte de ajustes", s -> instancias().getReporte().ver_RepAjuste(conEstado(new CondicionSql()
+                .accion("Generar totalizado", "Reporte de ajustes totalizado", s -> generarAjustes(s, false))
+                .accion("Generar detallado", "Reporte de ajustes detallado", s -> generarAjustes(s, true));
+    }
+
+    private static void generarAjustes(SeleccionReporte s, boolean detallado) {
+        String condicion = conEstado(new CondicionSql()
                 .en("terminal", s.valores(FiltrosComunes.TERMINAL))
                 .en("tipo", s.valores(TIPO_AJUSTE))
                 .en("producto", s.valores(FiltrosComunes.PRODUCTO))
                 .entreFechas("fecha", s.getFechaInicial(), s.getFechaFinal()), s)
-                .where(), encabezado(s, "Ajustes"), s.tiene(TIPO_AJUSTE)));
+                .where();
+        instancias().getReporte().ver_RepAjuste(condicion, encabezado(s, "Ajustes"), detallado);
     }
 
     public static DefinicionReporte ordenesCompra() {

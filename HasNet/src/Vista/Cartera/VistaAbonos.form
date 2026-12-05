@@ -118,7 +118,7 @@
                               <Component id="pnlAbonos" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                          <Component id="jScrollPane3" pref="191" max="32767" attributes="0"/>
+                          <Component id="jScrollPane3" pref="193" max="32767" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -1628,7 +1628,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="jScrollPane2" pref="196" max="32767" attributes="0"/>
+                              <Component id="jScrollPane2" pref="208" max="32767" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="pnlResumenCredito" min="-2" max="-2" attributes="0"/>
@@ -2106,14 +2106,14 @@
                               <Component id="lbTelefono4" max="32767" attributes="0"/>
                               <Component id="txtAbonar" max="32767" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="btnBuscTerceros2" min="110" pref="110" max="32767" attributes="0"/>
+                                  <Component id="btnBuscTerceros2" min="100" pref="140" max="32767" attributes="0"/>
                                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                  <Component id="btnGuardarAbonoCredito" min="160" pref="160" max="32767" attributes="0"/>
+                                  <Component id="btnGuardarAbonoCredito" min="100" pref="140" max="32767" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="btnGenerarCertificado" min="120" pref="120" max="32767" attributes="0"/>
+                                  <Component id="btnGenerarCertificado" min="100" pref="140" max="32767" attributes="0"/>
                                   <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
-                                  <Component id="btnGenerarEstadoCuenta" min="150" pref="150" max="32767" attributes="0"/>
+                                  <Component id="btnGenerarEstadoCuenta" min="100" pref="140" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
@@ -2136,10 +2136,10 @@
                               <Component id="btnBuscTerceros2" min="-2" pref="40" max="-2" attributes="0"/>
                               <Component id="btnGuardarAbonoCredito" min="-2" pref="40" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="btnGenerarCertificado" min="-2" pref="36" max="-2" attributes="0"/>
-                              <Component id="btnGenerarEstadoCuenta" min="-2" pref="36" max="-2" attributes="0"/>
+                              <Component id="btnGenerarCertificado" min="-2" pref="40" max="-2" attributes="0"/>
+                              <Component id="btnGenerarEstadoCuenta" min="-2" pref="40" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
                       </Group>
@@ -2201,7 +2201,7 @@
                 </Component>
                 <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnGuardarAbonoCredito">
                   <Properties>
-                    <Property name="text" type="java.lang.String" value="GUARDAR ABONO  "/>
+                    <Property name="text" type="java.lang.String" value="GUARDAR ABONO"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGuardarAbonoCreditoActionPerformed"/>

@@ -3,6 +3,7 @@ package Utilidades.ImportacionesExcel;
 import java.io.File;
 import java.io.IOException;
 import jxl.Workbook;
+import jxl.WorkbookSettings;
 import jxl.read.biff.BiffException;
 
 class LibroExcelXls implements LibroExcel {
@@ -11,7 +12,9 @@ class LibroExcelXls implements LibroExcel {
 
     LibroExcelXls(File archivo) throws IOException {
         try {
-            libro = Workbook.getWorkbook(archivo);
+            WorkbookSettings configuracion = new WorkbookSettings();
+            configuracion.setEncoding("ISO-8859-1");
+            libro = Workbook.getWorkbook(archivo, configuracion);
         } catch (BiffException ex) {
             throw new IOException("El archivo no es un Excel válido (.xls o .xlsx)", ex);
         }

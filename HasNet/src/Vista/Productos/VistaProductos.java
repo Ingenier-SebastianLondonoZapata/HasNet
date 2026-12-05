@@ -2305,14 +2305,10 @@ public class VistaProductos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnCargarImagenProductosActionPerformed
 
     private void cargarDesdeExcel() {
-        JFileChooser abrir = new JFileChooser();
-        abrir.setDialogTitle("Seleccione la plantilla con los productos");
-        abrir.setFileFilter(new FileNameExtensionFilter("Excel (*.xls, *.xlsx)", "xls", "xlsx"));
-        if (abrir.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+        File archivo = Utilidades.SelectorArchivos.abrir(this, "Seleccione la plantilla con los productos", "Excel", "xlsx", "xls");
+        if (archivo == null) {
             return;
         }
-
-        File archivo = abrir.getSelectedFile().getAbsoluteFile();
         if (!ControladorAlertas.option("¿Desea crear los productos del archivo " + archivo.getName() + "?")) {
             return;
         }

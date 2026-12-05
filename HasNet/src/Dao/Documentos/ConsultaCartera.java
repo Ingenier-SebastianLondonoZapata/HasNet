@@ -80,6 +80,34 @@ public final class ConsultaCartera {
         return carteraPorInterno("cuentaCobro", "CUENTACOBRO", "t.id", "cx.factura", "t.idSistema");
     }
 
+    public static final String CARTERA = "repCartera";
+    public static final String CARTERA_SEPARES = "repCarteraSepares";
+    public static final String CARTERA_DOMICILIOS = "repCarteraDomicilios";
+    public static final String CARTERA_CUENTAS_COBRO = "repCarteraCuentaCobro";
+
+    public static String origenCartera(String tipo) {
+        if (CARTERA_SEPARES.equals(tipo)) {
+            return cartera("''", "d.tipoDocumento = 'separe'", "cx.factura = d.factura", "SEPARE", abonosRealizadosInterno("cx.factura"));
+        }
+        if (CARTERA_CUENTAS_COBRO.equals(tipo)) {
+            return cartera("''", "d.tipoDocumento = 'cuentaCobro'", "cx.factura = d.factura", "CUENTACOBRO", abonosRealizadosInterno("cx.factura"));
+        }
+        String domicilio = CARTERA_DOMICILIOS.equals(tipo) ? DOMICILIO : "(d.congelada IS NULL OR d.congelada <> 'DOMICILIO')";
+        return cartera("d.turno", "(" + FACTURAS + ") AND " + domicilio, "cx.factura2 = d.factura", "FACT", abonosRealizados("d.factura"));
+    }
+
+    private static String cartera(String turno, String condicionDocumento, String union, String tipoCxc, String abonos) {
+        return "(SELECT d.factura AS documento, " + turno + " AS turno, d.cliente AS cliente, t.id AS nit, t.nombre AS nombre, "
+                + "t.telefono AS telefono, t.ciudad AS ciudad, t.direccion AS direccion, d.vendedor AS vendedor, d.terminal AS terminal, "
+                + "d.placa AS placa, d.fechaFactura AS fechaFactura, cx.vencimiento AS vencimiento, cx.valor AS valor, "
+                + "IFNULL(" + abonos + ", 0) AS abonado, cx.valor - IFNULL(" + abonos + ", 0) AS saldo, "
+                + "DATEDIFF(CURDATE(), cx.vencimiento) AS diasVencida "
+                + "FROM bdcxc cx INNER JOIN bdDocumentos d ON " + union + " AND " + condicionDocumento + " "
+                + "LEFT JOIN bdterceros t ON t.idSistema = d.cliente "
+                + "WHERE cx.tipo = '" + tipoCxc + "' AND cx.estado NOT IN ('CANCELADA', 'ANULADA') AND d.anulada = 0 "
+                + "AND cx.valor - IFNULL(" + abonos + ", 0) > 0) cartera";
+    }
+
     public static final String ABONOS_TODOS = "repAbonosTodos";
     public static final String ABONOS_FACTURAS = "repAbonos";
     public static final String ABONOS_DOMICILIOS = "repAbonosDomicilios";

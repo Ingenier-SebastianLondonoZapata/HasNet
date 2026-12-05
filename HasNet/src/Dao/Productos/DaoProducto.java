@@ -143,10 +143,22 @@ public class DaoProducto extends AbstractDao {
     }
 
     public List<String> obtenerNombresUnidadesMedida() throws SQLException {
+        return obtenerNombres("bdMedida");
+    }
+
+    public List<String> obtenerNombresColores() throws SQLException {
+        return obtenerNombres("bdColores");
+    }
+
+    public List<String> obtenerNombresTallas() throws SQLException {
+        return obtenerNombres("bdTalla");
+    }
+
+    private List<String> obtenerNombres(String tabla) throws SQLException {
         List<String> nombres = new ArrayList<>();
 
         try (PreparedStatement ps = getConnection().prepareStatement(
-                "SELECT DISTINCT nombre FROM bdMedida WHERE nombre IS NOT NULL AND nombre <> '' ORDER BY nombre");
+                "SELECT DISTINCT nombre FROM " + tabla + " WHERE nombre IS NOT NULL AND nombre <> '' ORDER BY nombre");
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 nombres.add(rs.getString("nombre"));

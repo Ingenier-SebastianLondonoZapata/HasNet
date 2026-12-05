@@ -1138,6 +1138,16 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         btnDocumento5 = new javax.swing.JToggleButton();
         btnDocumento6 = new javax.swing.JToggleButton();
         pnlBusqueda = new Vista.Estilos.Componentes.PanelTarjeta();
+        pnlOpcionesFechas = new Vista.Estilos.Componentes.PanelOpciones();
+        filtrar = new javax.swing.JCheckBox();
+        pnlParDesde = new javax.swing.JPanel();
+        lbNit8 = new Vista.Estilos.Componentes.Etiqueta();
+        dtInicio = new datechooser.beans.DateChooserCombo();
+        pnlParHasta = new javax.swing.JPanel();
+        lbNit9 = new Vista.Estilos.Componentes.Etiqueta();
+        dtFinal = new datechooser.beans.DateChooserCombo();
+        chkSoloAnuladas = new javax.swing.JCheckBox();
+        chkSoloFacturasElectronicas = new javax.swing.JCheckBox();
         pnlOpcionesBusqueda = new Vista.Estilos.Componentes.PanelOpciones();
         pnlParNumero = new javax.swing.JPanel();
         lbNit2 = new Vista.Estilos.Componentes.Etiqueta();
@@ -1151,20 +1161,10 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         pnlParNombre = new javax.swing.JPanel();
         lbNit4 = new Vista.Estilos.Componentes.Etiqueta();
         txtNombreCliente = new Vista.Estilos.Componentes.CampoTexto();
-        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
-        pnlOpcionesFechas = new Vista.Estilos.Componentes.PanelOpciones();
-        filtrar = new javax.swing.JCheckBox();
-        pnlParDesde = new javax.swing.JPanel();
-        lbNit8 = new Vista.Estilos.Componentes.Etiqueta();
-        dtInicio = new datechooser.beans.DateChooserCombo();
-        pnlParHasta = new javax.swing.JPanel();
-        lbNit9 = new Vista.Estilos.Componentes.Etiqueta();
-        dtFinal = new datechooser.beans.DateChooserCombo();
-        chkSoloAnuladas = new javax.swing.JCheckBox();
-        chkSoloFacturasElectronicas = new javax.swing.JCheckBox();
         btnFacturar = new Vista.Estilos.Componentes.BotonAccion();
         chkUnificarFacturas = new javax.swing.JCheckBox();
-        pnlFormulario1 = new javax.swing.JPanel();
+        scrFormulario = new javax.swing.JScrollPane();
+        pnlFormulario1 = new Vista.Estilos.Componentes.PanelDesplazable();
         jPanel5 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
@@ -1324,7 +1324,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnEstadoRealizados.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnEstadoRealizados.setText("REALIZADOS");
-        btnEstadoRealizados.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnEstadoRealizados.setPreferredSize(new java.awt.Dimension(150, 32));
         btnEstadoRealizados.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEstadoActionPerformed(evt);
@@ -1334,7 +1334,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnEstadoPendientes.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnEstadoPendientes.setText("PENDIENTES");
-        btnEstadoPendientes.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnEstadoPendientes.setPreferredSize(new java.awt.Dimension(150, 32));
         btnEstadoPendientes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEstadoActionPerformed(evt);
@@ -1346,7 +1346,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnModuloVentas.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnModuloVentas.setText("VENTAS");
-        btnModuloVentas.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnModuloVentas.setPreferredSize(new java.awt.Dimension(150, 32));
         btnModuloVentas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModuloActionPerformed(evt);
@@ -1356,7 +1356,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnModuloCompras.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnModuloCompras.setText("COMPRAS");
-        btnModuloCompras.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnModuloCompras.setPreferredSize(new java.awt.Dimension(150, 32));
         btnModuloCompras.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModuloActionPerformed(evt);
@@ -1366,7 +1366,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnModuloInventario.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnModuloInventario.setText("INVENTARIO");
-        btnModuloInventario.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnModuloInventario.setPreferredSize(new java.awt.Dimension(150, 32));
         btnModuloInventario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModuloActionPerformed(evt);
@@ -1376,7 +1376,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnModuloTesoreria.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnModuloTesoreria.setText("TESORERÍA");
-        btnModuloTesoreria.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnModuloTesoreria.setPreferredSize(new java.awt.Dimension(150, 32));
         btnModuloTesoreria.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModuloActionPerformed(evt);
@@ -1386,7 +1386,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnModuloCartera.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnModuloCartera.setText("CARTERA");
-        btnModuloCartera.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnModuloCartera.setPreferredSize(new java.awt.Dimension(150, 32));
         btnModuloCartera.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnModuloActionPerformed(evt);
@@ -1398,7 +1398,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnDocumento1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnDocumento1.setText("DOCUMENTO");
-        btnDocumento1.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnDocumento1.setPreferredSize(new java.awt.Dimension(150, 32));
         btnDocumento1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDocumentoActionPerformed(evt);
@@ -1408,7 +1408,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnDocumento2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnDocumento2.setText("DOCUMENTO");
-        btnDocumento2.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnDocumento2.setPreferredSize(new java.awt.Dimension(150, 32));
         btnDocumento2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDocumentoActionPerformed(evt);
@@ -1418,7 +1418,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnDocumento3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnDocumento3.setText("DOCUMENTO");
-        btnDocumento3.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnDocumento3.setPreferredSize(new java.awt.Dimension(150, 32));
         btnDocumento3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDocumentoActionPerformed(evt);
@@ -1428,7 +1428,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnDocumento4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnDocumento4.setText("DOCUMENTO");
-        btnDocumento4.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnDocumento4.setPreferredSize(new java.awt.Dimension(150, 32));
         btnDocumento4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDocumentoActionPerformed(evt);
@@ -1438,7 +1438,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnDocumento5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnDocumento5.setText("DOCUMENTO");
-        btnDocumento5.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnDocumento5.setPreferredSize(new java.awt.Dimension(150, 32));
         btnDocumento5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDocumentoActionPerformed(evt);
@@ -1448,7 +1448,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         btnDocumento6.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnDocumento6.setText("DOCUMENTO");
-        btnDocumento6.setPreferredSize(new java.awt.Dimension(150, 38));
+        btnDocumento6.setPreferredSize(new java.awt.Dimension(150, 32));
         btnDocumento6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDocumentoActionPerformed(evt);
@@ -1490,17 +1490,17 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addGroup(pnlSelectorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSelectorLayout.createSequentialGroup()
                         .addGap(3, 3, 3)
-                        .addComponent(lbNit10, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lbNit10, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlEstados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(pnlSelectorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSelectorLayout.createSequentialGroup()
                         .addGap(3, 3, 3)
-                        .addComponent(lbModulo, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lbModulo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlModulos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(pnlSelectorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSelectorLayout.createSequentialGroup()
                         .addGap(3, 3, 3)
-                        .addComponent(lbNit6, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lbNit6, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlDocumentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(2, 2, 2)
                 .addGroup(pnlSelectorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
@@ -1511,11 +1511,103 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addGap(6, 6, 6))
         );
 
+        pnlOpcionesFechas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 16, 3));
+
+        filtrar.setBackground(new java.awt.Color(255, 255, 255));
+        filtrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        filtrar.setText("¿Filtrar por fecha?");
+        filtrar.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                filtrarItemStateChanged(evt);
+            }
+        });
+        pnlOpcionesFechas.add(filtrar);
+
+        pnlParDesde.setOpaque(false);
+
+        lbNit8.setText("Desde:");
+        lbNit8.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+
+        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.addCommitListener(new datechooser.events.CommitListener() {
+            public void onCommit(datechooser.events.CommitEvent evt) {
+                dtInicioOnCommit(evt);
+            }
+        });
+
+        javax.swing.GroupLayout pnlParDesdeLayout = new javax.swing.GroupLayout(pnlParDesde);
+        pnlParDesde.setLayout(pnlParDesdeLayout);
+        pnlParDesdeLayout.setHorizontalGroup(
+            pnlParDesdeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlParDesdeLayout.createSequentialGroup()
+                .addComponent(lbNit8)
+                .addGap(6, 6, 6)
+                .addComponent(dtInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        pnlParDesdeLayout.setVerticalGroup(
+            pnlParDesdeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlParDesdeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                .addComponent(lbNit8, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(dtInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        pnlOpcionesFechas.add(pnlParDesde);
+
+        pnlParHasta.setOpaque(false);
+
+        lbNit9.setText("Hasta:");
+        lbNit9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+
+        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.addCommitListener(new datechooser.events.CommitListener() {
+            public void onCommit(datechooser.events.CommitEvent evt) {
+                dtFinalOnCommit(evt);
+            }
+        });
+
+        javax.swing.GroupLayout pnlParHastaLayout = new javax.swing.GroupLayout(pnlParHasta);
+        pnlParHasta.setLayout(pnlParHastaLayout);
+        pnlParHastaLayout.setHorizontalGroup(
+            pnlParHastaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlParHastaLayout.createSequentialGroup()
+                .addComponent(lbNit9)
+                .addGap(6, 6, 6)
+                .addComponent(dtFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+        pnlParHastaLayout.setVerticalGroup(
+            pnlParHastaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlParHastaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                .addComponent(lbNit9, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(dtFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        pnlOpcionesFechas.add(pnlParHasta);
+
+        chkSoloAnuladas.setBackground(new java.awt.Color(255, 255, 255));
+        chkSoloAnuladas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        chkSoloAnuladas.setText("¿Ver solo anulados?");
+        chkSoloAnuladas.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                chkSoloAnuladasItemStateChanged(evt);
+            }
+        });
+        pnlOpcionesFechas.add(chkSoloAnuladas);
+
+        chkSoloFacturasElectronicas.setBackground(new java.awt.Color(255, 255, 255));
+        chkSoloFacturasElectronicas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        chkSoloFacturasElectronicas.setText("¿Ver solo electrónicas?");
+        chkSoloFacturasElectronicas.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                chkSoloFacturasElectronicasItemStateChanged(evt);
+            }
+        });
+        pnlOpcionesFechas.add(chkSoloFacturasElectronicas);
+
         pnlOpcionesBusqueda.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 16, 3));
 
         pnlParNumero.setOpaque(false);
 
-        lbNit2.setText("N° documento:");
+        lbNit2.setText("Documento:");
         lbNit2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         txtConsecutivo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -1639,123 +1731,18 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             pnlBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBusquedaLayout.createSequentialGroup()
                 .addGap(4, 4, 4)
-                .addComponent(pnlOpcionesBusqueda, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnlBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlOpcionesFechas, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlOpcionesBusqueda, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(4, 4, 4))
         );
         pnlBusquedaLayout.setVerticalGroup(
             pnlBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBusquedaLayout.createSequentialGroup()
                 .addGap(3, 3, 3)
-                .addComponent(pnlOpcionesBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3))
-        );
-
-        pnlOpcionesFechas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 16, 3));
-
-        filtrar.setBackground(new java.awt.Color(255, 255, 255));
-        filtrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        filtrar.setText("¿Filtrar por fecha?");
-        filtrar.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                filtrarItemStateChanged(evt);
-            }
-        });
-        pnlOpcionesFechas.add(filtrar);
-
-        pnlParDesde.setOpaque(false);
-
-        lbNit8.setText("Desde:");
-        lbNit8.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
-        dtInicio.addCommitListener(new datechooser.events.CommitListener() {
-            public void onCommit(datechooser.events.CommitEvent evt) {
-                dtInicioOnCommit(evt);
-            }
-        });
-
-        javax.swing.GroupLayout pnlParDesdeLayout = new javax.swing.GroupLayout(pnlParDesde);
-        pnlParDesde.setLayout(pnlParDesdeLayout);
-        pnlParDesdeLayout.setHorizontalGroup(
-            pnlParDesdeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlParDesdeLayout.createSequentialGroup()
-                .addComponent(lbNit8)
-                .addGap(6, 6, 6)
-                .addComponent(dtInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-        pnlParDesdeLayout.setVerticalGroup(
-            pnlParDesdeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlParDesdeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                .addComponent(lbNit8, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(dtInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
-        pnlOpcionesFechas.add(pnlParDesde);
-
-        pnlParHasta.setOpaque(false);
-
-        lbNit9.setText("Hasta:");
-        lbNit9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
-        dtFinal.addCommitListener(new datechooser.events.CommitListener() {
-            public void onCommit(datechooser.events.CommitEvent evt) {
-                dtFinalOnCommit(evt);
-            }
-        });
-
-        javax.swing.GroupLayout pnlParHastaLayout = new javax.swing.GroupLayout(pnlParHasta);
-        pnlParHasta.setLayout(pnlParHastaLayout);
-        pnlParHastaLayout.setHorizontalGroup(
-            pnlParHastaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlParHastaLayout.createSequentialGroup()
-                .addComponent(lbNit9)
-                .addGap(6, 6, 6)
-                .addComponent(dtFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-        pnlParHastaLayout.setVerticalGroup(
-            pnlParHastaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlParHastaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                .addComponent(lbNit9, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(dtFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
-        pnlOpcionesFechas.add(pnlParHasta);
-
-        chkSoloAnuladas.setBackground(new java.awt.Color(255, 255, 255));
-        chkSoloAnuladas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        chkSoloAnuladas.setText("¿Ver solo anulados?");
-        chkSoloAnuladas.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                chkSoloAnuladasItemStateChanged(evt);
-            }
-        });
-        pnlOpcionesFechas.add(chkSoloAnuladas);
-
-        chkSoloFacturasElectronicas.setBackground(new java.awt.Color(255, 255, 255));
-        chkSoloFacturasElectronicas.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        chkSoloFacturasElectronicas.setText("¿Ver solo electrónicas?");
-        chkSoloFacturasElectronicas.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                chkSoloFacturasElectronicasItemStateChanged(evt);
-            }
-        });
-        pnlOpcionesFechas.add(chkSoloFacturasElectronicas);
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(4, 4, 4)
-                .addComponent(pnlOpcionesFechas, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(4, 4, 4))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(3, 3, 3)
                 .addComponent(pnlOpcionesFechas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(2, 2, 2)
+                .addComponent(pnlOpcionesBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3))
         );
 
@@ -1767,8 +1754,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addGap(8, 8, 8)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(pnlSelector, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlBusqueda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlBusqueda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(8, 8, 8))
         );
         jPanel1Layout.setVerticalGroup(
@@ -1778,8 +1764,6 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addComponent(pnlSelector, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
                 .addComponent(pnlBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(6, 6, 6)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6))
         );
 
@@ -1817,7 +1801,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 692, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1017, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnFacturar, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1826,6 +1810,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         );
 
         tapPanel.addTab("Listado de documentos", jPanel2);
+
+        scrFormulario.setBorder(null);
 
         pnlFormulario1.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -2262,11 +2248,13 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                             .addGap(3, 3, 3)
                             .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        tapPanel.addTab("Vista Previa", pnlFormulario1);
+        scrFormulario.setViewportView(pnlFormulario1);
+
+        tapPanel.addTab("Vista Previa", scrFormulario);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -3394,7 +3382,6 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
     private javax.swing.JPanel jPanel5;
     private Vista.Estilos.Componentes.PanelTarjeta jPanel6;
     private Vista.Estilos.Componentes.PanelTarjeta jPanel7;
@@ -3429,7 +3416,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.PanelTarjeta pnlBusqueda;
     private Vista.Estilos.Componentes.PanelOpciones pnlDocumentos;
     private Vista.Estilos.Componentes.PanelOpciones pnlEstados;
-    private javax.swing.JPanel pnlFormulario1;
+    private Vista.Estilos.Componentes.PanelDesplazable pnlFormulario1;
     private Vista.Estilos.Componentes.PanelOpciones pnlModulos;
     private Vista.Estilos.Componentes.PanelOpciones pnlOpcionesBusqueda;
     private Vista.Estilos.Componentes.PanelOpciones pnlOpcionesFechas;
@@ -3441,6 +3428,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private javax.swing.JPanel pnlParNumero;
     private Vista.Estilos.Componentes.PanelTarjeta pnlSelector;
     private javax.swing.JRadioButton pos;
+    private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JTabbedPane tapPanel;
     private Vista.Estilos.Componentes.TablaEstilo tblDocumentos;
     private Vista.Estilos.Componentes.TablaEstilo tblProductos;

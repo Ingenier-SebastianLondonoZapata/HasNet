@@ -84,6 +84,13 @@ public final class VistaMovimientoDetalleProducto extends javax.swing.JDialog {
         } else {
             configurarSalida(tipoProducto, prodOficial, modelo);
         }
+        ajustarAPantalla();
+    }
+
+    private void ajustarAPantalla() {
+        pack();
+        java.awt.Rectangle area = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.min(getWidth(), area.width), Math.min(getHeight(), area.height));
     }
 
     /**

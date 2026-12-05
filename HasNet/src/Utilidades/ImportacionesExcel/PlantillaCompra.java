@@ -2,22 +2,14 @@ package Utilidades.ImportacionesExcel;
 
 import Dao.Productos.DaoProducto;
 import Utilidades.Constantes;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import org.apache.poi.hssf.usermodel.DVConstraint;
 import org.apache.poi.hssf.usermodel.HSSFCell;
-import org.apache.poi.hssf.usermodel.HSSFDataValidation;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.util.CellRangeAddressList;
 
 public class PlantillaCompra implements DescargadorPlantillas.Personalizador {
 
@@ -28,12 +20,16 @@ public class PlantillaCompra implements DescargadorPlantillas.Personalizador {
     private static final int OPCIONES_IVA = 1;
     private static final int OPCIONES_IMPOCONSUMO = 2;
 
+    private static final int OPCIONES_COLOR = 3;
+
+    private final boolean productosDetallados;
     private final int columnaIva;
     private final int columnaImpoconsumo;
     private final int columnaMedida;
     private final DaoProducto daoProducto = new DaoProducto();
 
     public PlantillaCompra(boolean productosDetallados) {
+        this.productosDetallados = productosDetallados;
         int primera = productosDetallados ? 9 : 3;
         this.columnaIva = primera;
         this.columnaImpoconsumo = primera + 1;
@@ -41,22 +37,17 @@ public class PlantillaCompra implements DescargadorPlantillas.Personalizador {
     }
 
     @Override
-    public void personalizar(File archivo) throws IOException {
+    public void personalizar(HSSFWorkbook libro, ConvertidorXlsx xlsx) throws IOException {
         List<String> unidades;
         try {
             unidades = daoProducto.obtenerNombresUnidadesMedida();
         } catch (SQLException ex) {
             throw new IOException("No se pudieron consultar las unidades de medida: " + ex.getMessage(), ex);
         }
-        personalizar(archivo, unidades);
+        personalizar(libro, xlsx, unidades, productosDetallados ? ListasColorTalla.consultar(daoProducto) : null);
     }
 
-    void personalizar(File archivo, List<String> unidades) throws IOException {
-        HSSFWorkbook libro;
-        try (InputStream in = new FileInputStream(archivo)) {
-            libro = new HSSFWorkbook(in);
-        }
-
+    void personalizar(HSSFWorkbook libro, ConvertidorXlsx xlsx, List<String> unidades, ListasColorTalla listasColorTalla) {
         HSSFSheet hoja = libro.getSheetAt(0);
         HSSFSheet opciones = libro.getSheetAt(1);
 
@@ -64,14 +55,13 @@ public class PlantillaCompra implements DescargadorPlantillas.Personalizador {
         escribirOpciones(opciones, OPCIONES_IVA, "Iva %", texto(Constantes.TARIFAS_IVAS_PERMITIDOS));
         escribirOpciones(opciones, OPCIONES_IMPOCONSUMO, "Impoconsumo %", texto(Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS));
 
-        agregarLista(hoja, opciones, columnaMedida, OPCIONES_MEDIDA, unidades.size(), "Medida", "Seleccione una unidad de medida de la lista.");
-        agregarLista(hoja, opciones, columnaIva, OPCIONES_IVA, Constantes.TARIFAS_IVAS_PERMITIDOS.size(), "Iva %",
+        agregarLista(xlsx, opciones, columnaMedida, OPCIONES_MEDIDA, unidades.size(), "Medida", "Seleccione una unidad de medida de la lista.");
+        agregarLista(xlsx, opciones, columnaIva, OPCIONES_IVA, Constantes.TARIFAS_IVAS_PERMITIDOS.size(), "Iva %",
                 "Seleccione una tarifa de IVA de la lista: " + Constantes.TARIFAS_IVAS_PERMITIDOS);
-        agregarLista(hoja, opciones, columnaImpoconsumo, OPCIONES_IMPOCONSUMO, Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS.size(), "Impoconsumo %",
+        agregarLista(xlsx, opciones, columnaImpoconsumo, OPCIONES_IMPOCONSUMO, Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS.size(), "Impoconsumo %",
                 "Seleccione una tarifa de impoconsumo de la lista: " + Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS);
-
-        try (OutputStream out = new FileOutputStream(archivo)) {
-            libro.write(out);
+        if (listasColorTalla != null) {
+            listasColorTalla.agregar(hoja, opciones, xlsx, OPCIONES_COLOR);
         }
     }
 
@@ -96,21 +86,12 @@ public class PlantillaCompra implements DescargadorPlantillas.Personalizador {
         opciones.setColumnWidth(columna, 6000);
     }
 
-    private void agregarLista(HSSFSheet hoja, HSSFSheet opciones, int columna, int columnaOpciones, int cantidad, String titulo, String mensaje) {
+    private void agregarLista(ConvertidorXlsx xlsx, HSSFSheet opciones, int columna, int columnaOpciones, int cantidad, String titulo, String mensaje) {
         if (cantidad == 0) {
             return;
         }
-
-        char letra = (char) ('A' + columnaOpciones);
-        String rango = "'" + opciones.getSheetName() + "'!$" + letra + "$2:$" + letra + "$" + (cantidad + 1);
-        HSSFDataValidation validacion = new HSSFDataValidation(
-                new CellRangeAddressList(PRIMERA_FILA_DATOS, ULTIMA_FILA_DATOS, columna, columna),
-                DVConstraint.createFormulaListConstraint(rango));
-        validacion.setSuppressDropDownArrow(false);
-        validacion.setEmptyCellAllowed(true);
-        validacion.setShowErrorBox(true);
-        validacion.createErrorBox(titulo, mensaje);
-        hoja.addValidationData(validacion);
+        xlsx.validacionLista(0, ConvertidorXlsx.rangoColumna(columna, PRIMERA_FILA_DATOS, ULTIMA_FILA_DATOS),
+                ConvertidorXlsx.rangoOpciones(opciones.getSheetName(), columnaOpciones, cantidad), titulo, mensaje);
     }
 
     private HSSFCell celda(HSSFSheet hoja, int fila, int columna) {

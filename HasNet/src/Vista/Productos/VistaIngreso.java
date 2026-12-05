@@ -1,5 +1,6 @@
 package Vista.Productos;
 
+import Utilidades.SelectorArchivos;
 import Consumidor.DocumentoSoporte.ConsumidorDocumentoSoporte;
 import Controlador.Alertas.ControladorAlertas;
 import Enums.EstadosDetalleProducto;
@@ -314,6 +315,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         jPanel10 = new javax.swing.JPanel();
         btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
         btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        sepTotal = new javax.swing.JSeparator();
         etiqTotal = new Vista.Estilos.Componentes.Etiqueta();
         txtTotal = new Vista.Estilos.Componentes.Etiqueta();
         lbNumero1 = new Vista.Estilos.Componentes.Etiqueta();
@@ -323,12 +325,12 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         btnInformacionAdicional = new Vista.Estilos.Componentes.BotonAccion();
         btnBuscTerceros3 = new Vista.Estilos.Componentes.BotonAccion();
         pnlInvisible = new javax.swing.JPanel();
+        lbNoFactura = new Vista.Estilos.Componentes.Etiqueta();
+        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblDetalle = new Vista.Estilos.Componentes.TablaEstilo();
         txtVencimiento = new datechooser.beans.DateChooserCombo();
         pnlDatosAdicionales = new javax.swing.JPanel();
-        lbNoFactura = new Vista.Estilos.Componentes.Etiqueta();
-        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
         jPanel1 = new javax.swing.JPanel();
         lbNit = new Vista.Estilos.Componentes.Etiqueta();
         txtNit = new Vista.Estilos.Componentes.CampoTexto();
@@ -387,7 +389,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-
         txtCodigoProducto.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtCodigoProducto.setName("combo"); // NOI18N
         txtCodigoProducto.addActionListener(new java.awt.event.ActionListener() {
@@ -401,8 +402,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbProducto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto.setText("Producto:");
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbProductoKeyReleased(evt);
@@ -416,18 +417,18 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbProducto2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto2.setText("Cantidad:");
+        lbProducto2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProducto2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbProducto2KeyReleased(evt);
             }
         });
 
-        txtCantidad.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCantidad.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidad.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCantidad.setEnabled(false);
+        txtCantidad.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCantidad.setName("combo"); // NOI18N
         txtCantidad.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -445,21 +446,21 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbCargar.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCargar.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbCargar.setText("Cargar compra:");
+        lbCargar.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtCargarCompra.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCargarCompra.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCargarCompra.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtCargarCompra.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCargarCompra.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCargarCompraKeyReleased(evt);
             }
         });
 
-        lbVendedor1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbVendedor1.setText("Descuento general:");
+        lbVendedor1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbVendedor1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbVendedor1MouseClicked(evt);
@@ -496,21 +497,21 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             pblBotonesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pblBotonesLayout.createSequentialGroup()
                 .addGap(5, 5, 5)
-                .addComponent(lbProducto2)
+                .addComponent(lbProducto2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
-                .addComponent(lbProducto)
+                .addComponent(lbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtCodigoProducto, javax.swing.GroupLayout.DEFAULT_SIZE, 375, Short.MAX_VALUE)
                 .addGap(0, 0, 0)
                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(34, 34, 34)
-                .addComponent(lbCargar)
+                .addComponent(lbCargar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtCargarCompra, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15)
-                .addComponent(lbVendedor1)
+                .addComponent(lbVendedor1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtPorcentaje, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10))
@@ -525,15 +526,14 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lbProducto2, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(txtCodigoProducto)
-                    .addComponent(txtCargarCompra)
+                    .addComponent(txtCodigoProducto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtCargarCompra, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbVendedor1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtPorcentaje)
+                    .addComponent(txtPorcentaje, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbCargar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(5, 5, 5))
         );
 
-        tblProductos.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -551,6 +551,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
         tblProductos.setComponentPopupMenu(jPopupMenu1);
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         tblProductos.setRowHeight(25);
         tblProductos.getTableHeader().setReorderingAllowed(false);
         tblProductos.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -647,8 +648,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         jPanel10.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnGuardar.setVariante("PRIMARIO");
         btnGuardar.setText("GUARDAR");
+        btnGuardar.setVariante("PRIMARIO");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -662,25 +663,28 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        etiqTotal.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+        sepTotal.setForeground(new java.awt.Color(221, 226, 232));
+        sepTotal.setOrientation(javax.swing.SwingConstants.VERTICAL);
+
         etiqTotal.setText("Total:");
+        etiqTotal.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
 
+        txtTotal.setText("$ 0");
         txtTotal.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
-        txtTotal.setText("0");
 
-        lbNumero1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumero1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbNumero1.setText("Cant Productos:");
+        lbNumero1.setText("Productos:");
+        lbNumero1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbNumero2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumero2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lbNumero2.setText("Cant Unidades:");
+        lbNumero2.setText("Unidades:");
+        lbNumero2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantProductos.setText("0");
+        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantUnidades.setText("0");
+        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         btnInformacionAdicional.setText("INFORMACIÓN ADICIONAL");
         btnInformacionAdicional.setToolTipText("Proveedor, comprobante, fechas, plazo, observaciones e impuestos");
@@ -696,24 +700,26 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(0, 0, 0)
-                .addComponent(btnGuardar)
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8)
-                .addComponent(btnLimpiar)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8)
-                .addComponent(btnInformacionAdicional)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 205, Short.MAX_VALUE)
+                .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lbNumero2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lbNumero1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lbNumero1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbNumero2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtCantUnidades, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
                     .addComponent(txtCantProductos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(15, 15, 15)
-                .addComponent(etiqTotal)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(5, 5, 5))
+                .addGap(14, 14, 14)
+                .addComponent(sepTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addComponent(etiqTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -738,6 +744,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(etiqTotal)
                     .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addGap(5, 5, 5)
+                .addComponent(sepTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         btnBuscTerceros3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/productos/boton-de-suma.png"))); // NOI18N
@@ -746,6 +755,20 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 btnBuscTerceros3ActionPerformed(evt);
             }
         });
+
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
+
+        lbNoFactura.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        lbNoFactura.setForeground(new java.awt.Color(255, 0, 0));
+        lbNoFactura.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbNoFactura.setText("3");
+        lbNoFactura.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+
+        lbFacturaNo.setBackground(new java.awt.Color(204, 204, 204));
+        lbFacturaNo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbFacturaNo.setText("Ingreso No.");
+        lbFacturaNo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lbFacturaNo.setOpaque(true);
 
         tblDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -759,7 +782,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         txtVencimiento.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -771,6 +793,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addComponent(txtVencimiento, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(pnlInvisibleLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(lbFacturaNo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lbNoFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -779,36 +802,25 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlInvisibleLayout.createSequentialGroup()
                 .addContainerGap()
+                .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbFacturaNo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbNoFactura, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(pnlInvisibleLayout.createSequentialGroup()
                         .addComponent(txtVencimiento, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 64, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(lbFacturaNo)
-                .addComponent(lbNoFactura))
         );
 
         pnlDatosAdicionales.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbNoFactura.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        lbNoFactura.setForeground(new java.awt.Color(255, 0, 0));
-        lbNoFactura.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbNoFactura.setText("3");
-        lbNoFactura.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-        lbFacturaNo.setBackground(new java.awt.Color(204, 204, 204));
-        lbFacturaNo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        lbFacturaNo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbFacturaNo.setText("Ingreso No.");
-        lbFacturaNo.setOpaque(true);
-
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
         jPanel1.setMaximumSize(new java.awt.Dimension(580, 580));
 
-        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Nit:");
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         txtNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit.setName("CC/NIT"); // NOI18N
@@ -818,8 +830,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbNombre.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNombre.setText("Proveedor:");
+        lbNombre.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         txtNombre.setEditable(false);
         txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -832,8 +844,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbNombre1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNombre1.setText("Teléfono:");
+        lbNombre1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         txtTelefono.setEditable(false);
         txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -852,11 +864,11 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGap(5, 5, 5)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(txtNit)
+                        .addComponent(txtNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(0, 0, 0)
                         .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(txtNombre)
-                    .addComponent(txtTelefono))
+                    .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(5, 5, 5))
         );
         jPanel1Layout.setVerticalGroup(
@@ -878,19 +890,18 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGap(3, 3, 3))
         );
 
-        lbNumero3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumero3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNumero3.setText("Tipo Impresión");
+        lbNumero3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbTipoImpresion.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoImpresion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "CARTA", "MEDIA CARTA", "POS" }));
+        cmbTipoImpresion.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoImpresion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmbTipoImpresionActionPerformed(evt);
             }
         });
 
-        tblComprobantes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblComprobantes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -962,9 +973,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             tblComprobantes.getColumnModel().getColumn(10).setMaxWidth(0);
         }
 
-        lbFechaFactura.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbFechaFactura.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbFechaFactura.setText("Fecha Factura");
+        lbFechaFactura.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
         txtFechaFactura.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFechaFactura.addCommitListener(new datechooser.events.CommitListener() {
@@ -973,12 +984,12 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbTipo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTipo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTipo.setText("Tipo");
+        lbTipo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
-        cmbTipo.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         cmbTipo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "FACTURA", "DOC. EQUIVALENTE", "OTRO INGRESO" }));
+        cmbTipo.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         cmbTipo.setName("Tipo"); // NOI18N
         cmbTipo.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -991,17 +1002,17 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbNumero.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNumero.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbNumero.setText("Número");
+        lbNumero.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
-        lbDiasPlazo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDiasPlazo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbDiasPlazo.setText("Días Plazo");
+        lbDiasPlazo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDiasPlazo.setToolTipText("Días de plazo para pagar esta factura.");
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         txtDiasPlazo.setName("Plazo"); // NOI18N
         txtDiasPlazo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1017,9 +1028,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        txtNumero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNumero.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNumero.setToolTipText("Número de factura del ingreso.");
+        txtNumero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNumero.setName("Número Factura"); // NOI18N
         txtNumero.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1027,8 +1038,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        lbProducto1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbProducto1.setText("Observaciones");
+        lbProducto1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbProducto1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbProducto1KeyReleased(evt);
@@ -1048,36 +1059,36 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         jPanel13.setBackground(new java.awt.Color(251, 252, 253));
 
-        txtTotalInformacion.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         txtTotalInformacion.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         txtTotalInformacion.setText("Total: 0");
+        txtTotalInformacion.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
 
-        lbSubtotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbSubtotal.setText("Subtotal sin IVA:");
+        lbSubtotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtIva.setText("IVA:");
+        txtIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbTotalDescuento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento.setText("Descuentos:");
+        lbTotalDescuento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtSubTotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtSubTotal.setText("0");
+        txtSubTotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        etiqTotal1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         etiqTotal1.setText("Impoconsumo:");
+        etiqTotal1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtTotalDescuentos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtTotalDescuentos.setText("0");
+        txtTotalDescuentos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtTotalIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtTotalIva.setText("0");
+        txtTotalIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtTotalImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtTotalImpoconsumo.setText("0");
+        txtTotalImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         cmbRtf.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "RtF", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "4", "6", "7", "10", "20" }));
+        cmbRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         cmbRtf.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbRtfItemStateChanged(evt);
@@ -1106,11 +1117,11 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             }
         });
 
-        txtRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtRtf.setText("0");
+        txtRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtRiva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtRiva.setText("0");
+        txtRiva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
@@ -1179,7 +1190,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 330, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 400, Short.MAX_VALUE)
                     .addComponent(lbProducto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane2))
@@ -1195,10 +1206,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtFechaFactura, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
-                            .addComponent(cmbTipo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtNumero)
-                            .addComponent(txtDiasPlazo)
-                            .addComponent(cmbTipoImpresion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(cmbTipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtNumero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtDiasPlazo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbTipoImpresion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(15, 15, 15))
         );
@@ -1212,7 +1223,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addGap(5, 5, 5)
                         .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(8, 8, 8)
-                        .addComponent(lbProducto1)
+                        .addComponent(lbProducto1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, 0)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
@@ -1272,18 +1283,18 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGap(5, 5, 5)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addComponent(btnImportarExcel1)
+                        .addComponent(btnImportarExcel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnImportarExcel)
+                        .addComponent(btnImportarExcel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnImportarExcel2))
+                        .addComponent(btnImportarExcel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(pnlInvisible, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(pnlDatosAdicionales, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(pnlFormularioLayout.createSequentialGroup()
                             .addComponent(scrollTblProductos)
                             .addGap(0, 0, 0)
-                            .addComponent(btnBuscTerceros3))
+                            .addComponent(btnBuscTerceros3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(pblBotones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGap(11, 11, 11))
@@ -1293,9 +1304,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnImportarExcel, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
-                    .addComponent(btnImportarExcel1, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
-                    .addComponent(btnImportarExcel2, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE))
+                    .addComponent(btnImportarExcel, javax.swing.GroupLayout.PREFERRED_SIZE, 28, Short.MAX_VALUE)
+                    .addComponent(btnImportarExcel1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, Short.MAX_VALUE)
+                    .addComponent(btnImportarExcel2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, Short.MAX_VALUE))
                 .addGap(10, 10, 10)
                 .addComponent(pblBotones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
@@ -1963,9 +1974,11 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         Vista.Estilos.EstiloFormulario.valor(txtCantUnidades, 14);
         Vista.Estilos.EstiloFormulario.valor(txtCantProductos, 14);
 
-        etiqTotal.setText("TOTAL");
-        etiqTotal.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 14));
-        etiqTotal.setForeground(Vista.Estilos.EstiloModal.TEXTO_SECUNDARIO);
+        etiqTotal.setText("Total:");
+        etiqTotal.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
+        etiqTotal.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
+        sepTotal.setForeground(Vista.Estilos.EstiloFormulario.BORDE_TARJETA);
+        sepTotal.setBackground(Vista.Estilos.EstiloFormulario.TARJETA);
         txtTotal.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 24));
         txtTotal.setForeground(Vista.Estilos.EstiloModal.ENCABEZADO);
         txtTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -2342,14 +2355,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     }//GEN-LAST:event_btnImportarExcelActionPerformed
 
     private void importarCompraDesdeExcel() {
-        JFileChooser examinar = new JFileChooser();
-        examinar.setDialogTitle((esOrdenCompra() ? "Orden de compra" : "Compra") + " desde Excel (.xls, .xlsx)");
-        examinar.setFileFilter(new FileNameExtensionFilter("Excel (*.xls, *.xlsx)", "xls", "xlsx"));
-        if (examinar.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+        File archivo = SelectorArchivos.abrir(this, (esOrdenCompra() ? "Orden de compra" : "Compra") + " desde Excel", "Excel", "xlsx", "xls");
+        if (archivo == null) {
             return;
         }
-
-        File archivo = examinar.getSelectedFile().getAbsoluteFile();
         ResultadoImportacionCompra resultado;
         try {
             resultado = new ServicioImportacionCompra(instancias.getConfiguraciones().isProductosDetallados())
@@ -3915,6 +3924,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private Vista.Estilos.Componentes.CampoLista cmbTipo;
     private Vista.Estilos.Componentes.CampoLista cmbTipoImpresion;
     private Vista.Estilos.Componentes.Etiqueta etiqTotal;
+    private javax.swing.JSeparator sepTotal;
     private Vista.Estilos.Componentes.Etiqueta etiqTotal1;
     private javax.swing.ButtonGroup grpTipoDescuento;
     private javax.swing.JCheckBox jCheckBox1;

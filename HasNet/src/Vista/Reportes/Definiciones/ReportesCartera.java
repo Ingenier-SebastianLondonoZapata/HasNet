@@ -61,15 +61,19 @@ public final class ReportesCartera {
     }
 
     private static final String CREDITOS = "repCreditos";
+    private static final String ESTADO_CREDITO = "estadoCredito";
+    private static final String CREDITOS_CON_SALDO = "conSaldo";
+    private static final String CREDITOS_ATRASADOS = "atrasados";
+    private static final String CREDITOS_PAGADOS = "pagados";
 
     private static List<OpcionFiltro> tiposCartera() {
         List<OpcionFiltro> tipos = new ArrayList<>();
         if (usuario().isReporteCarteraCxC()) {
-            tipos.add(new OpcionFiltro("Cartera", "repCartera"));
-            tipos.add(new OpcionFiltro("Plan separes", "repCarteraSepares"));
-            tipos.add(new OpcionFiltro("Domicilios", "repCarteraDomicilios"));
+            tipos.add(new OpcionFiltro("Cartera", ConsultaCartera.CARTERA));
+            tipos.add(new OpcionFiltro("Plan separes", ConsultaCartera.CARTERA_SEPARES));
+            tipos.add(new OpcionFiltro("Domicilios", ConsultaCartera.CARTERA_DOMICILIOS));
             if (configuracion().isFacturacionLote()) {
-                tipos.add(new OpcionFiltro("Cuentas de cobro", "repCarteraCuentaCobro"));
+                tipos.add(new OpcionFiltro("Cuentas de cobro", ConsultaCartera.CARTERA_CUENTAS_COBRO));
             }
         }
         if (usuario().isReporteCreditos()) {
@@ -82,6 +86,12 @@ public final class ReportesCartera {
         return new DefinicionReporte("Reporte de cuentas pendientes")
                 .etiquetaFechas("Fecha de factura")
                 .filtro(new FiltroOpcion(TIPO_CARTERA, "Tipo de cartera", ReportesCartera::tiposCartera))
+                .filtro(FiltroOpcion.de(ESTADO_CREDITO, "Estado del crédito",
+                        new OpcionFiltro("Todos", ""),
+                        new OpcionFiltro("Con saldo", CREDITOS_CON_SALDO),
+                        new OpcionFiltro("Atrasados", CREDITOS_ATRASADOS),
+                        new OpcionFiltro("Pagados", CREDITOS_PAGADOS))
+                        .visibleCuando(TIPO_CARTERA, CREDITOS))
                 .filtro(FiltrosComunes.cliente())
                 .filtro(FiltrosComunes.vendedor())
                 .filtro(FiltrosComunes.terminal())
@@ -93,15 +103,14 @@ public final class ReportesCartera {
                         return;
                     }
                     String condicion = new CondicionSql()
-                            .ySi("repCarteraDomicilios".equals(tipo), "conseMesa <> 'SIN-CONSECUTIVO'")
-                            .ySi("repCartera".equals(tipo), "conseMesa = 'SIN-CONSECUTIVO'")
                             .en("terminal", s.valores(FiltrosComunes.TERMINAL))
                             .en("cliente", s.valores(FiltrosComunes.CLIENTE))
                             .en("vendedor", s.valores(FiltrosComunes.VENDEDOR))
                             .en("placa", s.valores(FiltrosComunes.PLACA))
                             .entreFechas("fechaFactura", s.getFechaInicial(), s.getFechaFinal())
                             .where();
-                    instancias().getReporte().ver_Repcartera(condicion, tipo);
+                    instancias().getReporte().ver_Repcartera(condicion, tipo,
+                            s.encabezadoFechas(s.opciones(TIPO_CARTERA).get(0).getEtiqueta()));
                 });
     }
 
@@ -131,11 +140,16 @@ public final class ReportesCartera {
     }
 
     private static void generarCreditos(SeleccionReporte s) {
+        String estado = s.valor(ESTADO_CREDITO);
+        String sujeto = estado.isEmpty() ? "Créditos" : "Créditos " + s.opciones(ESTADO_CREDITO).get(0).getEtiqueta().toLowerCase();
         instancias().getReporte().ver_RepCreditos(new CondicionSql()
                 .en("cliente", s.valores(FiltrosComunes.CLIENTE))
                 .en("vendedor", s.valores(FiltrosComunes.VENDEDOR))
                 .entreFechas("fechaFactura", s.getFechaInicial(), s.getFechaFinal())
-                .where(), s.encabezadoFechas("Créditos"));
+                .ySi(CREDITOS_CON_SALDO.equals(estado), "saldo > 0")
+                .ySi(CREDITOS_ATRASADOS.equals(estado), "estado = 'ATRASADO'")
+                .ySi(CREDITOS_PAGADOS.equals(estado), "estado = 'PAGADO'")
+                .where(), s.encabezadoFechas(sujeto));
     }
 
     public static DefinicionReporte pagosPendientes() {
@@ -163,27 +177,31 @@ public final class ReportesCartera {
 
     public static DefinicionReporte notasCredito() {
         return new DefinicionReporte("Reporte de notas crédito")
-                .filtro(FiltroOpcion.de(REEMBOLSO, "Reembolso", new OpcionFiltro("Todas", ""), new OpcionFiltro("Reembolsadas", "reembolsadas"),
-                        new OpcionFiltro("No reembolsadas", "noReembolsadas"), new OpcionFiltro("Efectivas", "efectivas")))
+                .filtro(FiltroOpcion.de(REEMBOLSO, "Estado de la nota", new OpcionFiltro("Todas", ""), new OpcionFiltro("Reembolsadas al cliente", "reembolsadas"),
+                        new OpcionFiltro("Con saldo a favor", "noReembolsadas"), new OpcionFiltro("Aplicadas por completo", "efectivas")))
                 .filtro(estadoRegistro("No anuladas"))
                 .filtro(FiltrosComunes.cliente())
                 .filtro(FiltrosComunes.vendedor())
                 .filtro(FiltrosComunes.terminal())
-                .accion("Generar", "Reporte Notas Credito", s -> {
-                    String reembolso = s.valor(REEMBOLSO);
-                    String condicion = new CondicionSql()
-                            .en("terminal", s.valores(FiltrosComunes.TERMINAL))
-                            .en("idSistema", s.valores(FiltrosComunes.CLIENTE))
-                            .en("vendedor", s.valores(FiltrosComunes.VENDEDOR))
-                            .ySi("reembolsadas".equals(reembolso), "reembolsar = true")
-                            .ySi("noReembolsadas".equals(reembolso), "reembolsar = false AND restante >= 1")
-                            .ySi("efectivas".equals(reembolso), "reembolsar = false AND restante <= 0")
-                            .y(anulados(s) ? "anulada = true" : "anulada = false")
-                            .entreFechas("fecha", s.getFechaInicial(), s.getFechaFinal())
-                            .where();
-                    String encabezado = reembolso.isEmpty() ? "" : s.opciones(REEMBOLSO).get(0).getEtiqueta().toUpperCase();
-                    instancias().getReporte().ver_RepNC(condicion, encabezado);
-                });
+                .accion("Generar totalizado", "Reporte notas credito totalizado", s -> generarNotasCredito(s, false))
+                .accion("Generar detallado", "Reporte notas credito detallado", s -> generarNotasCredito(s, true));
+    }
+
+    private static void generarNotasCredito(SeleccionReporte s, boolean detallado) {
+        String reembolso = s.valor(REEMBOLSO);
+        String condicion = new CondicionSql()
+                .en("terminal", s.valores(FiltrosComunes.TERMINAL))
+                .en("idSistema", s.valores(FiltrosComunes.CLIENTE))
+                .en("vendedor", s.valores(FiltrosComunes.VENDEDOR))
+                .ySi("reembolsadas".equals(reembolso), "reembolsar = true")
+                .ySi("noReembolsadas".equals(reembolso), "reembolsar = false AND restante >= 1")
+                .ySi("efectivas".equals(reembolso), "reembolsar = false AND restante < 1")
+                .y(anulados(s) ? "anulada = true" : "anulada = false")
+                .entreFechas("fecha", s.getFechaInicial(), s.getFechaFinal())
+                .where();
+        String sujeto = (anulados(s) ? "Notas ANULADAS" : "Notas")
+                + (reembolso.isEmpty() ? "" : " - " + s.opciones(REEMBOLSO).get(0).getEtiqueta().toLowerCase());
+        instancias().getReporte().ver_RepNC(condicion, s.encabezadoFechas(sujeto), detallado);
     }
 
     public static DefinicionReporte notasDebito() {

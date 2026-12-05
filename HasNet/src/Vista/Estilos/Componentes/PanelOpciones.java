@@ -96,7 +96,7 @@ public class PanelOpciones extends JPanel {
                 continue;
             }
             Dimension d = hijo.getPreferredSize();
-            if (anchoFila > 0 && anchoFila + hh + d.width > limite) {
+            if (anchoFila > 0 && anchoFila + d.width > limite) {
                 anchoTotal = Math.max(anchoTotal, anchoFila);
                 altoTotal += altoFila + hv;
                 anchoFila = 0;

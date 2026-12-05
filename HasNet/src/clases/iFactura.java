@@ -500,61 +500,6 @@ public class iFactura {
 
     //CLUB Y CUENTA CORRIENTE
     //CONTRATO DE CREDITO
-    public void verEstadoDeCuenta(String contrato, String info) {
-        JasperReport reporte;
-
-        try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/estadoDeCuenta.jasper");
-            reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
-            Map parametros = new HashMap();
-            parametros.clear();
-            parametros.put("id", contrato);
-            parametros.put("urlImagen", this.getClass().getResourceAsStream(firma));
-            parametros.put("info", info);
-            IniciarReporte ini = new IniciarReporte(parametros, reporte, false, true, instancia);
-            vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
-            barra.show();
-
-        } catch (JRException E) {
-            System.out.println(E);
-        }
-    }
-
-    public void verCertificado(String anombre, String cliente, String documento,
-            String cuotas, String valor, String ciudad, String total, String saldo, String deuda, String info) {
-        JasperReport reporte;
-
-        try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/certificadoDeuda.jasper");
-            reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
-            Map parametros = new HashMap();
-            parametros.clear();
-            parametros.put("anombre", anombre);
-            parametros.put("cliente", cliente);
-            parametros.put("documento", documento);
-            parametros.put("cuotas", cuotas);
-            parametros.put("valor", valor);
-            parametros.put("valor2", big.setMoneda(big.getBigDecimal(valor.replace("$", "").replace(".", "").replace(" ", "")).multiply(big.getBigDecimal(deuda))));
-            parametros.put("ciudad", ciudad);
-            parametros.put("total", total);
-            parametros.put("saldo", saldo);
-            parametros.put("deuda", deuda);
-            parametros.put("fecha", metodosGenerales.fecha());
-            parametros.put("urlImagen", this.getClass().getResourceAsStream(firma));
-            parametros.put("info", info);
-            IniciarReporte ini = new IniciarReporte(parametros, reporte, false, false, instancia);
-            vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
-            barra.show();
-
-        } catch (JRException E) {
-            System.out.println(E);
-        }
-    }
-
     public void verRepAlertasCumpleanos(String sql) {
         JasperReport reporte;
 
@@ -899,56 +844,6 @@ public class iFactura {
         }
     }
 
-    public void verEstadoDeCuenta(String contrato) {
-        JasperReport reporte;
-
-        try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/estadoDeCuenta.jasper");
-            reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
-            Map<String, String> parametros = new HashMap<String, String>();
-            parametros.clear();
-            parametros.put("id", contrato);
-            IniciarReporte ini = new IniciarReporte(parametros, reporte, false, true, instancia);
-            vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
-            barra.show();
-
-        } catch (JRException E) {
-            System.out.println(E);
-        }
-    }
-
-    public void verCertificado(String anombre, String cliente, String documento,
-            String cuotas, String valor, String ciudad, String total, String saldo, String deuda) {
-        JasperReport reporte;
-
-        try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/certificadoDeuda.jasper");
-            reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
-            Map<String, String> parametros = new HashMap<String, String>();
-            parametros.clear();
-            parametros.put("anombre", anombre);
-            parametros.put("cliente", cliente);
-            parametros.put("documento", documento);
-            parametros.put("cuotas", cuotas);
-            parametros.put("valor", valor);
-            parametros.put("ciudad", ciudad);
-            parametros.put("total", total);
-            parametros.put("saldo", saldo);
-            parametros.put("deuda", deuda);
-
-            IniciarReporte ini = new IniciarReporte(parametros, reporte, false, false, instancia);
-            vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
-            barra.show();
-
-        } catch (JRException E) {
-            System.out.println(E);
-        }
-    }
-
     public void ver_RepEgresos(String sql, String encabezado) {
         JasperReport reporte;
 
@@ -1171,34 +1066,20 @@ public class iFactura {
         }
     }
 
-    public void ver_Repcartera(String total, String tipoRep) {
+    public void ver_Repcartera(String total, String tipoRep, String encabezado) {
         JasperReport reporte;
-
-        String conseManual = "";
-
-        if (DatosMaestra.isConsecutivoAdicional()) {
-            conseManual = "SI";
-        } else {
-            conseManual = "NO";
-        }
-
         try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/" + tipoRep + ".jasper");
+            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/repCartera.jasper");
             reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
             Map<String, String> parametros = new HashMap();
-            parametros.clear();
+            parametros.put("origen", Dao.Documentos.ConsultaCartera.origenCartera(tipoRep));
             parametros.put("total", total);
-            parametros.put("conseManual", conseManual);
+            parametros.put("titulo", tituloCartera(tipoRep));
+            parametros.put("encabezado", encabezado);
+            parametros.put("etiquetaVendedor", Dao.Documentos.ConsultaCartera.CARTERA_DOMICILIOS.equals(tipoRep) ? "Domiciliario" : "Vendedor");
+            parametros.put("conseManual", DatosMaestra.isConsecutivoAdicional() ? "SI" : "NO");
             parametros.put("simbolo", instancia.getSimbolo());
             parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
-
-            if (instancia.getRegimen().equals("")) {
-                parametros.put("regimen", "");
-            } else {
-                parametros.put("regimen", "SinIva");
-            }
 
             IniciarReporte ini = new IniciarReporte(parametros, reporte, false, true, instancia);
             vistaBarraProceso barra = new vistaBarraProceso(ini, instancia);
@@ -1209,18 +1090,29 @@ public class iFactura {
         }
     }
 
-    public void ver_RepNC(String sql, String enca) {
+    private static String tituloCartera(String tipoRep) {
+        if (Dao.Documentos.ConsultaCartera.CARTERA_SEPARES.equals(tipoRep)) {
+            return "REPORTE DE CARTERA DE PLAN SEPARES";
+        }
+        if (Dao.Documentos.ConsultaCartera.CARTERA_DOMICILIOS.equals(tipoRep)) {
+            return "REPORTE DE CARTERA DE DOMICILIOS";
+        }
+        if (Dao.Documentos.ConsultaCartera.CARTERA_CUENTAS_COBRO.equals(tipoRep)) {
+            return "REPORTE DE CARTERA DE CUENTAS DE COBRO";
+        }
+        return "REPORTE DE CARTERA";
+    }
+
+    public void ver_RepNC(String sql, String enca, boolean detallado) {
         JasperReport reporte;
 
         try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Cartera/Reportes/repNC.jasper");
+            URL in = this.getClass().getResource(detallado ? "/Vista/Cartera/Reportes/repNC.jasper" : "/Vista/Cartera/Reportes/repNCTotalizado.jasper");
             reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
             Map<String, String> parametros = new HashMap();
-            parametros.clear();
             parametros.put("cliente", sql);
             parametros.put("enca", enca);
+            parametros.put("conseManual", DatosMaestra.isConsecutivoAdicional() ? "SI" : "NO");
             parametros.put("simbolo", instancia.getSimbolo());
             parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
 
@@ -1238,24 +1130,15 @@ public class iFactura {
         }
     }
 
-    public void ver_RepAjuste(String sql, String encabezado, Boolean totalizar) {
+    public void ver_RepAjuste(String sql, String encabezado, boolean detallado) {
         JasperReport reporte;
 
-        String resp = "No";
-        if (totalizar) {
-            resp = "Si";
-        }
-
         try {
-            //direccion del archivo JASPER
-            URL in = this.getClass().getResource("/Vista/Productos/Reportes/repAjuste.jasper");
+            URL in = this.getClass().getResource(detallado ? "/Vista/Productos/Reportes/repAjuste.jasper" : "/Vista/Productos/Reportes/repAjusteTotalizado.jasper");
             reporte = (JasperReport) JRLoader.loadObject(in);
-            //Se crea un objeto HashMap
             Map<String, String> parametros = new HashMap<String, String>();
-            parametros.clear();
             parametros.put("cliente", sql);
             parametros.put("encabezado", encabezado);
-            parametros.put("totalizar", resp);
             parametros.put("simbolo", instancia.getSimbolo());
             parametros.put("cadenaDecimales", instancia.getCadenaDecimales());
 

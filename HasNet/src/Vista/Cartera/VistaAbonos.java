@@ -4,6 +4,7 @@ import Controlador.Alertas.ControladorAlertas;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
 import Procesos.Facturacion.Vista.SelectorComprobanteFacturacion;
 import Procesos.Facturacion.Servicio.ServicioFacturacionDocumentos;
+import Impresiones.ImpresionesAbonos.DatosCredito;
 import Impresiones.ImpresionesAbonos.GeneradorReporteAbono;
 import Utilidades.DatosMaestra;
 import clases.Instancias;
@@ -247,6 +248,8 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
     }
 
     private static final int COL_REGISTRO_ESTADO = 8;
+    private static final int COL_REGISTRO_OTRO_CONSECUTIVO = 11;
+    private boolean mostrarOtroConsecutivo;
 
     private void configurarColoresRegistros() {
         tblRegistros.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
@@ -255,6 +258,9 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     boolean foco, int fila, int columna) {
                 super.getTableCellRendererComponent(tabla, valor, seleccionada, foco, fila, columna);
                 setOpaque(true);
+                if (tabla.convertColumnIndexToModel(columna) == 0) {
+                    setText(numeroConOtroConsecutivo(tabla, fila, valor));
+                }
                 if (!seleccionada) {
                     java.awt.Color[] colores = coloresEstadoRegistro(tabla, fila);
                     setBackground(colores[0]);
@@ -280,6 +286,16 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             }
             return casilla;
         });
+    }
+
+    private String numeroConOtroConsecutivo(javax.swing.JTable tabla, int fila, Object valor) {
+        String numero = valor == null ? "" : valor.toString();
+        if (!mostrarOtroConsecutivo || tabla.getModel().getColumnCount() <= COL_REGISTRO_OTRO_CONSECUTIVO) {
+            return numero;
+        }
+        Object otro = tabla.getModel().getValueAt(tabla.convertRowIndexToModel(fila), COL_REGISTRO_OTRO_CONSECUTIVO);
+        String texto = otro == null ? "" : otro.toString().trim();
+        return texto.isEmpty() || texto.equals("0") ? numero : numero + " (" + texto + ")";
     }
 
     private java.awt.Color[] coloresEstadoRegistro(javax.swing.JTable tabla, int fila) {
@@ -1290,7 +1306,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addComponent(pnlSaldo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(pnlAbonos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 191, Short.MAX_VALUE)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 193, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -1901,7 +1917,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             }
         });
 
-        btnGuardarAbonoCredito.setText("GUARDAR ABONO  ");
+        btnGuardarAbonoCredito.setText("GUARDAR ABONO");
         btnGuardarAbonoCredito.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarAbonoCreditoActionPerformed(evt);
@@ -1934,13 +1950,13 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addComponent(lbTelefono4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtAbonar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlResumenCreditoLayout.createSequentialGroup()
-                        .addComponent(btnBuscTerceros2, 110, 110, Short.MAX_VALUE)
+                        .addComponent(btnBuscTerceros2, 100, 140, Short.MAX_VALUE)
                         .addGap(8, 8, 8)
-                        .addComponent(btnGuardarAbonoCredito, 160, 160, Short.MAX_VALUE))
+                        .addComponent(btnGuardarAbonoCredito, 100, 140, Short.MAX_VALUE))
                     .addGroup(pnlResumenCreditoLayout.createSequentialGroup()
-                        .addComponent(btnGenerarCertificado, 120, 120, Short.MAX_VALUE)
+                        .addComponent(btnGenerarCertificado, 100, 140, Short.MAX_VALUE)
                         .addGap(8, 8, 8)
-                        .addComponent(btnGenerarEstadoCuenta, 150, 150, Short.MAX_VALUE)))
+                        .addComponent(btnGenerarEstadoCuenta, 100, 140, Short.MAX_VALUE)))
                 .addGap(6, 6, 6))
         );
         pnlResumenCreditoLayout.setVerticalGroup(
@@ -1958,10 +1974,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 .addGroup(pnlResumenCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnBuscTerceros2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnGuardarAbonoCredito, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(8, 8, 8)
+                .addGap(3, 3, 3)
                 .addGroup(pnlResumenCreditoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnGenerarCertificado, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnGenerarEstadoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnGenerarCertificado, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGenerarEstadoCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(4, 4, 4))
         );
 
@@ -2092,7 +2108,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addGroup(pnlFormulario1Layout.createSequentialGroup()
                         .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(10, 10, 10)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 196, Short.MAX_VALUE))
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 208, Short.MAX_VALUE))
                     .addGroup(pnlFormulario1Layout.createSequentialGroup()
                         .addComponent(pnlResumenCredito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
@@ -2550,17 +2566,63 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtTotalInteresesKeyReleased
 
     private void btnGenerarEstadoCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarEstadoCuentaActionPerformed
-        instancias.getReporte().verEstadoDeCuenta(txtContrato.getText(), instancias.getInformacionEmpresa());
+        if (!hayCreditoCargado("el estado de cuenta")) {
+            return;
+        }
+        new GeneradorReporteAbono(instancias).verEstadoCuenta(datosCredito());
     }//GEN-LAST:event_btnGenerarEstadoCuentaActionPerformed
 
     private void btnGenerarCertificadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarCertificadoActionPerformed
-        String entidad = metodos.msgIngresar(this, "Nombre de entidad que va dirigida");
-
-        instancias.getReporte().verCertificado(entidad, txtNombre.getText(), txtNumeroDocumento.getText(),
-                txtCuotas.getText(), tblCuotas.getValueAt(0, 2).toString(),
-                instancias.getSql().getDatosTercero(txtNumeroDocumento.getText()).getCiudad(), txtValorAprovado.getText(),
-                txtSaldo.getText(), tblRegistros.getToolTipText(), instancias.getInformacionEmpresa());
+        if (!hayCreditoCargado("el certificado")) {
+            return;
+        }
+        String dirigidoA = VistaDirigidoCertificado.pedir(instancias.getMenu());
+        if (dirigidoA == null) {
+            return;
+        }
+        DatosCredito datos = datosCredito();
+        datos.setDirigidoA(dirigidoA);
+        new GeneradorReporteAbono(instancias).verCertificadoDeuda(datos);
     }//GEN-LAST:event_btnGenerarCertificadoActionPerformed
+
+    private boolean hayCreditoCargado(String documento) {
+        if (txtContrato.getText().trim().isEmpty() || tblCuotas.getRowCount() == 0) {
+            ControladorAlertas.alertFail("Seleccione un crédito para generar " + documento);
+            return false;
+        }
+        return true;
+    }
+
+    private DatosCredito datosCredito() {
+        ModeloContacto contacto = instancias.getSql().getDatosTercero(txtNumeroDocumento.getText());
+        DatosCredito datos = new DatosCredito();
+        datos.setCliente(txtNombre.getText());
+        datos.setTipoIdentificacion(contacto == null ? "" : contacto.getTipo());
+        datos.setDocumento(txtNumeroDocumento.getText());
+        datos.setTelefono(txtTelefono.getText());
+        datos.setCelular(txtCelular.getText());
+        datos.setDireccion(txtDireccion.getText());
+        datos.setContrato(txtContrato.getText());
+        datos.setVendedor(txtVendedor.getText());
+        datos.setFechaPrimerPago(txtFechaDesenvolso.getText());
+        datos.setValorFinanciado(txtValorAprovado.getText());
+        datos.setInteres(txtInteres.getText());
+        datos.setTotalCuotas(txtCuotas.getText());
+        datos.setCuotasPagadas(txtCuotas1.getText());
+        for (int i = 0; i < tblCuotas.getRowCount(); i++) {
+            BigDecimal valor = valorCuota(i, 2);
+            BigDecimal mora = valorCuota(i, COL_CUOTA_MORA);
+            BigDecimal pendiente = valorCuota(i, COL_CUOTA_PENDIENTE);
+            BigDecimal abonado = valor.add(mora).subtract(pendiente).max(BigDecimal.ZERO);
+            datos.agregarCuota(texto(tblCuotas.getValueAt(i, 0)), texto(tblCuotas.getValueAt(i, 1)), valor,
+                    texto(tblCuotas.getValueAt(i, 3)), abonado, mora, pendiente, texto(tblCuotas.getValueAt(i, COL_CUOTA_SITUACION)));
+        }
+        return datos;
+    }
+
+    private static String texto(Object valor) {
+        return valor == null ? "" : valor.toString();
+    }
 
     private void txtAbonarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtAbonarKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
@@ -3126,11 +3188,11 @@ private void mostrarColumnaSeleccion(boolean visible) {
             ocultarColumnaRegistros(4);
             ocultarColumnaRegistros(7);
         }
-        if (!domicilio && !pagos && DatosMaestra.isConsecutivoAdicional() && limpiarConsecutivosEnCero()) {
-            anchoColumnaRegistros(11, anchoTitulo(11, 90), 110, 140);
-        } else {
-            ocultarColumnaRegistros(11);
+        mostrarOtroConsecutivo = !domicilio && !pagos && DatosMaestra.isConsecutivoAdicional();
+        if (mostrarOtroConsecutivo) {
+            anchoColumnaRegistros(0, anchoTitulo(0, 120), 160, 220);
         }
+        ocultarColumnaRegistros(COL_REGISTRO_OTRO_CONSECUTIVO);
 
         if (domicilio) {
             anchoColumnaRegistros(12, anchoTitulo(12, 110), 140, 220);
@@ -3188,23 +3250,6 @@ private void mostrarColumnaSeleccion(boolean visible) {
         Object titulo = tblRegistros.getColumnModel().getColumn(columna).getHeaderValue();
         java.awt.FontMetrics metricas = tblRegistros.getTableHeader().getFontMetrics(tblRegistros.getTableHeader().getFont());
         return Math.max(minimo, metricas.stringWidth(String.valueOf(titulo)) + 28);
-    }
-
-    private boolean limpiarConsecutivosEnCero() {
-        if (modelo.getColumnCount() <= 11) {
-            return false;
-        }
-        boolean hayConsecutivos = false;
-        for (int i = 0; i < modelo.getRowCount(); i++) {
-            Object valor = modelo.getValueAt(i, 11);
-            String texto = valor == null ? "" : valor.toString().trim();
-            if (texto.isEmpty() || texto.equals("0")) {
-                modelo.setValueAt("", i, 11);
-            } else {
-                hayConsecutivos = true;
-            }
-        }
-        return hayConsecutivos;
     }
 
     private void anchoColumnaRegistros(int columna, int minimo, int preferido, int maximo) {        if (!existeColumnaRegistros(columna)) {
@@ -3892,11 +3937,11 @@ private void mostrarColumnaSeleccion(boolean visible) {
                             diasMora = diasMora2 - fecha;
                             j++;
                         }
-                        if (j > 0) {
-                            dato[5] = big.setMonedaExacta((big.getMoneda(dato[7].toString()).multiply(big.getBigDecimal(DatosMaestra.getPorcentajeMora()))).divide(big.getBigDecimal("100")));
-                            dato[5] = big.setMonedaExacta(big.getMoneda(dato[5].toString()).subtract(big.getMoneda(dato[8].toString())));
-                            dato[5] = big.setMonedaExacta(big.getMoneda(dato[5].toString()).multiply(big.getBigDecimal(j)));
-                        }
+                        BigDecimal moraGenerada = big.getMoneda(dato[6].toString())
+                                .multiply(big.getBigDecimal(DatosMaestra.getPorcentajeMora()))
+                                .multiply(BigDecimal.valueOf(j))
+                                .divide(BigDecimal.valueOf(100));
+                        dato[5] = big.setMonedaExacta(moraGenerada.subtract(big.getMoneda(dato[8].toString())).max(BigDecimal.ZERO));
                     } else {
                         dato[5] = big.setMonedaExacta(big.getMoneda(dato[5].toString()).subtract(big.getMoneda(dato[8].toString())));
                     }

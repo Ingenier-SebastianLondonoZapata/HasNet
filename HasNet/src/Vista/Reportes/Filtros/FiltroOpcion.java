@@ -75,6 +75,7 @@ public class FiltroOpcion extends FiltroReporte {
             if (indiceSeleccionado < cargadas.size()) {
                 combo.setSelectedIndex(indiceSeleccionado);
             }
+            combo.addActionListener(e -> notificarCambio());
             panel.add(combo);
             return panel;
         }
@@ -83,6 +84,7 @@ public class FiltroOpcion extends FiltroReporte {
         for (int i = 0; i < cargadas.size(); i++) {
             JRadioButton radio = EstiloReporte.radio(cargadas.get(i).getEtiqueta());
             radio.setSelected(i == indiceSeleccionado);
+            radio.addActionListener(e -> notificarCambio());
             grupo.add(radio);
             radios.add(radio);
             panel.add(radio);
@@ -100,6 +102,12 @@ public class FiltroOpcion extends FiltroReporte {
             }
         }
         return null;
+    }
+
+    @Override
+    public String valorActual() {
+        OpcionFiltro opcion = seleccionada();
+        return opcion == null ? null : opcion.getValor();
     }
 
     @Override

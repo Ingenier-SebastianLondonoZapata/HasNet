@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repNCTotalizado" language="java" whenNoDataType="NoDataSection" pageWidth="1020" pageHeight="612" orientation="Landscape" columnWidth="1000" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10">
+	<style name="celda" fontName="Arial" fontSize="8" vAlign="Middle">
+		<box leftPadding="3" rightPadding="3">
+			<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+			<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+			<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+			<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+		</box>
+	</style>
+	<style name="encabezado" style="celda" mode="Opaque" backcolor="#E8EEF7" hAlign="Center" isBold="true"/>
+	<style name="total" style="celda" mode="Opaque" backcolor="#F2F2F2" hAlign="Right" isBold="true"/>
+	<style name="estado" style="celda" hAlign="Center">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.TRUE.equals($F{reembolsar})]]></conditionExpression>
+			<style forecolor="#5F6B77" isBold="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!Boolean.TRUE.equals($F{reembolsar}) && $F{saldo} != null && $F{saldo}.compareTo(java.math.BigDecimal.ONE) >= 0]]></conditionExpression>
+			<style forecolor="#D35400" isBold="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[!Boolean.TRUE.equals($F{reembolsar})]]></conditionExpression>
+			<style forecolor="#1E8449" isBold="true"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="cliente" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="enca" class="java.lang.String"/>
+	<parameter name="conseManual" class="java.lang.String"/>
+	<parameter name="simbolo" class="java.lang.String">
+		<defaultValueExpression><![CDATA["$"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cadenaDecimales" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="patronMoneda" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></defaultValueExpression>
+	</parameter>
+	<queryString><![CDATA[SELECT nc, fecha, factura, turno, nit, nombre, vendedor, subtotal, impuestos, total, total - saldo AS aplicado, saldo, reembolsar
+FROM (SELECT n.Id AS nc, n.fecha AS fecha, n.hora AS hora, n.factura AS factura, d.turno AS turno, n.cliente AS idSistema, t.id AS nit, t.nombre AS nombre,
+ n.vendedor AS vendedor, n.terminal AS terminal, n.reembolsar AS reembolsar, n.restante AS restante, n.anulada AS anulada,
+ (SELECT SUM(ABS(l.subtotal)) FROM bdnotascredito l WHERE l.NC = n.Id) AS subtotal,
+ (SELECT SUM(ABS(l.iva) + ABS(IFNULL(l.impoconsumo, 0))) FROM bdnotascredito l WHERE l.NC = n.Id) AS impuestos,
+ ABS(n.valor) AS total,
+ IF(n.reembolsar = 1, 0, GREATEST(IFNULL(n.restante, 0), 0)) AS saldo
+ FROM bdnc n LEFT JOIN bdterceros t ON t.idSistema = n.cliente LEFT JOIN bdDocumentos d ON d.factura = n.factura
+ WHERE n.Id NOT LIKE 'INI-%') notas $P!{cliente}
+ORDER BY fecha, hora, nc]]></queryString>
+	<field name="nc" class="java.lang.String"/>
+	<field name="fecha" class="java.util.Date"/>
+	<field name="factura" class="java.lang.String"/>
+	<field name="turno" class="java.lang.String"/>
+	<field name="nit" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="vendedor" class="java.lang.String"/>
+	<field name="subtotal" class="java.math.BigDecimal"/>
+	<field name="impuestos" class="java.math.BigDecimal"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<field name="aplicado" class="java.math.BigDecimal"/>
+	<field name="saldo" class="java.math.BigDecimal"/>
+	<field name="reembolsar" class="java.lang.Boolean"/>
+	<variable name="subtotalTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
+	</variable>
+	<variable name="impuestosTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{impuestos}]]></variableExpression>
+	</variable>
+	<variable name="totalTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<variable name="aplicadoTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{aplicado}]]></variableExpression>
+	</variable>
+	<variable name="saldoTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{saldo}]]></variableExpression>
+	</variable>
+	<variable name="reembolsadasCantidad" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[Boolean.TRUE.equals($F{reembolsar}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression>
+	</variable>
+	<variable name="reembolsadasValor" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[Boolean.TRUE.equals($F{reembolsar}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="saldoFavorCantidad" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[!Boolean.TRUE.equals($F{reembolsar}) && $F{saldo}.compareTo(java.math.BigDecimal.ONE) >= 0 ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression>
+	</variable>
+	<variable name="saldoFavorValor" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[!Boolean.TRUE.equals($F{reembolsar}) && $F{saldo}.compareTo(java.math.BigDecimal.ONE) >= 0 ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="aplicadasCantidad" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[!Boolean.TRUE.equals($F{reembolsar}) && $F{saldo}.compareTo(java.math.BigDecimal.ONE) < 0 ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression>
+	</variable>
+	<variable name="aplicadasValor" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[!Boolean.TRUE.equals($F{reembolsar}) && $F{saldo}.compareTo(java.math.BigDecimal.ONE) < 0 ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<title>
+		<band height="40" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="1000" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["REPORTE DE NOTAS CR" + (char) 201 + "DITO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="22" width="1000" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{enca}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="18">
+			<staticText>
+				<reportElement style="encabezado" x="0" y="0" width="65" height="18"/>
+				<text>Fecha</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="65" y="0" width="80" height="18"/>
+				<text>Nota cr&#233;dito</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="145" y="0" width="100" height="18"/>
+				<text>Factura</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="245" y="0" width="85" height="18"/>
+				<text>CC/NIT</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="330" y="0" width="140" height="18"/>
+				<text>Cliente</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="470" y="0" width="90" height="18"/>
+				<text>Vendedor</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="560" y="0" width="75" height="18"/>
+				<text>Subtotal</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="635" y="0" width="70" height="18"/>
+				<text>Impuestos</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="705" y="0" width="80" height="18"/>
+				<text>Total</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="785" y="0" width="70" height="18"/>
+				<text>Aplicado</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="855" y="0" width="70" height="18"/>
+				<text>Saldo a favor</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="925" y="0" width="75" height="18"/>
+				<text>Estado</text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15">
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="0" y="0" width="65" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="65" y="0" width="80" height="15"/>
+				<textFieldExpression><![CDATA[$F{nc}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="145" y="0" width="100" height="15"/>
+				<textFieldExpression><![CDATA[$F{factura} == null ? null : $F{factura} + ("SI".equals($P{conseManual}) && $F{turno} != null && !$F{turno}.trim().isEmpty() && !"0".equals($F{turno}.trim()) ? " (" + $F{turno}.trim() + ")" : "")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="245" y="0" width="85" height="15"/>
+				<textFieldExpression><![CDATA[$F{nit} == null || "0".equals($F{nit}.trim()) ? null : $F{nit}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="330" y="0" width="140" height="15"/>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="470" y="0" width="90" height="15"/>
+				<textFieldExpression><![CDATA[$F{vendedor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="560" y="0" width="75" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="635" y="0" width="70" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{impuestos} == null || $F{impuestos}.signum() == 0 ? null : $F{impuestos}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="705" y="0" width="80" height="15"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="785" y="0" width="70" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{aplicado} == null || $F{aplicado}.signum() == 0 ? null : $F{aplicado}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="855" y="0" width="70" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{saldo} == null || $F{saldo}.signum() == 0 ? null : $F{saldo}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="estado" stretchType="RelativeToTallestObject" x="925" y="0" width="75" height="15"/>
+				<textFieldExpression><![CDATA[Boolean.TRUE.equals($F{reembolsar}) ? "REEMBOLSADA" : ($F{saldo} != null && $F{saldo}.compareTo(java.math.BigDecimal.ONE) >= 0 ? "SALDO A FAVOR" : "APLICADA")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="14">
+			<textField isBlankWhenNull="true">
+				<reportElement x="840" y="0" width="160" height="14">
+					<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{IS_IGNORE_PAGINATION})]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["P" + (char) 225 + "gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="104" splitType="Prevent">
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="0" y="0" width="560" height="17"/>
+				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + ($V{REPORT_COUNT}.intValue() == 1 ? " nota)" : " notas)")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="560" y="0" width="75" height="17"/>
+				<textFieldExpression><![CDATA[$V{subtotalTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="635" y="0" width="70" height="17"/>
+				<textFieldExpression><![CDATA[$V{impuestosTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="705" y="0" width="80" height="17"/>
+				<textFieldExpression><![CDATA[$V{totalTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="785" y="0" width="70" height="17"/>
+				<textFieldExpression><![CDATA[$V{aplicadoTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="855" y="0" width="70" height="17"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="total" x="925" y="0" width="75" height="17"/>
+				<text></text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="0" y="30" width="170" height="16"/>
+				<textElement textAlignment="Left"/>
+				<text>RESUMEN POR ESTADO</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="170" y="30" width="60" height="16"/>
+				<text>Notas</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="230" y="30" width="100" height="16"/>
+				<text>Valor</text>
+			</staticText>
+			<staticText>
+				<reportElement style="celda" x="0" y="46" width="170" height="15"/>
+				<text>Reembolsadas al cliente</text>
+			</staticText>
+			<textField>
+				<reportElement style="celda" x="170" y="46" width="60" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$V{reembolsadasCantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="celda" x="230" y="46" width="100" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{reembolsadasValor}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="celda" x="0" y="61" width="170" height="15"/>
+				<text>Con saldo a favor</text>
+			</staticText>
+			<textField>
+				<reportElement style="celda" x="170" y="61" width="60" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$V{saldoFavorCantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="celda" x="230" y="61" width="100" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{saldoFavorValor}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="celda" x="0" y="76" width="170" height="15"/>
+				<text>Aplicadas por completo</text>
+			</staticText>
+			<textField>
+				<reportElement style="celda" x="170" y="76" width="60" height="15"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$V{aplicadasCantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="celda" x="230" y="76" width="100" height="15"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{aplicadasValor}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+		</band>
+	</summary>
+	<noData>
+		<band height="60">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="1000" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["REPORTE DE NOTAS CR" + (char) 201 + "DITO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="22" width="1000" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{enca}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="40" width="1000" height="16"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text>No se encontraron notas cr&#233;dito con los filtros seleccionados</text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>

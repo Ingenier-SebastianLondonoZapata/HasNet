@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repIngresos" language="java" whenNoDataType="NoDataSection" pageWidth="1125" pageHeight="612" orientation="Landscape" columnWidth="1105" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="275b9aa4-5ca0-489b-8e15-b860d0f17f05">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repIngresos" language="java" whenNoDataType="NoDataSection" pageWidth="1355" pageHeight="612" orientation="Landscape" columnWidth="1335" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="275b9aa4-5ca0-489b-8e15-b860d0f17f05">
 	<import value="java.math.BigDecimal"/>
 	<parameter name="cliente" class="java.lang.String"/>
 	<parameter name="encabezado" class="java.lang.String"/>
@@ -9,6 +9,7 @@
 	<queryString><![CDATA[select * from repIngresosDetallado $P!{cliente} 
 ORDER BY ingreso
  ASC;]]></queryString>
+	<field name="producto" class="java.lang.String"/>
 	<field name="CodigoProd" class="java.lang.String"/>
 	<field name="descripcion" class="java.lang.String"/>
 	<field name="imei" class="java.lang.String"/>
@@ -36,6 +37,36 @@ ORDER BY ingreso
 	<field name="rtFuente" class="java.math.BigDecimal"/>
 	<field name="rtIva" class="java.math.BigDecimal"/>
 	<field name="totalIng" class="java.math.BigDecimal"/>
+	<variable name="factorLinea" class="java.math.BigDecimal" calculation="Nothing">
+		<variableExpression><![CDATA[$F{producto} == null || ($F{totalIng} == null ? BigDecimal.ZERO : $F{totalIng}).add(($F{rtFuente} == null ? BigDecimal.ZERO : $F{rtFuente})).add(($F{rtIva} == null ? BigDecimal.ZERO : $F{rtIva})).signum() == 0 ? BigDecimal.ONE : ($F{total} == null ? BigDecimal.ZERO : $F{total}).divide(($F{totalIng} == null ? BigDecimal.ZERO : $F{totalIng}).add(($F{rtFuente} == null ? BigDecimal.ZERO : $F{rtFuente})).add(($F{rtIva} == null ? BigDecimal.ZERO : $F{rtIva})), 12, BigDecimal.ROUND_HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="rtfLinea" class="java.math.BigDecimal" calculation="Nothing">
+		<variableExpression><![CDATA[($F{rtFuente} == null ? BigDecimal.ZERO : $F{rtFuente}).multiply($V{factorLinea}).setScale(4, BigDecimal.ROUND_HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="rtiLinea" class="java.math.BigDecimal" calculation="Nothing">
+		<variableExpression><![CDATA[($F{rtIva} == null ? BigDecimal.ZERO : $F{rtIva}).multiply($V{factorLinea}).setScale(4, BigDecimal.ROUND_HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="netoLinea" class="java.math.BigDecimal" calculation="Nothing">
+		<variableExpression><![CDATA[($F{totalIng} == null ? BigDecimal.ZERO : $F{totalIng}).multiply($V{factorLinea}).setScale(4, BigDecimal.ROUND_HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="total_rtf" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{rtfLinea}]]></variableExpression>
+	</variable>
+	<variable name="grupo_rtf" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum">
+		<variableExpression><![CDATA[$V{rtfLinea}]]></variableExpression>
+	</variable>
+	<variable name="total_rti" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{rtiLinea}]]></variableExpression>
+	</variable>
+	<variable name="grupo_rti" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum">
+		<variableExpression><![CDATA[$V{rtiLinea}]]></variableExpression>
+	</variable>
+	<variable name="total_neto" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{netoLinea}]]></variableExpression>
+	</variable>
+	<variable name="grupo_neto" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum">
+		<variableExpression><![CDATA[$V{netoLinea}]]></variableExpression>
+	</variable>
 	<variable name="total_7" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
 	</variable>
@@ -74,7 +105,7 @@ ORDER BY ingreso
 		<groupHeader>
 			<band height="40" splitType="Prevent">
 				<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-					<reportElement x="0" y="4" width="1105" height="16" uuid="70a9e846-dcd1-4720-8977-8d9dde3f394b" mode="Opaque" backcolor="#E8EEF7" stretchType="RelativeToTallestObject"/>
+					<reportElement x="0" y="4" width="1335" height="16" uuid="70a9e846-dcd1-4720-8977-8d9dde3f394b" mode="Opaque" backcolor="#E8EEF7" stretchType="RelativeToTallestObject"/>
 					<box leftPadding="3" rightPadding="3"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Arial" size="9" isBold="true"/>
@@ -237,6 +268,45 @@ ORDER BY ingreso
 					</textElement>
 					<text><![CDATA[Total]]></text>
 				</staticText>
+				<staticText>
+					<reportElement x="1105" y="22" width="80" height="18" uuid="a5458f94-534c-4823-9975-2912e0fce6cb" mode="Opaque" backcolor="#F7F7F7" positionType="Float"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Rte. fuente]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1185" y="22" width="65" height="18" uuid="9a7c5aa4-cb4b-4aac-916b-c798823182df" mode="Opaque" backcolor="#F7F7F7" positionType="Float"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Rte. IVA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1250" y="22" width="85" height="18" uuid="a94e3ec0-12de-4d24-b656-57c7aac45990" mode="Opaque" backcolor="#F7F7F7" positionType="Float"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total neto]]></text>
+				</staticText>
 			</band>
 		</groupHeader>
 		<groupFooter>
@@ -324,8 +394,50 @@ ORDER BY ingreso
 					<textFieldExpression><![CDATA[$V{grupo_11}]]></textFieldExpression>
 					<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
 				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="1105" y="0" width="80" height="17" uuid="aa16d5a0-526d-448a-b725-1156ea044cc8"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{grupo_rtf}]]></textFieldExpression>
+					<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="1185" y="0" width="65" height="17" uuid="260f7c31-7908-4c63-a27f-9b88928996e0"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{grupo_rti}]]></textFieldExpression>
+					<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="1250" y="0" width="85" height="17" uuid="2757637c-a410-4208-8a89-b81d546f180f"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{grupo_neto}]]></textFieldExpression>
+					<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+				</textField>
 				<textField isBlankWhenNull="true" isStretchWithOverflow="true">
-					<reportElement x="0" y="19" width="1105" height="13" uuid="853a39dc-ff96-4cb1-a8a5-4a3dd50394c0" positionType="Float" stretchType="RelativeToTallestObject"/>
+					<reportElement x="0" y="19" width="1335" height="13" uuid="853a39dc-ff96-4cb1-a8a5-4a3dd50394c0" positionType="Float" stretchType="RelativeToTallestObject"/>
 					<box leftPadding="3" rightPadding="3"/>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font fontName="Arial" size="8" isBold="true"/>
@@ -338,7 +450,7 @@ ORDER BY ingreso
 	<title>
 		<band height="44" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="1105" height="20" uuid="f2d33a3c-95f6-40fd-aa5d-585e32122355"/>
+				<reportElement x="0" y="0" width="1335" height="20" uuid="f2d33a3c-95f6-40fd-aa5d-585e32122355"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
@@ -346,7 +458,7 @@ ORDER BY ingreso
 				<textFieldExpression><![CDATA["REPORTE DE COMPRAS DETALLADO"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="22" width="1105" height="14" uuid="4a32cec7-2a84-461d-913c-4e96896478d6"/>
+				<reportElement x="0" y="22" width="1335" height="14" uuid="4a32cec7-2a84-461d-913c-4e96896478d6"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9"/>
@@ -521,12 +633,54 @@ ORDER BY ingreso
 				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1105" y="0" width="80" height="15" uuid="3bf06a17-fc2f-4e9d-a9e4-b99fdb65aebc"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{rtfLinea}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1185" y="0" width="65" height="15" uuid="e0fe21d5-61c9-4928-9491-e4c07f784f80"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{rtiLinea}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1250" y="0" width="85" height="15" uuid="077ef171-f45d-4fe6-94cd-4e05e9fe2a38"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{netoLinea}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+			</textField>
 		</band>
 	</detail>
 	<pageFooter>
 		<band height="14">
 			<textField isBlankWhenNull="true">
-				<reportElement x="945" y="0" width="160" height="14" uuid="9e9ca8cd-6de3-43a7-bf06-6167df986782">
+				<reportElement x="1175" y="0" width="160" height="14" uuid="9e9ca8cd-6de3-43a7-bf06-6167df986782">
 					<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{IS_IGNORE_PAGINATION})]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="3" rightPadding="3"/>
@@ -622,12 +776,54 @@ ORDER BY ingreso
 				<textFieldExpression><![CDATA[$V{total_11}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1105" y="0" width="80" height="17" uuid="660e0ec7-fd9d-440e-84b4-2484a3c000fd" mode="Opaque" backcolor="#F2F2F2"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{total_rtf}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1185" y="0" width="65" height="17" uuid="86e17c97-5020-4c44-9e59-eb61bb511c21" mode="Opaque" backcolor="#F2F2F2"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{total_rti}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1250" y="0" width="85" height="17" uuid="0b8be5e0-15a0-4eff-b402-126d8f103868" mode="Opaque" backcolor="#F2F2F2"/>
+				<box leftPadding="3" rightPadding="3">
+					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{total_neto}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+			</textField>
 		</band>
 	</summary>
 	<noData>
 		<band height="60">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="1105" height="20" uuid="97ea0569-611b-499a-b2a9-0790692ded1d"/>
+				<reportElement x="0" y="0" width="1335" height="20" uuid="97ea0569-611b-499a-b2a9-0790692ded1d"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
@@ -635,7 +831,7 @@ ORDER BY ingreso
 				<textFieldExpression><![CDATA["REPORTE DE COMPRAS DETALLADO"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="22" width="1105" height="14" uuid="98c7d2b8-a44a-4146-b577-9a454a21dc45"/>
+				<reportElement x="0" y="22" width="1335" height="14" uuid="98c7d2b8-a44a-4146-b577-9a454a21dc45"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9"/>
@@ -643,7 +839,7 @@ ORDER BY ingreso
 				<textFieldExpression><![CDATA[$P{encabezado}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="40" width="1105" height="16" uuid="0469f1ef-8e18-4c89-b885-699bb79bcfce"/>
+				<reportElement x="0" y="40" width="1335" height="16" uuid="0469f1ef-8e18-4c89-b885-699bb79bcfce"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9"/>

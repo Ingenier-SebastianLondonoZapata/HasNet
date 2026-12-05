@@ -1,43 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repCreditos" language="java" whenNoDataType="NoDataSection" pageWidth="1150" pageHeight="612" orientation="Landscape" columnWidth="1130" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10" uuid="5c629626-33eb-40d3-9d22-12fe581fda5d">
-	<import value="java.math.BigDecimal"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repCreditos" language="java" whenNoDataType="NoDataSection" pageWidth="1150" pageHeight="612" orientation="Landscape" columnWidth="1130" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10">
+	<style name="atrasadas" fontName="Arial" fontSize="8">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf($F{atrasadas} != null && $F{atrasadas}.signum() > 0)]]></conditionExpression>
+			<style forecolor="#C0392B" isBold="true"/>
+		</conditionalStyle>
+	</style>
+	<style name="estado" fontName="Arial" fontSize="8" isBold="true">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf("ATRASADO".equals($F{estado}))]]></conditionExpression>
+			<style forecolor="#C0392B"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[Boolean.valueOf("PAGADO".equals($F{estado}))]]></conditionExpression>
+			<style forecolor="#1E8449"/>
+		</conditionalStyle>
+	</style>
 	<parameter name="cliente" class="java.lang.String"/>
 	<parameter name="encabezado" class="java.lang.String"/>
-	<parameter name="parameter1" class="java.lang.String"/>
 	<parameter name="simbolo" class="java.lang.String">
 		<defaultValueExpression><![CDATA["$"]]></defaultValueExpression>
 	</parameter>
 	<parameter name="cadenaDecimales" class="java.lang.String">
 		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
 	</parameter>
-	<queryString><![CDATA[SELECT * FROM (SELECT p.contrato AS factura, d.vendedor AS vendedor, d.cliente AS cliente, t.id AS cedula, t.nombre AS nombre, d.fechaFactura AS fechaFactura, (SELECT cx.vencimiento FROM bdcxc cx WHERE cx.factura2 = d.factura AND cx.tipo IN ('FACT', 'SEPARE') AND cx.estado <> 'CANCELADA' ORDER BY cx.Id LIMIT 1) AS vencimiento, p.valorAprovado AS valorAprovado, LEFT(p.interes, 1000) AS interes2, p.totalInteres AS totalInteres, p.cuotas AS cuotas, (SELECT SUM(c.totalAbono) FROM bdcuota c WHERE c.contrato = p.contrato) AS SumaDetotalAbono, IFNULL(cc.CuentaDetotal2, '0') AS cuotasAbonadas, IFNULL(ca.CuentaDeestado, '0') AS cuotasAtrasadas FROM bdprestamo p INNER JOIN bdDocumentos d ON d.factura = p.factura2 AND d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.anulada = 0 LEFT JOIN bdterceros t ON t.idSistema = d.cliente LEFT JOIN contcuentas3 cc ON cc.contrato = p.contrato LEFT JOIN contatrasadas3 ca ON ca.contrato = p.contrato WHERE EXISTS (SELECT 1 FROM bdcuota c WHERE c.contrato = p.contrato)) consultaCuentasPagadas2 $P!{cliente} ORDER BY factura ASC]]></queryString>
+	<queryString><![CDATA[SELECT * FROM (SELECT p.contrato AS factura, d.vendedor AS vendedor, d.cliente AS cliente, t.id AS cedula, t.nombre AS nombre, d.fechaFactura AS fechaFactura, p.valorAprovado AS valorAprovado, p.interes AS porcentajeInteres, p.totalInteres AS totalInteres, c.totalCredito AS totalCredito, p.cuotas AS cuotas, c.abonado AS abonado, c.saldo AS saldo, c.pagadas AS pagadas, c.atrasadas AS atrasadas, c.proximoPago AS proximoPago, CASE WHEN c.saldo <= 0 THEN 'PAGADO' WHEN c.atrasadas > 0 THEN 'ATRASADO' ELSE 'VIGENTE' END AS estado FROM bdprestamo p INNER JOIN bdDocumentos d ON d.factura = p.factura2 AND d.tipoDocumento IN ('facturacion', 'notaDebito') AND d.anulada = 0 INNER JOIN (SELECT cu.contrato AS contrato, SUM(cu.total) AS totalCredito, SUM(cu.totalAbono) AS abonado, SUM(GREATEST(cu.total - cu.totalAbono, 0)) AS saldo, SUM(CASE WHEN cu.totalAbono >= cu.total THEN 1 ELSE 0 END) AS pagadas, SUM(CASE WHEN cu.totalAbono < cu.total AND cu.fecha < CURDATE() THEN 1 ELSE 0 END) AS atrasadas, MIN(CASE WHEN cu.totalAbono < cu.total THEN cu.fecha END) AS proximoPago FROM bdcuota cu GROUP BY cu.contrato) c ON c.contrato = p.contrato LEFT JOIN bdterceros t ON t.idSistema = d.cliente) creditos $P!{cliente} ORDER BY factura ASC]]></queryString>
 	<field name="factura" class="java.lang.String"/>
 	<field name="cliente" class="java.lang.String"/>
 	<field name="cedula" class="java.lang.String"/>
 	<field name="nombre" class="java.lang.String"/>
 	<field name="vendedor" class="java.lang.String"/>
 	<field name="fechaFactura" class="java.sql.Timestamp"/>
-	<field name="vencimiento" class="java.sql.Timestamp"/>
 	<field name="valorAprovado" class="java.math.BigDecimal"/>
-	<field name="interes2" class="java.lang.String"/>
+	<field name="porcentajeInteres" class="java.math.BigDecimal"/>
 	<field name="totalInteres" class="java.math.BigDecimal"/>
+	<field name="totalCredito" class="java.math.BigDecimal"/>
 	<field name="cuotas" class="java.math.BigDecimal"/>
-	<field name="SumaDetotalAbono" class="java.math.BigDecimal"/>
-	<field name="cuotasAbonadas" class="java.lang.String"/>
-	<field name="cuotasAtrasadas" class="java.lang.String"/>
-	<variable name="total_6" class="java.math.BigDecimal" calculation="Sum">
+	<field name="abonado" class="java.math.BigDecimal"/>
+	<field name="saldo" class="java.math.BigDecimal"/>
+	<field name="pagadas" class="java.math.BigDecimal"/>
+	<field name="atrasadas" class="java.math.BigDecimal"/>
+	<field name="proximoPago" class="java.sql.Date"/>
+	<field name="estado" class="java.lang.String"/>
+	<variable name="suma_financiado" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{valorAprovado}]]></variableExpression>
 	</variable>
-	<variable name="total_8" class="java.math.BigDecimal" calculation="Sum">
+	<variable name="suma_interes" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{totalInteres}]]></variableExpression>
 	</variable>
-	<variable name="total_10" class="java.math.BigDecimal" calculation="Sum">
-		<variableExpression><![CDATA[$F{SumaDetotalAbono}]]></variableExpression>
+	<variable name="suma_total" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{totalCredito}]]></variableExpression>
+	</variable>
+	<variable name="suma_abonado" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{abonado}]]></variableExpression>
+	</variable>
+	<variable name="suma_saldo" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{saldo}]]></variableExpression>
+	</variable>
+	<variable name="cuenta_vigentes" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["VIGENTE".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="cuenta_atrasados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["ATRASADO".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="cuenta_pagados" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["PAGADO".equals($F{estado}) ? 1 : 0]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="suma_cuotasAtrasadas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{atrasadas}]]></variableExpression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
 	</variable>
 	<title>
 		<band height="44" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="1130" height="20" uuid="6480b6ee-0e8b-4b24-a780-4c355a96996a"/>
+				<reportElement x="0" y="0" width="1130" height="20"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
@@ -45,7 +84,7 @@
 				<textFieldExpression><![CDATA["REPORTE DE CR\u00c9DITOS"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="22" width="1130" height="14" uuid="457b3afd-ec39-43de-914c-6ceb0d4d4d77"/>
+				<reportElement x="0" y="22" width="1130" height="14"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9"/>
@@ -57,359 +96,405 @@
 	<columnHeader>
 		<band height="18">
 			<staticText>
-				<reportElement x="0" y="0" width="80" height="18" uuid="fd2ff101-1cbb-467f-968a-ccf71b2b5a9a" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Contrato]]></text>
+				<reportElement mode="Opaque" x="0" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Contrato</text>
 			</staticText>
 			<staticText>
-				<reportElement x="80" y="0" width="85" height="18" uuid="f70391e9-79ef-4db2-8ff2-ccffaea9904e" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Cédula]]></text>
+				<reportElement mode="Opaque" x="70" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Documento</text>
 			</staticText>
 			<staticText>
-				<reportElement x="165" y="0" width="190" height="18" uuid="f0acff87-71d4-4c9e-bd63-93a6e453604f" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Nombre cliente]]></text>
+				<reportElement mode="Opaque" x="140" y="0" width="140" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Cliente</text>
 			</staticText>
 			<staticText>
-				<reportElement x="355" y="0" width="130" height="18" uuid="2163f4c6-4b06-4ed5-9c7d-a8cff50e9eac" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Vendedor]]></text>
+				<reportElement mode="Opaque" x="280" y="0" width="85" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Vendedor</text>
 			</staticText>
 			<staticText>
-				<reportElement x="485" y="0" width="70" height="18" uuid="7161f661-cd84-4ab5-8d87-90f4b0fb98fc" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Fecha]]></text>
+				<reportElement mode="Opaque" x="365" y="0" width="60" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Fecha</text>
 			</staticText>
 			<staticText>
-				<reportElement x="555" y="0" width="80" height="18" uuid="c553978e-955d-4350-baa7-9fac14d34ffb" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[F. terminación]]></text>
+				<reportElement mode="Opaque" x="425" y="0" width="80" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Financiado</text>
 			</staticText>
 			<staticText>
-				<reportElement x="635" y="0" width="90" height="18" uuid="680f41ba-78ef-4ca7-b585-bd71715fbfc7" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Valor crédito]]></text>
+				<reportElement mode="Opaque" x="505" y="0" width="40" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>% Int.</text>
 			</staticText>
 			<staticText>
-				<reportElement x="725" y="0" width="65" height="18" uuid="9f5788c4-24b6-4258-a3e5-35f7632c7d2e" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[% Interés]]></text>
+				<reportElement mode="Opaque" x="545" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Inter&#233;s</text>
 			</staticText>
 			<staticText>
-				<reportElement x="790" y="0" width="85" height="18" uuid="5c83d0f5-858a-4298-8209-998a36d3dfe3" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Valor interés]]></text>
+				<reportElement mode="Opaque" x="615" y="0" width="80" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Total cr&#233;dito</text>
 			</staticText>
 			<staticText>
-				<reportElement x="875" y="0" width="50" height="18" uuid="d5383442-e4b3-4d12-9a1c-a42c2e1df474" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Cuotas]]></text>
+				<reportElement mode="Opaque" x="695" y="0" width="80" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Abonado</text>
 			</staticText>
 			<staticText>
-				<reportElement x="925" y="0" width="90" height="18" uuid="0651eea6-c1b7-4378-8d1c-828f5fa3829f" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Abonado]]></text>
+				<reportElement mode="Opaque" x="775" y="0" width="85" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Saldo</text>
 			</staticText>
 			<staticText>
-				<reportElement x="1015" y="0" width="55" height="18" uuid="06ecca2e-8376-43d4-925a-6b74a92c01e1" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Pagadas]]></text>
+				<reportElement mode="Opaque" x="860" y="0" width="45" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Cuotas</text>
 			</staticText>
 			<staticText>
-				<reportElement x="1070" y="0" width="60" height="18" uuid="eb873be8-5dad-45f4-af51-51427c9cae71" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Atrasadas]]></text>
+				<reportElement mode="Opaque" x="905" y="0" width="45" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Pagadas</text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="950" y="0" width="50" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Atrasadas</text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="1000" y="0" width="60" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Pr&#243;x. pago</text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="1060" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Estado</text>
 			</staticText>
 		</band>
 	</columnHeader>
 	<detail>
 		<band height="15">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="80" height="15" uuid="316de1de-eb14-436e-b4d9-3451b6be48cb"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
+				<reportElement x="0" y="0" width="70" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
 				<textFieldExpression><![CDATA[$F{factura}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="80" y="0" width="85" height="15" uuid="8f7b5a09-4d73-4bc7-90ac-67c0243c157f"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
+				<reportElement x="70" y="0" width="70" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
 				<textFieldExpression><![CDATA[$F{cedula}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="165" y="0" width="190" height="15" uuid="27f9f4d0-4697-4e7f-ac54-481ccca97957"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
+				<reportElement x="140" y="0" width="140" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="355" y="0" width="130" height="15" uuid="b5ad7923-855c-4689-bdee-d1ef88f5a3cb"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
+				<reportElement x="280" y="0" width="85" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
 				<textFieldExpression><![CDATA[$F{vendedor}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="485" y="0" width="70" height="15" uuid="a9f6c99f-df16-4c57-b39f-eca70616be7c"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
+				<reportElement x="365" y="0" width="60" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
 				<textFieldExpression><![CDATA[$F{fechaFactura}]]></textFieldExpression>
 				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="555" y="0" width="80" height="15" uuid="5ace306d-8ffa-4f1f-a279-331b11e8fda3"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{vencimiento}]]></textFieldExpression>
+				<reportElement x="425" y="0" width="80" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{valorAprovado}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="505" y="0" width="40" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{porcentajeInteres} == null ? null : $F{porcentajeInteres}.stripTrailingZeros().toPlainString() + " %"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="545" y="0" width="70" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{totalInteres}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="615" y="0" width="80" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{totalCredito}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="695" y="0" width="80" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{abonado}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="775" y="0" width="85" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{saldo}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="860" y="0" width="45" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{cuotas}]]></textFieldExpression>
+				<patternExpression><![CDATA["#,##0"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="905" y="0" width="45" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{pagadas}]]></textFieldExpression>
+				<patternExpression><![CDATA["#,##0"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="atrasadas" x="950" y="0" width="50" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle"></textElement>
+				<textFieldExpression><![CDATA[$F{atrasadas}]]></textFieldExpression>
+				<patternExpression><![CDATA["#,##0"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1000" y="0" width="60" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{proximoPago}]]></textFieldExpression>
 				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="635" y="0" width="90" height="15" uuid="c8bc4b88-eed8-4712-a122-55a8f61974e8"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{valorAprovado}]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="725" y="0" width="65" height="15" uuid="3588a787-343e-446a-a344-6563711526fc"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{interes2}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="790" y="0" width="85" height="15" uuid="3f320a82-f2a2-48a1-9c6d-18c2874018fc"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{totalInteres}]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="875" y="0" width="50" height="15" uuid="5b86e3b7-e957-4cba-acdb-5d7d0e13373b"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{cuotas}]]></textFieldExpression>
-				<patternExpression><![CDATA["#,##0.##"]]></patternExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="925" y="0" width="90" height="15" uuid="e006f361-ce96-418d-8714-db46f8729742"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{SumaDetotalAbono}]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="1015" y="0" width="55" height="15" uuid="f5cd0871-d98f-4965-8ba8-e796a80d24e9"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{cuotasAbonadas}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="1070" y="0" width="60" height="15" uuid="8ccbafd6-80c5-46ca-9589-99a93c0a4f33"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{cuotasAtrasadas}]]></textFieldExpression>
+				<reportElement style="estado" x="1060" y="0" width="70" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Center" verticalAlignment="Middle"></textElement>
+				<textFieldExpression><![CDATA["PAGADO".equals($F{estado}) ? "PAGADO" : "ATRASADO".equals($F{estado}) ? "ATRASADO" : "AL D\u00cdA"]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
 	<pageFooter>
 		<band height="14">
 			<textField isBlankWhenNull="true">
-				<reportElement x="970" y="0" width="160" height="14" uuid="893e27f2-40f3-4dc5-bea9-ca99c5885836">
+				<reportElement x="970" y="0" width="160" height="14">
 					<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{IS_IGNORE_PAGINATION})]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="3" rightPadding="3"/>
@@ -421,68 +506,100 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="19">
+		<band height="36">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="635" height="17" uuid="d34f391b-c456-47e3-b111-d1e6e7a83022" mode="Opaque" backcolor="#F2F2F2"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + " cr\u00e9ditos)"]]></textFieldExpression>
+				<reportElement mode="Opaque" x="0" y="0" width="425" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + ($V{REPORT_COUNT} == 1 ? " cr\u00e9dito)" : " cr\u00e9ditos)")]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="635" y="0" width="90" height="17" uuid="bb1b2634-0fc3-4159-9342-a4be177e7e34" mode="Opaque" backcolor="#F2F2F2"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$V{total_6}]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+				<reportElement mode="Opaque" x="425" y="0" width="80" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_financiado}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="790" y="0" width="85" height="17" uuid="7df9dd85-e60e-42bc-baab-f79d4b8a9de1" mode="Opaque" backcolor="#F2F2F2"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$V{total_8}]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+				<reportElement mode="Opaque" x="545" y="0" width="70" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_interes}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="925" y="0" width="90" height="17" uuid="f933bc79-cc44-43ae-b54b-80ee400e6170" mode="Opaque" backcolor="#F2F2F2"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+				<reportElement mode="Opaque" x="615" y="0" width="80" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_total}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="695" y="0" width="80" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_abonado}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="775" y="0" width="85" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_saldo}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="21" width="1130" height="14">
+					<printWhenExpression><![CDATA[$V{REPORT_COUNT} > 0]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="3" rightPadding="3"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{total_10}]]></textFieldExpression>
-				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
+				<textFieldExpression><![CDATA["Al d\u00eda: " + $V{cuenta_vigentes} + "    Atrasados: " + $V{cuenta_atrasados} + "    Pagados: " + $V{cuenta_pagados} + "    Cuotas atrasadas: " + $V{suma_cuotasAtrasadas}.toPlainString()]]></textFieldExpression>
 			</textField>
 		</band>
 	</summary>
 	<noData>
 		<band height="60">
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="0" width="1130" height="20" uuid="0c5bb79b-94c8-46fc-b2e0-6e104e99c373"/>
+				<reportElement x="0" y="0" width="1130" height="20"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="14" isBold="true"/>
@@ -490,7 +607,7 @@
 				<textFieldExpression><![CDATA["REPORTE DE CR\u00c9DITOS"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="22" width="1130" height="14" uuid="5fd66475-b24c-4f8e-929f-08145057c308"/>
+				<reportElement x="0" y="22" width="1130" height="14"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9"/>
@@ -498,7 +615,7 @@
 				<textFieldExpression><![CDATA[$P{encabezado}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="40" width="1130" height="16" uuid="1ca68d53-bc6a-4f7b-8553-c4e379d32221"/>
+				<reportElement x="0" y="40" width="1130" height="16"/>
 				<box leftPadding="3" rightPadding="3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9"/>

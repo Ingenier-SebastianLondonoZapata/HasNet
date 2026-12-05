@@ -11,6 +11,7 @@ import java.io.OutputStream;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRParameter;
@@ -28,6 +29,7 @@ public class IniciarReporte extends controladorBarraProceso {
     private final boolean conBd;
     private final MySql_connection conexion;
     private final Instancias instancias;
+    private final JRDataSource datos;
     private jcThread barra;
 
     public void setBarra(jcThread barra) {
@@ -35,12 +37,21 @@ public class IniciarReporte extends controladorBarraProceso {
     }
 
     public IniciarReporte(Map parametros, JasperReport reporte, boolean imprimir, boolean conBd, Instancias instancias) {
+        this(parametros, reporte, imprimir, conBd, instancias, null);
+    }
+
+    public IniciarReporte(Map parametros, JasperReport reporte, boolean imprimir, JRDataSource datos, Instancias instancias) {
+        this(parametros, reporte, imprimir, false, instancias, datos);
+    }
+
+    private IniciarReporte(Map parametros, JasperReport reporte, boolean imprimir, boolean conBd, Instancias instancias, JRDataSource datos) {
         this.parametros = parametros;
         this.reporte = reporte;
         this.imprimir = imprimir;
         this.conBd = conBd;
         this.conexion = instancias.getSql().getMysql();
         this.instancias = instancias;
+        this.datos = datos;
     }
 
     @Override
@@ -52,7 +63,7 @@ public class IniciarReporte extends controladorBarraProceso {
             }
             JasperPrint reporteGenerado = conBd
                     ? JasperFillManager.fillReport(reporte, parametros, conexion.getConnection())
-                    : JasperFillManager.fillReport(reporte, parametros, new JREmptyDataSource());
+                    : JasperFillManager.fillReport(reporte, parametros, datos != null ? datos : new JREmptyDataSource());
 
             if (imprimir) {
                 JasperPrintManager.printReport(reporteGenerado, false);

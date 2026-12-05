@@ -10,6 +10,8 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.BorderFactory;
@@ -30,6 +32,7 @@ public class VistaReporteDinamico extends JPanel {
     private final JPanel tarjeta = new TarjetaReporte();
     private int fila;
     private JRadioButton hojaDeCalculo;
+    private final Map<FiltroReporte, JComponent[]> filasFiltro = new LinkedHashMap<>();
 
     public VistaReporteDinamico(DefinicionReporte definicion) {
         super(new GridBagLayout());
@@ -60,9 +63,12 @@ public class VistaReporteDinamico extends JPanel {
         agregarSeccion("FILTROS");
         for (FiltroReporte filtro : definicion.getFiltros()) {
             if (filtro.esVisible()) {
-                agregarFiltro(filtro.getEtiqueta(), filtro.crearComponente());
+                JComponent componente = filtro.crearComponente();
+                JLabel etiqueta = agregarFiltro(filtro.getEtiqueta(), componente);
+                filasFiltro.put(filtro, new JComponent[]{etiqueta, componente});
             }
         }
+        conectarDependencias();
 
         agregarSeccion("SALIDA");
         agregarFiltro("Versión", crearSalida());
@@ -80,7 +86,46 @@ public class VistaReporteDinamico extends JPanel {
         agregarFilaCompleta(seccion, new Insets(18, 0, 8, 0));
     }
 
-    private void agregarFiltro(String etiqueta, JComponent componente) {
+    private void conectarDependencias() {
+        for (FiltroReporte dependiente : filasFiltro.keySet()) {
+            FiltroReporte controlador = filtroPorId(dependiente.getDependeDe());
+            if (controlador != null) {
+                controlador.alCambiar(this::actualizarDependencias);
+            }
+        }
+        actualizarDependencias();
+    }
+
+    private void actualizarDependencias() {
+        for (Map.Entry<FiltroReporte, JComponent[]> fila : filasFiltro.entrySet()) {
+            FiltroReporte filtro = fila.getKey();
+            if (filtro.getDependeDe() == null) {
+                continue;
+            }
+            FiltroReporte controlador = filtroPorId(filtro.getDependeDe());
+            boolean activo = controlador != null && filtro.activaCon(controlador.valorActual());
+            filtro.setActivo(activo);
+            for (JComponent componente : fila.getValue()) {
+                componente.setVisible(activo);
+            }
+        }
+        tarjeta.revalidate();
+        tarjeta.repaint();
+    }
+
+    private FiltroReporte filtroPorId(String id) {
+        if (id == null) {
+            return null;
+        }
+        for (FiltroReporte filtro : filasFiltro.keySet()) {
+            if (id.equals(filtro.getId())) {
+                return filtro;
+            }
+        }
+        return null;
+    }
+
+    private JLabel agregarFiltro(String etiqueta, JComponent componente) {
         GridBagConstraints c = new GridBagConstraints();
         c.gridy = fila++;
         c.gridx = 0;
@@ -97,6 +142,7 @@ public class VistaReporteDinamico extends JPanel {
         c.fill = GridBagConstraints.HORIZONTAL;
         c.insets = new Insets(4, 0, 4, 0);
         tarjeta.add(componente, c);
+        return texto;
     }
 
     private void agregarFilaCompleta(JComponent componente, Insets margen) {

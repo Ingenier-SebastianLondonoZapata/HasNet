@@ -5,105 +5,95 @@ import java.awt.Component;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JFileChooser;
-import javax.swing.filechooser.FileNameExtensionFilter;
+import Utilidades.SelectorArchivos;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 
 public final class DescargadorPlantillas {
 
     public static final String CARPETA = "/Plantillas/";
-    public static final String CARGAR_INVENTARIO = "CARGAR_INVENTARIO.xls";
-    public static final String CARGAR_INVENTARIO_DETALLADO = "CARGAR_INVENTARIO_DETALLADO.xls";
-    public static final String CARGAR_COMPRA = "CARGAR_COMPRA.xls";
-    public static final String CARGAR_COMPRA_DETALLADA = "CARGAR_COMPRA_DETALLADA.xls";
-    public static final String CREAR_PRODUCTOS = "CREAR_PRODUCTOS.xls";
-    public static final String CREAR_PRODUCTOS_CON_INVENTARIO = "CREAR_PRODUCTOS_CON_INVENTARIO.xls";
+    public static final String CARGAR_INVENTARIO = "CARGAR_INVENTARIO.xlsx";
+    public static final String CARGAR_INVENTARIO_DETALLADO = "CARGAR_INVENTARIO_DETALLADO.xlsx";
+    public static final String CARGAR_COMPRA = "CARGAR_COMPRA.xlsx";
+    public static final String CARGAR_COMPRA_DETALLADA = "CARGAR_COMPRA_DETALLADA.xlsx";
+    public static final String CREAR_PRODUCTOS = "CREAR_PRODUCTOS.xlsx";
+    public static final String CREAR_PRODUCTOS_CON_INVENTARIO = "CREAR_PRODUCTOS_CON_INVENTARIO.xlsx";
 
+    private static final String EXTENSION = ".xlsx";
     private static final Logger LOGGER = Logger.getLogger(DescargadorPlantillas.class.getName());
 
     private DescargadorPlantillas() {
+    }
+
+    public interface Personalizador {
+
+        void personalizar(HSSFWorkbook libro, ConvertidorXlsx xlsx) throws IOException;
     }
 
     public static void descargar(Component padre, String nombreArchivo) {
         descargar(padre, nombreArchivo, null);
     }
 
-    public interface Personalizador {
-
-        void personalizar(File archivo) throws IOException;
-    }
-
     public static void descargar(Component padre, String nombreArchivo, Personalizador personalizador) {
-        JFileChooser guardar = new JFileChooser();
-        guardar.setDialogTitle("Guardar plantilla");
-        guardar.setFileFilter(new FileNameExtensionFilter("Excel 97-2003 (*.xls)", "xls"));
-        guardar.setSelectedFile(new File(nombreArchivo));
-        if (guardar.showSaveDialog(padre) != JFileChooser.APPROVE_OPTION) {
+        File destino = SelectorArchivos.guardar(padre, "Guardar plantilla", nombreArchivo, "Excel", "xlsx");
+        if (destino == null) {
             return;
-        }
-
-        File destino = guardar.getSelectedFile().getAbsoluteFile();
-        if (!destino.getName().toLowerCase().endsWith(".xls")) {
-            destino = new File(destino.getPath() + ".xls");
-        }
-
-        if (destino.exists() && !ControladorAlertas.option("El archivo " + destino.getName() + " ya existe. ¿Desea reemplazarlo?")) {
-            return;
-        }
-
-        try (InputStream plantilla = DescargadorPlantillas.class.getResourceAsStream(CARPETA + nombreArchivo)) {
-            if (plantilla == null) {
-                ControladorAlertas.alertFail("No se encontró la plantilla " + nombreArchivo + " dentro de la aplicación");
-                return;
-            }
-            Files.copy(plantilla, destino.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException ex) {
-            LOGGER.log(Level.SEVERE, null, ex);
-            ControladorAlertas.alertFail("No se pudo guardar la plantilla: " + ex.getMessage());
-            return;
-        }
-
-        if (personalizador != null) {
-            try {
-                personalizador.personalizar(destino);
-            } catch (IOException | RuntimeException ex) {
-                LOGGER.log(Level.SEVERE, null, ex);
-                ControladorAlertas.alert("La plantilla se guardó, pero no se pudo completar con los datos del sistema: " + ex.getMessage());
-            }
         }
 
         try {
-            dejarVisibleSoloPrimeraHoja(destino);
+            if (generar(nombreArchivo, personalizador, destino)) {
+                ControladorAlertas.alert("La plantilla se guardó, pero no se pudo completar con los datos del sistema");
+            }
         } catch (IOException | RuntimeException ex) {
-            LOGGER.log(Level.WARNING, "No se pudieron ocultar las hojas auxiliares de la plantilla", ex);
+            LOGGER.log(Level.SEVERE, null, ex);
+            ControladorAlertas.alertFail("No se pudo guardar la plantilla: " + ex.getMessage());
+            return;
         }
 
         ControladorAlertas.alertSuccess("Plantilla guardada en " + destino.getPath());
         abrir(destino);
     }
 
-    static void dejarVisibleSoloPrimeraHoja(File archivo) throws IOException {
-        org.apache.poi.hssf.usermodel.HSSFWorkbook libro;
-        try (InputStream entrada = new java.io.FileInputStream(archivo)) {
-            libro = new org.apache.poi.hssf.usermodel.HSSFWorkbook(entrada);
+    static boolean generar(String nombreArchivo, Personalizador personalizador, File destino) throws IOException {
+        String recurso = nombreArchivo.substring(0, nombreArchivo.length() - EXTENSION.length()) + ".xls";
+        HSSFWorkbook libro;
+        try (InputStream plantilla = DescargadorPlantillas.class.getResourceAsStream(CARPETA + recurso)) {
+            if (plantilla == null) {
+                throw new IOException("No se encontró la plantilla " + recurso + " dentro de la aplicación");
+            }
+            libro = new HSSFWorkbook(plantilla);
         }
 
-        if (libro.getNumberOfSheets() <= 1) {
-            return;
+        ConvertidorXlsx xlsx = new ConvertidorXlsx(libro);
+        boolean incompleta = false;
+        if (personalizador != null) {
+            try {
+                personalizador.personalizar(libro, xlsx);
+            } catch (IOException | RuntimeException ex) {
+                LOGGER.log(Level.SEVERE, "No se pudo completar la plantilla con los datos del sistema", ex);
+                incompleta = true;
+            }
         }
 
-        libro.setActiveSheet(0);
-        libro.setFirstVisibleTab(0);
-        for (int i = 0; i < libro.getNumberOfSheets(); i++) {
-            libro.getSheetAt(i).setSelected(i == 0);
-            libro.setSheetHidden(i, i != 0);
+        usarArial(libro);
+        for (int i = 1; i < libro.getNumberOfSheets(); i++) {
+            libro.setSheetHidden(i, true);
         }
+        xlsx.escribir(destino);
+        return incompleta;
+    }
 
-        try (java.io.OutputStream salida = new java.io.FileOutputStream(archivo)) {
-            libro.write(salida);
+    static void usarArial(HSSFWorkbook libro) {
+        for (short i = 0; i <= libro.getNumberOfFonts(); i++) {
+            if (i == 4) {
+                continue;
+            }
+            try {
+                libro.getFontAt(i).setFontName("Arial");
+            } catch (RuntimeException ex) {
+                LOGGER.log(Level.FINE, "Fuente sin registro en el indice " + i, ex);
+            }
         }
     }
 

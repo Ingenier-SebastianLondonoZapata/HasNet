@@ -1,5 +1,6 @@
 package Vista.Productos;
 
+import Utilidades.SelectorArchivos;
 import Controlador.Alertas.ControladorAlertas;
 import Enums.DetalleTipoProducto;
 import Enums.EstadosDetalleProducto;
@@ -18,6 +19,7 @@ import Procesos.Inventario.Vista.VistaMovimientoDetalleProducto;
 import Utilidades.DatosMaestra;
 import Utilidades.DetalleProducto.UtilidadesDetalleProducto;
 import Utilidades.ImportacionesExcel.DescargadorPlantillas;
+import Utilidades.ImportacionesExcel.PlantillaInventarioDetallado;
 import Utilidades.Utilidades;
 import clases.Instancias;
 import clases.big;
@@ -1044,14 +1046,10 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
             limpiar();
         }
 
-        JFileChooser examinar = new JFileChooser();
-        examinar.setDialogTitle("Inventario inicial desde Excel (.xls, .xlsx)");
-        examinar.setFileFilter(new FileNameExtensionFilter("Excel (*.xls, *.xlsx)", "xls", "xlsx"));
-        if (examinar.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+        File archivo = SelectorArchivos.abrir(this, "Inventario inicial desde Excel", "Excel", "xlsx", "xls");
+        if (archivo == null) {
             return;
         }
-
-        File archivo = examinar.getSelectedFile().getAbsoluteFile();
 
         ResultadoImportacionInventarioInicial resultado;
         try {
@@ -1240,9 +1238,11 @@ public class VistaInventarioInicial extends javax.swing.JInternalFrame implement
     }//GEN-LAST:event_btnQuitarProductoKeyReleased
 
     private void btnDescargarPlantillaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDescargarPlantillaActionPerformed
-        String plantilla = instancias.getConfiguraciones().isProductosDetallados()
-                ? DescargadorPlantillas.CARGAR_INVENTARIO_DETALLADO : DescargadorPlantillas.CARGAR_INVENTARIO;
-        DescargadorPlantillas.descargar(this, plantilla);
+        if (instancias.getConfiguraciones().isProductosDetallados()) {
+            DescargadorPlantillas.descargar(this, DescargadorPlantillas.CARGAR_INVENTARIO_DETALLADO, new PlantillaInventarioDetallado());
+        } else {
+            DescargadorPlantillas.descargar(this, DescargadorPlantillas.CARGAR_INVENTARIO);
+        }
     }//GEN-LAST:event_btnDescargarPlantillaActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

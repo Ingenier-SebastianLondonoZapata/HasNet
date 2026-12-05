@@ -11,6 +11,7 @@ import java.net.URL;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import net.sf.jasperreports.engine.JRDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.util.JRLoader;
@@ -37,6 +38,18 @@ public abstract class GeneradorReporteBase {
             URL in = getClass().getResource(nombreReporte + ".jasper");
             JasperReport reporte = (JasperReport) JRLoader.loadObject(in);
             IniciarReporte ini = new IniciarReporte(parametros, reporte, imprimir, true, instancias);
+            vistaBarraProceso barra = new vistaBarraProceso(ini, instancias);
+            barra.show();
+        } catch (JRException e) {
+            Logger.getLogger(getClass().getName()).log(Level.SEVERE, null, e);
+        }
+    }
+
+    protected void ejecutarConDatos(String nombreReporte, Map<String, ?> parametros, JRDataSource datos) {
+        try {
+            URL in = getClass().getResource(nombreReporte + ".jasper");
+            JasperReport reporte = (JasperReport) JRLoader.loadObject(in);
+            IniciarReporte ini = new IniciarReporte(parametros, reporte, false, datos, instancias);
             vistaBarraProceso barra = new vistaBarraProceso(ini, instancias);
             barra.show();
         } catch (JRException e) {
