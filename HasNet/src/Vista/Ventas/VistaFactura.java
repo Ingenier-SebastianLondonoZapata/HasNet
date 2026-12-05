@@ -1388,19 +1388,19 @@ public final class VistaFactura extends javax.swing.JPanel {
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
-        lbProducto1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbProducto1.setText("Cantidad:");
+        lbProducto1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbProducto1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbProducto1KeyReleased(evt);
             }
         });
 
-        txtCantidad.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         txtCantidad.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidad.setText("1");
         txtCantidad.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCantidad.setEnabled(false);
+        txtCantidad.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         txtCantidad.setName("combo"); // NOI18N
         txtCantidad.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
@@ -1421,8 +1421,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbProducto.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbProducto.setText("Producto:");
+        lbProducto.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbProducto.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbProductoMouseClicked(evt);
@@ -1459,17 +1459,17 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        btnPasarACongelada.setAltoFijo(34);
         btnPasarACongelada.setText("Pasar a congelada");
+        btnPasarACongelada.setAltoFijo(34);
         btnPasarACongelada.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPasarACongeladaActionPerformed(evt);
             }
         });
 
-        btnCambiarMesa.setAltoFijo(34);
         btnCambiarMesa.setText("Cambiar de mesa");
         btnCambiarMesa.setToolTipText("Ctrl+M");
+        btnCambiarMesa.setAltoFijo(34);
         btnCambiarMesa.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnCambiarMesa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1478,8 +1478,8 @@ public final class VistaFactura extends javax.swing.JPanel {
         });
 
         txtPorcentaje.setEditable(false);
-        txtPorcentaje.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtPorcentaje.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtPorcentaje.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtPorcentaje.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtPorcentajeMouseClicked(evt);
@@ -1499,15 +1499,15 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbVendedor1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbVendedor1.setText("Descuento General:");
+        lbVendedor1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
-        lbCargarDocumento.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbCargarDocumento.setText("Cargar Documento:");
+        lbCargarDocumento.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
-        txtCargar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCargar.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCargar.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtCargar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCargar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCargarKeyReleased(evt);
@@ -1526,14 +1526,14 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addGap(20, 20, 20)
                 .addComponent(lbProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
-                .addComponent(txtCodigoProducto, javax.swing.GroupLayout.DEFAULT_SIZE, 375, 450)
+                .addComponent(txtCodigoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addComponent(btnPasarACongelada, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnCambiarMesa, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnCambiarMesa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
                 .addComponent(lbVendedor1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtPorcentaje, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1569,12 +1569,14 @@ public final class VistaFactura extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(scrProductos1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pnlGrupos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(11, 11, 11))
+                        .addComponent(pnlGrupos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(11, 11, 11))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1583,7 +1585,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrProductos1, javax.swing.GroupLayout.DEFAULT_SIZE, 233, Short.MAX_VALUE)
+                    .addComponent(scrProductos1, javax.swing.GroupLayout.DEFAULT_SIZE, 295, Short.MAX_VALUE)
                     .addComponent(pnlGrupos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
@@ -1591,12 +1593,12 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         pnlCredito.setTitulo("Información del crédito");
 
-        lbVendedor8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbVendedor8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbVendedor8.setText("Tipo de plazo *");
+        lbVendedor8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        cmbTipoPlazo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoPlazo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Días", "Semanal", "Quincenal", "Mensual" }));
+        cmbTipoPlazo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoPlazo.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbTipoPlazoItemStateChanged(evt);
@@ -1608,12 +1610,12 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbTelefono3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbTelefono3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTelefono3.setText("Número de cuotas *");
+        lbTelefono3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtCuotas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCuotas.setText("0");
+        txtCuotas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCuotas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCuotasKeyReleased(evt);
@@ -1643,8 +1645,8 @@ public final class VistaFactura extends javax.swing.JPanel {
         tblCuotas.setRowHeight(24);
         jScrollPane3.setViewportView(tblCuotas);
 
-        txtInteres.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtInteres.setText("0");
+        txtInteres.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtInteres.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtInteresKeyReleased(evt);
@@ -1654,9 +1656,9 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbDireccion3.setText("Interés por cuota (%) *");
+        lbDireccion3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtTotalIntereses.setEditable(false);
         txtTotalIntereses.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -1667,8 +1669,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion4.setText("Total intereses");
+        lbDireccion4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         txtValorCredito.setEditable(false);
         txtValorCredito.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -1679,8 +1681,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion5.setText("Valor financiado");
+        lbDireccion5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         dtFechaDesenvolso.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
         dtFechaDesenvolso.addCommitListener(new datechooser.events.CommitListener() {
@@ -1689,16 +1691,16 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbCelular1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbCelular1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbCelular1.setText("Fecha primer pago *");
+        lbCelular1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        lbDireccion6.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbDireccion6.setText("Cuota inicial");
+        lbDireccion6.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        txtCuotaInicial.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCuotaInicial.setText("0");
+        txtCuotaInicial.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCuotaInicial.setName("Dirección"); // NOI18N
         txtCuotaInicial.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1718,11 +1720,11 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion7.setText("Total a pagar");
+        lbDireccion7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
-        lbDireccion8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion8.setText("Valor venta");
+        lbDireccion8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbDireccion8.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbDireccion8MouseClicked(evt);
@@ -1730,8 +1732,8 @@ public final class VistaFactura extends javax.swing.JPanel {
         });
 
         txtValorVenta.setEditable(false);
-        txtValorVenta.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtValorVenta.setText("0");
+        txtValorVenta.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtValorVenta.setName("Dirección"); // NOI18N
         txtValorVenta.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1821,8 +1823,8 @@ public final class VistaFactura extends javax.swing.JPanel {
         jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
-        lbVendedor10.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbVendedor10.setText("Hasta:");
+        lbVendedor10.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         dtHasta.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         dtHasta.addCommitListener(new datechooser.events.CommitListener() {
@@ -1840,46 +1842,46 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbVendedor9.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbVendedor9.setText("Desde:");
+        lbVendedor9.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbVendedor7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbVendedor7.setText("Periodicidad:");
+        lbVendedor7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbPeriodicidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbPeriodicidad.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Mensual", "Anual" }));
+        cmbPeriodicidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        lbVendedor11.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbVendedor11.setText("Contador de facturas realizadas:");
+        lbVendedor11.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbVendedor12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbVendedor12.setText("Cant facturas para realizar incremento:");
+        lbVendedor12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtCantIncremento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantIncremento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtCantIncremento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantIncremento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtCantIncrementoActionPerformed(evt);
             }
         });
 
-        txtCantFacturados.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantFacturados.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantFacturados.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCantFacturados.setEnabled(false);
+        txtCantFacturados.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantFacturados.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtCantFacturadosActionPerformed(evt);
             }
         });
 
-        lbVendedor13.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbVendedor13.setText("Fecha ultima factura:");
+        lbVendedor13.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtUltimaFacturaFecha.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtUltimaFacturaFecha.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtUltimaFacturaFecha.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtUltimaFacturaFecha.setEnabled(false);
+        txtUltimaFacturaFecha.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtUltimaFacturaFecha.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtUltimaFacturaFechaActionPerformed(evt);
@@ -1919,7 +1921,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtCantFacturados, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtCantIncremento, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(348, Short.MAX_VALUE))
+                .addContainerGap(416, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1980,10 +1982,10 @@ public final class VistaFactura extends javax.swing.JPanel {
         pnlOcultar.setBackground(new java.awt.Color(251, 252, 253));
 
         lbNoFactura.setEditable(false);
-        lbNoFactura.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbNoFactura.setForeground(new java.awt.Color(255, 0, 0));
         lbNoFactura.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         lbNoFactura.setText("1");
+        lbNoFactura.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbNoFactura.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 lbNoFacturaKeyTyped(evt);
@@ -1993,8 +1995,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbNumeroDocumento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumeroDocumento.setText("Factura de venta No.");
+        lbNumeroDocumento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumeroDocumento.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbNumeroDocumentoMouseClicked(evt);
@@ -2008,8 +2010,8 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         pnlDatosAdicionales.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbNit.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit.setText("CC ó Nit:");
+        lbNit.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbNitMouseClicked(evt);
@@ -2021,8 +2023,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbRazonSocial.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazonSocial.setText("Razón social:");
+        lbRazonSocial.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazonSocial.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbRazonSocialKeyReleased(evt);
@@ -2045,9 +2047,9 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.setEnabled(false);
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Cliente"); // NOI18N
         txtNombre.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -2135,13 +2137,13 @@ public final class VistaFactura extends javax.swing.JPanel {
             tblComprobantes.getColumnModel().getColumn(10).setMaxWidth(0);
         }
 
-        lbObservaciones.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbObservaciones.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbObservaciones.setText("Observaciones");
+        lbObservaciones.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbCar.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCar.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbCar.setText("300 ");
+        lbCar.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         txtObservaciones.setColumns(20);
         txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -2157,19 +2159,19 @@ public final class VistaFactura extends javax.swing.JPanel {
         jSeparator3.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
-        lbDiasPlazo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbDiasPlazo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbDiasPlazo.setText("Días de plazo:");
+        lbDiasPlazo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbDiasPlazo.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbDiasPlazoMouseClicked(evt);
             }
         });
 
-        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDiasPlazo.setText("0");
         txtDiasPlazo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtDiasPlazo.setName("Plazo"); // NOI18N
         txtDiasPlazo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2185,8 +2187,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbFechaVencimiento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbFechaVencimiento.setText("Vence en:");
+        lbFechaVencimiento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         cmbVendedor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbVendedor.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2259,10 +2261,10 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        txtVencimiento.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtVencimiento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtVencimiento.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtVencimiento.setEnabled(false);
+        txtVencimiento.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtVencimiento.setName("Plazo"); // NOI18N
         txtVencimiento.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -2276,46 +2278,46 @@ public final class VistaFactura extends javax.swing.JPanel {
         chkSisteCredito.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkSisteCredito.setText("Siste Credito");
 
-        lbCupo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbCupo.setText("EL CLIENTE SUPERA EL CUPO");
+        lbCupo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        txtTotalInformacion.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         txtTotalInformacion.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         txtTotalInformacion.setText("Total: $ 0");
+        txtTotalInformacion.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
 
-        lbSubtotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbSubtotal.setText("Subtotal:");
+        lbSubtotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtSubTotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtSubTotal.setText("$ 0");
+        txtSubTotal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtIva.setText("IVA:");
+        txtIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtTotalIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtTotalIva.setText("$ 0");
+        txtTotalIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbTotalDescuento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento.setText("Descuentos:");
+        lbTotalDescuento.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbTotalDescuentoMouseClicked(evt);
             }
         });
 
-        txtTotalDescuentos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtTotalDescuentos.setText("$ 0");
+        txtTotalDescuentos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        lbImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbImpoconsumo.setText("Impoconsumo:");
+        lbImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtTotalImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtTotalImpoconsumo.setText("$ 0");
+        txtTotalImpoconsumo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         cmbRtf.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "RtF", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "4", "6", "7", "10", "20" }));
+        cmbRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         cmbRtf.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbRtfItemStateChanged(evt);
@@ -2327,8 +2329,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtRtf.setText("$ 0");
+        txtRtf.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         chkReteIva.setBackground(new java.awt.Color(255, 255, 255));
         chkReteIva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
@@ -2348,8 +2350,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtRiva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtRiva.setText("$ 0");
+        txtRiva.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -2411,8 +2413,8 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addGap(5, 5, 5))
         );
 
-        lbOtroConsecutivo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbOtroConsecutivo.setText("Consecutivo adicional:");
+        lbOtroConsecutivo.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbOtroConsecutivo.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbOtroConsecutivoMouseClicked(evt);
@@ -2424,10 +2426,10 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtTurno.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         txtTurno.setForeground(new java.awt.Color(255, 0, 0));
         txtTurno.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTurno.setDisabledTextColor(new java.awt.Color(255, 0, 0));
+        txtTurno.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         txtTurno.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtTurnoKeyTyped(evt);
@@ -2437,8 +2439,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtPlaca.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPlaca.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtPlaca.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPlaca.setName("Nombre"); // NOI18N
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -2446,8 +2448,8 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        lbPlaca.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbPlaca.setText("Placa:");
+        lbPlaca.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
         btnBuscarPlaca.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscarPlaca.addActionListener(new java.awt.event.ActionListener() {
@@ -2585,21 +2587,21 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtPlaca1.setFont(new java.awt.Font("Arial", 0, 1)); // NOI18N
         txtPlaca1.setForeground(new java.awt.Color(255, 255, 255));
+        txtPlaca1.setFont(new java.awt.Font("Arial", 0, 1)); // NOI18N
 
         txtCopago.setEditable(false);
-        txtCopago.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCopago.setText("0");
+        txtCopago.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
-        lbTitulo.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo.setText("FACTURACIÓN");
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
 
-        txtFechaFactura.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtFechaFactura.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtFechaFactura.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtFechaFactura.setEnabled(false);
+        txtFechaFactura.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtFechaFactura.setName("Plazo"); // NOI18N
         txtFechaFactura.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2617,8 +2619,8 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         pnlCuentaCobro.setBackground(new java.awt.Color(251, 252, 253));
 
-        cmbMes.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }));
+        cmbMes.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout pnlCuentaCobroLayout = new javax.swing.GroupLayout(pnlCuentaCobro);
         pnlCuentaCobro.setLayout(pnlCuentaCobroLayout);
@@ -2636,10 +2638,10 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addGap(0, 0, 0))
         );
 
-        txtCupo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtCupo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCupo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCupo.setEnabled(false);
+        txtCupo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtCupo.setName("Plazo"); // NOI18N
         txtCupo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2655,10 +2657,10 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         });
 
-        txtCartera.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtCartera.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCartera.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCartera.setEnabled(false);
+        txtCartera.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtCartera.setName("Plazo"); // NOI18N
         txtCartera.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2687,9 +2689,9 @@ public final class VistaFactura extends javax.swing.JPanel {
         rdTipoCopago.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         rdTipoCopago.setText("Copago");
 
-        txtDescGeneral.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtDescGeneral.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDescGeneral.setText("0");
+        txtDescGeneral.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtDescGeneral.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtDescGeneralActionPerformed(evt);
@@ -2706,22 +2708,22 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         pnlInformacionNotaDebito.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbFacturaRelacionada.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbFacturaRelacionada.setText("Factura relacionada:");
+        lbFacturaRelacionada.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        txtRelacion.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtRelacion.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtRelacion.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtRelacion.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtRelacionKeyReleased(evt);
             }
         });
 
-        lbConceptoNotaDebito.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbConceptoNotaDebito.setText("Concepto:");
+        lbConceptoNotaDebito.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbConcepto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SELECCIONAR...", "INTERESES", "GASTOS_COBRAR", "CAMBIO_VALOR", "OTROS" }));
+        cmbConcepto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         rdNotaDebitoPos.setBackground(new java.awt.Color(255, 255, 255));
         rdNotaDebitoPos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
@@ -2927,32 +2929,32 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         jPanel8.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbTotalDescuento1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento1.setText("N° Unidades:");
+        lbTotalDescuento1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbTotalDescuento1MouseClicked(evt);
             }
         });
 
-        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtCantUnidades.setText("0");
+        txtCantUnidades.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtCantUnidades.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtCantUnidadesMouseClicked(evt);
             }
         });
 
-        lbTotalDescuento2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento2.setText("N° Productos:");
+        lbTotalDescuento2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTotalDescuento2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lbTotalDescuento2MouseClicked(evt);
             }
         });
 
-        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtCantProductos.setText("0");
+        txtCantProductos.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtCantProductos.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtCantProductosMouseClicked(evt);
@@ -3000,8 +3002,8 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -3030,9 +3032,9 @@ public final class VistaFactura extends javax.swing.JPanel {
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(tapControl)
                     .addComponent(pnlOcultar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(tapControl)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addGap(5, 5, 5))
         );
         pnlFormularioLayout.setVerticalGroup(
@@ -3053,12 +3055,12 @@ public final class VistaFactura extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1248, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 898, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 890, Short.MAX_VALUE)
                 .addGap(3, 3, 3))
         );
     }// </editor-fold>//GEN-END:initComponents

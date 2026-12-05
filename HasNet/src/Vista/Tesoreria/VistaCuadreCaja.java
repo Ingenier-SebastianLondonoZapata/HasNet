@@ -106,7 +106,8 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private void initComponents() {
 
         jTabbedPane1 = new javax.swing.JTabbedPane();
-        pnlTotalizadosCuaddreCaja = new javax.swing.JPanel();
+        scrTotalizados = new javax.swing.JScrollPane();
+        pnlTotalizadosCuaddreCaja = new Vista.Estilos.Componentes.PanelDesplazable();
         jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
         lbNit18 = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaCuadre = new datechooser.beans.DateChooserCombo();
@@ -773,7 +774,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                         .addGap(8, 8, 8)
                         .addComponent(lblBannerEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, 0)
-                        .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 206, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 230, Short.MAX_VALUE)))
                 .addGap(8, 8, 8)
                 .addComponent(pnlResultado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
@@ -781,7 +782,9 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 .addGap(8, 8, 8))
         );
 
-        jTabbedPane1.addTab("Totalizados del cuadre de caja", pnlTotalizadosCuaddreCaja);
+        scrTotalizados.setViewportView(pnlTotalizadosCuaddreCaja);
+
+        jTabbedPane1.addTab("Totalizados del cuadre de caja", scrTotalizados);
 
         pnlDetalleCuadreCaja.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -1440,8 +1443,9 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.PanelTarjeta pnlCuadre;
     private javax.swing.JPanel pnlDetalleCuadreCaja;
     private Vista.Estilos.Componentes.PanelTarjeta pnlResultado;
-    private javax.swing.JPanel pnlTotalizadosCuaddreCaja;
+    private Vista.Estilos.Componentes.PanelDesplazable pnlTotalizadosCuaddreCaja;
     private javax.swing.JScrollPane scrFormulario;
+    private javax.swing.JScrollPane scrTotalizados;
     private Vista.Estilos.Componentes.TablaEstilo tblDesgloseEfectivo;
     private Vista.Estilos.Componentes.TablaEstilo tblDocumentos;
     private Vista.Estilos.Componentes.TablaEstilo tblMovimientos;
