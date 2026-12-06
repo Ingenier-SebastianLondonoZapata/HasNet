@@ -68,6 +68,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private static final String TIPO_PAGO = "PAGO";
     private static final String TIPO_NOTA_CREDITO = "NOTA CRÉDITO";
     private static final String TIPO_NOTA_DEBITO = "NOTA DÉBITO";
+    private static final String TIPO_CUADRE = "CUADRE DE CAJA";
     private static final String MODULO_VENTAS = "VENTAS";
     private static final String MODULO_COMPRAS = "COMPRAS";
     private static final String MODULO_INVENTARIO = "INVENTARIO";
@@ -198,6 +199,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             case MODULO_TESORERIA:
                 if (!pendiente && (usuario == null || usuario.isEgresos())) {
                     tipos.add(TIPO_EGRESO);
+                }
+                if (!pendiente && (usuario == null || usuario.isCuadreCaja() || usuario.isReporteCuadreCaja())) {
+                    tipos.add(TIPO_CUADRE);
                 }
                 break;
             case MODULO_CARTERA:
@@ -387,6 +391,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 return "Abono: pagos que hicieron los clientes a lo que deben (cuentas por cobrar).";
             case TIPO_PAGO:
                 return "Pago: pagos hechos a proveedores sobre lo que se les debe (cuentas por pagar).";
+            case TIPO_CUADRE:
+                return "Cuadre de caja: cierres de caja guardados. Desde aquí puede reimprimirlos; un cuadre no se puede anular.";
             case TIPO_NOTA_CREDITO:
                 return "Nota crédito: devoluciones o rebajas sobre una factura ya emitida; el saldo queda a favor del cliente.";
             default:
@@ -434,6 +440,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 return TitulosDocumento.PAGO;
             case TIPO_NOTA_CREDITO:
                 return TitulosDocumento.NOTA_CREDITO;
+            case TIPO_CUADRE:
+                return TitulosDocumento.CUADRE;
             default:
                 return TitulosDocumento.FACTURA;
         }
@@ -573,6 +581,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         if (TIPO_NOTA_CREDITO.equals(seleccion)) {
             return Dao.Documentos.DaoHistorialMovimientos.Movimiento.NOTA_CREDITO;
         }
+        if (TIPO_CUADRE.equals(seleccion)) {
+            return Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE;
+        }
         return null;
     }
 
@@ -616,6 +627,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             case NOTA_CREDITO:
                 reimprimirNotaCredito(documento);
                 break;
+            case CUADRE:
+                reimprimirCuadre(documento);
+                break;
             default:
                 String totalEnLetras = new clases.convertirNumeroALetras().Convertir(datosDocumento.getTotalGeneral().toPlainString());
                 new Impresiones.ImpresionesEgresos.GeneradorReporteEgreso(instancias).verEgreso(documento, totalEnLetras, false,
@@ -623,6 +637,14 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                         : carta.isSelected() ? Impresiones.ImpresionesEgresos.GeneradorReporteEgreso.FORMATO_CARTA
                         : Impresiones.ImpresionesEgresos.GeneradorReporteEgreso.FORMATO_MEDIA_CARTA);
                 break;
+        }
+    }
+
+    private void reimprimirCuadre(String documento) {
+        Impresiones.ImpresionesCuadreCaja.GeneradorReporteCuadreCaja generador = new Impresiones.ImpresionesCuadreCaja.GeneradorReporteCuadreCaja(instancias);
+        generador.verCuadreCaja(documento, "", instancias.getInformacionEmpresa());
+        if (DatosMaestra.isImprimirCuadreFiscal()) {
+            generador.verCuadreFiscal(documento, instancias.getInformacionEmpresa());
         }
     }
 
@@ -695,6 +717,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             case NOTA_CREDITO:
                 anulado = anularNotaCredito(documento);
                 break;
+            case CUADRE:
+                ControladorAlertas.alert("Un cuadre de caja no se puede anular");
+                return;
             default:
                 String referencia = datosDocumento.getEstado2();
                 anulado = anularEgreso(referencia == null || referencia.isEmpty() ? documento : referencia);
@@ -1931,21 +1956,21 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addGap(5, 5, 5)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtTelefono, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
+                .addGap(1, 1, 1)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lbNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
+                .addGap(1, 1, 1)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
+                .addGap(1, 1, 1)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbVendedor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -2057,31 +2082,31 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbSubtotal1, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE)
                     .addComponent(txtFechaFactura, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbSubtotal2, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE)
                     .addComponent(txtVencimiento, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtDiasPlazo1, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE)
                     .addComponent(txtDiasPlazo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbSubtotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtSubTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtTotalDescuentos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lbTotalDescuento, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtTotalIva, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtIva, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtTotalImpo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtIva1, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(1, 1, 1)
+                .addGap(0, 0, 0)
                 .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(etiqTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -2439,6 +2464,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             case TIPO_ABONO:
             case TIPO_PAGO:
             case TIPO_NOTA_CREDITO:
+            case TIPO_CUADRE:
                 reimprimirMovimiento();
                 break;
 
@@ -3022,6 +3048,10 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 configurarDetalleArmado();
                 return;
             }
+            if (movimiento == Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE) {
+                configurarDetalleCuadre();
+                return;
+            }
         } else {
             List<TipoDocumento> tipos = determinarTiposSeleccionados();
             if (tipos.isEmpty()) {
@@ -3132,6 +3162,51 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         }
     }
 
+    private void aplicarVistaCuadre() {
+        boolean cuadre = movimientoSeleccionado() == Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE;
+        boolean estabaBloqueado = !carta.isEnabled();
+        pos.setEnabled(!cuadre);
+        carta.setEnabled(!cuadre);
+        mediaCarta.setEnabled(!cuadre);
+        if (cuadre) {
+            carta.setSelected(true);
+        } else if (estabaBloqueado) {
+            setTipo();
+        }
+
+        lbSubtotal.setVisible(!cuadre);
+        txtSubTotal.setVisible(!cuadre);
+        lbTotalDescuento.setVisible(!cuadre);
+        txtTotalDescuentos.setVisible(!cuadre);
+        boolean impuestos = !cuadre && instancias.getRegimen().equals("");
+        txtIva.setVisible(impuestos);
+        txtTotalIva.setVisible(impuestos);
+        txtIva1.setVisible(impuestos);
+        txtTotalImpo.setVisible(impuestos);
+    }
+
+    private void configurarDetalleCuadre() {
+        for (int fila = 0; fila < tblProductos.getRowCount(); fila++) {
+            for (int columna : new int[]{2, 4, 5}) {
+                Object valor = tblProductos.getValueAt(fila, columna);
+                tblProductos.setValueAt(big.setMoneda(valor == null ? BigDecimal.ZERO : new BigDecimal(valor.toString())), fila, columna);
+            }
+        }
+
+        for (int columna = 0; columna < tblProductos.getColumnCount(); columna++) {
+            javax.swing.table.TableColumn columnaTabla = tblProductos.getColumnModel().getColumn(columna);
+            if (columna == 0 || columna == 3 || columna > 5) {
+                columnaTabla.setMinWidth(0);
+                columnaTabla.setPreferredWidth(0);
+                columnaTabla.setMaxWidth(0);
+            } else if (columna >= 2) {
+                columnaTabla.setMinWidth(120);
+                columnaTabla.setPreferredWidth(150);
+                columnaTabla.setMaxWidth(180);
+            }
+        }
+    }
+
     private String formatearCostoArmado(Object costo) {
         return costo == null ? "No registrado" : big.setMoneda(new BigDecimal(costo.toString()));
     }
@@ -3151,6 +3226,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         txtTotal.setText(big.setMoneda(datosDocumento.getTotalGeneral()));
         lblDocumentoAnulado.setVisible(datosDocumento.isEsAnulado());
         btnReimprimir.setVisible(true);
+        aplicarVistaCuadre();
 
         if (esCompraSeleccionada()) {
             boolean realizada = esOrdenCompraSeleccionada() && DaoHistorialCompras.ESTADO_REALIZADO.equals(datosDocumento.getEstadoGeneral());
@@ -3159,7 +3235,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             btnAnular.setVisible(!realizada && !datosDocumento.isEsAnulado());
         } else if (esMovimientoSeleccionado()) {
             lbFacturaRelacionada.setVisible(false);
-            btnAnular.setVisible(!datosDocumento.isEsAnulado());        } else if (datosDocumento.getEstadoGeneral().equals(EstadosTipoDocumento.FACTURADA.getNombre())) {
+            btnAnular.setVisible(!datosDocumento.isEsAnulado() && movimientoSeleccionado() != Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE);
+        } else if (datosDocumento.getEstadoGeneral().equals(EstadosTipoDocumento.FACTURADA.getNombre())) {
             btnAnular.setVisible(false);
             lbFacturaRelacionada.setVisible(true);
 

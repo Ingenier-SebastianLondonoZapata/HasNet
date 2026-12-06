@@ -190,7 +190,24 @@ public class VistaActivacion extends JFrame {
     }
 
     private void seleccionarPaquete() {
-        JFileChooser selector = new JFileChooser(paquete != null ? paquete.getParent().toFile() : null);
+        java.io.File carpetaInicial = paquete != null ? paquete.getParent().toFile() : null;
+        try {
+            java.util.List<java.io.File> elegidos = Utilidades.DialogoWindows.mostrar(Utilidades.DialogoWindows.Modo.ABRIR, "Paquete de instalación", "",
+                    "Paquete de instalación HasNet (*.dat)|*.dat", "dat", carpetaInicial);
+            if (elegidos != null) {
+                if (!elegidos.isEmpty()) {
+                    establecerPaquete(elegidos.get(0).toPath());
+                }
+                return;
+            }
+        } catch (java.io.IOException | RuntimeException ex) {
+            java.util.logging.Logger.getLogger(VistaActivacion.class.getName()).log(java.util.logging.Level.WARNING, "No se pudo abrir el selector de Windows", ex);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return;
+        }
+
+        JFileChooser selector = new JFileChooser(carpetaInicial);
         selector.setFileFilter(new FileNameExtensionFilter("Paquete de instalación HasNet", "dat"));
         if (selector.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             establecerPaquete(selector.getSelectedFile().toPath());

@@ -899,8 +899,6 @@
                           <Component id="btnActualizar" min="-2" pref="130" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                           <Component id="btnLimpiar" min="-2" pref="125" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                          <Component id="btnReimprimir" min="-2" pref="125" max="-2" attributes="0"/>
                           <EmptySpace pref="252" max="32767" attributes="0"/>
                           <Component id="btnGuardarRecogidaParcial" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
@@ -914,7 +912,6 @@
                           <Group type="103" groupAlignment="2" attributes="0">
                               <Component id="btnActualizar" alignment="2" min="-2" pref="42" max="-2" attributes="0"/>
                               <Component id="btnLimpiar" alignment="2" min="-2" pref="42" max="-2" attributes="0"/>
-                              <Component id="btnReimprimir" alignment="2" min="-2" pref="42" max="-2" attributes="0"/>
                               <Component id="btnGuardarRecogidaParcial" alignment="2" min="-2" pref="42" max="-2" attributes="0"/>
                               <Component id="btnGuardar" alignment="2" min="-2" pref="42" max="-2" attributes="0"/>
                           </Group>
@@ -938,14 +935,6 @@
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLimpiarActionPerformed"/>
-                  </Events>
-                </Component>
-                <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnReimprimir">
-                  <Properties>
-                    <Property name="text" type="java.lang.String" value="REIMPRIMIR"/>
-                  </Properties>
-                  <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnReimprimirActionPerformed"/>
                   </Events>
                 </Component>
                 <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnGuardarRecogidaParcial">

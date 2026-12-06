@@ -80,6 +80,10 @@ Filename: "{sys}\net.exe"; Parameters: "stop {#Servicio}"; Flags: runhidden wait
 Filename: "{app}\mariadb\bin\mysqld.exe"; Parameters: "--remove {#Servicio}"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "QuitarServicio"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""{#ReglaFirewall}"""; Flags: runhidden waituntilterminated; RunOnceId: "QuitarFirewall"
 
+[UninstallDelete]
+Type: files; Name: "{app}\HasNet.jar.anterior"
+Type: filesandordirs; Name: "{app}\lib.anterior"
+
 [Code]
 var
   BaseNueva: Boolean;

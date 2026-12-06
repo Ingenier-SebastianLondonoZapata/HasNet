@@ -6,3 +6,5 @@ hasnet-instalacion.dat
 HasNet/instalador/staging/
 HasNet/instalador/salida/
 credenciales-paquete.properties
+HasNet/instalador/firma-actualizaciones.key
+HasNet/instalador/publicaciones/

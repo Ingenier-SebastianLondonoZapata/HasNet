@@ -109,6 +109,7 @@ public class Constantes {
         prefijos.put("ABONO", "ABONO-");
         prefijos.put("PAGO", "PAGO-");
         prefijos.put("NOTA CRÉDITO", "NC-");
+        prefijos.put("CUADRE DE CAJA", "CUADRE-");
         return prefijos;
     }
 }

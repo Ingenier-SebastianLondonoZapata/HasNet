@@ -3319,17 +3319,15 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_tblExamensMouseClicked
 
     private void btnSubirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubirActionPerformed
-        JFileChooser chooser = new JFileChooser();
-        ImagePreviewPanel preview = new ImagePreviewPanel();
-        chooser.setAccessory(preview);
-        chooser.addPropertyChangeListener(preview);
-
-        int respuesta = chooser.showSaveDialog(this);
-
-        if (respuesta == JFileChooser.APPROVE_OPTION) {
-            FROM2 = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+        java.io.File elegido = Utilidades.SelectorArchivos.abrir(this, "Seleccione la imagen", "Imágenes", "jpg", "jpeg", "png", "gif", "bmp");
+        if (elegido == null) {
+            return;
         }
-        ImageIcon fot = new ImageIcon(chooser.getSelectedFile().getAbsolutePath());
+
+        if (elegido != null) {
+            FROM2 = Paths.get(elegido.getAbsolutePath());
+        }
+        ImageIcon fot = new ImageIcon(elegido.getAbsolutePath());
         Icon icono = new ImageIcon(fot.getImage().getScaledInstance(lbFoto4.getWidth(), lbFoto4.getHeight(), Image.SCALE_DEFAULT));
         lbFoto4.setIcon(icono);
         this.repaint();

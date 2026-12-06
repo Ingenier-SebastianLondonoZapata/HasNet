@@ -2426,17 +2426,12 @@ public class VistaContactos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtBarrioKeyReleased
 
     private void btnImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnImagenActionPerformed
-        JFileChooser chooser = new JFileChooser();
-        ImagePreviewPanel preview = new ImagePreviewPanel();
-        chooser.setAccessory(preview);
-        chooser.addPropertyChangeListener(preview);
-        chooser.setFileFilter(new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif"));
-
-        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+        java.io.File archivo = Utilidades.SelectorArchivos.abrir(this, "Seleccione la foto", "Imágenes", "jpg", "jpeg", "png", "gif");
+        if (archivo == null) {
             return;
         }
 
-        String origen = chooser.getSelectedFile().getAbsolutePath();
+        String origen = archivo.getAbsolutePath();
 
         try {
             String destino = rutaFoto(txtIdSistema.getText(), tipoSeleccionado());

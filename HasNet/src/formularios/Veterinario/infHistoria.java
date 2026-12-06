@@ -4741,17 +4741,15 @@ public class infHistoria extends javax.swing.JInternalFrame {
 
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
         try {
-            JFileChooser chooser = new JFileChooser();
-            ImagePreviewPanel preview = new ImagePreviewPanel();
-            chooser.setAccessory(preview);
-            chooser.addPropertyChangeListener(preview);
-
-            int respuesta = chooser.showSaveDialog(this);
-
-            if (respuesta == JFileChooser.APPROVE_OPTION) {
-                FROM2 = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+            java.io.File elegido = Utilidades.SelectorArchivos.abrir(this, "Seleccione el anexo", null);
+            if (elegido == null) {
+                return;
             }
-            txtNombreAnexoConsulta.setText(chooser.getSelectedFile().getName());
+
+            if (elegido != null) {
+                FROM2 = Paths.get(elegido.getAbsolutePath());
+            }
+            txtNombreAnexoConsulta.setText(elegido.getName());
 
         } catch (Exception e) {
         }
@@ -4826,17 +4824,15 @@ public class infHistoria extends javax.swing.JInternalFrame {
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         try {
-            JFileChooser chooser = new JFileChooser();
-            ImagePreviewPanel preview = new ImagePreviewPanel();
-            chooser.setAccessory(preview);
-            chooser.addPropertyChangeListener(preview);
-
-            int respuesta = chooser.showSaveDialog(this);
-
-            if (respuesta == JFileChooser.APPROVE_OPTION) {
-                FROM2 = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+            java.io.File elegido = Utilidades.SelectorArchivos.abrir(this, "Seleccione el anexo", null);
+            if (elegido == null) {
+                return;
             }
-            txtNombreAnexoConsulta1.setText(chooser.getSelectedFile().getName());
+
+            if (elegido != null) {
+                FROM2 = Paths.get(elegido.getAbsolutePath());
+            }
+            txtNombreAnexoConsulta1.setText(elegido.getName());
 
         } catch (Exception e) {
         }
@@ -5524,7 +5520,7 @@ public class infHistoria extends javax.swing.JInternalFrame {
 //        int respuesta = chooser.showSaveDialog(this);
 //
 //        if (respuesta == JFileChooser.APPROVE_OPTION) {
-//            Path FROM = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+//            Path FROM = Paths.get(elegido.getAbsolutePath());
 //            String id = "";
 //
 //            id = Arrays.toString(sql.getNumConsecutivo("IMG"));
@@ -5554,7 +5550,7 @@ public class infHistoria extends javax.swing.JInternalFrame {
 //            try {
 //                Files.copy(FROM, TO, options);
 //
-//                ImageIcon fot = new ImageIcon(chooser.getSelectedFile().getAbsolutePath());
+//                ImageIcon fot = new ImageIcon(elegido.getAbsolutePath());
 //                Icon icono = new ImageIcon(fot.getImage().getScaledInstance(lbFoto4.getWidth(), lbFoto4.getHeight(), Image.SCALE_DEFAULT));
 //                lbFoto4.setIcon(icono);
 //                this.repaint();

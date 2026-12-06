@@ -27,7 +27,8 @@ public class DaoHistorialMovimientos {
         EGRESO("EGR-"),
         ABONO("ABONO-"),
         PAGO("PAGO-"),
-        NOTA_CREDITO("NC-");
+        NOTA_CREDITO("NC-"),
+        CUADRE("CUADRE-");
 
         private final String prefijo;
 
@@ -75,6 +76,14 @@ public class DaoHistorialMovimientos {
         "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
         "Total", "Cant2", "idSistema"
     };
+
+    private static final String[] COLUMNAS_DETALLE_CUADRE = {
+        "Medio", "Medio de pago", "Debe haber", "Cant", "Usted contó", "Diferencia",
+        "%", "IVA", "INC", "idProd", "preparacion", "idCosteo",
+        "Diferencia", "Cant2", "idSistema"
+    };
+
+    private static final String DEBE_EFECTIVO = "CAST(COALESCE(c.efectivoSistema, 0) AS DECIMAL(20,2)) + COALESCE(c.propinas, 0) - COALESCE(c.recogida, 0)";
 
     private final DaoGenerales daoGenerales = new DaoGenerales();
 
@@ -130,6 +139,18 @@ public class DaoHistorialMovimientos {
                 condiciones.add("i.id LIKE 'PAGO-%'");
                 agregarFiltros(condiciones, parametros, "i", "i.fechaFactura", fechaInicial, fechaFinal, terminal, true, soloAnulados);
                 break;
+            case CUADRE:
+                sql = "SELECT c.id AS id, c.fecha AS fecha, '' AS nit, "
+                        + "CASE WHEN COALESCE(c.diferencia, 0) = 0 THEN CONCAT('HORA ', COALESCE(c.hora, ''), ' - SIN DIFERENCIA') "
+                        + "ELSE CONCAT('HORA ', COALESCE(c.hora, ''), ' - DIFERENCIA $ ', FORMAT(c.diferencia, 0, 'de_DE')) END AS nombre, "
+                        + "c.usuario AS usuario, COALESCE(c.total, 0) AS total, c.terminal AS terminal, 'CUADRE DE CAJA' AS tipoDocumento "
+                        + "FROM bdCuadre c";
+                condiciones.add("c.id LIKE 'CUADRE-%'");
+                if (soloAnulados) {
+                    condiciones.add("1 = 0");
+                }
+                agregarFiltros(condiciones, parametros, "c", "c.fecha", fechaInicial, fechaFinal, terminal, true, false);
+                break;
             case NOTA_CREDITO:
                 sql = "SELECT n.Id AS id, n.fecha AS fecha, t.id AS nit, t.nombre AS nombre, n.usuario AS usuario, "
                         + "COALESCE(n.valor, 0) AS total, n.terminal AS terminal, 'NOTA CRÉDITO' AS tipoDocumento "
@@ -139,7 +160,8 @@ public class DaoHistorialMovimientos {
                 break;
         }
 
-        sql += " WHERE " + String.join(" AND ", condiciones) + " ORDER BY fecha DESC, id DESC";
+        String orden = movimiento == Movimiento.CUADRE ? "CAST(SUBSTRING(id, 8) AS UNSIGNED) DESC" : "fecha DESC, id DESC";
+        sql += " WHERE " + String.join(" AND ", condiciones) + " ORDER BY " + orden;
 
         List<ModeloTablaDocumentos> documentos = new ArrayList<>();
         try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
@@ -215,6 +237,12 @@ public class DaoHistorialMovimientos {
                         + "CONCAT('PAGO A ', COALESCE((SELECT b.numFactura FROM bdAbono b WHERE b.abono = i.id LIMIT 1), '')) AS observaciones, "
                         + "COALESCE(i.total, 0) AS subtotal, 0 AS iva, COALESCE(i.total, 0) AS total, COALESCE(i.anulada, 0) AS anulada, "
                         + "'' AS bodega, '' AS referencia FROM bdIngreso i WHERE i.id = ?";
+                break;
+            case CUADRE:
+                sql = "SELECT c.id AS id, '' AS cliente, c.usuario AS usuario, c.fecha AS fecha, "
+                        + "CONCAT('CUADRE DE CAJA DEL ', c.fecha, ' A LAS ', COALESCE(c.hora, '')) AS observaciones, "
+                        + "COALESCE(c.total, 0) AS subtotal, 0 AS iva, COALESCE(c.total, 0) AS total, 0 AS anulada, "
+                        + "'' AS bodega, '' AS referencia FROM bdCuadre c WHERE c.id = ?";
                 break;
             case NOTA_CREDITO:
                 sql = "SELECT n.Id AS id, n.cliente AS cliente, n.usuario AS usuario, n.fecha AS fecha, "
@@ -310,6 +338,26 @@ public class DaoHistorialMovimientos {
                 break;
         }
 
+        if (movimiento == Movimiento.CUADRE) {
+            sql = "SELECT * FROM (" + "SELECT 'EFECTIVO' AS Codigo, 'EFECTIVO' AS descripcion, " + DEBE_EFECTIVO + " AS lista, 1 AS cantidad, "
+                        + "COALESCE(c.efectivo, 0) AS subtotal, COALESCE(c.efectivo, 0) - (" + DEBE_EFECTIVO + ") AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(c.efectivo, 0) - (" + DEBE_EFECTIVO + ") AS total, 1 AS cant2, 'EFECTIVO' AS idSistema, 1 AS orden "
+                        + "FROM bdCuadre c WHERE c.id = '" + id + "'"
+                        + " UNION ALL " + "SELECT 'CHEQUE' AS Codigo, 'CHEQUE' AS descripcion, CAST(COALESCE(c.chequeSistema, 0) AS DECIMAL(20,2)) AS lista, 1 AS cantidad, "
+                        + "COALESCE(c.cheque, 0) AS subtotal, COALESCE(c.cheque, 0) - (CAST(COALESCE(c.chequeSistema, 0) AS DECIMAL(20,2))) AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(c.cheque, 0) - (CAST(COALESCE(c.chequeSistema, 0) AS DECIMAL(20,2))) AS total, 1 AS cant2, 'CHEQUE' AS idSistema, 2 AS orden "
+                        + "FROM bdCuadre c WHERE c.id = '" + id + "'"
+                        + " UNION ALL " + "SELECT 'TARJETA' AS Codigo, 'TARJETA' AS descripcion, CAST(COALESCE(c.tarjetaSistema, 0) AS DECIMAL(20,2)) AS lista, 1 AS cantidad, "
+                        + "COALESCE(c.tarjeta, 0) AS subtotal, COALESCE(c.tarjeta, 0) - (CAST(COALESCE(c.tarjetaSistema, 0) AS DECIMAL(20,2))) AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(c.tarjeta, 0) - (CAST(COALESCE(c.tarjetaSistema, 0) AS DECIMAL(20,2))) AS total, 1 AS cant2, 'TARJETA' AS idSistema, 3 AS orden "
+                        + "FROM bdCuadre c WHERE c.id = '" + id + "'"
+                        + " UNION ALL " + "SELECT 'NC' AS Codigo, 'NOTA CRÉDITO' AS descripcion, CAST(COALESCE(c.ncSistema, 0) AS DECIMAL(20,2)) AS lista, 1 AS cantidad, "
+                        + "COALESCE(c.nc, 0) AS subtotal, COALESCE(c.nc, 0) - (CAST(COALESCE(c.ncSistema, 0) AS DECIMAL(20,2))) AS descuento, 0 AS porcIva, 0 AS iva, 0 AS impoconsumo, "
+                        + "'' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(c.nc, 0) - (CAST(COALESCE(c.ncSistema, 0) AS DECIMAL(20,2))) AS total, 1 AS cant2, 'NC' AS idSistema, 4 AS orden "
+                        + "FROM bdCuadre c WHERE c.id = '" + id + "'"
+                        + ") medios ORDER BY orden";
+        }
+
         Object[][] datos = daoGenerales.obtenerDatosTabla(COLUMNAS_DETALLE_BD, sql);
         return new DefaultTableModel(datos, obtenerTitulosDetalle(movimiento)) {
             @Override
@@ -330,6 +378,8 @@ public class DaoHistorialMovimientos {
                 return COLUMNAS_DETALLE_ABONO;
             case NOTA_CREDITO:
                 return COLUMNAS_DETALLE_NOTA_CREDITO;
+            case CUADRE:
+                return COLUMNAS_DETALLE_CUADRE;
             default:
                 return COLUMNAS_DETALLE_EGRESO;
         }

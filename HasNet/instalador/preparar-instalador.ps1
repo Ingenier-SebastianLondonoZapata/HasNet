@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = (Get-Date -Format "yyyy.MM.dd"),
+    [string]$Version = "",
     [string]$HostBD = "127.0.0.1",
     [string]$UsuarioBD = "hasnet",
     [string]$BaseOrigen = "bdhasnet",
@@ -9,6 +9,7 @@
 )
 
 $ErrorActionPreference = "Stop"
+if (-not $Version) { $Version = ((Get-Content (Join-Path (Split-Path $PSScriptRoot -Parent) "src\Actualizacion\version.properties") | Where-Object { $_ -like "version=*" } | Select-Object -First 1) -replace "^version=", "").Trim() }
 $instalador = $PSScriptRoot
 $proyecto = Split-Path $instalador -Parent
 $staging = Join-Path $instalador "staging"

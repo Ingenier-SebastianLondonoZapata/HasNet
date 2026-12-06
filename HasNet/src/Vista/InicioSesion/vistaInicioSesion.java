@@ -68,6 +68,7 @@ public class vistaInicioSesion extends javax.swing.JFrame {
         lbBloqMayus = new javax.swing.JLabel();
         btnIngresar = new javax.swing.JButton();
         lbProblemas = new javax.swing.JLabel();
+        lbVersion = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("HasNet - Iniciar sesión");
@@ -163,6 +164,11 @@ public class vistaInicioSesion extends javax.swing.JFrame {
             }
         });
 
+        lbVersion.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lbVersion.setForeground(new java.awt.Color(149, 165, 166));
+        lbVersion.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbVersion.setText("Versión");
+
         javax.swing.GroupLayout pnlFondoLayout = new javax.swing.GroupLayout(pnlFondo);
         pnlFondo.setLayout(pnlFondoLayout);
         pnlFondoLayout.setHorizontalGroup(
@@ -187,7 +193,8 @@ public class vistaInicioSesion extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lbBloqMayus))
                     .addComponent(btnIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lbProblemas, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lbProblemas, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbVersion, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(40, 40, 40))
         );
         pnlFondoLayout.setVerticalGroup(
@@ -217,7 +224,9 @@ public class vistaInicioSesion extends javax.swing.JFrame {
                 .addComponent(btnIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14)
                 .addComponent(lbProblemas)
-                .addGap(24, 24, 24))
+                .addGap(10, 10, 10)
+                .addComponent(lbVersion)
+                .addGap(14, 14, 14))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -322,6 +331,7 @@ public class vistaInicioSesion extends javax.swing.JFrame {
         pnlFondo.setBorder(BorderFactory.createLineBorder(COLOR_BORDE));
         pnlEmpresa.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));
         lbSubtitulo.setForeground(COLOR_TEXTO_SECUNDARIO);
+        lbVersion.setText("Versión " + Actualizacion.VersionSistema.actual());
         btnCerrar.setForeground(COLOR_TEXTO_SECUNDARIO);
         btnCerrar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         lbProblemas.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -419,7 +429,7 @@ public class vistaInicioSesion extends javax.swing.JFrame {
                 ControladorAlertas.alertFail("EL SISTEMA YA SE ENCUENTRA EN EJECUCIÓN");
                 System.exit(0);
             }
-            iniciarAplicacion();
+            Controlador.Actualizacion.ControladorActualizacion.verificarAlIniciar(vistaInicioSesion::iniciarAplicacion);
         });
     }
 
@@ -436,6 +446,7 @@ public class vistaInicioSesion extends javax.swing.JFrame {
     private javax.swing.JLabel lbSubtitulo;
     private javax.swing.JLabel lbTitulo;
     private javax.swing.JLabel lbUsuario;
+    private javax.swing.JLabel lbVersion;
     private javax.swing.JPanel pnlEmpresa;
     private javax.swing.JPanel pnlFondo;
     private javax.swing.JPasswordField txtPassword;

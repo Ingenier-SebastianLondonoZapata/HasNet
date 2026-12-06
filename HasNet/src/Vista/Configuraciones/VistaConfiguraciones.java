@@ -5782,16 +5782,11 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
     }
 
     private void seleccionarFirmaUsuario() {
-        javax.swing.JFileChooser selector = new javax.swing.JFileChooser();
-        clases.ImagePreviewPanel vistaPrevia = new clases.ImagePreviewPanel();
-        selector.setAccessory(vistaPrevia);
-        selector.addPropertyChangeListener(vistaPrevia);
-        selector.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes (JPG, PNG)", "jpg", "jpeg", "png"));
-
-        if (selector.showOpenDialog(this) != javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File archivo = Utilidades.SelectorArchivos.abrir(this, "Seleccione la firma", "Imágenes", "jpg", "jpeg", "png");
+        if (archivo == null) {
             return;
         }
-        String ruta = selector.getSelectedFile().getAbsolutePath();
+        String ruta = archivo.getAbsolutePath();
         if (!mostrarFirma(ruta)) {
             ControladorAlertas.alertFail("Hubo un error al cargar el archivo");
             return;

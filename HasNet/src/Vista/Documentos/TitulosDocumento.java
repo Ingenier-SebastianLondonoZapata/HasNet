@@ -15,7 +15,8 @@ enum TitulosDocumento {
     EGRESO("GASTO", "Fecha gasto:", Participante.BENEFICIARIO),
     ABONO("ABONO", "Fecha abono:", Participante.CLIENTE_CARTERA),
     PAGO("PAGO", "Fecha pago:", Participante.PROVEEDOR),
-    NOTA_CREDITO("NOTA CRÉDITO", "Fecha nota:", Participante.CLIENTE_CARTERA);
+    NOTA_CREDITO("NOTA CRÉDITO", "Fecha nota:", Participante.CLIENTE_CARTERA),
+    CUADRE("CUADRE DE CAJA", "Fecha cuadre:", Participante.CUADRE);
 
     private enum Participante {
         CLIENTE("NIT CLIENTE", "CLIENTE", "Cédula o Nit:", "Nombre del cliente:", "Información del cliente"),
@@ -23,7 +24,8 @@ enum TitulosDocumento {
         TIPO_AJUSTE(null, "TIPO DE AJUSTE", null, "Tipo de ajuste:", "Información del responsable"),
         PRODUCTO("CÓDIGO", "PRODUCTO ARMADO", "Código del producto:", "Producto armado:", "Información del responsable"),
         CLIENTE_CARTERA("NIT CLIENTE", "CLIENTE", "Cédula o Nit:", "Nombre del cliente:", "Información del cliente"),
-        BENEFICIARIO("NIT BENEFICIARIO", "BENEFICIARIO", "Nit del beneficiario:", "Nombre del beneficiario:", "Información del beneficiario");
+        BENEFICIARIO("NIT BENEFICIARIO", "BENEFICIARIO", "Nit del beneficiario:", "Nombre del beneficiario:", "Información del beneficiario"),
+        CUADRE(null, "DETALLE", null, "Detalle:", "Información del cuadre");
 
         private final String columnaIdentificador;
         private final String columnaNombre;
@@ -72,6 +74,8 @@ enum TitulosDocumento {
                 return "VALOR";
             case ARMADO:
                 return "COSTO TOTAL";
+            case CUADRE:
+                return "TOTAL CONTADO";
             default:
                 return "TOTAL";
         }
@@ -122,11 +126,11 @@ enum TitulosDocumento {
     }
 
     boolean tieneTercero() {
-        return !esInventario();
+        return !esInventario() && this != CUADRE;
     }
 
     boolean tieneVencimiento() {
-        return !esInventario() && this != EGRESO && !esCartera();
+        return !esInventario() && this != EGRESO && this != CUADRE && !esCartera();
     }
 
     boolean esCartera() {

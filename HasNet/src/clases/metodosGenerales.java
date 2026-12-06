@@ -2666,57 +2666,28 @@ public class metodosGenerales {
     }
 
     public String obtenerRuta1(JInternalFrame padre, String nombre) {
-        JFileChooser ventana = new JFileChooser("C:\\");
-        ventana.setSelectedFile(new File("C:\\" + nombre + ".pdf"));
-        int boton = ventana.showDialog(null, "Seleccionar");
-        if (boton == 0) {
-            return ventana.getSelectedFile().toString();
-        }
-        return null;
+        java.io.File archivo = Utilidades.SelectorArchivos.guardar(padre, "Guardar archivo", nombre + ".pdf", "PDF", "pdf");
+        return archivo == null ? null : archivo.getAbsolutePath();
     }
 
     public String obtenerRuta(JInternalFrame padre, String nombre) {
-        JFileChooser ventana = new JFileChooser("C:\\");
-        ventana.setSelectedFile(new File("C:\\" + nombre + ".xls"));
-        int boton = ventana.showDialog(null, "Seleccionar");
-        if (boton == 0) {
-            return ventana.getSelectedFile().toString();
-        }
-        return null;
+        java.io.File archivo = Utilidades.SelectorArchivos.guardar(padre, "Guardar archivo", nombre + ".xls", "Excel", "xls");
+        return archivo == null ? null : archivo.getAbsolutePath();
     }
 
     public String obtenerRuta2(JInternalFrame padre, String nombre) {
-        JFileChooser ventana = new JFileChooser("C:\\");
-        ventana.setSelectedFile(new File("C:\\" + nombre + ".accdb"));
-        int boton = ventana.showDialog(null, "Seleccionar");
-        if (boton == 0) {
-            return ventana.getSelectedFile().toString();
-        }
-        return null;
+        java.io.File archivo = Utilidades.SelectorArchivos.guardar(padre, "Guardar archivo", nombre + ".accdb", "Access", "accdb");
+        return archivo == null ? null : archivo.getAbsolutePath();
     }
 
     public String obtenerRuta4(JInternalFrame padre, String nombre) {
-        JFileChooser ventana = new JFileChooser("C:\\");
-        ventana.setSelectedFile(new File("C:\\" + nombre + ".sql"));
-        int boton = ventana.showDialog(null, "Seleccionar");
-        if (boton == 0) {
-            return ventana.getSelectedFile().toString();
-        }
-        return null;
+        java.io.File archivo = Utilidades.SelectorArchivos.guardar(padre, "Guardar archivo", nombre + ".sql", "SQL", "sql");
+        return archivo == null ? null : archivo.getAbsolutePath();
     }
 
     public String obtenerRuta3(JInternalFrame padre, String nombre) {
-
-        JFileChooser ventana = new JFileChooser("C:\\");
-        ImagePreviewPanel preview = new ImagePreviewPanel();
-        ventana.setAccessory(preview);
-        ventana.addPropertyChangeListener(preview);
-        ventana.setSelectedFile(new File("C:\\" + nombre + ".png"));
-        int boton = ventana.showDialog(null, "Seleccionar");
-        if (boton == 0) {
-            return ventana.getSelectedFile().toString();
-        }
-        return null;
+        java.io.File archivo = Utilidades.SelectorArchivos.abrir(padre, "Seleccione la imagen", "Imágenes", "png", "jpg", "jpeg", "gif", "bmp");
+        return archivo == null ? null : archivo.getAbsolutePath();
     }
 
     public static void copiarArchivo(String origen, String destino) {

@@ -62,7 +62,9 @@ public class BotonAccion extends JButton {
             IconoAccion.Tipo icono = accion == null ? null : accion.getIcono();
             EstiloFormulario.botonCompacto(this, icono, resolverVariante(accion), 13);
             if (esSoloIcono()) {
-                setBorder(javax.swing.BorderFactory.createLineBorder(Vista.Estilos.EstiloModal.BORDE));
+                Object borde = getClientProperty("hasnet.boton.borde");
+                setBorder(javax.swing.BorderFactory.createLineBorder(AUTOMATICA.equals(variante) || !(borde instanceof java.awt.Color)
+                        ? Vista.Estilos.EstiloModal.BORDE : (java.awt.Color) borde));
             }
             if (altoFijo > 0) {
                 EstiloFormulario.fijarAltoBoton(this, altoFijo);

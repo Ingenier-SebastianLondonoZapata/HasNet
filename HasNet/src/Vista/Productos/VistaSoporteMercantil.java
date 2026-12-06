@@ -166,23 +166,19 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
     }
 
     private void seleccionarXml() {
-        JFileChooser examinar = new JFileChooser();
-        examinar.setDialogTitle("Factura electrónica (.xml o .zip)");
-        examinar.setFileFilter(new FileNameExtensionFilter("XML o ZIP (*.xml, *.zip)", "xml", "zip"));
-        if (examinar.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-            archivoXml = examinar.getSelectedFile().getAbsoluteFile();
+        File elegido = Utilidades.SelectorArchivos.abrir(this, "Factura electrónica (.xml o .zip)", "XML o ZIP", "xml", "zip");
+        if (elegido != null) {
+            archivoXml = elegido;
             txtArchivoXml.setText(archivoXml.getName());
         }
     }
 
     private void procesarExcelDian() {
-        JFileChooser examinar = new JFileChooser();
-        examinar.setDialogTitle("Excel de documentos recibidos descargado de la DIAN");
-        examinar.setFileFilter(new FileNameExtensionFilter("Excel (*.xlsx, *.xls)", "xlsx", "xls"));
-        if (examinar.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+        File excel = Utilidades.SelectorArchivos.abrir(this, "Excel de documentos recibidos descargado de la DIAN", "Excel", "xlsx", "xls");
+        if (excel == null) {
             return;
         }
-        iniciarProceso(examinar.getSelectedFile().getAbsoluteFile(), true);
+        iniciarProceso(excel, true);
     }
 
     private void procesarXml() {

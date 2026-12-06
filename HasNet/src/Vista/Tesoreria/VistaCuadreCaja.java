@@ -94,9 +94,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         }
 
         cmbUsuarios.setSelectedItem(instancias.getUsuario());
-        if (!instancias.getUsuario().equals("ADMIN")) {
-            btnReimprimir.setVisible(false);
-        }
 
         btnActualizarActionPerformed(null);
     }
@@ -159,7 +156,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         pnlAcciones = new javax.swing.JPanel();
         btnActualizar = new Vista.Estilos.Componentes.BotonAccion();
         btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
-        btnReimprimir = new Vista.Estilos.Componentes.BotonAccion();
         btnGuardarRecogidaParcial = new Vista.Estilos.Componentes.BotonAccion();
         btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
         scrFormulario = new javax.swing.JScrollPane();
@@ -686,13 +682,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
             }
         });
 
-        btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnReimprimirActionPerformed(evt);
-            }
-        });
-
         btnGuardarRecogidaParcial.setText("GUARDAR RECOGIDA PARCIAL");
         btnGuardarRecogidaParcial.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -715,8 +704,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
                 .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(6, 6, 6)
-                .addComponent(btnReimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 252, Short.MAX_VALUE)
                 .addComponent(btnGuardarRecogidaParcial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -728,7 +715,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 .addGroup(pnlAccionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnReimprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnGuardarRecogidaParcial, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
@@ -1090,24 +1076,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         }
     }//GEN-LAST:event_cmbUsuariosFocusGained
 
-    private void btnReimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReimprimirActionPerformed
-        String consecutivo = "CUADRE-" + metodos.msgIngresarEnter(this, "Cuadre a reimprimir");
-
-        if (consecutivo.equals("CUADRE-")) {
-            return;
-        }
-
-        String tipoImpresion = "";
-        if (DatosMaestra.getTipoImpresionPredeterminado().equals("pos")) {
-            tipoImpresion = "Pos";
-        }
-        new GeneradorReporteCuadreCaja(instancias).verCuadreCaja(consecutivo, tipoImpresion, instancias.getInformacionEmpresa());
-
-        if (DatosMaestra.isImprimirCuadreFiscal()) {
-            new GeneradorReporteCuadreCaja(instancias).verCuadreFiscal(consecutivo, instancias.getInformacionEmpresa());
-        }
-    }//GEN-LAST:event_btnReimprimirActionPerformed
-
     private void btnReimprimir1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReimprimir1ActionPerformed
         if (instancias.getUsuario().equals("ADMIN")) {
             new GeneradorReporteCuadreCaja(instancias).verBase(" where fecha = '" + metodos.desdeDate(dtFechaCuadre.getCurrent()) + "' ;", instancias.getInformacionEmpresa());
@@ -1399,7 +1367,6 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.BotonAccion btnGuardarBase;
     private Vista.Estilos.Componentes.BotonAccion btnGuardarRecogidaParcial;
     private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
-    private Vista.Estilos.Componentes.BotonAccion btnReimprimir;
     private Vista.Estilos.Componentes.BotonAccion btnReimprimir1;
     private Vista.Estilos.Componentes.CampoLista cmbUsuarios;
     private datechooser.beans.DateChooserCombo dtFechaCuadre;

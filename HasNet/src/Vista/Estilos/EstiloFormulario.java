@@ -15,7 +15,7 @@ import javax.swing.SwingConstants;
 public final class EstiloFormulario {
 
     public enum Variante {
-        PRIMARIO, SECUNDARIO, CONTORNO, SUAVE, PELIGRO, DESTACADO
+        PRIMARIO, SECUNDARIO, CONTORNO, SUAVE, PELIGRO, DESTACADO, INFORMATIVO
     }
 
     private static final String MARCA_ESTILO = "hasnet.estiloAplicado";
@@ -286,6 +286,12 @@ public final class EstiloFormulario {
                 texto = EstiloModal.TEXTO;
                 borde = EstiloModal.SECUNDARIO;
                 break;
+            case INFORMATIVO:
+                fondo = new Color(235, 245, 251);
+                hover = new Color(214, 234, 248);
+                texto = new Color(31, 97, 141);
+                borde = new Color(174, 214, 241);
+                break;
             case SUAVE:
                 fondo = TARJETA;
                 hover = HOVER_SUAVE;
@@ -323,6 +329,7 @@ public final class EstiloFormulario {
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         boton.putClientProperty(COLOR_FONDO, fondo);
         boton.putClientProperty(COLOR_HOVER, hover);
+        boton.putClientProperty("hasnet.boton.borde", borde);
         instalarHover(boton);
         asegurarAltoMinimo(boton);
     }

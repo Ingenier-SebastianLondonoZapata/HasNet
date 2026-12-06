@@ -49,7 +49,6 @@ import Dao.Productos.DaoProducto;
 import formularios.Tesoreria.dlgTipoEgreso;
 import formularios.Ventas.dlgTipoDescuento;
 import Procesos.Inventario.Vista.VistaMovimientoDetalleProducto;
-import formularios.productos.dlgDetalleCompra;
 import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Color;
 import java.awt.Event;
@@ -323,7 +322,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         txtCantProductos = new Vista.Estilos.Componentes.Etiqueta();
         txtCantUnidades = new Vista.Estilos.Componentes.Etiqueta();
         btnInformacionAdicional = new Vista.Estilos.Componentes.BotonAccion();
-        btnBuscTerceros3 = new Vista.Estilos.Componentes.BotonAccion();
+        btnInformacionProductos = new Vista.Estilos.Componentes.BotonAccion();
         pnlInvisible = new javax.swing.JPanel();
         lbNoFactura = new Vista.Estilos.Componentes.Etiqueta();
         lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
@@ -726,13 +725,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(3, 3, 3)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3))
-            .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(3, 3, 3)
-                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbNumero2)
                     .addComponent(txtCantUnidades))
                 .addGap(2, 2, 2)
@@ -745,14 +737,25 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     .addComponent(etiqTotal)
                     .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
             .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(5, 5, 5)
-                .addComponent(sepTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel10Layout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnInformacionAdicional, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel10Layout.createSequentialGroup()
+                        .addGap(5, 5, 5)
+                        .addComponent(sepTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(3, 3, 3))
         );
 
-        btnBuscTerceros3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/productos/boton-de-suma.png"))); // NOI18N
-        btnBuscTerceros3.addActionListener(new java.awt.event.ActionListener() {
+        btnInformacionProductos.setIcon(new Vista.Estilos.IconoAccion(Vista.Estilos.IconoAccion.Tipo.AGREGAR, new java.awt.Color(31, 97, 141)));
+        btnInformacionProductos.setToolTipText("Análisis de costos y utilidades");
+        btnInformacionProductos.setVariante("INFORMATIVO");
+        btnInformacionProductos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnBuscTerceros3ActionPerformed(evt);
+                btnInformacionProductosActionPerformed(evt);
             }
         });
 
@@ -788,15 +791,16 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlInvisibleLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 918, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtVencimiento, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
-                .addContainerGap())
-            .addGroup(pnlInvisibleLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lbFacturaNo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lbNoFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlInvisibleLayout.createSequentialGroup()
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 918, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtVencimiento, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(pnlInvisibleLayout.createSequentialGroup()
+                        .addComponent(lbFacturaNo, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lbNoFactura, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))))
         );
         pnlInvisibleLayout.setVerticalGroup(
             pnlInvisibleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1293,8 +1297,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addComponent(pnlDatosAdicionales, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(pnlFormularioLayout.createSequentialGroup()
                             .addComponent(scrollTblProductos)
-                            .addGap(0, 0, 0)
-                            .addComponent(btnBuscTerceros3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGap(4, 4, 4)
+                            .addComponent(btnInformacionProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(pblBotones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGap(11, 11, 11))
@@ -1312,7 +1316,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 .addGap(3, 3, 3)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(scrollTblProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(btnBuscTerceros3, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE))
+                    .addComponent(btnInformacionProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE))
                 .addGap(5, 5, 5)
                 .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
@@ -1919,10 +1923,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         btnImportarExcel.setText(esOrdenCompra() ? "IMPORTAR ORDEN DE COMPRA" : "IMPORTAR COMPRA");
         btnImportarExcel1.setToolTipText("Descargar la plantilla de Excel para cargar productos");
         btnImportarExcel.setToolTipText("Cargar los productos desde la plantilla de Excel diligenciada");
-
-        Vista.Estilos.EstiloModal.botonHerramienta(btnImportarExcel1, Vista.Estilos.IconoAccion.Tipo.DESCARGAR, false);
-        Vista.Estilos.EstiloModal.botonHerramienta(btnImportarExcel, Vista.Estilos.IconoAccion.Tipo.IMPORTAR, true);
-        Vista.Estilos.EstiloModal.botonHerramienta(btnImportarExcel2, Vista.Estilos.IconoAccion.Tipo.DOCUMENTO, false);
+        btnImportarExcel2.setToolTipText("Abrir los soportes mercantiles");
 
         btnImportarExcel2.setVisible(!esOrdenCompra());
     }
@@ -1955,10 +1956,6 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         anchoColumna(7, 0, 0, 0);
         anchoColumna(8, 0, 0, 0);
         anchoColumna(10, 80, 95, 110);
-        Vista.Estilos.EstiloFormulario.boton(btnBuscTerceros3, Vista.Estilos.IconoAccion.Tipo.AGREGAR, Vista.Estilos.EstiloFormulario.Variante.SUAVE);
-        btnBuscTerceros3.setText("");
-        btnBuscTerceros3.setBorder(javax.swing.BorderFactory.createLineBorder(Vista.Estilos.EstiloFormulario.BORDE_TARJETA));
-        btnBuscTerceros3.setToolTipText("Ver costos, precios y utilidad de los productos");
 
         Vista.Estilos.EstiloFormulario.tarjeta(jPanel10, 8, 12);
         Vista.Estilos.EstiloFormulario.boton(btnGuardar, Vista.Estilos.IconoAccion.Tipo.GUARDAR, Vista.Estilos.EstiloFormulario.Variante.PRIMARIO);
@@ -2548,44 +2545,23 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         // TODO add your handling code here:
     }//GEN-LAST:event_txtCantidadActionPerformed
 
-    private void btnBuscTerceros3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscTerceros3ActionPerformed
+    private void btnInformacionProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInformacionProductosActionPerformed
         if (tblProductos.getRowCount() <= 0) {
             ControladorAlertas.alertFail("No ha ingresado ningún producto");
             return;
         }
 
-        Object[][] productosCargados = new Object[tblProductos.getRowCount()][24];
-
-        for (int i = 0; i < tblProductos.getRowCount(); i++) {
-            productosCargados[i][0] = tblProductos.getValueAt(i, 24);
-            productosCargados[i][1] = tblProductos.getValueAt(i, 1);
-            productosCargados[i][2] = tblProductos.getValueAt(i, 2);
-            productosCargados[i][3] = tblProductos.getValueAt(i, 3);
-            productosCargados[i][4] = tblProductos.getValueAt(i, 4);
-            productosCargados[i][5] = tblProductos.getValueAt(i, 5);
-            productosCargados[i][6] = tblProductos.getValueAt(i, 6);
-            productosCargados[i][7] = tblProductos.getValueAt(i, 7);
-            productosCargados[i][8] = tblProductos.getValueAt(i, 8);
-            productosCargados[i][9] = tblProductos.getValueAt(i, 9);
-            productosCargados[i][10] = tblProductos.getValueAt(i, 10);
-            productosCargados[i][11] = tblProductos.getValueAt(i, 11);
-            productosCargados[i][12] = tblProductos.getValueAt(i, 12);
-            productosCargados[i][13] = tblProductos.getValueAt(i, 13);
-            productosCargados[i][14] = tblProductos.getValueAt(i, 14);
-            productosCargados[i][15] = tblProductos.getValueAt(i, 15);
-            productosCargados[i][16] = tblProductos.getValueAt(i, 16);
-            productosCargados[i][17] = tblProductos.getValueAt(i, 17);
-            productosCargados[i][18] = tblProductos.getValueAt(i, 18);
-            productosCargados[i][19] = tblProductos.getValueAt(i, 19);
-            productosCargados[i][20] = tblProductos.getValueAt(i, 20);
-            productosCargados[i][21] = tblProductos.getValueAt(i, 21);
-            productosCargados[i][22] = tblProductos.getValueAt(i, 22);
-            productosCargados[i][23] = tblProductos.getValueAt(i, 23);
+        List<MovimientoInventario> lineas;
+        try {
+            lineas = generarListadoProductos(Bodegas.predeterminada());
+        } catch (ArithmeticException e) {
+            ControladorAlertas.alertFail("Hay productos con cantidad en cero; corrija la cantidad para ver el análisis");
+            return;
         }
 
-        dlgDetalleCompra detalle = new dlgDetalleCompra(null, true, productosCargados);
+        VistaAnalisisCostoUtilidad detalle = new VistaAnalisisCostoUtilidad(null, true, lineas);
         detalle.setVisible(true);
-    }//GEN-LAST:event_btnBuscTerceros3ActionPerformed
+    }//GEN-LAST:event_btnInformacionProductosActionPerformed
 
     private void tblProductosKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tblProductosKeyPressed
         // TODO add your handling code here:
@@ -3912,19 +3888,18 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private Vista.Estilos.Componentes.BotonAccion btnBusProd;
     private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros;
-    private Vista.Estilos.Componentes.BotonAccion btnBuscTerceros3;
     private Vista.Estilos.Componentes.BotonAccion btnGuardar;
     private Vista.Estilos.Componentes.BotonAccion btnImportarExcel;
     private Vista.Estilos.Componentes.BotonAccion btnImportarExcel1;
     private Vista.Estilos.Componentes.BotonAccion btnImportarExcel2;
     private Vista.Estilos.Componentes.BotonAccion btnInformacionAdicional;
+    private Vista.Estilos.Componentes.BotonAccion btnInformacionProductos;
     private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
     private javax.swing.ButtonGroup buttonGroup1;
     private Vista.Estilos.Componentes.CampoLista cmbRtf;
     private Vista.Estilos.Componentes.CampoLista cmbTipo;
     private Vista.Estilos.Componentes.CampoLista cmbTipoImpresion;
     private Vista.Estilos.Componentes.Etiqueta etiqTotal;
-    private javax.swing.JSeparator sepTotal;
     private Vista.Estilos.Componentes.Etiqueta etiqTotal1;
     private javax.swing.ButtonGroup grpTipoDescuento;
     private javax.swing.JCheckBox jCheckBox1;
@@ -3960,6 +3935,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JScrollPane scrollTblProductos;
+    private javax.swing.JSeparator sepTotal;
     private Vista.Estilos.Componentes.TablaEstilo tblComprobantes;
     private Vista.Estilos.Componentes.TablaEstilo tblDetalle;
     private Vista.Estilos.Componentes.TablaEstilo tblProductos;

@@ -270,17 +270,11 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArchivosActionPerformed
-        JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle("Seleccione las fotos de los productos");
-        chooser.setMultiSelectionEnabled(true);
-        chooser.setAcceptAllFileFilterUsed(false);
-        chooser.setFileFilter(new FileNameExtensionFilter("Imágenes (JPG, PNG, GIF, BMP)", ServicioCargaFotosProductos.extensionesPermitidas()));
-
-        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+        final List<File> archivos = Utilidades.SelectorArchivos.abrirVarios(this, "Seleccione las fotos de los productos", "Imágenes",
+                ServicioCargaFotosProductos.extensionesPermitidas());
+        if (archivos.isEmpty()) {
             return;
         }
-
-        final List<File> archivos = Arrays.asList(chooser.getSelectedFiles());
         iniciarCarga(new Callable<List<File>>() {
             @Override
             public List<File> call() {
@@ -290,16 +284,10 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
     }//GEN-LAST:event_btnArchivosActionPerformed
 
     private void btnCarpetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCarpetaActionPerformed
-        JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle("Seleccione la carpeta con las fotos de los productos");
-        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-        chooser.setAcceptAllFileFilterUsed(false);
-
-        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+        final File carpeta = Utilidades.SelectorArchivos.carpeta(this, "Seleccione la carpeta con las fotos de los productos");
+        if (carpeta == null) {
             return;
         }
-
-        final File carpeta = chooser.getSelectedFile();
         final boolean incluirSubcarpetas = chkSubcarpetas.isSelected();
         iniciarCarga(new Callable<List<File>>() {
             @Override

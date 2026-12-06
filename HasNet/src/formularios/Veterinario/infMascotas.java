@@ -883,15 +883,13 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
     private void btnNuevo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevo1ActionPerformed
 
-        JFileChooser chooser = new JFileChooser();
-        ImagePreviewPanel preview = new ImagePreviewPanel();
-        chooser.setAccessory(preview);
-        chooser.addPropertyChangeListener(preview);
+        java.io.File elegido = Utilidades.SelectorArchivos.abrir(this, "Seleccione la imagen", "Imágenes", "jpg", "jpeg", "png", "gif", "bmp");
+        if (elegido == null) {
+            return;
+        }
 
-        int respuesta = chooser.showSaveDialog(this);
-
-        if (respuesta == JFileChooser.APPROVE_OPTION) {
-            Path FROM = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+        if (elegido != null) {
+            Path FROM = Paths.get(elegido.getAbsolutePath());
             String id = "";
 
             if (lbFoto.getToolTipText().equalsIgnoreCase("")) {
@@ -918,7 +916,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
             try {
                 Files.copy(FROM, TO, options);
 
-                ImageIcon fot = new ImageIcon(chooser.getSelectedFile().getAbsolutePath());
+                ImageIcon fot = new ImageIcon(elegido.getAbsolutePath());
                 Icon icono = new ImageIcon(fot.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(), Image.SCALE_DEFAULT));
                 lbFoto.setIcon(icono);
                 this.repaint();

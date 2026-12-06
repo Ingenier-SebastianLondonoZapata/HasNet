@@ -65,7 +65,7 @@ public final class CatalogoAcciones {
         reglas.add(new Regla("LIMPIAR|NUEVO", IconoAccion.Tipo.LIMPIAR, EstiloFormulario.Variante.SECUNDARIO));
         reglas.add(new Regla("LISTADO|LISTA\\b|HISTORIAL", IconoAccion.Tipo.LISTA, EstiloFormulario.Variante.CONTORNO));
         reglas.add(new Regla("BUSCAR|CONSULTAR|FILTRAR", IconoAccion.Tipo.BUSCAR, EstiloFormulario.Variante.CONTORNO));
-        reglas.add(new Regla("INFORMACION|DETALLE|REPORTE|CERTIFICADO|ESTADO (DE )?CUENTA|VER\\b", IconoAccion.Tipo.DOCUMENTO, EstiloFormulario.Variante.CONTORNO));
+        reglas.add(new Regla("INFORMACION|DETALLE|REPORTE|CERTIFICADO|ESTADO (DE )?CUENTA|MERCANTIL|VER\\b", IconoAccion.Tipo.DOCUMENTO, EstiloFormulario.Variante.CONTORNO));
         reglas.add(new Regla("AGREGAR|ANADIR", IconoAccion.Tipo.AGREGAR, EstiloFormulario.Variante.CONTORNO));
         reglas.add(new Regla("REGRESAR|VOLVER", IconoAccion.Tipo.ANTERIOR, EstiloFormulario.Variante.SECUNDARIO));
         reglas.add(new Regla("CANCELAR|CERRAR|SALIR", null, EstiloFormulario.Variante.SECUNDARIO));

@@ -30,6 +30,7 @@
             <fileset dir="${build.classes.dir}">
                 <include name="Activacion/**"/>
                 <include name="Utilidades/Constantes*.class"/>
+                <include name="Utilidades/DialogoWindows*.class"/>
                 <include name="Utilidades/BaseDatos/CredencialesBaseDatos*.class"/>
                 <include name="Utilidades/Seguridad/IdentidadInstalacion*.class"/>
             </fileset>
