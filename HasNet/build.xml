@@ -33,6 +33,8 @@
                 <include name="Utilidades/DialogoWindows*.class"/>
                 <include name="Utilidades/BaseDatos/CredencialesBaseDatos*.class"/>
                 <include name="Utilidades/Seguridad/IdentidadInstalacion*.class"/>
+                <include name="Utilidades/IconoAplicacion*.class"/>
+                <include name="imagenes/aplicacion/icono*.png"/>
             </fileset>
             <zipfileset src="${file.reference.mysql-connector-j.jar}" excludes="META-INF/*.SF, META-INF/*.DSA, META-INF/*.RSA, META-INF/MANIFEST.MF"/>
             <manifest>

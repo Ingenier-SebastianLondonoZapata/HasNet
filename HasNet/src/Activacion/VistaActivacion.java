@@ -62,6 +62,7 @@ public class VistaActivacion extends JFrame {
         super("Activación de terminal HasNet");
         this.prepararBaseDatos = prepararBaseDatos;
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        Utilidades.IconoAplicacion.aplicar(this);
         construir();
         cargar(ActivadorTerminal.cargarExistente());
         if (esServidor != null) {

@@ -16,9 +16,11 @@ if not exist "%JAR%" (
     exit /b 1
 )
 
+set "JAVA=java"
+if exist "C:\HasNet\jre\bin\java.exe" set "JAVA=C:\HasNet\jre\bin\java.exe"
 for %%I in ("%JAR%") do cd /d "%%~dpI"
 echo Iniciando la herramienta de activacion desde %CD%
-java -jar "ActivadorHasNet.jar"
+"%JAVA%" -jar "ActivadorHasNet.jar"
 if errorlevel 1 (
     echo.
     echo La herramienta de activacion termino con error. Revise los mensajes anteriores.
