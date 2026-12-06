@@ -8,6 +8,7 @@ import org.apache.poi.hssf.usermodel.HSSFCell;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
 
 final class ListasColorTalla {
 
@@ -57,7 +58,7 @@ final class ListasColorTalla {
             return -1;
         }
         for (Cell celda : encabezado) {
-            if (celda.getCellType() == Cell.CELL_TYPE_STRING && titulo.equalsIgnoreCase(celda.getStringCellValue().trim())) {
+            if (celda.getCellType() == CellType.STRING && titulo.equalsIgnoreCase(celda.getStringCellValue().trim())) {
                 return celda.getColumnIndex();
             }
         }

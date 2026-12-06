@@ -23,13 +23,13 @@ import javax.print.attribute.PrintServiceAttributeSet;
 import javax.print.attribute.standard.OrientationRequested;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperPrintManager;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.export.JRPrintServiceExporter;
-import net.sf.jasperreports.engine.export.JRPrintServiceExporterParameter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimplePrintServiceExporterConfiguration;
 import net.sf.jasperreports.view.JasperViewer;
 
 public class IniciarImpresion extends controladorBarraProceso {
@@ -98,14 +98,16 @@ public class IniciarImpresion extends controladorBarraProceso {
                         PrintServiceAttributeSet printServiceAttributeSet = new HashPrintServiceAttributeSet();
 
                         // configuramos el servicio de impresion
-                        JRPrintServiceExporter exporter = new JRPrintServiceExporter();
+                        SimplePrintServiceExporterConfiguration configuracion = new SimplePrintServiceExporterConfiguration();
+                        configuracion.setPrintService(servicios[i]);
+                        configuracion.setPrintRequestAttributeSet(printRequestAttributeSet);
+                        configuracion.setPrintServiceAttributeSet(printServiceAttributeSet);
+                        configuracion.setDisplayPageDialog(Boolean.FALSE);
+                        configuracion.setDisplayPrintDialog(Boolean.FALSE);
 
-                        exporter.setParameter(JRExporterParameter.JASPER_PRINT, reporte_view);
-                        exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE, servicios[i]);
-                        exporter.setParameter(JRPrintServiceExporterParameter.PRINT_REQUEST_ATTRIBUTE_SET, printRequestAttributeSet);
-                        exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE_ATTRIBUTE_SET, printServiceAttributeSet);
-                        exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PAGE_DIALOG, Boolean.FALSE);
-                        exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PRINT_DIALOG, Boolean.FALSE);
+                        JRPrintServiceExporter exporter = new JRPrintServiceExporter();
+                        exporter.setExporterInput(new SimpleExporterInput(reporte_view));
+                        exporter.setConfiguration(configuracion);
 
                         // imprimos el informe
                         exporter.exportReport();

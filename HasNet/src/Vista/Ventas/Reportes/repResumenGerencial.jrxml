@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="396" orientation="Landscape" columnWidth="577" leftMargin="9" rightMargin="9" topMargin="9" bottomMargin="9" uuid="e7736d57-d077-46d9-8f17-ab7d90eb884d">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="java" pageWidth="595" pageHeight="396" orientation="Landscape" columnWidth="577" leftMargin="9" rightMargin="9" topMargin="9" bottomMargin="9" uuid="e7736d57-d077-46d9-8f17-ab7d90eb884d">
 	<property name="ireport.zoom" value="1.1000000000000068"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
@@ -155,49 +155,49 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalGeneral}.subtract($F{efectivoGeneral}))]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalGeneral}.subtract($F{efectivoGeneral}))]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="316" y="93" width="135" height="20" uuid="c0497c8b-b477-4733-9173-db36cf059fc6"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{efectivoGeneral})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{efectivoGeneral})]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="316" y="114" width="135" height="20" uuid="7374fa95-77ca-452c-a4e7-d8d723348cb6"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ivaGeneral})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ivaGeneral})]]></textFieldExpression>
 			</textField>
 			<textField pattern="$ #,##0.00">
 				<reportElement x="317" y="171" width="135" height="20" uuid="2e3297d9-18e5-4dfc-884b-04878109eaa6"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalGeneral}.subtract($F{ivaGeneral}))]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalGeneral}.subtract($F{ivaGeneral}))]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="321" y="228" width="130" height="20" uuid="5bc837f6-f897-4261-b18d-570dd622671d"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalSinPreparacion})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalSinPreparacion})]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="321" y="249" width="131" height="20" uuid="72debd87-e543-458e-af9d-18276f02664c"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalPreparacion})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalPreparacion})]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="317" y="340" width="135" height="20" uuid="0a9a0fb9-096f-47c3-a76c-057099ee73c4"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalGeneral} - $F{totalPreparacion} - $F{totalSinPreparacion})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalGeneral}.subtract($F{totalPreparacion}).subtract($F{totalSinPreparacion}))]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="486" y="93" width="42" height="20" uuid="6c6487a3-f79b-4414-840b-42464a21f418"/>
@@ -239,7 +239,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{impoconsumoGeneral})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{impoconsumoGeneral})]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Transparent" x="5" y="269" width="316" height="20" backcolor="#FFFFFF" uuid="8a818723-8752-4ab2-afa5-42ebac41b838"/>
@@ -253,14 +253,14 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ivaGeneral})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ivaGeneral})]]></textFieldExpression>
 			</textField>
 			<textField pattern="">
 				<reportElement x="321" y="289" width="131" height="20" uuid="d1c54a19-d676-4b59-ad46-1ef15d048a7e"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="14"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{impoconsumoGeneral})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{impoconsumoGeneral})]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Transparent" x="5" y="289" width="316" height="20" backcolor="#FFFFFF" uuid="e478d7a9-0a16-478c-9489-68ad4f0c3053"/>

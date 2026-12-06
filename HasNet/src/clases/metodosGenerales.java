@@ -112,8 +112,6 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
-import org.apache.commons.codec.binary.Base64;
-
 public class metodosGenerales {
 
 // ---------------------------------------------------ESTRUCTURAS-----------------------------------------------------------------------------------------------

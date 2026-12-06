@@ -3,29 +3,59 @@ package Impresiones;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JRPrintText;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.export.JExcelApiExporter;
-import net.sf.jasperreports.engine.export.JRXlsExporterParameter;
+import net.sf.jasperreports.engine.export.JRXlsExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
 
-public class ExportadorExcel extends JExcelApiExporter {
+public class ExportadorExcel extends JRXlsExporter {
 
     public static void exportar(JasperPrint reporte, OutputStream salida) throws JRException {
+        SimpleXlsReportConfiguration configuracion = new SimpleXlsReportConfiguration();
+        configuracion.setOnePagePerSheet(false);
+        configuracion.setDetectCellType(true);
+        configuracion.setIgnoreCellBorder(false);
+        configuracion.setWhitePageBackground(false);
+
         ExportadorExcel exportador = new ExportadorExcel();
-        exportador.setParameter(JRExporterParameter.JASPER_PRINT, reporte);
-        exportador.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, salida);
-        exportador.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, false);
-        exportador.setParameter(JRXlsExporterParameter.IS_DETECT_CELL_TYPE, true);
-        exportador.setParameter(JRXlsExporterParameter.IS_IGNORE_CELL_BORDER, false);
-        exportador.setParameter(JRXlsExporterParameter.IS_WHITE_PAGE_BACKGROUND, false);
+        exportador.setExporterInput(new SimpleExporterInput(reporte));
+        exportador.setExporterOutput(new SimpleOutputStreamExporterOutput(salida));
+        exportador.setConfiguration(configuracion);
         exportador.exportReport();
     }
 
     @Override
     protected String getConvertedPattern(JRPrintText texto, String patron) {
         String convertido = super.getConvertedPattern(texto, patron);
+        if (texto.getValue() instanceof java.util.Date) {
+            return marcadorAmPm(convertido);
+        }
         return seVeComoEntero(texto.getValue(), convertido) ? sinDecimalesOpcionales(convertido) : convertido;
+    }
+
+    static String marcadorAmPm(String patron) {
+        if (patron == null || patron.indexOf('a') < 0) {
+            return patron;
+        }
+        StringBuilder resultado = new StringBuilder();
+        boolean entreComillas = false;
+        for (int i = 0; i < patron.length(); i++) {
+            char caracter = patron.charAt(i);
+            if (caracter == '\'' || caracter == '"') {
+                entreComillas = !entreComillas;
+                resultado.append(caracter);
+            } else if (caracter == 'a' && !entreComillas) {
+                while (i + 1 < patron.length() && patron.charAt(i + 1) == 'a') {
+                    i++;
+                }
+                resultado.append("AM/PM");
+            } else {
+                resultado.append(caracter);
+            }
+        }
+        return resultado.toString();
     }
 
     static boolean seVeComoEntero(Object valor, String patron) {

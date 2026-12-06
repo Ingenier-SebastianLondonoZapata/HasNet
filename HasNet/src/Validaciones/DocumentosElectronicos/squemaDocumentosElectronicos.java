@@ -58,7 +58,7 @@ public class squemaDocumentosElectronicos extends javax.swing.JPanel {
         List<Object> listadoDetalles = new ArrayList<>();
         if (respuesta.startsWith("{")) {
             JSONObject respuestaJSON = new JSONObject(respuesta);
-            String estadoTransaccion = respuestaJSON.getJSONObject("estado").getString("codigo");
+            String estadoTransaccion = respuestaJSON.getJSONObject("estado").get("codigo").toString();
             if (estadoTransaccion.equals(ERROR) || estadoTransaccion.equals(ERRORDIAN)) {
                 JSONArray listadoErrores = respuestaJSON.getJSONObject("estado").getJSONArray("errores");
 
@@ -67,7 +67,7 @@ public class squemaDocumentosElectronicos extends javax.swing.JPanel {
                         listadoDetalles.add(listadoErrores.get(i));
                     }
                 } else {
-                    String descripcionError = respuestaJSON.getJSONObject("estado").getString("descripcion");
+                    String descripcionError = respuestaJSON.getJSONObject("estado").get("descripcion").toString();
                     listadoDetalles.add(descripcionError);
                 }
                 
@@ -86,13 +86,13 @@ public class squemaDocumentosElectronicos extends javax.swing.JPanel {
     public boolean validaciones_respuesta_token(String respuesta) throws JSONException {
         System.out.println("Respuesta: " + respuesta);
         JSONObject respuestaAJSON = new JSONObject(respuesta);
-        String estadoTransaccion = respuestaAJSON.getString("codigo");
+        String estadoTransaccion = respuestaAJSON.get("codigo").toString();
 
         if (estadoTransaccion.equals("ERROR")) {
             alerts.alert("Hubo un error al generar el token");
             return false;
         } else {
-            String tokenGenerado = respuestaAJSON.getString("token");
+            String tokenGenerado = respuestaAJSON.get("token").toString();
             System.out.println("Token: " + tokenGenerado);
             instancias.setTokenEmisor(tokenGenerado);
             return true;
@@ -111,9 +111,9 @@ public class squemaDocumentosElectronicos extends javax.swing.JPanel {
                 listadoDetalles.add(estadoTransaccion);
                 ControladorAlertas.alertaGrandeListado(resultado, listadoDetalles, false);
             } else {
-                String estadoTransaccion = respuestaJSON.getJSONObject("estado").getString("codigo");
+                String estadoTransaccion = respuestaJSON.getJSONObject("estado").get("codigo").toString();
                 if (estadoTransaccion.equals(ERROR) || estadoTransaccion.equals(ERRORDIAN)) {
-                    listadoDetalles.add(respuestaJSON.getJSONObject("estado").getString("descripcion"));
+                    listadoDetalles.add(respuestaJSON.getJSONObject("estado").get("descripcion").toString());
                     ControladorAlertas.alertaGrandeListado("Se presentaron los siguientes errores...", listadoDetalles, false);
                     return false;
                 }
@@ -131,7 +131,7 @@ public class squemaDocumentosElectronicos extends javax.swing.JPanel {
         List<Object> listadoDetalles = new ArrayList<>();
         if (respuesta.startsWith("[")) {
             JSONObject datos = new JSONArray(respuesta).getJSONObject(0);
-            String estadoTransaccion = datos.getJSONObject("estado").getString("codigoestado");
+            String estadoTransaccion = datos.getJSONObject("estado").get("codigoestado").toString();
             if (estadoTransaccion.equals(ERROR) || estadoTransaccion.equals(ERRORDIAN)) {
                 JSONArray listadoErrores = datos.getJSONObject("estado").getJSONArray("errores");
                 for (int i = 0; i < listadoErrores.length(); i++) {

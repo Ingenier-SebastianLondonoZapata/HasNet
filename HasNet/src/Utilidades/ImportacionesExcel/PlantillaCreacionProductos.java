@@ -10,6 +10,7 @@ import org.apache.poi.hssf.usermodel.HSSFCell;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.apache.poi.ss.usermodel.CellType;
 
 public class PlantillaCreacionProductos implements DescargadorPlantillas.Personalizador {
 
@@ -131,7 +132,7 @@ public class PlantillaCreacionProductos implements DescargadorPlantillas.Persona
         }
         for (int c = 0; c < fila.getLastCellNum(); c++) {
             HSSFCell celda = fila.getCell(c);
-            if (celda != null && celda.getCellType() == HSSFCell.CELL_TYPE_STRING
+            if (celda != null && celda.getCellType() == CellType.STRING
                     && celda.getStringCellValue().trim().equalsIgnoreCase(encabezado)) {
                 return c;
             }

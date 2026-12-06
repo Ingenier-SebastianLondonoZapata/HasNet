@@ -21,6 +21,9 @@ import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.hssf.util.HSSFColor;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
 
 public final class ConvertidorXlsx {
 
@@ -193,17 +196,17 @@ public final class ConvertidorXlsx {
     private void celda(StringBuilder xml, HSSFCell celda, String referencia) {
         String estilo = " s=\"" + estilo(celda.getCellStyle()) + "\"";
         switch (celda.getCellType()) {
-            case HSSFCell.CELL_TYPE_STRING:
+            case STRING:
                 xml.append("<c r=\"").append(referencia).append("\"").append(estilo).append(" t=\"inlineStr\"><is><t xml:space=\"preserve\">")
                         .append(xml(celda.getStringCellValue())).append("</t></is></c>");
                 break;
-            case HSSFCell.CELL_TYPE_NUMERIC:
+            case NUMERIC:
                 xml.append("<c r=\"").append(referencia).append("\"").append(estilo).append("><v>").append(numero(celda.getNumericCellValue())).append("</v></c>");
                 break;
-            case HSSFCell.CELL_TYPE_BOOLEAN:
+            case BOOLEAN:
                 xml.append("<c r=\"").append(referencia).append("\"").append(estilo).append(" t=\"b\"><v>").append(celda.getBooleanCellValue() ? 1 : 0).append("</v></c>");
                 break;
-            case HSSFCell.CELL_TYPE_FORMULA:
+            case FORMULA:
                 xml.append("<c r=\"").append(referencia).append("\"").append(estilo).append("><f>").append(xml(celda.getCellFormula())).append("</f></c>");
                 break;
             default:
@@ -219,7 +222,7 @@ public final class ConvertidorXlsx {
 
         HSSFFont fuente = estilo.getFont(libro);
         StringBuilder f = new StringBuilder("<font>");
-        if (fuente.getBoldweight() >= HSSFFont.BOLDWEIGHT_BOLD) {
+        if (fuente.getBold()) {
             f.append("<b/>");
         }
         if (fuente.getItalic()) {
@@ -235,7 +238,7 @@ public final class ConvertidorXlsx {
 
         int idRelleno = 0;
         String colorRelleno = color(estilo.getFillForegroundColor());
-        if (estilo.getFillPattern() == HSSFCellStyle.SOLID_FOREGROUND && colorRelleno != null) {
+        if (estilo.getFillPattern() == FillPatternType.SOLID_FOREGROUND && colorRelleno != null) {
             idRelleno = indice(rellenos, "<fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF" + colorRelleno + "\"/><bgColor indexed=\"64\"/></patternFill></fill>");
         }
 
@@ -320,24 +323,24 @@ public final class ConvertidorXlsx {
         return String.format("%02X%02X%02X", rgb[0], rgb[1], rgb[2]);
     }
 
-    private static String horizontal(short alineacion) {
+    private static String horizontal(HorizontalAlignment alineacion) {
         switch (alineacion) {
-            case HSSFCellStyle.ALIGN_LEFT:
+            case LEFT:
                 return "left";
-            case HSSFCellStyle.ALIGN_CENTER:
+            case CENTER:
                 return "center";
-            case HSSFCellStyle.ALIGN_RIGHT:
+            case RIGHT:
                 return "right";
             default:
                 return null;
         }
     }
 
-    private static String vertical(short alineacion) {
+    private static String vertical(VerticalAlignment alineacion) {
         switch (alineacion) {
-            case HSSFCellStyle.VERTICAL_TOP:
+            case TOP:
                 return "top";
-            case HSSFCellStyle.VERTICAL_CENTER:
+            case CENTER:
                 return "center";
             default:
                 return "bottom";

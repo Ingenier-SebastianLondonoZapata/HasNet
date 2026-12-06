@@ -34,7 +34,7 @@
                 <include name="Utilidades/BaseDatos/CredencialesBaseDatos*.class"/>
                 <include name="Utilidades/Seguridad/IdentidadInstalacion*.class"/>
             </fileset>
-            <zipfileset src="${file.reference.mysql-connector-j-8.0.33.jar}" excludes="META-INF/*.SF, META-INF/*.DSA, META-INF/*.RSA, META-INF/MANIFEST.MF"/>
+            <zipfileset src="${file.reference.mysql-connector-j.jar}" excludes="META-INF/*.SF, META-INF/*.DSA, META-INF/*.RSA, META-INF/MANIFEST.MF"/>
             <manifest>
                 <attribute name="Main-Class" value="Activacion.VistaActivacion"/>
             </manifest>
