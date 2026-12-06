@@ -38,7 +38,6 @@ public final class ControladorActualizacion {
                 actualizar(instalacion, manifiesto, continuar);
             }
         }, "busqueda-actualizacion");
-        hilo.setDaemon(true);
         hilo.start();
     }
 

@@ -75,7 +75,7 @@ Filename: "{sys}\net.exe"; Parameters: "start {#Servicio}"; Flags: runhidden wai
 Filename: "{cmd}"; Parameters: "/c """"{app}\mariadb\bin\mysql.exe"" --user=root --default-character-set=utf8 < ""{app}\mariadb\instalacion\esquema-inicial.sql"" > ""{app}\mariadb\instalacion\importacion.log"" 2>&1"""; Flags: runhidden waituntilterminated; StatusMsg: "Creando la base de datos inicial (puede tardar unos minutos)..."; Components: bd; Check: EsBaseNueva
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""{#ReglaFirewall}"""; Flags: runhidden waituntilterminated; Components: bd
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall add rule name=""{#ReglaFirewall}"" dir=in action=allow protocol=TCP localport=3306 remoteip=localsubnet profile=any"; Flags: runhidden waituntilterminated; StatusMsg: "Permitiendo conexiones de las extensiones..."; Components: bd
-Filename: "{app}\jre\bin\javaw.exe"; Parameters: "-jar ""{tmp}\activador\ActivadorHasNet.jar"" {code:ArgumentosActivador}"; WorkingDir: "{tmp}\activador"; Description: "Activar esta terminal ahora"; Flags: postinstall waituntilterminated
+Filename: "{app}\jre\bin\javaw.exe"; Parameters: "-jar ""{tmp}\activador\ActivadorHasNet.jar"" {code:ArgumentosActivador}"; WorkingDir: "{tmp}\activador"; Description: "Activar esta terminal ahora"; Flags: postinstall waituntilterminated runascurrentuser
 
 [UninstallRun]
 Filename: "{sys}\net.exe"; Parameters: "stop {#Servicio}"; Flags: runhidden waituntilterminated; RunOnceId: "DetenerBD"

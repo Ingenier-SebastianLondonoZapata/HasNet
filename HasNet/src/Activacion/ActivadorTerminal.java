@@ -196,8 +196,12 @@ public final class ActivadorTerminal {
             terminal = NUEVA_TERMINAL.equals(datos.terminal) ? siguienteNombreTerminal(conexion) : datos.terminal;
             escribirConfiguracion(temporal, datos, terminal, token);
             registrarTerminal(conexion, datos, terminal, IdentidadInstalacion.hashToken(token), equipo);
-        } catch (SQLException | RuntimeException ex) {
-            Files.deleteIfExists(temporal);
+        } catch (SQLException | IOException | RuntimeException ex) {
+            try {
+                Files.deleteIfExists(temporal);
+            } catch (IOException ignorada) {
+                ex.addSuppressed(ignorada);
+            }
             throw ex;
         }
 

@@ -320,6 +320,13 @@ public class VistaActivacion extends JFrame {
 
     private void error(Throwable ex) {
         String mensaje = ex.getMessage() == null ? ex.toString() : ex.getMessage();
+        if (ex instanceof java.nio.file.AccessDeniedException) {
+            mensaje = "No hay permiso para escribir " + mensaje + ".\nCierre esta ventana y ejecute la activación como administrador"
+                    + " (clic derecho en activar-terminal.bat > Ejecutar como administrador).";
+        } else if (ex instanceof java.nio.file.FileSystemException) {
+            java.nio.file.FileSystemException archivo = (java.nio.file.FileSystemException) ex;
+            mensaje = "No se pudo escribir " + archivo.getFile() + (archivo.getReason() == null ? "" : ": " + archivo.getReason());
+        }
         estado("Error: " + mensaje);
         JOptionPane.showMessageDialog(this, mensaje, "No se pudo completar", JOptionPane.ERROR_MESSAGE);
     }

@@ -78,6 +78,7 @@ Paso "Generando carpeta de datos limpia de MariaDB"
 & (Join-Path $MariaDB "bin\mysql_install_db.exe") "--datadir=$staging\mariadb\data" | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "Falló mysql_install_db" }
 Remove-Item "$staging\mariadb\data\my.ini" -ErrorAction SilentlyContinue
+Remove-Item "$staging\mariadb\data\*.err" -ErrorAction SilentlyContinue
 
 Paso "Generando la base de datos inicial desde $BaseOrigen"
 $semilla = "bdsemillahasnet"
