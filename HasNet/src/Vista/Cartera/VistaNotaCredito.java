@@ -5,6 +5,8 @@ import Utilidades.Contactos.SeleccionEmpleado;
 import Utilidades.Impuestos;
 
 import Dao.Productos.DaoProducto;
+import Dao.Productos.DaoListaPrecio;
+import Modelo.Productos.ModeloListaPrecio;
 
 import Consumidor.FacturacionElectronica.ConsumidorFacturacionElectronica;
 import Controlador.Alertas.ControladorAlertas;
@@ -87,6 +89,9 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private String terminal;
 
     private static final int[] COLUMNAS_VISIBLES_PRODUCTOS = {2, 3, 4, 5, 10};
+    private static final int COLUMNA_CODIGO_PRODUCTO = 17;
+    private static final int COLUMNA_PLU = 11;
+    private static final int COLUMNA_CODIGO_FACTURADO = 23;
 
     private void configurarColumnasProductos() {
         javax.swing.table.TableColumnModel columnas = tblProductos.getColumnModel();
@@ -1929,6 +1934,41 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         return modeloIndividual;
     }
 
+    private String codigoProductoElectronico(int fila) {
+        String codigoFacturado = textoCelda(fila, COLUMNA_CODIGO_FACTURADO);
+        if (!codigoFacturado.isEmpty()) {
+            return codigoFacturado;
+        }
+
+        String idSistema = textoCelda(fila, Constantes.COLUMNA_ID_SISTEMA_NOTA_CREDITO);
+        String codigo = textoCelda(fila, COLUMNA_CODIGO_PRODUCTO);
+        int plu = numeroLista(textoCelda(fila, COLUMNA_PLU));
+
+        if (plu > ModeloListaPrecio.LISTA_PRINCIPAL) {
+            for (ModeloListaPrecio lista : new DaoListaPrecio().obtenerListas(idSistema)) {
+                if (lista.getNumeroLista() == plu && !lista.esVacia()) {
+                    codigo = lista.getCodigo() == null ? "" : lista.getCodigo().trim();
+                    break;
+                }
+            }
+        }
+
+        return codigo.isEmpty() ? idSistema : codigo;
+    }
+
+    private String textoCelda(int fila, int columna) {
+        Object valor = tblProductos.getValueAt(fila, columna);
+        return valor == null ? "" : valor.toString().trim();
+    }
+
+    private int numeroLista(String valor) {
+        try {
+            return (int) Double.parseDouble(valor.replace(',', '.'));
+        } catch (NumberFormatException e) {
+            return ModeloListaPrecio.LISTA_PRINCIPAL;
+        }
+    }
+
     private ModeloDetalleProductos[] obtenerDetalleProductos(String notaCredito) {
 
         int cantidadTotal = big.getMoneda(txtValorEfectivo.getText()).compareTo(BigDecimal.ZERO) > 0 ? tblProductos.getRowCount() + 1 : tblProductos.getRowCount();
@@ -1937,7 +1977,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         for (int i = 0; i < tblProductos.getRowCount(); i++) {
             ModeloDetalleProductos modeloIndividual = new ModeloDetalleProductos();
             modeloIndividual.setNumeroFactura(notaCredito);
-            modeloIndividual.setCodigoArticulo(tblProductos.getValueAt(i, 0).toString());
+            modeloIndividual.setCodigoArticulo(codigoProductoElectronico(i));
             modeloIndividual.setEstandarProducto("UNSPSC");
             modeloIndividual.setDescripcionArticulo(tblProductos.getValueAt(i, Constantes.COLUMNA_DESCRIPCION_PRODUCTO).toString());
             modeloIndividual.setPorcentajeIva(big.getBigDecimal(tblProductos.getValueAt(i, 6).toString()));
@@ -1983,6 +2023,12 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
 
     private ModeloFacturacionElectronica crearModeloFacturacionEletronica(String notaCredito, ModeloContacto datosCliente) {
 
+        if (enumTipoIdentificacion.obtenerTipoIdentificacion(datosCliente.getTipo()).isEmpty()) {
+            ControladorAlertas.alertFail("El tipo de identificación del cliente (" + datosCliente.getTipo()
+                    + ") no es válido para documentos electrónicos, modifíquelo en Contactos");
+            return null;
+        }
+
         ModeloFacturacionElectronica modeloFacturacionElectronica = new ModeloFacturacionElectronica();
         modeloFacturacionElectronica.setDsPrefijo(obtenerPrefijoNotaCredito());
         modeloFacturacionElectronica.setDsNumeroFactura(notaCredito.replace("NC-", "").replace(obtenerPrefijoNotaCredito(), ""));
@@ -1996,7 +2042,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         modeloFacturacionElectronica.setCodigoPostalAdquirente(datosCliente.getCodigoPostal());
         modeloFacturacionElectronica.setTipoPersonaAdquiriente(enumTipoPersona.obtenerTipoPersona(datosCliente.getNaturaleza()));
 
-        if (datosCliente.getTipo().equals(enumTipoIdentificacion.TipoIdentificacion.NIT.getValue())) {
+        if (enumTipoIdentificacion.esNit(datosCliente.getTipo())) {
             modeloFacturacionElectronica.setNombresAdquiriente(datosCliente.getNombre());
             modeloFacturacionElectronica.setPrimerApellido(datosCliente.getNombre());
         } else {

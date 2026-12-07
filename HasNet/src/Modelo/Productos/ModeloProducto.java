@@ -9,7 +9,7 @@ import java.util.TreeMap;
 
 public class ModeloProducto {
 
-    private String idSistema, codigo, codigoBarras, descripcion, grupo, subgrupo, proveedor, usuario, und, referencia, ubicacion1, costo, terminal, cantMedida, tipoProd, marca;
+    private String idSistema, codigo, descripcion, grupo, subgrupo, proveedor, usuario, und, referencia, ubicacion1, costo, terminal, cantMedida, tipoProd, marca;
     private String iva, listaPrecio1, minimo, minima, maxima, ponderado, impoconsumoVenta;
     private String claseBuscador, porcentaje, descripcionLarga, cubicaje, peso, codContable, codArancel, tipoProducto,
             lenteMarco, adesivo, color, empaque, composicion, rmb, indVentas;
@@ -153,14 +153,6 @@ public class ModeloProducto {
 
     public void setIdSistema(String idSistema) {
         this.idSistema = idSistema;
-    }
-
-    public String getCodigoBarras() {
-        return codigoBarras;
-    }
-
-    public void setCodigoBarras(String codigoBarras) {
-        this.codigoBarras = codigoBarras;
     }
 
     public BigDecimal getTrasladoInternoEntrada() {

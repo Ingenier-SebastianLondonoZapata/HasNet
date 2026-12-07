@@ -75,26 +75,18 @@ public class ServicioImportacionProductos {
     private void procesarFila(FilaPlantillaProductos fila, Set<String> clavesVistas, ResultadoImportacionProductos resultado) {
         try {
             String codigo = texto(fila.getValor(ColumnaPlantillaProductos.CODIGO));
-            String barras = texto(fila.getValor(ColumnaPlantillaProductos.CODIGO_BARRAS));
 
-            if (codigo.isEmpty() && barras.isEmpty()) {
-                resultado.agregarError(fila, "Debe ingresar el código o el código de barras");
+            if (codigo.isEmpty()) {
+                resultado.agregarError(fila, "Debe ingresar el código");
                 return;
             }
 
-            String repetido = null;
-            for (String clave : new String[]{codigo, barras}) {
-                if (!clave.isEmpty() && !clavesVistas.add(clave.toLowerCase()) && repetido == null) {
-                    repetido = clave;
-                }
-            }
-
-            if (repetido != null) {
-                resultado.agregarRepetido(fila, "El código " + repetido + " está repetido en el archivo; solo se guarda el primer registro");
+            if (!clavesVistas.add(codigo.toLowerCase())) {
+                resultado.agregarRepetido(fila, "El código " + codigo + " está repetido en el archivo; solo se guarda el primer registro");
                 return;
             }
 
-            String existente = productoExistente(codigo, barras);
+            String existente = productoExistente(codigo);
             if (existente != null) {
                 resultado.agregarRepetido(fila, existente);
                 return;
@@ -108,8 +100,7 @@ public class ServicioImportacionProductos {
                 return;
             }
 
-            String codigoProducto = codigo.isEmpty() ? barras : codigo;
-            String error = guardar(codigoProducto, barras, datos);
+            String error = guardar(codigo, datos);
             if (error != null) {
                 resultado.agregarError(fila, error);
                 return;
@@ -117,7 +108,7 @@ public class ServicioImportacionProductos {
 
             resultado.registrarGuardado();
             if (datos.inventarioOmitido != null) {
-                resultado.agregarAviso("Fila " + fila.getNumeroFila() + ": el producto " + codigoProducto + " es de tipo " + datos.tipo
+                resultado.agregarAviso("Fila " + fila.getNumeroFila() + ": el producto " + codigo + " es de tipo " + datos.tipo
                         + " y se creó sin inventario (traía " + datos.inventarioOmitido.stripTrailingZeros().toPlainString()
                         + "); cárguelo desde Inventario inicial");
             }
@@ -127,18 +118,11 @@ public class ServicioImportacionProductos {
         }
     }
 
-    private String productoExistente(String codigo, String barras) {
-        for (String valor : new String[]{codigo, barras}) {
-            if (valor.isEmpty()) {
-                continue;
-            }
-
-            ModeloProducto producto = daoProducto.obtenerDatosProducto(valor, Bodegas.predeterminada());
-            if (producto.getIdSistema() != null) {
-                return "El código " + valor + " ya existe en el sistema (producto " + producto.getIdSistema() + ")";
-            }
+    private String productoExistente(String codigo) {
+        ModeloProducto producto = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
+        if (producto.getIdSistema() != null) {
+            return "El código " + codigo + " ya existe en el sistema (producto " + producto.getIdSistema() + ")";
         }
-
         return null;
     }
 
@@ -300,11 +284,11 @@ public class ServicioImportacionProductos {
         }
     }
 
-    private String guardar(String codigo, String barras, DatosProducto datos) throws SQLException {
+    private String guardar(String codigo, DatosProducto datos) throws SQLException {
         int consecutivo = daoProducto.obtenerConsecutivoProducto();
         String idSistema = "PROD-" + String.format("%08d", consecutivo);
 
-        ModeloProducto producto = armarProducto(idSistema, codigo, barras, datos);
+        ModeloProducto producto = armarProducto(idSistema, codigo, datos);
         if (!daoProducto.agregarProducto(producto)) {
             return "No se pudo guardar el producto en la base de datos";
         }
@@ -332,12 +316,11 @@ public class ServicioImportacionProductos {
         return null;
     }
 
-    private ModeloProducto armarProducto(String idSistema, String codigo, String barras, DatosProducto datos) {
+    private ModeloProducto armarProducto(String idSistema, String codigo, DatosProducto datos) {
         ModeloProducto producto = new ModeloProducto();
 
         producto.setIdSistema(idSistema);
         producto.setCodigo(codigo.replace("'", "//"));
-        producto.setCodigoBarras(barras);
         producto.setDescripcion(datos.descripcion);
         producto.setDescripcionLarga("");
         producto.setGrupo(datos.grupo);

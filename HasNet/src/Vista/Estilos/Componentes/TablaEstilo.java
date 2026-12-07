@@ -19,6 +19,8 @@ public class TablaEstilo extends JTable {
 
     private static final String FUENTE = "Arial";
 
+    private boolean scrollHorizontalAutomatico;
+
     public TablaEstilo() {
         super();
         setFont(new Font(FUENTE, Font.PLAIN, 14));
@@ -32,6 +34,24 @@ public class TablaEstilo extends JTable {
     @Override
     public void setFont(Font fuente) {
         super.setFont(fuente == null ? null : new Font(FUENTE, fuente.getStyle(), fuente.getSize()));
+    }
+
+    public boolean isScrollHorizontalAutomatico() {
+        return scrollHorizontalAutomatico;
+    }
+
+    public void setScrollHorizontalAutomatico(boolean scrollHorizontalAutomatico) {
+        this.scrollHorizontalAutomatico = scrollHorizontalAutomatico;
+        revalidate();
+    }
+
+    @Override
+    public boolean getScrollableTracksViewportWidth() {
+        if (!scrollHorizontalAutomatico || getAutoResizeMode() == AUTO_RESIZE_OFF) {
+            return super.getScrollableTracksViewportWidth();
+        }
+        Container padre = getParent();
+        return !(padre instanceof JViewport) || getPreferredSize().width <= padre.getWidth();
     }
 
     @Override

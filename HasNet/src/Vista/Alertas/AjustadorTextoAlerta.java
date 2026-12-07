@@ -8,33 +8,24 @@ import javax.swing.JLabel;
 
 final class AjustadorTextoAlerta {
 
-    private static final int TAMANO_MINIMO = 11;
+    private static final int TAMANO_MINIMO_MENSAJE = 16;
+    private static final int ALTO_PREFERIDO_MENSAJE = 100;
+    private static final int MAXIMO_LINEAS_MENSAJE = 12;
     private static final String SUSPENSIVOS = "…";
 
     private AjustadorTextoAlerta() {
     }
 
-    static void ajustar(JLabel etiqueta, String texto, int ancho, int alto) {
+    static void ajustarMensaje(JLabel etiqueta, String texto, int ancho) {
         String mensaje = texto == null ? "" : texto.trim();
-        Font base = etiqueta.getFont();
+        ajustarCompleto(etiqueta, mensaje, ancho, ALTO_PREFERIDO_MENSAJE, TAMANO_MINIMO_MENSAJE);
 
-        for (int tamano = base.getSize(); tamano >= TAMANO_MINIMO; tamano--) {
-            Font fuente = base.deriveFont((float) tamano);
-            FontMetrics metricas = etiqueta.getFontMetrics(fuente);
-            List<String> lineas = partir(mensaje, metricas, ancho);
-
-            if (lineas.size() * metricas.getHeight() <= alto || tamano == TAMANO_MINIMO) {
-                int maximoLineas = Math.max(1, alto / metricas.getHeight());
-                if (lineas.size() > maximoLineas) {
-                    lineas = recortar(lineas, maximoLineas, metricas, ancho);
-                }
-                etiqueta.setFont(fuente);
-                etiqueta.setText(aHtml(lineas));
-                break;
-            }
+        FontMetrics metricas = etiqueta.getFontMetrics(etiqueta.getFont());
+        List<String> lineas = partir(mensaje, metricas, ancho);
+        if (lineas.size() > MAXIMO_LINEAS_MENSAJE) {
+            etiqueta.setText(aHtml(recortar(lineas, MAXIMO_LINEAS_MENSAJE, metricas, ancho)));
+            etiqueta.setToolTipText("<html><body style='width:400px'>" + escapar(mensaje).replace("\n", "<br>") + "</body></html>");
         }
-
-        etiqueta.setToolTipText("<html><body style='width:400px'>" + escapar(mensaje) + "</body></html>");
     }
 
     static void ajustarCompleto(JLabel etiqueta, String texto, int ancho, int altoPreferido, int tamanoMinimo) {

@@ -4,10 +4,26 @@ import javax.swing.SwingUtilities;
 
 public class VistaActualizacion extends javax.swing.JFrame {
 
-    public VistaActualizacion(String version) {
+    public VistaActualizacion() {
         initComponents();
-        lbTitulo.setText("Actualizando HasNet a la versión " + version);
+        Utilidades.IconoAplicacion.aplicar(this);
+        lbTitulo.setText("Iniciando HasNet");
+        lbMensaje.setText("Buscando actualizaciones...");
+        lbDetalle.setText(" ");
+        barraProgreso.setIndeterminate(true);
         setAlwaysOnTop(true);
+    }
+
+    public VistaActualizacion(String version) {
+        this();
+        mostrarVersion(version);
+    }
+
+    public void mostrarVersion(String version) {
+        SwingUtilities.invokeLater(() -> {
+            lbTitulo.setText("Actualizando HasNet a la versión " + version);
+            lbDetalle.setText("No cierre el sistema mientras se actualiza.");
+        });
     }
 
     public void mostrarMensaje(String mensaje) {

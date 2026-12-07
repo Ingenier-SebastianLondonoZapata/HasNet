@@ -191,16 +191,21 @@
               <Font name="Arial" size="14" style="0" />
             </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="9">
+              <StringArray count="14">
                 <StringItem index="0" value="Cédula de ciudadanía" />
                 <StringItem index="1" value="Nit" />
                 <StringItem index="2" value="Cédula de extranjería" />
                 <StringItem index="3" value="Pasaporte" />
-                <StringItem index="4" value="Registro civil" />
-                <StringItem index="5" value="Tarjeta de identidad" />
-                <StringItem index="6" value="Adulto sin identificación" />
-                <StringItem index="7" value="Menor sin identificación" />
-                <StringItem index="8" value="Número único de identificación" />
+                <StringItem index="4" value="Tarjeta de extranjería" />
+                <StringItem index="5" value="Documento de identificación extranjero" />
+                <StringItem index="6" value="Permiso especial de permanencia" />
+                <StringItem index="7" value="Permiso por protección temporal" />
+                <StringItem index="8" value="Nit de otro país" />
+                <StringItem index="9" value="Registro civil" />
+                <StringItem index="10" value="Tarjeta de identidad" />
+                <StringItem index="11" value="Adulto sin identificación" />
+                <StringItem index="12" value="Menor sin identificación" />
+                <StringItem index="13" value="Número único de identificación" />
               </StringArray>
             </Property>
           </Properties>

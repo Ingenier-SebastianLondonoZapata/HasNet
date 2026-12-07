@@ -6,7 +6,6 @@
 	<parameter name="cadenaDecimales" class="java.lang.String"/>
 	<queryString><![CDATA[select * from $P!{cliente}]]></queryString>
 	<field name="Codigo1" class="java.lang.String"/>
-	<field name="codigoBarras" class="java.lang.String"/>
 	<field name="fecha" class="java.lang.String"/>
 	<field name="Descripcion" class="java.lang.String"/>
 	<field name="inventarioInicial" class="java.math.BigDecimal"/>
@@ -170,20 +169,7 @@
 				<text><![CDATA[Código]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="95" y="0" width="100" height="18" uuid="6da3dd50-98ec-4162-b368-cd4efd78d1c8" mode="Opaque" backcolor="#E8EEF7"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Código de barras]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="195" y="0" width="80" height="18" uuid="12b8a15f-9549-4fa9-aa00-27426b8964a5" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="95" y="0" width="80" height="18" uuid="12b8a15f-9549-4fa9-aa00-27426b8964a5" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -196,7 +182,7 @@
 				<text><![CDATA[F. última compra]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="275" y="0" width="200" height="18" uuid="681ceed9-0de7-4982-92b2-4e416b6c4633" mode="Opaque" backcolor="#E8EEF7"/>
+				<reportElement x="175" y="0" width="300" height="18" uuid="681ceed9-0de7-4982-92b2-4e416b6c4633" mode="Opaque" backcolor="#E8EEF7"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -577,20 +563,7 @@
 				<textFieldExpression><![CDATA[$F{Codigo1}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="95" y="0" width="100" height="15" uuid="1d9a62f0-e410-4e48-be07-63ec73e8a203"/>
-				<box leftPadding="3" rightPadding="3">
-					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{codigoBarras}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="195" y="0" width="80" height="15" uuid="f7b96bf6-770b-4de7-980e-20bb3ba2724a"/>
+				<reportElement x="95" y="0" width="80" height="15" uuid="f7b96bf6-770b-4de7-980e-20bb3ba2724a"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -603,7 +576,7 @@
 				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="275" y="0" width="200" height="15" uuid="414700bc-526b-47ac-9c01-e62d85a22e78"/>
+				<reportElement x="175" y="0" width="300" height="15" uuid="414700bc-526b-47ac-9c01-e62d85a22e78"/>
 				<box leftPadding="3" rightPadding="3">
 					<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 					<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>

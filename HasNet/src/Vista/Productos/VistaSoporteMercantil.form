@@ -1,152 +1,152 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
   <Properties>
-    <Property name="defaultCloseOperation" type="int" value="0" />
-    <Property name="title" type="java.lang.String" value="Soportes mercantiles" />
+    <Property name="defaultCloseOperation" type="int" value="0"/>
+    <Property name="title" type="java.lang.String" value="Soportes mercantiles"/>
   </Properties>
   <SyntheticProperties>
-    <SyntheticProperty name="formSizePolicy" type="int" value="1" />
-    <SyntheticProperty name="generateCenter" type="boolean" value="false" />
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
   </SyntheticProperties>
   <Events>
-    <EventHandler event="windowClosing" listener="java.awt.event.WindowListener" parameters="java.awt.event.WindowEvent" handler="formWindowClosing" />
+    <EventHandler event="windowClosing" listener="java.awt.event.WindowListener" parameters="java.awt.event.WindowEvent" handler="formWindowClosing"/>
   </Events>
   <AuxValues>
-    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
-    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
-    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
-    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
-    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
-    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
-    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0" />
-    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
-    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
   </AuxValues>
 
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="pnlSoporteMercantil" max="32767" attributes="0" />
+          <Component id="pnlSoporteMercantil" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="pnlSoporteMercantil" max="32767" attributes="0" />
+          <Component id="pnlSoporteMercantil" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
     <Container class="javax.swing.JPanel" name="pnlSoporteMercantil">
       <Properties>
-        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="fd" green="fc" red="fb" type="rgb" /></Property>
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="fd" green="fc" red="fb" type="rgb"/>
+        </Property>
       </Properties>
 
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
-                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
-                          <Component id="pnlProcesar" max="32767" attributes="0" />
-                          <EmptySpace min="12" pref="12" max="12" attributes="0" />
-                          <Component id="pnlConsultar" max="32767" attributes="0" />
+                          <Component id="pnlProcesar" max="32767" attributes="0"/>
+                          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                          <Component id="pnlConsultar" max="32767" attributes="0"/>
                       </Group>
-                      <Component id="pnlHistorial" max="32767" attributes="0" />
+                      <Component id="pnlHistorial" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <EmptySpace min="10" pref="10" max="10" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
         <DimensionLayout dim="1">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
-                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                      <Component id="pnlProcesar" max="32767" attributes="0" />
-                      <Component id="pnlConsultar" max="32767" attributes="0" />
+                      <Component id="pnlProcesar" max="32767" attributes="0"/>
+                      <Component id="pnlConsultar" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
-                  <Component id="pnlHistorial" max="32767" attributes="0" />
-                  <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
+                  <Component id="pnlHistorial" max="32767" attributes="0"/>
+                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
       </Layout>
       <SubComponents>
         <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="pnlProcesar">
-          <Properties>
-          </Properties>
 
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lbTituloProcesar" max="32767" attributes="0" />
+                          <Component id="lbTituloProcesar" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="lbArchivoMasivo" max="32767" attributes="0" />
-                                  <Component id="lbArchivoXml" max="32767" attributes="0" />
+                                  <Component id="lbArchivoMasivo" max="32767" attributes="0"/>
+                                  <Component id="lbArchivoXml" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0" />
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
-                                      <Component id="btnSubirExcel" min="-2" max="-2" attributes="0" />
-                                      <EmptySpace max="-2" attributes="0" />
-                                      <Component id="lbNotaExcel" pref="190" max="32767" attributes="0" />
+                                      <Component id="btnSubirExcel" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="lbNotaExcel" min="0" pref="0" max="32767" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
-                                      <Component id="txtArchivoXml" pref="95" max="32767" attributes="0" />
-                                      <EmptySpace max="-2" attributes="0" />
-                                      <Component id="btnExaminarXml" min="-2" max="-2" attributes="0" />
-                                      <EmptySpace max="-2" attributes="0" />
-                                      <Component id="btnSubirXml" min="-2" max="-2" attributes="0" />
+                                      <Component id="txtArchivoXml" max="32767" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="btnExaminarXml" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="btnSubirXml" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
-                          <Component id="lbEventos" pref="518" max="32767" attributes="0" />
+                          <Component id="lbEventos" pref="0" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
-                              <Component id="barraProgreso" pref="409" max="32767" attributes="0" />
-                              <EmptySpace max="-2" attributes="0" />
-                              <Component id="btnCancelar" min="-2" max="-2" attributes="0" />
+                              <Component id="barraProgreso" max="32767" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnCancelar" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="scrBitacora" max="32767" attributes="0" />
+                          <Component id="scrBitacora" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0" />
-                      <Component id="lbTituloProcesar" min="-2" max="-2" attributes="0" />
-                      <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="lbTituloProcesar" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
                       <Group type="103" groupAlignment="2" attributes="0">
-                          <Component id="lbArchivoMasivo" alignment="2" attributes="0" />
-                          <Component id="btnSubirExcel" alignment="2" min="-2" pref="40" max="-2" attributes="0" />
-                          <Component id="lbNotaExcel" alignment="2" min="-2" max="-2" attributes="0" />
+                          <Component id="lbArchivoMasivo" alignment="2" attributes="0"/>
+                          <Component id="btnSubirExcel" alignment="2" min="-2" pref="40" max="-2" attributes="0"/>
+                          <Component id="lbNotaExcel" alignment="2" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="8" pref="8" max="8" attributes="0" />
+                      <EmptySpace min="8" pref="8" max="8" attributes="0"/>
                       <Group type="103" groupAlignment="2" attributes="0">
-                          <Component id="lbArchivoXml" alignment="2" attributes="0" />
-                          <Component id="txtArchivoXml" alignment="2" min="-2" pref="30" max="-2" attributes="0" />
-                          <Component id="btnExaminarXml" alignment="2" min="-2" pref="30" max="-2" attributes="0" />
-                          <Component id="btnSubirXml" alignment="2" min="-2" pref="40" max="-2" attributes="0" />
+                          <Component id="lbArchivoXml" alignment="2" attributes="0"/>
+                          <Component id="txtArchivoXml" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="btnExaminarXml" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="btnSubirXml" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="8" pref="8" max="8" attributes="0" />
-                      <Component id="lbEventos" min="-2" max="-2" attributes="0" />
-                      <EmptySpace min="6" pref="6" max="6" attributes="0" />
+                      <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+                      <Component id="lbEventos" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="6" pref="6" max="6" attributes="0"/>
                       <Group type="103" groupAlignment="2" attributes="0">
-                          <Component id="barraProgreso" alignment="2" min="-2" pref="24" max="-2" attributes="0" />
-                          <Component id="btnCancelar" alignment="2" min="-2" pref="30" max="-2" attributes="0" />
+                          <Component id="barraProgreso" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="btnCancelar" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="6" pref="6" max="6" attributes="0" />
-                      <Component id="scrBitacora" pref="100" max="32767" attributes="0" />
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace min="6" pref="6" max="6" attributes="0"/>
+                      <Component id="scrBitacora" max="32767" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -154,113 +154,111 @@
           <SubComponents>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTituloProcesar">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Subir y procesar masivamente"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="20" style="1" />
+                  <Font name="Arial" size="20" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Subir y procesar masivamente" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbArchivoMasivo">
               <Properties>
+                <Property name="text" type="java.lang.String" value="Archivo masivo de CUFES"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Archivo masivo de CUFES" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnSubirExcel">
               <Properties>
-                <Property name="text" type="java.lang.String" value="SUBIR Y PROCESAR" />
-                <Property name="toolTipText" type="java.lang.String" value="Excel con los CUFES que descarga de la DIAN" />
-                <Property name="opaque" type="boolean" value="true" />
+                <Property name="text" type="java.lang.String" value="SUBIR Y PROCESAR"/>
+                <Property name="toolTipText" type="java.lang.String" value="Excel con los CUFES que descarga de la DIAN"/>
+                <Property name="variante" type="java.lang.String" value="PRIMARIO"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSubirExcelActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSubirExcelActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNotaExcel">
               <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;Suba el mismo archivo Excel que descarga de la DIAN (Hist&#xf3;rico &amp;gt; Descargar listado)&lt;/html&gt;"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="11" style="0" />
+                  <Font name="Arial" size="11" style="0"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='width:170px;text-align:center'&gt;Suba el mismo archivo Excel que descarga de la DIAN (Histórico &amp;gt; Descargar listado)&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="ajusteAlAncho" type="boolean" value="true"/>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbArchivoXml">
               <Properties>
+                <Property name="text" type="java.lang.String" value="Archivo XML o .ZIP"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Archivo XML o .ZIP" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtArchivoXml">
               <Properties>
-                <Property name="editable" type="boolean" value="false" />
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="0" />
-                </Property>
+                <Property name="editable" type="boolean" value="false"/>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnExaminarXml">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Examinar" />
+                <Property name="text" type="java.lang.String" value="Examinar"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExaminarXmlActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExaminarXmlActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnSubirXml">
               <Properties>
-                <Property name="text" type="java.lang.String" value="SUBIR Y PROCESAR" />
-                <Property name="toolTipText" type="java.lang.String" value="AttachedDocument (.xml) que envía el proveedor, o un .zip con varios" />
-                <Property name="opaque" type="boolean" value="true" />
+                <Property name="text" type="java.lang.String" value="SUBIR Y PROCESAR"/>
+                <Property name="toolTipText" type="java.lang.String" value="AttachedDocument (.xml) que env&#xed;a el proveedor, o un .zip con varios"/>
+                <Property name="variante" type="java.lang.String" value="PRIMARIO"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSubirXmlActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSubirXmlActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbEventos">
               <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;A cada factura se le env&#xed;an los eventos: &lt;b&gt;Acuse de recibo&lt;/b&gt;, &lt;b&gt;Recibo del bien o servicio&lt;/b&gt; y &lt;b&gt;Aceptaci&#xf3;n expresa&lt;/b&gt;. Los que ya est&#xe9;n registrados no se reenv&#xed;an.&lt;/html&gt;"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="11" style="0" />
+                  <Font name="Arial" size="11" style="0"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='width:430px'&gt;A cada factura se le envían los eventos: &lt;b&gt;Acuse de recibo&lt;/b&gt;, &lt;b&gt;Recibo del bien o servicio&lt;/b&gt; y &lt;b&gt;Aceptación expresa&lt;/b&gt;. Los que ya estén registrados no se reenvían.&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="ajusteAlAncho" type="boolean" value="true"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JProgressBar" name="barraProgreso">
               <Properties>
-                <Property name="stringPainted" type="boolean" value="true" />
+                <Property name="stringPainted" type="boolean" value="true"/>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnCancelar">
               <Properties>
-                <Property name="text" type="java.lang.String" value="CANCELAR" />
-                <Property name="enabled" type="boolean" value="false" />
+                <Property name="text" type="java.lang.String" value="CANCELAR"/>
+                <Property name="enabled" type="boolean" value="false"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCancelarActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCancelarActionPerformed"/>
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrBitacora">
               <AuxValues>
-                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
               </AuxValues>
 
-              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="javax.swing.JTextArea" name="txtBitacora">
                   <Properties>
-                    <Property name="editable" type="boolean" value="false" />
-                    <Property name="columns" type="int" value="20" />
+                    <Property name="editable" type="boolean" value="false"/>
+                    <Property name="columns" type="int" value="20"/>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="12" style="0" />
+                      <Font name="Arial" size="12" style="0"/>
                     </Property>
-                    <Property name="lineWrap" type="boolean" value="true" />
-                    <Property name="rows" type="int" value="5" />
-                    <Property name="wrapStyleWord" type="boolean" value="true" />
+                    <Property name="lineWrap" type="boolean" value="true"/>
+                    <Property name="rows" type="int" value="5"/>
+                    <Property name="wrapStyleWord" type="boolean" value="true"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -268,96 +266,94 @@
           </SubComponents>
         </Container>
         <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="pnlConsultar">
-          <Properties>
-          </Properties>
 
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lbTituloConsultar" max="32767" attributes="0" />
+                          <Component id="lbTituloConsultar" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFechaInicio" max="32767" attributes="0" />
-                                  <Component id="dtFechaInicio" pref="120" max="32767" attributes="0" />
+                                  <Component id="lbFechaInicio" max="32767" attributes="0"/>
+                                  <Component id="dtFechaInicio" pref="119" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFechaFin" max="32767" attributes="0" />
-                                  <Component id="dtFechaFin" pref="120" max="32767" attributes="0" />
+                                  <Component id="lbFechaFin" max="32767" attributes="0"/>
+                                  <Component id="dtFechaFin" pref="119" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbPrefijo" max="32767" attributes="0" />
-                                  <Component id="txtPrefijo" pref="100" max="32767" attributes="0" />
+                                  <Component id="lbPrefijo" max="32767" attributes="0"/>
+                                  <Component id="txtPrefijo" pref="99" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFolio" max="32767" attributes="0" />
-                                  <Component id="txtFolio" pref="98" max="32767" attributes="0" />
+                                  <Component id="lbFolio" max="32767" attributes="0"/>
+                                  <Component id="txtFolio" pref="95" max="32767" attributes="0"/>
                               </Group>
                           </Group>
-                          <Component id="lbCufe" max="32767" attributes="0" />
-                          <Component id="txtCufe" max="32767" attributes="0" />
+                          <Component id="lbCufe" max="32767" attributes="0"/>
+                          <Component id="txtCufe" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNombreEmisor" max="32767" attributes="0" />
-                                  <Component id="cmbEmisor" min="0" pref="245" max="32767" attributes="0" />
+                                  <Component id="lbNombreEmisor" max="32767" attributes="0"/>
+                                  <Component id="cmbEmisor" min="0" pref="242" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0" />
+                              <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNitEmisor" max="32767" attributes="0" />
-                                  <Component id="txtNitEmisor" pref="205" max="32767" attributes="0" />
+                                  <Component id="lbNitEmisor" max="32767" attributes="0"/>
+                                  <Component id="txtNitEmisor" pref="202" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" attributes="0">
-                              <EmptySpace min="0" pref="0" max="32767" attributes="0" />
-                              <Component id="btnConsultar" min="-2" max="-2" attributes="0" />
-                              <EmptySpace min="0" pref="0" max="32767" attributes="0" />
+                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                              <Component id="btnConsultar" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0" />
-                      <Component id="lbTituloConsultar" min="-2" max="-2" attributes="0" />
-                      <EmptySpace min="10" pref="10" max="10" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="lbTituloConsultar" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="10" pref="10" max="10" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="lbFechaInicio" alignment="3" attributes="0" />
-                          <Component id="lbFechaFin" alignment="3" attributes="0" />
-                          <Component id="lbPrefijo" alignment="3" attributes="0" />
-                          <Component id="lbFolio" alignment="3" attributes="0" />
+                          <Component id="lbFechaInicio" alignment="3" attributes="0"/>
+                          <Component id="lbFechaFin" alignment="3" attributes="0"/>
+                          <Component id="lbPrefijo" alignment="3" attributes="0"/>
+                          <Component id="lbFolio" alignment="3" attributes="0"/>
                       </Group>
-                      <EmptySpace min="4" pref="4" max="4" attributes="0" />
+                      <EmptySpace min="4" pref="4" max="4" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="dtFechaInicio" min="-2" pref="28" max="-2" attributes="0" />
-                          <Component id="dtFechaFin" min="-2" pref="28" max="-2" attributes="0" />
-                          <Component id="txtPrefijo" min="-2" pref="28" max="-2" attributes="0" />
-                          <Component id="txtFolio" min="-2" pref="28" max="-2" attributes="0" />
+                          <Component id="dtFechaInicio" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="dtFechaFin" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="txtPrefijo" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="txtFolio" min="-2" pref="28" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="8" pref="8" max="8" attributes="0" />
-                      <Component id="lbCufe" min="-2" max="-2" attributes="0" />
-                      <EmptySpace min="4" pref="4" max="4" attributes="0" />
-                      <Component id="txtCufe" min="-2" pref="28" max="-2" attributes="0" />
-                      <EmptySpace min="8" pref="8" max="8" attributes="0" />
+                      <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+                      <Component id="lbCufe" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="4" pref="4" max="4" attributes="0"/>
+                      <Component id="txtCufe" min="-2" pref="28" max="-2" attributes="0"/>
+                      <EmptySpace min="8" pref="8" max="8" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="lbNombreEmisor" alignment="3" attributes="0" />
-                          <Component id="lbNitEmisor" alignment="3" attributes="0" />
+                          <Component id="lbNombreEmisor" alignment="3" attributes="0"/>
+                          <Component id="lbNitEmisor" alignment="3" attributes="0"/>
                       </Group>
-                      <EmptySpace min="4" pref="4" max="4" attributes="0" />
+                      <EmptySpace min="4" pref="4" max="4" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="cmbEmisor" min="-2" pref="28" max="-2" attributes="0" />
-                          <Component id="txtNitEmisor" min="-2" pref="28" max="-2" attributes="0" />
+                          <Component id="cmbEmisor" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="txtNitEmisor" min="-2" pref="28" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="12" pref="12" max="12" attributes="0" />
-                      <Component id="btnConsultar" min="-2" pref="40" max="-2" attributes="0" />
-                      <EmptySpace max="32767" attributes="0" />
+                      <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+                      <Component id="btnConsultar" min="-2" pref="40" max="-2" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -365,47 +361,47 @@
           <SubComponents>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTituloConsultar">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Consultar"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="20" style="1" />
+                  <Font name="Arial" size="20" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Consultar" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFechaInicio">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Fecha inicio"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Fecha inicio" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFechaFin">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Fecha fin"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Fecha fin" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbPrefijo">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Prefijo"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Prefijo" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFolio">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Folio"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Folio" />
               </Properties>
             </Component>
             <Component class="datechooser.beans.DateChooserCombo" name="dtFechaInicio">
@@ -413,118 +409,90 @@
             <Component class="datechooser.beans.DateChooserCombo" name="dtFechaFin">
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtPrefijo">
-              <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="0" />
-                </Property>
-              </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtPrefijoActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtPrefijoActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFolio">
-              <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="0" />
-                </Property>
-              </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtFolioActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtFolioActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCufe">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="CUFE"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="CUFE" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtCufe">
-              <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="0" />
-                </Property>
-              </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtCufeActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtCufeActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNombreEmisor">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Nombre emisor"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Nombre emisor" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNitEmisor">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="NIT del emisor"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1" />
+                  <Font name="Arial" size="13" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="NIT del emisor" />
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoLista" name="cmbEmisor">
-              <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="0" />
-                </Property>
-              </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNitEmisor">
-              <Properties>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="0" />
-                </Property>
-              </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNitEmisorActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNitEmisorActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnConsultar">
               <Properties>
-                <Property name="text" type="java.lang.String" value="CONSULTAR" />
-                <Property name="opaque" type="boolean" value="true" />
+                <Property name="text" type="java.lang.String" value="CONSULTAR"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnConsultarActionPerformed" />
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnConsultarActionPerformed"/>
               </Events>
             </Component>
           </SubComponents>
         </Container>
         <Container class="Vista.Estilos.Componentes.PanelTarjeta" name="pnlHistorial">
-          <Properties>
-          </Properties>
 
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lbTituloHistorial" max="32767" attributes="0" />
-                          <Component id="scrHistorial" pref="1008" max="32767" attributes="0" />
-                          <Component id="lbTotalRegistros" max="32767" attributes="0" />
+                          <Component id="lbTituloHistorial" max="32767" attributes="0"/>
+                          <Component id="scrHistorial" pref="1008" max="32767" attributes="0"/>
+                          <Component id="lbTotalRegistros" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0" />
-                      <Component id="lbTituloHistorial" min="-2" max="-2" attributes="0" />
-                      <EmptySpace min="6" pref="6" max="6" attributes="0" />
-                      <Component id="scrHistorial" pref="156" max="32767" attributes="0" />
-                      <EmptySpace min="4" pref="4" max="4" attributes="0" />
-                      <Component id="lbTotalRegistros" min="-2" max="-2" attributes="0" />
-                      <EmptySpace max="-2" attributes="0" />
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="lbTituloHistorial" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="6" pref="6" max="6" attributes="0"/>
+                      <Component id="scrHistorial" pref="156" max="32767" attributes="0"/>
+                      <EmptySpace min="4" pref="4" max="4" attributes="0"/>
+                      <Component id="lbTotalRegistros" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -532,56 +500,110 @@
           <SubComponents>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTituloHistorial">
               <Properties>
+                <Property name="horizontalAlignment" type="int" value="0"/>
+                <Property name="text" type="java.lang.String" value="Historial de soportes mercantiles"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="20" style="1" />
+                  <Font name="Arial" size="20" style="1"/>
                 </Property>
-                <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="text" type="java.lang.String" value="Historial de soportes mercantiles" />
               </Properties>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrHistorial">
               <AuxValues>
-                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
               </AuxValues>
 
-              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
                 <Component class="Vista.Estilos.Componentes.TablaEstilo" name="tblHistorial">
                   <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="13" style="0" />
-                    </Property>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="10" rowCount="0">
-                        <Column editable="false" title="Registro" type="java.lang.Object" />
-                        <Column editable="false" title="Documento" type="java.lang.Object" />
-                        <Column editable="false" title="NIT emisor" type="java.lang.Object" />
-                        <Column editable="false" title="Emisor" type="java.lang.Object" />
-                        <Column editable="false" title="Emisión" type="java.lang.Object" />
-                        <Column editable="false" title="Total" type="java.lang.Object" />
-                        <Column editable="false" title="Evento" type="java.lang.Object" />
-                        <Column editable="false" title="Estado" type="java.lang.Object" />
-                        <Column editable="false" title="Detalle" type="java.lang.Object" />
-                        <Column editable="false" title="CUFE" type="java.lang.Object" />
+                        <Column editable="false" title="Registro" type="java.lang.Object"/>
+                        <Column editable="false" title="Documento" type="java.lang.Object"/>
+                        <Column editable="false" title="NIT emisor" type="java.lang.Object"/>
+                        <Column editable="false" title="Emisor" type="java.lang.Object"/>
+                        <Column editable="false" title="Emisi&#xf3;n" type="java.lang.Object"/>
+                        <Column editable="false" title="Total" type="java.lang.Object"/>
+                        <Column editable="false" title="Evento" type="java.lang.Object"/>
+                        <Column editable="false" title="Estado" type="java.lang.Object"/>
+                        <Column editable="false" title="Detalle" type="java.lang.Object"/>
+                        <Column editable="false" title="CUFE" type="java.lang.Object"/>
                       </Table>
                     </Property>
-                    <Property name="rowHeight" type="int" value="24" />
+                    <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                      <TableColumnModel selectionModel="0">
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="140" minWidth="100" prefWidth="120" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="90" minWidth="90" prefWidth="90" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="0" minWidth="0" prefWidth="0" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                      </TableColumnModel>
+                    </Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Arial" size="13" style="0"/>
+                    </Property>
+                    <Property name="rowHeight" type="int" value="24"/>
                     <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
-                      <TableHeader reorderingAllowed="false" resizingAllowed="true" />
+                      <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblHistorialMouseClicked" />
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblHistorialMouseClicked"/>
                   </Events>
                 </Component>
               </SubComponents>
             </Container>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTotalRegistros">
               <Properties>
+                <Property name="text" type="java.lang.String" value=" "/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="12" style="0" />
+                  <Font name="Arial" size="12" style="0"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value=" " />
               </Properties>
             </Component>
           </SubComponents>

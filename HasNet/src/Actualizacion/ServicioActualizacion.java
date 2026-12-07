@@ -7,12 +7,14 @@ import java.net.HttpURLConnection;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -25,6 +27,7 @@ public final class ServicioActualizacion {
     private static final int TIEMPO_CONEXION = 5000;
     private static final int TIEMPO_LECTURA_MANIFIESTO = 8000;
     private static final int TIEMPO_LECTURA_PAQUETE = 30000;
+    private static final String ARCHIVO_ULTIMA_BUSQUEDA = "ultima-busqueda.txt";
 
     private ServicioActualizacion() {
     }
@@ -48,6 +51,23 @@ public final class ServicioActualizacion {
                 : Paths.get(base, "HasNet", "actualizaciones");
         Files.createDirectories(carpeta);
         return carpeta;
+    }
+
+    public static boolean yaSeBuscoHoy() {
+        if (Boolean.getBoolean("hasnet.actualizaciones.forzar")) {
+            return false;
+        }
+        try {
+            Path registro = carpetaDescargas().resolve(ARCHIVO_ULTIMA_BUSQUEDA);
+            return Files.isRegularFile(registro)
+                    && LocalDate.now().toString().equals(new String(Files.readAllBytes(registro), StandardCharsets.UTF_8).trim());
+        } catch (IOException | RuntimeException ex) {
+            return false;
+        }
+    }
+
+    public static void registrarBusqueda() throws IOException {
+        Files.write(carpetaDescargas().resolve(ARCHIVO_ULTIMA_BUSQUEDA), LocalDate.now().toString().getBytes(StandardCharsets.UTF_8));
     }
 
     public static boolean puedeEscribir(Path carpeta) {

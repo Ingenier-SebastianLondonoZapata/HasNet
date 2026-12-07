@@ -41,7 +41,7 @@ public class DaoInventario extends AbstractDao {
     }
 
     private static String consultaBase(String idBodega) {
-        return "(SELECT p.idSistema AS Codigo, p.Codigo AS Codigo1, p.codigoBarras AS codigoBarras, p.Descripcion AS Descripcion, "
+        return "(SELECT p.idSistema AS Codigo, p.Codigo AS Codigo1, p.Descripcion AS Descripcion, "
                 + cantidad("inventario") + ", " + cantidad("fisicoInventario") + ", " + cantidad("inventarioInicial") + ", "
                 + cantidad("compras") + ", " + cantidad("ventas") + ", " + cantidad("notaCredito", "nc") + ", "
                 + cantidad("notaDebito", "nd") + ", " + cantidad("ajusteEntrada") + ", " + cantidad("ajusteSalida") + ", "

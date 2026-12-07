@@ -3503,7 +3503,9 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         modeloDocumentoSoporte.setTipoDocumentoElectronico("SOPORTE_ADQUISICION");
         modeloDocumentoSoporte.setDsResolucionDian(documentosElectronicos.obtenerResolucionDocumento(tblComprobantes));
 
-        documentosElectronicos.construirDatosCliente(modeloDocumentoSoporte, datosCliente);
+        if (!documentosElectronicos.construirDatosCliente(modeloDocumentoSoporte, datosCliente)) {
+            return null;
+        }
 
         if ((txtDiasPlazo.getText().equals("") || txtDiasPlazo.getText().equals("0"))) {
             modeloDocumentoSoporte.setFormaPago("CONTADO");

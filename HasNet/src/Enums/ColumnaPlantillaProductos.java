@@ -6,7 +6,6 @@ import java.util.List;
 public enum ColumnaPlantillaProductos {
 
     CODIGO("Codigo"),
-    CODIGO_BARRAS("Codigo de barras"),
     DESCRIPCION("Descripcion"),
     GRUPO("Grupo"),
     SUBGRUPO("Subgrupo"),

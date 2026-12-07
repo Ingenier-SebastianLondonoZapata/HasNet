@@ -1528,7 +1528,6 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
                 nodo = new ModeloProducto();
                 nodo.setIdSistema("PROD-" + consecutivo);
                 nodo.setCodigo(txtCodigo.getText().replace("'", "//"));
-                nodo.setCodigoBarras("");
                 nodo.setDescripcion(txtDescripcion.getText());
                 nodo.setDescripcionLarga(txtDescripcion.getText());
                 nodo.setGrupo(grupo);

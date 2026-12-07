@@ -17,10 +17,10 @@ public class SquemaProductos {
         List<Object> errores = new ArrayList<>();
         List<Object> alertas = new ArrayList<>();
 
-        if (estaVacio(datos.getCodigo()) && estaVacio(datos.getCodigoBarras())) {
-            errores.add("Debe ingresar el código o el código de barras del producto");
+        if (estaVacio(datos.getCodigo())) {
+            errores.add("Debe ingresar el código del producto");
         } else if (codigoExiste) {
-            errores.add("Ya existe un producto con el código " + codigoPrincipal(datos));
+            errores.add("Ya existe un producto con el código " + datos.getCodigo());
         }
 
         validarComunes(datos, precioPrincipal, costo, referenciaExiste, requiereUnidad, aplicaIva, aplicaImpoconsumo, errores);
@@ -143,10 +143,6 @@ public class SquemaProductos {
         } catch (NumberFormatException e) {
             return null;
         }
-    }
-
-    private String codigoPrincipal(ModeloProducto datos) {
-        return estaVacio(datos.getCodigo()) ? datos.getCodigoBarras() : datos.getCodigo();
     }
 
     private boolean estaVacio(String valor) {

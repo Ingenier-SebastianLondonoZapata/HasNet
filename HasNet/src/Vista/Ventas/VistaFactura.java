@@ -1240,6 +1240,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         tblProductos.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         tblProductos.setMinimumSize(new java.awt.Dimension(105, 203));
         tblProductos.setRowHeight(31);
+        tblProductos.setScrollHorizontalAutomatico(true);
         tblProductos.getTableHeader().setReorderingAllowed(false);
         tblProductos.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -7481,6 +7482,14 @@ public final class VistaFactura extends javax.swing.JPanel {
         return modeloFacturacionElectronica;
     }
 
+    private String codigoProductoElectronico(int fila) {
+        Object codigo = tblProductos.getValueAt(fila, Constantes.COLUMNA_CODIGO_PRODUCTO);
+        if (codigo != null && !codigo.toString().trim().isEmpty()) {
+            return codigo.toString().trim();
+        }
+        return tblProductos.getValueAt(fila, Constantes.COLUMNA_ID_SISTEMA).toString();
+    }
+
     private ModeloDetalleProductos[] obtenerDetalleProductos(String factura) {
 
         List<ModeloDetalleProductos> lineas = new ArrayList<>();
@@ -7488,7 +7497,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         for (int i = 0; i < tblProductos.getRowCount(); i++) {
             ModeloDetalleProductos modeloIndividual = new ModeloDetalleProductos();
             modeloIndividual.setNumeroFactura(factura);
-            modeloIndividual.setCodigoArticulo(tblProductos.getValueAt(i, Constantes.COLUMNA_CODIGO_PRODUCTO).toString());
+            modeloIndividual.setCodigoArticulo(codigoProductoElectronico(i));
             modeloIndividual.setEstandarProducto("UNSPSC");
             modeloIndividual.setDescripcionArticulo(tblProductos.getValueAt(i, Constantes.COLUMNA_DESCRIPCION_PRODUCTO).toString());
             modeloIndividual.setPorcentajeIva(big.getBigDecimal(tblProductos.getValueAt(i, Constantes.COLUMNA_PORCENTAJE_IVA).toString()));
@@ -8275,6 +8284,7 @@ public final class VistaFactura extends javax.swing.JPanel {
     private ModeloDetalleDocumento construirDetalle(int fila) {
         ModeloDetalleDocumento detalle = new ModeloDetalleDocumento();
         detalle.setProducto(valorTexto(tblProductos.getValueAt(fila, 32)));
+        detalle.setCodigoProducto(codigoProductoElectronico(fila));
         detalle.setDescripcion(valorTexto(tblProductos.getValueAt(fila, 1)));
         detalle.setPrecio(valorMoneda(tblProductos.getValueAt(fila, 2)));
         detalle.setCantidad(valorNumerico(tblProductos.getValueAt(fila, 13)));

@@ -6049,7 +6049,7 @@ public class SQL {
 
     public boolean getProdActivo(String usu) {
         String instruccion_sql = "select activo"
-                + " from bdProductos where Codigo = '" + usu + "' OR (codigoBarras = '" + usu + "' and codigoBarras <> '') OR idSistema = '" + usu + "'; ";
+                + " from bdProductos where Codigo = '" + usu + "' OR idSistema = '" + usu + "'; ";
         //columnas de la tabla que se
         String[] colName = {"activo"};
         boolean[] cadena = {false};
@@ -7257,7 +7257,8 @@ public class SQL {
     public static DefaultTableModel modeloRegistrosVentasPlu(Object[][] filas) {
         String columNames[] = {
             "Codigo", "Descripcion", "Valor/Unit", "Cantidad", "Subtotal", "Descuento", "% IVA", "IVA", "% Impo", "Impoconsumo", "Total", "Plu", "Cant2",
-            "Cant", "Descuento", "Detalle", "idProd", "Cod", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"
+            "Cant", "Descuento", "Detalle", "idProd", "Cod", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario",
+            "codigoProducto"
         };
         return new DefaultTableModel(filas, columNames) {
             public boolean isCellEditable(int row, int column) {
@@ -7269,11 +7270,13 @@ public class SQL {
     public DefaultTableModel getRegistrosVentasPlu(String factura) {
         String colName[] = {
             "producto", "descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "porcImpo", "impoconsumo", "total", "plu", "cant2",
-            "cantidadInicial", "descuentoInicial", "detalle", "idProd", "codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"
+            "cantidadInicial", "descuentoInicial", "detalle", "idProd", "codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario",
+            "codigoProducto"
         };
         Object dtDatos[][] = consultarFilas(colName, ConsultaFactura.consulta(ConsultaFactura.columnas("producto", "descripcion", "lista", "cantidad", "subtotal",
                 "descuento", "porcIva", "iva", "porcImpo", "impoconsumo", "total", "plu", "cant2") + ", dd.cant2 AS cantidadInicial, dd.descuento AS descuentoInicial, "
-                + ConsultaFactura.columnas("detalle", "idProd", "Codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"),
+                + ConsultaFactura.columnas("detalle", "idProd", "Codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario",
+                        "codigoProducto"),
                 "d.factura = ?", "ORDER BY dd.idDetalle"), factura);
         return modeloRegistrosVentasPlu(dtDatos);
     }

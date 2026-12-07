@@ -81,7 +81,7 @@ public final class VistaCargarImagenesProducto extends javax.swing.JDialog {
 
         jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel5.setText("NOTA: EL NOMBRE DE LA IMAGEN DEBE SER EL CÓDIGO, EL CÓDIGO DE BARRAS O EL ID DEL PRODUCTO");
+        jLabel5.setText("NOTA: EL NOMBRE DE LA IMAGEN DEBE SER EL CÓDIGO O EL ID DEL PRODUCTO");
 
         tblImagenes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblImagenes.setModel(new javax.swing.table.DefaultTableModel(

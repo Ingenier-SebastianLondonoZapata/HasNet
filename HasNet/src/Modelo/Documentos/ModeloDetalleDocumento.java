@@ -30,6 +30,7 @@ public class ModeloDetalleDocumento {
     private String idProd = "";
     private String detalle = "";
     private String consecutivoLinea;
+    private String codigoProducto;
 
     public int getLinea() {
         return linea;
@@ -237,5 +238,13 @@ public class ModeloDetalleDocumento {
 
     public void setConsecutivoLinea(String consecutivoLinea) {
         this.consecutivoLinea = consecutivoLinea;
+    }
+
+    public String getCodigoProducto() {
+        return codigoProducto;
+    }
+
+    public void setCodigoProducto(String codigoProducto) {
+        this.codigoProducto = codigoProducto;
     }
 }

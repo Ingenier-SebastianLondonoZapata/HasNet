@@ -1,24 +1,21 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Enums;
 
-/**
- *
- * @author sebastian.londono
- */
 public class enumTipoIdentificacion {
 
     public enum TipoIdentificacion {
 
-        CC("Cédula de ciudadanía", "CEDULA_CIUDADANIA"),
-        CE("Cédula de extranjería", "CEDULA_EXTRANJERIA"),
         RC("Registro civil", "REGISTRO_CIVIL"),
         TI("Tarjeta de identidad", "TARJETA_IDENTIDAD"),
+        CC("Cédula de ciudadanía", "CEDULA_CIUDADANIA"),
+        TE("Tarjeta de extranjería", "TARJETA_EXTRANJERIA"),
+        CE("Cédula de extranjería", "CEDULA_EXTRANJERIA"),
+        NIT("Nit", "NIT"),
         PA("Pasaporte", "PASAPORTE"),
-        NIT("Nit", "NIT");
+        DIE("Documento de identificación extranjero", "DOC_ID_EXTRANJERO"),
+        PEP("Permiso especial de permanencia", "PEP"),
+        PPT("Permiso por protección temporal", "PPT"),
+        NIT_OTRO_PAIS("Nit de otro país", "NIT_OTRO_PAIS"),
+        NUIP("Número único de identificación", "NUIP");
 
         String tipo;
         String descripcion;
@@ -38,21 +35,24 @@ public class enumTipoIdentificacion {
     }
 
     public static String obtenerTipoIdentificacion(String descripcion) {
-        String tipoIdentificacion = "";
-        if (descripcion.equals("Cédula de ciudadanía")) {
-            tipoIdentificacion = "CEDULA_CIUDADANIA";
-        } else if (descripcion.equals("Nit")) {
-            tipoIdentificacion = "NIT";
-        } else if (descripcion.equals("Registro civil")) {
-            tipoIdentificacion = "REGISTRO_CIVIL";
-        } else if (descripcion.equals("Tarjeta de identidad")) {
-            tipoIdentificacion = "TARJETA_IDENTIDAD";
-        } else if (descripcion.equals("Cédula de extranjería")) {
-            tipoIdentificacion = "CEDULA_EXTRANJERIA";
-        } else if (descripcion.equals("Pasaporte")) {
-            tipoIdentificacion = "PASAPORTE";
-        }
+        TipoIdentificacion tipo = buscar(descripcion);
+        return tipo == null ? "" : tipo.getDescripcion();
+    }
 
-        return tipoIdentificacion;
+    public static boolean esNit(String descripcion) {
+        TipoIdentificacion tipo = buscar(descripcion);
+        return tipo == TipoIdentificacion.NIT || tipo == TipoIdentificacion.NIT_OTRO_PAIS;
+    }
+
+    private static TipoIdentificacion buscar(String descripcion) {
+        if (descripcion == null) {
+            return null;
+        }
+        for (TipoIdentificacion tipo : TipoIdentificacion.values()) {
+            if (tipo.getValue().equalsIgnoreCase(descripcion.trim())) {
+                return tipo;
+            }
+        }
+        return null;
     }
 }

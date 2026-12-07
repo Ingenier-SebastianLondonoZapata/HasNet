@@ -279,13 +279,11 @@
                                               </Group>
                                               <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="lbCodigoBarras" min="-2" max="-2" attributes="0"/>
                                                   <Component id="lbCelular" min="-2" max="-2" attributes="0"/>
                                                   <Component id="lbTelefono2" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="txtCodigoBarras" min="120" pref="240" max="32767" attributes="0"/>
                                                   <Component id="cmbSubgrupo" min="120" pref="240" max="32767" attributes="0"/>
                                                   <Group type="102" attributes="0">
                                                       <Component id="rdInventarioSI" min="-2" max="-2" attributes="0"/>
@@ -314,8 +312,6 @@
                               <Group type="103" groupAlignment="2" attributes="0">
                                   <Component id="lbNit" alignment="2" min="-2" max="-2" attributes="0"/>
                                   <Component id="txtCodigo" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
-                                  <Component id="lbCodigoBarras" alignment="2" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtCodigoBarras" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="2" attributes="0">
@@ -371,29 +367,6 @@
                       <Events>
                         <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtCodigoKeyTyped"/>
                         <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtCodigoKeyReleased"/>
-                      </Events>
-                    </Component>
-                    <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCodigoBarras">
-                      <Properties>
-                        <Property name="text" type="java.lang.String" value="Codigo de barras:"/>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Arial" size="16" style="0"/>
-                        </Property>
-                      </Properties>
-                      <Events>
-                        <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lbCodigoBarrasMouseClicked"/>
-                      </Events>
-                    </Component>
-                    <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtCodigoBarras">
-                      <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Arial" size="12" style="0"/>
-                        </Property>
-                        <Property name="name" type="java.lang.String" value="Referencia" noResource="true"/>
-                      </Properties>
-                      <Events>
-                        <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtCodigoBarrasKeyTyped"/>
-                        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtCodigoBarrasKeyReleased"/>
                       </Events>
                     </Component>
                     <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbRazon">
@@ -914,28 +887,16 @@
                                       </Group>
                                       <Component id="lbDepartamento2" min="-2" pref="28" max="-2" attributes="0"/>
                                   </Group>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" attributes="0">
-                                          <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="1" attributes="0">
-                                              <Component id="lbImpoCompra" alignment="1" min="-2" pref="31" max="-2" attributes="0"/>
-                                              <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                                  <Component id="txtIvaCompra" max="32767" attributes="0"/>
-                                                  <Component id="lbIvaCompra" pref="31" max="32767" attributes="0"/>
-                                              </Group>
-                                          </Group>
-                                          <EmptySpace min="-2" pref="13" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <EmptySpace min="-2" pref="4" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="txtImpoconsumoCompra" alignment="1" pref="32" max="32767" attributes="0"/>
-                                              <Component id="txtMinimo" alignment="1" max="32767" attributes="0"/>
-                                              <Component id="lbCupo1" alignment="1" max="32767" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      </Group>
+                                  <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="2" attributes="0">
+                                      <Component id="lbIvaCompra" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                                      <Component id="txtIvaCompra" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                                      <Component id="lbImpoCompra" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                                      <Component id="txtImpoconsumoCompra" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                                      <Component id="lbCupo1" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                                      <Component id="txtMinimo" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
                                   </Group>
+                                  <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="2" attributes="0">
                                       <Component id="lbTelefono3" alignment="2" min="-2" max="-2" attributes="0"/>
                                       <Component id="txtPorcentaje" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
@@ -1081,7 +1042,7 @@
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Punto minimo:"/>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Arial" size="16" style="0"/>
+                              <Font name="Arial" size="16" style="1"/>
                             </Property>
                           </Properties>
                         </Component>

@@ -51,9 +51,6 @@ public class ServicioCargaFotosProductos {
             registrar(indice, producto.getIdSistema(), producto);
         }
         for (ProductoImagen producto : productos) {
-            registrar(indice, producto.getCodigoBarras(), producto);
-        }
-        for (ProductoImagen producto : productos) {
             registrar(indice, producto.getCodigo(), producto);
         }
 

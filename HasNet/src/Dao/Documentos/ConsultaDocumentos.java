@@ -28,7 +28,7 @@ public final class ConsultaDocumentos {
     private static final Set<String> DETALLE = new HashSet<>(Arrays.asList(
             "producto", "lista", "cantidad", "descuento", "total", "iva", "subtotal", "impoconsumo", "utilidad", "porcDescuento",
             "descripcion", "plu", "cant2", "estado", "porcIva", "porcImpo", "tercero", "utilidad1", "lote",
-            "idProd", "costo", "rango", "detalle"));
+            "idProd", "costo", "rango", "detalle", "codigoProducto"));
 
     private static final Map<String, String> CONSTANTES = new HashMap<>();
 

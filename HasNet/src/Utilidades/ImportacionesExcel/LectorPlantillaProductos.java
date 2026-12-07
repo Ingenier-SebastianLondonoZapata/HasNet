@@ -78,7 +78,7 @@ public final class LectorPlantillaProductos {
 
             Double numero = hoja.numero(indice, fila);
             if (numero != null) {
-                boolean esCodigo = columna == ColumnaPlantillaProductos.CODIGO || columna == ColumnaPlantillaProductos.CODIGO_BARRAS;
+                boolean esCodigo = columna == ColumnaPlantillaProductos.CODIGO;
                 valores[columna.ordinal()] = esCodigo ? (Object) new BigDecimal(numero).toBigInteger().toString() : (Object) numero;
             } else {
                 valores[columna.ordinal()] = contenido;

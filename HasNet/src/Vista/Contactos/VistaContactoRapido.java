@@ -242,7 +242,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         String fecha = new metodosGenerales().fechaConsulta(metodosGenerales.fecha());
         TipoContacto tipoContacto = TipoContacto.desdeValor(seleccion(cmbTipoContacto));
         String tipoIdentificacion = seleccion(cmbTipoIdentificacion);
-        boolean esNit = TIPO_IDENTIFICACION_NIT.equals(tipoIdentificacion);
+        boolean esNit = enumTipoIdentificacion.esNit(tipoIdentificacion);
         String nombre = txtNombre.getText().trim().toUpperCase();
         NombreContacto partes = NombreContacto.repartir(nombre);
 
@@ -399,7 +399,7 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         lbTipoIdentificacion.setText("Tipo de identificación:");
 
         cmbTipoIdentificacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        cmbTipoIdentificacion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Cédula de ciudadanía", "Nit", "Cédula de extranjería", "Pasaporte", "Registro civil", "Tarjeta de identidad", "Adulto sin identificación", "Menor sin identificación", "Número único de identificación" }));
+        cmbTipoIdentificacion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Cédula de ciudadanía", "Nit", "Cédula de extranjería", "Pasaporte", "Tarjeta de extranjería", "Documento de identificación extranjero", "Permiso especial de permanencia", "Permiso por protección temporal", "Nit de otro país", "Registro civil", "Tarjeta de identidad", "Adulto sin identificación", "Menor sin identificación", "Número único de identificación" }));
 
         lbIdentificacion.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbIdentificacion.setText("Identificación:");

@@ -14,7 +14,6 @@ public final class MapeadorProducto {
 
         nodo.setIdSistema(rs.getString("idSistema"));
         nodo.setCodigo(rs.getString("codigo"));
-        nodo.setCodigoBarras(rs.getString("codigoBarras"));
         nodo.setDescripcion(rs.getString("Descripcion"));
         nodo.setGrupo(rs.getString("Grupo"));
         nodo.setSubgrupo(rs.getString("Sub_grupo"));

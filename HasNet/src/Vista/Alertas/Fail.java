@@ -20,8 +20,9 @@ public class Fail extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         
+        AjustadorTextoAlerta.ajustarMensaje(lbMensaje, message, 560);
+        pack();
         this.setLocationRelativeTo(null);
-        AjustadorTextoAlerta.ajustar(lbMensaje, message, 560, 58);
     }
 
     /**
@@ -109,7 +110,7 @@ public class Fail extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
-                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );

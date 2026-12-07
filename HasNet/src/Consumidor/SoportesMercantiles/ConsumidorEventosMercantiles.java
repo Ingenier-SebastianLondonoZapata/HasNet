@@ -43,7 +43,9 @@ public class ConsumidorEventosMercantiles {
     }
 
     String crearJSON(DocumentoMercantil documento, EventoMercantil evento) throws JSONException {
-        JSONObject json = new JSONObject().put("portal", PORTAL);
+        JSONObject json = new JSONObject()
+                .put("canal", instancias.getCanalFacturacion())
+                .put("portal", PORTAL);
         if (documento.tieneXml()) {
             json.put("xmlattachdocumentb64", documento.getXmlBase64());
         } else {

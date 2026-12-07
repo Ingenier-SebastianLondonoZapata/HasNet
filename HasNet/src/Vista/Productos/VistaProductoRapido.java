@@ -220,7 +220,6 @@ public class VistaProductoRapido extends javax.swing.JDialog {
         ModeloProducto datos = new ModeloProducto();
         datos.setIdSistema("");
         datos.setCodigo(txtCodigo.getText().trim().replace("'", "//"));
-        datos.setCodigoBarras("");
         datos.setDescripcion(descripcion);
         datos.setDescripcionLarga(descripcion);
         datos.setGrupo(vacioANulo(codigoSeleccionado(cmbGrupo)));

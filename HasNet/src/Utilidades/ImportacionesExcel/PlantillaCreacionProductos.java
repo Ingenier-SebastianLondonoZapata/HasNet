@@ -2,6 +2,7 @@ package Utilidades.ImportacionesExcel;
 
 import Dao.Productos.DaoGrupo;
 import Dao.Productos.DaoProducto;
+import Enums.ColumnaPlantillaProductos;
 import Utilidades.Constantes;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -14,14 +15,12 @@ import org.apache.poi.ss.usermodel.CellType;
 
 public class PlantillaCreacionProductos implements DescargadorPlantillas.Personalizador {
 
-    private static final int COLUMNA_GRUPO = 3;
-    private static final int COLUMNA_SUBGRUPO = 4;
-    private static final int COLUMNA_UNIDAD = 5;
-    private static final int COLUMNA_IVA = 8;
-    private static final int COLUMNA_IMPOCONSUMO = 9;
     private static final int OPCIONES_TIPO = 0;
     private static final int OPCIONES_IVA = 1;
     private static final int OPCIONES_IMPOCONSUMO = 2;
+    private static final int OPCIONES_GRUPO = 3;
+    private static final int OPCIONES_SUBGRUPO = 4;
+    private static final int OPCIONES_UNIDAD = 5;
     private static final int FILAS_OPCIONES_A_LIMPIAR = 50;
     private static final int PRIMERA_FILA_DATOS = 1;
     private static final int ULTIMA_FILA_DATOS = 1001;
@@ -75,21 +74,30 @@ public class PlantillaCreacionProductos implements DescargadorPlantillas.Persona
     }
 
     void agregarDatosDelSistema(HSSFWorkbook libro, ConvertidorXlsx xlsx, List<String> grupos, List<String> subgrupos, List<String> unidades) {
+        HSSFSheet hoja = libro.getSheetAt(0);
         HSSFSheet opciones = libro.getSheetAt(1);
 
-        escribirOpciones(opciones, COLUMNA_GRUPO, "Grupos", grupos);
-        escribirOpciones(opciones, COLUMNA_SUBGRUPO, "Subgrupos", subgrupos);
-        escribirOpciones(opciones, COLUMNA_UNIDAD, "Unidades de medida", unidades);
+        escribirOpciones(opciones, OPCIONES_GRUPO, "Grupos", grupos);
+        escribirOpciones(opciones, OPCIONES_SUBGRUPO, "Subgrupos", subgrupos);
+        escribirOpciones(opciones, OPCIONES_UNIDAD, "Unidades de medida", unidades);
         escribirTarifas(opciones, OPCIONES_IVA, "Tipos de ivas", Constantes.TARIFAS_IVAS_PERMITIDOS);
         escribirTarifas(opciones, OPCIONES_IMPOCONSUMO, "Tipos de impoconsumo", Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS);
 
-        agregarLista(xlsx, opciones, COLUMNA_GRUPO, COLUMNA_GRUPO, grupos.size(), "Grupo", "Seleccione una opción de la lista.");
-        agregarLista(xlsx, opciones, COLUMNA_SUBGRUPO, COLUMNA_SUBGRUPO, subgrupos.size(), "Subgrupo", "Seleccione una opción de la lista.");
-        agregarLista(xlsx, opciones, COLUMNA_UNIDAD, COLUMNA_UNIDAD, unidades.size(), "Unidad de medida", "Seleccione una opción de la lista.");
-        agregarLista(xlsx, opciones, COLUMNA_IVA, OPCIONES_IVA, Constantes.TARIFAS_IVAS_PERMITIDOS.size(), "% Iva",
-                "Seleccione una tarifa de IVA de la lista: " + Constantes.TARIFAS_IVAS_PERMITIDOS);
-        agregarLista(xlsx, opciones, COLUMNA_IMPOCONSUMO, OPCIONES_IMPOCONSUMO, Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS.size(), "% Impoconsumo",
+        agregarLista(xlsx, opciones, columna(hoja, ColumnaPlantillaProductos.GRUPO), OPCIONES_GRUPO, grupos.size(),
+                "Grupo", "Seleccione una opción de la lista.");
+        agregarLista(xlsx, opciones, columna(hoja, ColumnaPlantillaProductos.SUBGRUPO), OPCIONES_SUBGRUPO, subgrupos.size(),
+                "Subgrupo", "Seleccione una opción de la lista.");
+        agregarLista(xlsx, opciones, columna(hoja, ColumnaPlantillaProductos.UNIDAD_MEDIDA), OPCIONES_UNIDAD, unidades.size(),
+                "Unidad de medida", "Seleccione una opción de la lista.");
+        agregarLista(xlsx, opciones, columna(hoja, ColumnaPlantillaProductos.IVA), OPCIONES_IVA, Constantes.TARIFAS_IVAS_PERMITIDOS.size(),
+                "% Iva", "Seleccione una tarifa de IVA de la lista: " + Constantes.TARIFAS_IVAS_PERMITIDOS);
+        agregarLista(xlsx, opciones, columna(hoja, ColumnaPlantillaProductos.IMPOCONSUMO), OPCIONES_IMPOCONSUMO,
+                Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS.size(), "% Impoconsumo",
                 "Seleccione una tarifa de impoconsumo de la lista: " + Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS);
+    }
+
+    private int columna(HSSFSheet hoja, ColumnaPlantillaProductos columna) {
+        return columna(hoja, columna.getEncabezado());
     }
 
     private void escribirOpciones(HSSFSheet opciones, int columna, String titulo, List<String> valores) {
@@ -146,7 +154,7 @@ public class PlantillaCreacionProductos implements DescargadorPlantillas.Persona
     }
 
     private void agregarLista(ConvertidorXlsx xlsx, HSSFSheet opciones, int columna, int columnaOpciones, int cantidad, String titulo, String mensaje) {
-        if (cantidad == 0) {
+        if (cantidad == 0 || columna < 0) {
             return;
         }
         xlsx.validacionLista(0, ConvertidorXlsx.rangoColumna(columna, PRIMERA_FILA_DATOS, ULTIMA_FILA_DATOS),

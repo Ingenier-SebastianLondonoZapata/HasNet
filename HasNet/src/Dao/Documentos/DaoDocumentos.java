@@ -39,7 +39,7 @@ public class DaoDocumentos {
 
     private static final String COLUMNAS_DETALLE = "idDocumento, linea, producto, descripcion, lista, cantidad, cant2, plu, "
             + "descuento, porcDescuento, subtotal, iva, porcIva, impoconsumo, porcImpo, total, utilidad, utilidad1, costo, "
-            + "estado, tercero, preparacion, rango, lote, idProd, detalle, consecutivoLinea";
+            + "estado, tercero, preparacion, rango, lote, idProd, detalle, consecutivoLinea, codigoProducto";
 
     private Connection conexion() {
         return MySql_connection.getInstancia(Constantes.BASE_DATOS_PRINCIPAL).getConnection();
@@ -398,7 +398,7 @@ public class DaoDocumentos {
                 l.getPlu(), l.getDescuento(), l.getPorcentajeDescuento(), l.getSubtotal(), l.getIva(), l.getPorcentajeIva(),
                 l.getImpoconsumo(), l.getPorcentajeImpoconsumo(), l.getTotal(), l.getUtilidad(), l.getUtilidad1(), l.getCosto(),
                 l.getEstado(), l.getTercero(), l.getPreparacion(), l.getRango(), l.getLote(),
-                l.getIdProd(), l.getDetalle(), l.getConsecutivoLinea());
+                l.getIdProd(), l.getDetalle(), l.getConsecutivoLinea(), l.getCodigoProducto());
     }
 
     private boolean actualizar(String sql, List<Object> parametros, String mensajeError) {

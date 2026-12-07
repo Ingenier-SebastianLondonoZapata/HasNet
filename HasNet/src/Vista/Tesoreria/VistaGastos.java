@@ -1877,7 +1877,9 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         modeloDocumentoSoporte.setTipoDocumentoElectronico("SOPORTE_ADQUISICION");
         modeloDocumentoSoporte.setDsResolucionDian(obtenerResolucionDocumentoSoporte());
 
-        documentosElectronicos.construirDatosCliente(modeloDocumentoSoporte, datosCliente);
+        if (!documentosElectronicos.construirDatosCliente(modeloDocumentoSoporte, datosCliente)) {
+            return null;
+        }
 
         if (big.getMoneda(txtCheque.getText()).compareTo(BigDecimal.ZERO) > 0 || big.getMoneda(txtBanco.getText()).compareTo(BigDecimal.ZERO) > 0) {
             modeloDocumentoSoporte.setFormaPago("CONTADO");

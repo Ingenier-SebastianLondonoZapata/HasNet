@@ -29,7 +29,7 @@ public class DaoProducto extends AbstractDao {
     private static final Logger LOGGER = Logger.getLogger(DaoProducto.class.getName());
 
     private static final String[] COLUMNAS_ESCRITURA = {
-        "codigo", "codigoBarras", "Descripcion", "Grupo", "Sub_grupo", "Proveedor", "Usuario", "unidad", "referencia", "ubicacion1",
+        "codigo", "Descripcion", "Grupo", "Sub_grupo", "Proveedor", "Usuario", "unidad", "referencia", "ubicacion1",
         "terminal", "claseBuscador", "manejaInventario", "porcentaje", "cubicaje", "peso",
         "codContable", "codArancel", "tipoProducto", "cantMedida", "marca", "tipoProd", "lenteMarco", "adesivo", "color", "empaque",
         "composicion", "rmb", "indVentas", "descripcionLarga"};
@@ -37,7 +37,7 @@ public class DaoProducto extends AbstractDao {
     private static final String[] COLUMNAS_NUMERICAS = {
         "IVA", "L1", "minimo", "costo", "minima", "maxima", "ponderado", "impoconsumoVenta"};
 
-    private static final String COLUMNAS_PRODUCTO = "idSistema, codigo, codigoBarras, Descripcion, Grupo, Sub_grupo, Proveedor, IVA, L1, Usuario, minimo, "
+    private static final String COLUMNAS_PRODUCTO = "idSistema, codigo, Descripcion, Grupo, Sub_grupo, Proveedor, IVA, L1, Usuario, minimo, "
             + "unidad, referencia, costo, minima, maxima, ubicacion1, ponderado, terminal, claseBuscador, manejaInventario, porcentaje, "
             + "cubicaje, peso, codContable, codArancel, tipoProducto, cantMedida, marca, tipoProd, lenteMarco, adesivo, color, empaque, "
             + "composicion, rmb, indVentas, impoconsumoVenta, descripcionLarga";
@@ -47,7 +47,7 @@ public class DaoProducto extends AbstractDao {
     private final DaoInventario daoInventario = new DaoInventario();
     private final DaoListaPrecio daoListaPrecio = new DaoListaPrecio();
 
-    private static final String[] COLUMNAS_BUSQUEDA = {"Codigo", "codigoBarras", "idSistema"};
+    private static final String[] COLUMNAS_BUSQUEDA = {"Codigo", "idSistema"};
 
     private static final String CONDICION_BUSQUEDA = construirCondicionBusqueda();
 
@@ -295,7 +295,7 @@ public class DaoProducto extends AbstractDao {
 
     private List<Object> valoresEscritura(ModeloProducto n) {
         return Arrays.<Object>asList(
-                n.getCodigo(), n.getCodigoBarras(), n.getDescripcion(), n.getGrupo(), n.getSubgrupo(), n.getProveedor(), n.getUsuario(), n.getUnd(),
+                n.getCodigo(), n.getDescripcion(), n.getGrupo(), n.getSubgrupo(), n.getProveedor(), n.getUsuario(), n.getUnd(),
                 n.getReferencia(), n.getUbicacion1(), n.getTerminal(), n.getClaseBuscador(), n.getManejaInventario(), n.getPorcentaje(), n.getCubicaje(), n.getPeso(),
                 n.getCodContable(), n.getCodArancel(), n.getTipoProducto(), n.getCantMedida(), n.getMarca(), n.getTipoProd(), n.getLenteMarco(),
                 n.getAdesivo(), n.getColor(), n.getEmpaque(), n.getComposicion(), n.getRmb(), n.getIndVentas(), n.getDescripcionLarga());
@@ -309,10 +309,10 @@ public class DaoProducto extends AbstractDao {
     }
 
     public boolean estaInactivo(String codigo) throws SQLException {
-        String sql = "SELECT activo FROM bdProductos WHERE Codigo = ? OR (codigoBarras = ? AND codigoBarras <> '') OR idSistema = ? LIMIT 1";
+        String sql = "SELECT activo FROM bdProductos WHERE Codigo = ? OR idSistema = ? LIMIT 1";
 
         try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
-            for (int i = 1; i <= 3; i++) {
+            for (int i = 1; i <= 2; i++) {
                 ps.setString(i, codigo);
             }
 
@@ -323,7 +323,7 @@ public class DaoProducto extends AbstractDao {
     }
 
     public List<ProductoImagen> obtenerProductosParaImagenes() throws SQLException {
-        String sql = "SELECT idSistema, Codigo, codigoBarras, descripcion FROM " + Tablas.PRODUCTOS.getNombre();
+        String sql = "SELECT idSistema, Codigo, descripcion FROM " + Tablas.PRODUCTOS.getNombre();
         List<ProductoImagen> productos = new ArrayList<>();
 
         try (PreparedStatement ps = getConnection().prepareStatement(sql);
@@ -332,7 +332,6 @@ public class DaoProducto extends AbstractDao {
                 productos.add(new ProductoImagen(
                         rs.getString("idSistema"),
                         rs.getString("Codigo"),
-                        rs.getString("codigoBarras"),
                         rs.getString("descripcion")));
             }
         }

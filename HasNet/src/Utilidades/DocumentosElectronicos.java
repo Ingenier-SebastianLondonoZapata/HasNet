@@ -13,15 +13,22 @@ public class DocumentosElectronicos {
     private final Instancias instancias = Instancias.getInstancias();
 
     public boolean construirDatosCliente(DatosClienteAsignable documento, ModeloContacto datosCliente) {
+        String tipoIdentificacion = enumTipoIdentificacion.obtenerTipoIdentificacion(datosCliente.getTipo());
+        if (tipoIdentificacion.isEmpty()) {
+            ControladorAlertas.alertFail("El tipo de identificación del cliente (" + datosCliente.getTipo()
+                    + ") no es válido para documentos electrónicos, modifíquelo en Contactos");
+            return false;
+        }
+
         documento.setEmailCliente(datosCliente.getEmail());
-        documento.setTipoIdentificacionCliente(enumTipoIdentificacion.obtenerTipoIdentificacion(datosCliente.getTipo()));
+        documento.setTipoIdentificacionCliente(tipoIdentificacion);
         documento.setIdentificacionCliente(datosCliente.getId().split("-")[0]);
         documento.setDigitoVerificacionCliente(datosCliente.getId().split("-")[1]);
         documento.setCodigoPostalCliente(datosCliente.getCodigoPostal());
         documento.setTipoPersonaCliente(enumTipoPersona.obtenerTipoPersona(datosCliente.getNaturaleza()));
         documento.setRegimenCliente(Constantes.obtenerRegimen(datosCliente.isResponsableIva()));
 
-        if (datosCliente.getTipo().equals(enumTipoIdentificacion.TipoIdentificacion.NIT.getValue())) {
+        if (enumTipoIdentificacion.esNit(datosCliente.getTipo())) {
             documento.setNombresCliente(datosCliente.getNombre());
             documento.setPrimerApellido(datosCliente.getNombre());
         } else {

@@ -18,8 +18,7 @@ public final class AlertList extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
 
-        this.setLocationRelativeTo(null);
-        AjustadorTextoAlerta.ajustar(lbMensaje, message, 560, 58);
+        AjustadorTextoAlerta.ajustarMensaje(lbMensaje, message, 560);
         tblDetalles.getColumnModel().getColumn(0).setCellRenderer(new CortarLineaTabla());
 
         if (!conRespuesta) {
@@ -27,6 +26,8 @@ public final class AlertList extends javax.swing.JDialog {
         }
 
         cargarListadoDetalles(listadoDetalles);
+        pack();
+        this.setLocationRelativeTo(null);
     }
 
     @SuppressWarnings("unchecked")
@@ -144,7 +145,7 @@ public final class AlertList extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 364, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)

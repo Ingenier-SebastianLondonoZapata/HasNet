@@ -77,7 +77,11 @@ public final class CatalogoMigraciones {
                     "ALTER TABLE bdMaestraImpresiones ADD COLUMN IF NOT EXISTS numeroCopiasNotaCredito INT(11) NOT NULL DEFAULT 0"),
             new Migracion("2026.12.04-permisos-nota-debito",
                     "UPDATE bdUsuario SET notasDebito = 1 WHERE notasCredito = 1",
-                    "UPDATE bdUsuario SET reporteNotasDebito = 1 WHERE reporteNotasCredito = 1")
+                    "UPDATE bdUsuario SET reporteNotasDebito = 1 WHERE reporteNotasCredito = 1"),
+            new Migracion("2026.12.07-eliminar-codigo-barras-productos",
+                    "ALTER TABLE bdProductos DROP COLUMN IF EXISTS codigoBarras"),
+            new Migracion("2026.12.07-codigo-producto-detalle-documentos",
+                    "ALTER TABLE bdDocumentosDetalle ADD COLUMN IF NOT EXISTS codigoProducto VARCHAR(255) CHARACTER SET utf8 NULL DEFAULT NULL AFTER producto")
     ));
 
     public static final class Consultas {
