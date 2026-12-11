@@ -70,6 +70,7 @@ public class controladorCrearJSON {
                 .put("descuentoTotal", modeloDocumentoSoporte.getDescuentoTotal())
                 .put("cargoTotal", modeloDocumentoSoporte.getCargoTotal())
                 .put("valorNeto", modeloDocumentoSoporte.getValorNeto())
+                .put("dsObservacion", modeloDocumentoSoporte.getDsObservacion())
                 
                 .put("cargosDescuentos", listadoDescuentos)      
                 .put("impuestosRetenciones", listadoImpuestosFactura)

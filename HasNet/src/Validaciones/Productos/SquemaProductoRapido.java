@@ -23,6 +23,8 @@ public class SquemaProductoRapido {
             errores.add("Debe ingresar la descripción");
         } else if (datos.getDescripcion().length() > LONGITUD_MAXIMA_DESCRIPCION) {
             errores.add("La descripción no puede superar " + LONGITUD_MAXIMA_DESCRIPCION + " caracteres");
+        } else if (ReglasDescripcionProducto.errorDescripcion(datos.getDescripcion()) != null) {
+            errores.add(ReglasDescripcionProducto.errorDescripcion(datos.getDescripcion()));
         }
 
         if (precioVenta == null) {

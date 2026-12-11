@@ -13,7 +13,7 @@ import Modelo.DocumentosElectronicos.ModeloDescuentos;
 import Modelo.DocumentosElectronicos.ModeloDetalleImpuestos;
 import Modelo.DocumentosElectronicos.ModeloDetalleProductos;
 import Modelo.Maestra.ModeloResolucion;
-import clases.Egresos.ndEgreso;
+import Modelo.Egresos.ModeloEgreso;
 import Modelo.Egresos.ModeloDetalleEgreso;
 import clases.Instancias;
 import Modelo.Contactos.ModeloContacto;
@@ -53,6 +53,8 @@ public class VistaGastos extends javax.swing.JInternalFrame {
 
     private final DaoResoluciones daoResoluciones = new DaoResoluciones();
     private final DaoEgresos daoEgresos = new DaoEgresos();
+    private static final int MAXIMO_OBSERVACIONES = 300;
+    private String documentoSoporteEmitido;
 
     private final DocumentosElectronicos documentosElectronicos = new DocumentosElectronicos();
     private final ConsumidorDocumentoSoporte consumidorDocumentoSoporte = new ConsumidorDocumentoSoporte();
@@ -147,6 +149,32 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         configurarColumnasImpuesto();
         txtTotal.addPropertyChangeListener("text", e -> lbTotalPie.setText("TOTAL " + txtTotal.getText()));
         lbTotalPie.setText("TOTAL " + txtTotal.getText());
+        mostrarTextoCompletoAlPasarMouse(txtDireccion);
+        mostrarTextoCompletoAlPasarMouse(txtNombreCliente);
+    }
+
+    private void mostrarTextoCompletoAlPasarMouse(JTextField campo) {
+        campo.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                actualizar();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                actualizar();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                actualizar();
+            }
+
+            private void actualizar() {
+                String texto = campo.getText().trim();
+                campo.setToolTipText(texto.isEmpty() ? null : texto);
+            }
+        });
     }
 
     private ActionListener accion(final String opc) {
@@ -222,6 +250,10 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         lbAyudaTipoGasto = new Vista.Estilos.Componentes.Etiqueta();
         cmbTipoEgreso = new Vista.Estilos.Componentes.CampoLista();
         jSeparator1 = new javax.swing.JSeparator();
+        lbObservaciones = new Vista.Estilos.Componentes.Etiqueta();
+        lbCaracteres = new Vista.Estilos.Componentes.Etiqueta();
+        scrObservaciones = new javax.swing.JScrollPane();
+        txtObservaciones = new javax.swing.JTextArea();
         jSeparator2 = new javax.swing.JSeparator();
         jtblComprobantes = new javax.swing.JScrollPane();
         tblComprobantes = new Vista.Estilos.Componentes.TablaEstilo();
@@ -541,14 +573,37 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         lbLetras1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbLetras1.setOpaque(true);
 
+        lbAyudaTipoGasto.setForeground(new java.awt.Color(52, 152, 219));
         lbAyudaTipoGasto.setIcon(new Vista.Estilos.IconoAccion(Vista.Estilos.IconoAccion.Tipo.AYUDA, new java.awt.Color(52, 152, 219)));
+        lbAyudaTipoGasto.setHorizontalTextPosition(javax.swing.SwingConstants.LEADING);
+        lbAyudaTipoGasto.setText("¿Cuál elijo?");
         lbAyudaTipoGasto.setToolTipText("<html><b>LOCAL:</b> gasto visible en el cuadre de caja.<br><b>GENERAL:</b> gasto no visible en el cuadre de caja.</html>");
+        lbAyudaTipoGasto.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
         cmbTipoEgreso.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "LOCAL", "GENERAL" }));
         cmbTipoEgreso.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbTipoEgreso.setName("Tipo"); // NOI18N
 
         jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
+
+        lbObservaciones.setText("Observaciones");
+        lbObservaciones.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        lbCaracteres.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lbCaracteres.setText("300");
+        lbCaracteres.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+
+        txtObservaciones.setColumns(20);
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtObservaciones.setLineWrap(true);
+        txtObservaciones.setRows(2);
+        txtObservaciones.setWrapStyleWord(true);
+        txtObservaciones.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtObservacionesKeyReleased(evt);
+            }
+        });
+        scrObservaciones.setViewportView(txtObservaciones);
 
         jSeparator2.setForeground(new java.awt.Color(221, 226, 232));
         jSeparator2.setOrientation(javax.swing.SwingConstants.VERTICAL);
@@ -576,7 +631,6 @@ public class VistaGastos extends javax.swing.JInternalFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblComprobantes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblComprobantes.setRowHeight(25);
         tblComprobantes.getTableHeader().setResizingAllowed(false);
         tblComprobantes.getTableHeader().setReorderingAllowed(false);
@@ -792,14 +846,21 @@ public class VistaGastos extends javax.swing.JInternalFrame {
                         .addGap(10, 10, 10)
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
-                                .addComponent(txtIdCliente, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
+                                .addComponent(txtIdCliente, 0, 198, Short.MAX_VALUE)
                                 .addGap(0, 0, 0)
                                 .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(txtNombreCliente, javax.swing.GroupLayout.DEFAULT_SIZE, 192, Short.MAX_VALUE)
-                            .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, 192, Short.MAX_VALUE)
-                            .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, 192, Short.MAX_VALUE)))
+                            .addComponent(txtDireccion, 0, 240, Short.MAX_VALUE)
+                            .addComponent(txtTelefono, 0, 240, Short.MAX_VALUE)
+                            .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                                .addComponent(txtNombreCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))))
                     .addComponent(jSeparator1)
-                    .addComponent(jtblComprobantes, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE))
+                    .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
+                        .addComponent(lbObservaciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lbCaracteres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(scrObservaciones))
                 .addGap(18, 18, 18)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -825,12 +886,12 @@ public class VistaGastos extends javax.swing.JInternalFrame {
                             .addComponent(txtSubTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtIVA, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtImpoconsumo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addGap(10, 10, 10))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlDatosAdicionalesLayout.setVerticalGroup(
             pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(10, 10, 10)
                 .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
@@ -852,7 +913,13 @@ public class VistaGastos extends javax.swing.JInternalFrame {
                         .addGap(10, 10, 10)
                         .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(4, 4, 4)
-                        .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                        .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lbObservaciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lbCaracteres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(2, 2, 2)
+                        .addComponent(scrObservaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jSeparator2)
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
                         .addComponent(pnlMediosPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1075,14 +1142,17 @@ public class VistaGastos extends javax.swing.JInternalFrame {
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlDatosAdicionales, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addComponent(lbLetras5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lbNoEgreso, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane1)
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(pnlFormularioLayout.createSequentialGroup()
+                        .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlFormularioLayout.createSequentialGroup()
+                                .addComponent(lbLetras5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lbNoEgreso, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(pnlDatosAdicionales, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(10, 10, 10))
         );
         pnlFormularioLayout.setVerticalGroup(
@@ -1096,7 +1166,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 241, Short.MAX_VALUE)
                 .addGap(5, 5, 5)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
@@ -1204,6 +1274,13 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEfectivoActionPerformed
 
+    private void txtObservacionesKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtObservacionesKeyReleased
+        if (txtObservaciones.getText().length() > MAXIMO_OBSERVACIONES) {
+            txtObservaciones.setText(txtObservaciones.getText().substring(0, MAXIMO_OBSERVACIONES));
+        }
+        lbCaracteres.setText(String.valueOf(MAXIMO_OBSERVACIONES - txtObservaciones.getText().length()));
+    }//GEN-LAST:event_txtObservacionesKeyReleased
+
     private void tblEgresosKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tblEgresosKeyTyped
 
     }//GEN-LAST:event_tblEgresosKeyTyped
@@ -1241,10 +1318,6 @@ public class VistaGastos extends javax.swing.JInternalFrame {
             if (!solicitarInformacionAdicional()) {
                 return;
             }
-
-            if (!ControladorAlertas.option("¿Desea continuar?")) {
-                return;
-            }
         }
 
         guardarEgreso();
@@ -1267,9 +1340,48 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         Vista.Productos.VistaDatosIngreso modal = new Vista.Productos.VistaDatosIngreso(instancias.getMenu(), pnlDatosAdicionales, "Gasto",
                 solicitarConfirmacion, lbLetras5, lbNoEgreso);
         if (solicitarConfirmacion) {
-            modal.alConfirmar(this::validarDatosEgreso);
+            modal.alConfirmar(this::confirmarGuardadoEgreso);
         }
         return modal.mostrar();
+    }
+
+    private boolean confirmarGuardadoEgreso() {
+        if (!validarDatosEgreso() || !validarVigenciaComprobante()) {
+            return false;
+        }
+
+        if (!ControladorAlertas.option("¿Desea continuar?")) {
+            return false;
+        }
+
+        return emitirDocumentoSoporteSiAplica(identificadorEgresoActual());
+    }
+
+    private String identificadorEgresoActual() {
+        return "EGR-" + instancias.getSql().getNumConsecutivo("EGR")[0].toString();
+    }
+
+    private boolean emitirDocumentoSoporteSiAplica(String identificadorEgreso) {
+        if (!instancias.getConfiguraciones().isFacturaElectronica() || !Constantes.esDocumentoSoporte(obtenerTipoComprobante())) {
+            return true;
+        }
+
+        if (identificadorEgreso.equals(documentoSoporteEmitido)) {
+            return true;
+        }
+
+        boolean documentoSoporteExitoso = false;
+        try {
+            ModeloDocumentoSoporte modeloDocumentoSoporte = crearModeloDocumentoSoporte(identificadorEgreso, DATOS_CLIENTE_CARGADO);
+            documentoSoporteExitoso = consumidorDocumentoSoporte.generarDocumentoSoporte(modeloDocumentoSoporte, false);
+        } catch (Exception ex) {
+            System.err.println("Hubo un error al enviar el JSON del documento soporte: " + ex);
+        }
+
+        if (documentoSoporteExitoso) {
+            documentoSoporteEmitido = identificadorEgreso;
+        }
+        return documentoSoporteExitoso;
     }
 
     private boolean validarDatosEgreso() {
@@ -1317,31 +1429,40 @@ public class VistaGastos extends javax.swing.JInternalFrame {
 
         String tipoComprobanteEgreso = Constantes.esDocumentoSoporte(obtenerTipoComprobante()) ? Constantes.DOCUMENTO_SOPORTE : Constantes.EGRESO_NORMAL;
 
-        if (instancias.getConfiguraciones().isFacturaElectronica() && Constantes.esDocumentoSoporte(tipoComprobanteEgreso)) {
-            boolean documentoSoporteExitoso = false;
-            ModeloDocumentoSoporte modeloDocumentoSoporte = crearModeloDocumentoSoporte(identificadorEgreso, DATOS_CLIENTE_CARGADO);
-
-            try {
-                documentoSoporteExitoso = consumidorDocumentoSoporte.generarDocumentoSoporte(modeloDocumentoSoporte, false);
-            } catch (Exception ex) {
-                System.err.println("Hubo un error al enviar el JSON de la factura electronica: " + ex);
-            }
-
-            if (!documentoSoporteExitoso) {
-                return;
-            }
+        if (!emitirDocumentoSoporteSiAplica(identificadorEgreso)) {
+            return;
         }
+        documentoSoporteEmitido = null;
 
-        Object[] vector = {identificadorEgreso, txtIdCliente.getText(), txtNombreCliente.getText(), txtTelefono.getText(),
-            txtDireccion.getText(), big.getMoneda(txtTotal.getText()), big.getMoneda(txtSubTotal.getText()), big.getMoneda(txtIVA.getText()),
-            DATOS_CLIENTE_CARGADO.getIdSistema(), "", "", "", big.getMoneda(txtCheque.getText()),
-            big.getMoneda(txtBanco.getText()), big.getMoneda(txtEfectivo.getText()), metodos.fechaConsulta(metodosGenerales.fecha()),
-            identificadorEgreso.replace("EGR-", ""), instancias.getUsuario(), instancias.getTerminal(), estado, tipoEgreso, ingresoAsociado,
-            egreso2, tipoComprobanteEgreso};
+        ModeloEgreso egreso = new ModeloEgreso();
+        egreso.setId(identificadorEgreso);
+        egreso.setNit(txtIdCliente.getText());
+        egreso.setRazon(txtNombreCliente.getText());
+        egreso.setTelefono(txtTelefono.getText());
+        egreso.setDireccion(txtDireccion.getText());
+        egreso.setCred1(DATOS_CLIENTE_CARGADO.getIdSistema());
+        egreso.setCred2("");
+        egreso.setDeb1("");
+        egreso.setDeb2("");
+        egreso.setFecha(metodos.fechaConsulta(metodosGenerales.fecha()));
+        egreso.setDocumento(identificadorEgreso.replace("EGR-", ""));
+        egreso.setUsuario(instancias.getUsuario());
+        egreso.setTerminal(instancias.getTerminal());
+        egreso.setEstado(estado);
+        egreso.setTipo(tipoEgreso);
+        egreso.setIngresoAsociado(ingresoAsociado);
+        egreso.setEgreso(egreso2);
+        egreso.setTipoComprobante(tipoComprobanteEgreso);
+        egreso.setObservaciones(txtObservaciones.getText().trim());
+        egreso.setTotal(big.getMoneda(txtTotal.getText()));
+        egreso.setSubtotal(big.getMoneda(txtSubTotal.getText()));
+        egreso.setIva(big.getMoneda(txtIVA.getText()));
+        egreso.setImpoconsumo(big.getMoneda(txtImpoconsumo.getText()));
+        egreso.setCheque(big.getMoneda(txtCheque.getText()));
+        egreso.setBanco(big.getMoneda(txtBanco.getText()));
+        egreso.setEfectivo(big.getMoneda(txtEfectivo.getText()));
 
-        ndEgreso nodo = metodos.llenarEgreso(vector);
-
-        if (!instancias.getSql().agregarEgreso(nodo)) {
+        if (!daoEgresos.agregarEgreso(egreso)) {
 
             boolean noPuedaGuardar = false;
 
@@ -1353,8 +1474,6 @@ public class VistaGastos extends javax.swing.JInternalFrame {
             ControladorAlertas.alertFail("Hubo un problema al guardar el egreso");
             return;
         }
-
-        daoEgresos.actualizarImpoconsumo(identificadorEgreso, big.getMoneda(txtImpoconsumo.getText()));
 
         //PROCESO GUARDAR VENTA
         for (int i = 0; i < tblEgresos.getRowCount(); i++) {
@@ -1428,6 +1547,8 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         }
 
         cmbTipoEgreso.setSelectedIndex(0);
+        txtObservaciones.setText("");
+        lbCaracteres.setText(String.valueOf(MAXIMO_OBSERVACIONES));
 
         String prefijo = "";
         if (instancias.getIdEgreso() != null) {
@@ -1903,6 +2024,8 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         modeloDocumentoSoporte.setDescuentoTotal(BigDecimal.ZERO);
         modeloDocumentoSoporte.setCargoTotal(BigDecimal.ZERO);
         modeloDocumentoSoporte.setValorNeto(big.getMoneda(txtTotal.getText()));
+        String observaciones = txtObservaciones.getText().trim();
+        modeloDocumentoSoporte.setDsObservacion(observaciones.isEmpty() ? null : observaciones);
 
         ModeloDetalleImpuestos resultadosImpuestos = obtenerImpuestosEgreso();
         modeloDocumentoSoporte.setImpuestosCompra(resultadosImpuestos);
@@ -2300,6 +2423,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jtblComprobantes;
     private Vista.Estilos.Componentes.Etiqueta lbAyudaTipoGasto;
     private Vista.Estilos.Componentes.Etiqueta lbBanco;
+    private Vista.Estilos.Componentes.Etiqueta lbCaracteres;
     private Vista.Estilos.Componentes.Etiqueta lbCheque;
     private Vista.Estilos.Componentes.Etiqueta lbDireccion;
     private Vista.Estilos.Componentes.Etiqueta lbEfectivo;
@@ -2312,6 +2436,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.Etiqueta lbLetras9;
     private Vista.Estilos.Componentes.Etiqueta lbNit;
     private Vista.Estilos.Componentes.Etiqueta lbNoEgreso;
+    private Vista.Estilos.Componentes.Etiqueta lbObservaciones;
     private Vista.Estilos.Componentes.Etiqueta lbRazon;
     private Vista.Estilos.Componentes.Etiqueta lbTelefono;
     private Vista.Estilos.Componentes.Etiqueta lbTelefono1;
@@ -2327,6 +2452,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
     private javax.swing.JRadioButton rdMediaCarta;
     private javax.swing.JRadioButton rdPos;
     private javax.swing.JScrollPane scrFormulario;
+    private javax.swing.JScrollPane scrObservaciones;
     private javax.swing.JTabbedPane tapEgresos;
     private Vista.Estilos.Componentes.TablaEstilo tblComprobantes;
     private Vista.Estilos.Componentes.TablaEstilo tblConceptos;
@@ -2342,6 +2468,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.CampoTexto txtIdCliente;
     private Vista.Estilos.Componentes.Etiqueta txtImpoconsumo;
     private Vista.Estilos.Componentes.CampoTexto txtNombreCliente;
+    private javax.swing.JTextArea txtObservaciones;
     private Vista.Estilos.Componentes.Etiqueta txtSubTotal;
     private Vista.Estilos.Componentes.CampoTexto txtTelefono;
     private Vista.Estilos.Componentes.Etiqueta txtTotal;

@@ -371,7 +371,6 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbCheque8 = new Vista.Estilos.Componentes.Etiqueta();
         txtTarjetaCredito = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator2 = new javax.swing.JSeparator();
-        jSeparator2.setForeground(new java.awt.Color(221, 226, 232));
         txtTotalDinero = new Vista.Estilos.Componentes.CampoTexto();
         lbCheque1 = new Vista.Estilos.Componentes.Etiqueta();
         lbEtiqueta1 = new Vista.Estilos.Componentes.Etiqueta();
@@ -384,11 +383,9 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         txtCambio = new Vista.Estilos.Componentes.CampoTexto();
         txtPorcPropina = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator4 = new javax.swing.JSeparator();
-        jSeparator4.setForeground(new java.awt.Color(221, 226, 232));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Información adicional");
-
 
         btnGuardar.setText("GUARDAR ");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
@@ -416,9 +413,9 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         lbEfectivo.setText("Efectivo:");
 
         txtEfectivo.setEditable(false);
-        txtEfectivo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtEfectivo.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtEfectivo.setText("0");
+        txtEfectivo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtEfectivo.setName("Efectivo"); // NOI18N
         txtEfectivo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -511,6 +508,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                 txtTarjetaCreditoKeyReleased(evt);
             }
         });
+
+        jSeparator2.setForeground(new java.awt.Color(221, 226, 232));
 
         txtTotalDinero.setEditable(false);
         txtTotalDinero.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
@@ -609,6 +608,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
+        jSeparator4.setForeground(new java.awt.Color(221, 226, 232));
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -626,17 +627,17 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lbEtiqueta1, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(lbPropina)
+                                        .addComponent(lbPropina, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(txtPorcPropina, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGap(0, 0, Short.MAX_VALUE)))
+                                .addGap(0, 72, Short.MAX_VALUE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtTotalDinero)
-                            .addComponent(txtTotal)
-                            .addComponent(txtTotalPropina)
-                            .addComponent(txtTotalGeneral)
-                            .addComponent(txtCambio)))
+                            .addComponent(txtTotalDinero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotalPropina, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTotalGeneral, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE)
+                            .addComponent(txtCambio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -650,19 +651,19 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                             .addComponent(lbEfectivo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(3, 3, 3)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(txtCheque, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtNC, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtCheque, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtNC, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtValor, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
-                            .addComponent(txtEfectivo, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtTarjetaDebito)
-                            .addComponent(txtTarjetaCredito))))
+                            .addComponent(txtEfectivo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTarjetaDebito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTarjetaCredito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPagarTodo, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(5, 5, 5)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(txtEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -700,8 +701,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                 .addGap(3, 3, 3)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lbPropina, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtPorcPropina)
-                    .addComponent(txtTotalPropina))
+                    .addComponent(txtPorcPropina, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtTotalPropina, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)

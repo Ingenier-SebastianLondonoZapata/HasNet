@@ -1,9 +1,12 @@
-package clases.Egresos;
+package Modelo.Egresos;
 
-public class ndEgreso {
+import java.math.BigDecimal;
+
+public class ModeloEgreso {
 
     private String id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento, usuario, terminal, estado, tipo, tipoComprobante;
-    private String total, cheque, banco, efectivo, subtotal, iva, ingresoAsociado, egreso;
+    private String ingresoAsociado, egreso, observaciones;
+    private BigDecimal total, cheque, banco, efectivo, subtotal, iva, impoconsumo;
 
     public String getTipoComprobante() {
         return tipoComprobante;
@@ -73,16 +76,16 @@ public class ndEgreso {
         return id;
     }
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
     public String getFecha() {
         return fecha;
     }
 
     public void setFecha(String fecha) {
         this.fecha = fecha;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public String getNit() {
@@ -117,20 +120,28 @@ public class ndEgreso {
         this.direccion = direccion;
     }
 
-    public String getSubtotal() {
+    public BigDecimal getSubtotal() {
         return subtotal;
     }
 
-    public void setSubtotal(String subtotal) {
+    public void setSubtotal(BigDecimal subtotal) {
         this.subtotal = subtotal;
     }
 
-    public String getIva() {
+    public BigDecimal getIva() {
         return iva;
     }
 
-    public void setIva(String iva) {
+    public void setIva(BigDecimal iva) {
         this.iva = iva;
+    }
+
+    public BigDecimal getImpoconsumo() {
+        return impoconsumo;
+    }
+
+    public void setImpoconsumo(BigDecimal impoconsumo) {
+        this.impoconsumo = impoconsumo;
     }
 
     public String getCred1() {
@@ -165,36 +176,43 @@ public class ndEgreso {
         this.deb2 = deb2;
     }
 
-    public String getTotal() {
+    public BigDecimal getTotal() {
         return total;
     }
 
-    public void setTotal(String total) {
+    public void setTotal(BigDecimal total) {
         this.total = total;
     }
 
-    public String getCheque() {
+    public BigDecimal getCheque() {
         return cheque;
     }
 
-    public void setCheque(String cheque) {
+    public void setCheque(BigDecimal cheque) {
         this.cheque = cheque;
     }
 
-    public String getBanco() {
+    public BigDecimal getBanco() {
         return banco;
     }
 
-    public void setBanco(String banco) {
+    public void setBanco(BigDecimal banco) {
         this.banco = banco;
     }
 
-    public String getEfectivo() {
+    public BigDecimal getEfectivo() {
         return efectivo;
     }
 
-    public void setEfectivo(String efectivo) {
+    public void setEfectivo(BigDecimal efectivo) {
         this.efectivo = efectivo;
     }
 
+    public String getObservaciones() {
+        return observaciones;
+    }
+
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
+    }
 }

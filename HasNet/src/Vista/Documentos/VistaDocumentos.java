@@ -3299,7 +3299,12 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
     private void verInformacionDetalladaDocumento() {
 
+        datosDocumento = null;
         consultarInformacionDocumento();
+        if (datosDocumento == null) {
+            ControladorAlertas.alert("No se encontró la información del documento seleccionado");
+            return;
+        }
         llenarProductosDocumento();
         llenarDatosDocumento();
         llenarDatosContacto();

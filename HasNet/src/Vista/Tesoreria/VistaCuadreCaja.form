@@ -1028,7 +1028,7 @@
                         </Property>
                         <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                           <TableColumnModel selectionModel="0">
-                            <Column maxWidth="170" minWidth="100" prefWidth="140" resizable="true">
+                            <Column maxWidth="300" minWidth="180" prefWidth="230" resizable="true">
                               <Title/>
                               <Editor/>
                               <Renderer/>

@@ -69,7 +69,7 @@ public class DaoMaestra {
     private boolean guardarDatosGenerales(ModeloMaestraGeneral g) {
         String sql = "UPDATE bdMaestra SET "
                 + "configuracionRegimen=?, alertaUtilidad=?, tipoDescuento=?, contrasena=?, diasAlertaCuadre=?, "
-                + "nitEmpresa=?, nombreEmpresa=?, regimenEmpresa=?, direccionEmpresa=?, telefonoEmpresa=?, "
+                + "nitEmpresa=?, nombreEmpresa=?, regimenEmpresa=?, direccionEmpresa=?, telefonoEmpresa=?, ciudadEmpresa=?, "
                 + "usarLector=?, tituloFactura=?, preciosConImpuesto=?, ventasPredeterminado=?, mensajeUtilidad=?, "
                 + "diasCobroMora=?, porcentajeMora=?, "
                 + "generaOrdenMedica=?, imprimirOrdenMedica=?, imprimirFacturaOrdenMedica=?, "
@@ -95,6 +95,7 @@ public class DaoMaestra {
             stmt.setString(i++, g.getRegimenEmpresa());
             stmt.setString(i++, g.getDireccionEmpresa());
             stmt.setString(i++, g.getTelefonoEmpresa());
+            stmt.setString(i++, g.getCiudadEmpresa());
             stmt.setBoolean(i++, g.isUsarLector());
             stmt.setString(i++, g.getTituloFactura());
             stmt.setBoolean(i++, g.isPreciosConImpuesto());
@@ -260,7 +261,7 @@ public class DaoMaestra {
 
     public ModeloMaestraGeneral obtenerGeneral() {
         String sql = "SELECT configuracionRegimen, alertaUtilidad, tipoDescuento, contrasena, diasAlertaCuadre, "
-                + "nitEmpresa, nombreEmpresa, regimenEmpresa, direccionEmpresa, telefonoEmpresa, "
+                + "nitEmpresa, nombreEmpresa, regimenEmpresa, direccionEmpresa, telefonoEmpresa, ciudadEmpresa, "
                 + "usarLector, tituloFactura, preciosConImpuesto, ventasPredeterminado, mensajeUtilidad, "
                 + "diasCobroMora, porcentajeMora, "
                 + "generaOrdenMedica, imprimirOrdenMedica, imprimirFacturaOrdenMedica, "
@@ -290,6 +291,7 @@ public class DaoMaestra {
             g.setRegimenEmpresa(rs.getString("regimenEmpresa"));
             g.setDireccionEmpresa(rs.getString("direccionEmpresa"));
             g.setTelefonoEmpresa(rs.getString("telefonoEmpresa"));
+            g.setCiudadEmpresa(rs.getString("ciudadEmpresa"));
             g.setUsarLector(rs.getBoolean("usarLector"));
             g.setTituloFactura(rs.getString("tituloFactura"));
             g.setPreciosConImpuesto(rs.getBoolean("preciosConImpuesto"));

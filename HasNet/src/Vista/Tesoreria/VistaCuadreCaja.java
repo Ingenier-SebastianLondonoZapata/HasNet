@@ -805,9 +805,9 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         });
         jScrollPane1.setViewportView(tblDocumentos);
         if (tblDocumentos.getColumnModel().getColumnCount() > 0) {
-            tblDocumentos.getColumnModel().getColumn(0).setMinWidth(100);
-            tblDocumentos.getColumnModel().getColumn(0).setPreferredWidth(140);
-            tblDocumentos.getColumnModel().getColumn(0).setMaxWidth(170);
+            tblDocumentos.getColumnModel().getColumn(0).setMinWidth(180);
+            tblDocumentos.getColumnModel().getColumn(0).setPreferredWidth(230);
+            tblDocumentos.getColumnModel().getColumn(0).setMaxWidth(300);
             tblDocumentos.getColumnModel().getColumn(1).setMinWidth(0);
             tblDocumentos.getColumnModel().getColumn(1).setPreferredWidth(0);
             tblDocumentos.getColumnModel().getColumn(1).setMaxWidth(0);

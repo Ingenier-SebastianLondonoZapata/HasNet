@@ -10,6 +10,8 @@ import Modelo.SoportesMercantiles.RegistroSoporteMercantil;
 import Modelo.SoportesMercantiles.ResultadoEventoMercantil;
 import Procesos.SoportesMercantiles.Servicio.LectorDocumentosMercantiles;
 import Procesos.SoportesMercantiles.Servicio.ServicioSoportesMercantiles;
+import Vista.Buscadores.BuscadoresCatalogo;
+import Vista.Buscadores.VistaBuscadorCatalogo;
 import clases.Instancias;
 import clases.big;
 import datechooser.beans.DateChooserCombo;
@@ -35,7 +37,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComponent;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -56,7 +57,6 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
     private static final Color VERDE = new Color(30, 132, 73);
     private static final Color ROJO = new Color(176, 58, 46);
     private static final Font FUENTE_ESTADO = new Font("Arial", Font.BOLD, 13);
-    private static final String TODOS_EMISORES = "Todos";
     private static final DateTimeFormatter FORMATO_FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final int[] ANCHOS_COLUMNAS = {130, 90, 95, 200, 80, 100, 150, 115, 260, 150};
@@ -108,6 +108,7 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         dtFechaInicio.setFormat(2);
         dtFechaFin.setFormat(2);
         barraProgreso.setString("");
+        Vista.Estilos.EstiloFormulario.botonIcono(btnBuscarEmisor, Vista.Estilos.IconoAccion.Tipo.BUSCAR, "Buscar emisor");
 
         modeloHistorial = (DefaultTableModel) tblHistorial.getModel();
         tblHistorial.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -125,25 +126,16 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         LocalDate hoy = LocalDate.now();
         dtFechaInicio.setSelectedDate(calendario(hoy.withDayOfMonth(1)));
         dtFechaFin.setSelectedDate(calendario(hoy));
-        cargarEmisores();
         consultar();
     }
 
-    private void cargarEmisores() {
-        Object seleccionado = cmbEmisor.getSelectedItem();
-        DefaultComboBoxModel modelo = new DefaultComboBoxModel();
-        modelo.addElement(TODOS_EMISORES);
-        try {
-            for (String nombre : dao.nombresEmisores()) {
-                modelo.addElement(nombre);
-            }
-        } catch (SQLException ex) {
-            System.err.println("No se pudieron cargar los emisores de soportes mercantiles: " + ex.getMessage());
-        }
-        cmbEmisor.setModel(modelo);
-        if (seleccionado != null) {
-            cmbEmisor.setSelectedItem(seleccionado);
-        }
+    private void buscarEmisor() {
+        VistaBuscadorCatalogo buscar = BuscadoresCatalogo.emisoresSoportesMercantiles(instancias.getMenu(), true);
+        buscar.setLocationRelativeTo(this);
+        instancias.setCampoActual(txtNombreEmisor);
+        txtNombreEmisor.requestFocus();
+        buscar.noEncontrado(txtNombreEmisor.getText().trim());
+        buscar.setVisible(true);
     }
 
     private void consultar() {
@@ -155,11 +147,9 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
             return;
         }
         filtro.setPrefijo(txtPrefijo.getText());
-        filtro.setFolio(txtFolio.getText());
         filtro.setCufe(txtCufe.getText());
         filtro.setNitEmisor(txtNitEmisor.getText());
-        Object emisor = cmbEmisor.getSelectedItem();
-        filtro.setNombreEmisor(emisor == null || TODOS_EMISORES.equals(emisor) ? "" : emisor.toString());
+        filtro.setNombreEmisor(txtNombreEmisor.getText());
 
         List<RegistroSoporteMercantil> encontrados;
         try {
@@ -278,7 +268,6 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                     ControladorAlertas.alertFail("Ocurrió un error procesando los soportes mercantiles: " + ex.getMessage());
                 }
                 limpiarProceso();
-                cargarEmisores();
                 dtFechaFin.setSelectedDate(calendario(LocalDate.now()));
                 consultar();
             }
@@ -441,16 +430,15 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         lbFechaInicio = new Vista.Estilos.Componentes.Etiqueta();
         lbFechaFin = new Vista.Estilos.Componentes.Etiqueta();
         lbPrefijo = new Vista.Estilos.Componentes.Etiqueta();
-        lbFolio = new Vista.Estilos.Componentes.Etiqueta();
         dtFechaInicio = new datechooser.beans.DateChooserCombo();
         dtFechaFin = new datechooser.beans.DateChooserCombo();
         txtPrefijo = new Vista.Estilos.Componentes.CampoTexto();
-        txtFolio = new Vista.Estilos.Componentes.CampoTexto();
         lbCufe = new Vista.Estilos.Componentes.Etiqueta();
         txtCufe = new Vista.Estilos.Componentes.CampoTexto();
         lbNombreEmisor = new Vista.Estilos.Componentes.Etiqueta();
         lbNitEmisor = new Vista.Estilos.Componentes.Etiqueta();
-        cmbEmisor = new Vista.Estilos.Componentes.CampoLista();
+        txtNombreEmisor = new Vista.Estilos.Componentes.CampoTexto();
+        btnBuscarEmisor = new Vista.Estilos.Componentes.BotonAccion();
         txtNitEmisor = new Vista.Estilos.Componentes.CampoTexto();
         btnConsultar = new Vista.Estilos.Componentes.BotonAccion();
         pnlHistorial = new Vista.Estilos.Componentes.PanelTarjeta();
@@ -486,8 +474,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         });
 
         lbNotaExcel.setText("<html>Suba el mismo archivo Excel que descarga de la DIAN (Histórico &gt; Descargar listado)</html>");
-        lbNotaExcel.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbNotaExcel.setAjusteAlAncho(true);
+        lbNotaExcel.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         lbArchivoXml.setText("Archivo XML o .ZIP");
         lbArchivoXml.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -511,8 +499,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         });
 
         lbEventos.setText("<html>A cada factura se le envían los eventos: <b>Acuse de recibo</b>, <b>Recibo del bien o servicio</b> y <b>Aceptación expresa</b>. Los que ya estén registrados no se reenvían.</html>");
-        lbEventos.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbEventos.setAjusteAlAncho(true);
+        lbEventos.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         barraProgreso.setStringPainted(true);
 
@@ -584,8 +572,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                 .addComponent(lbEventos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
                 .addGroup(pnlProcesarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(barraProgreso, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(barraProgreso, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(6, 6, 6)
                 .addComponent(scrBitacora)
                 .addContainerGap())
@@ -607,19 +595,9 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         lbPrefijo.setText("Prefijo");
         lbPrefijo.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
 
-        lbFolio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbFolio.setText("Folio");
-        lbFolio.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-
         txtPrefijo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtPrefijoActionPerformed(evt);
-            }
-        });
-
-        txtFolio.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtFolioActionPerformed(evt);
             }
         });
 
@@ -640,6 +618,19 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         lbNitEmisor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNitEmisor.setText("NIT del emisor");
         lbNitEmisor.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+
+        txtNombreEmisor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNombreEmisorActionPerformed(evt);
+            }
+        });
+
+        btnBuscarEmisor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
+        btnBuscarEmisor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarEmisorActionPerformed(evt);
+            }
+        });
 
         txtNitEmisor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -664,30 +655,29 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                     .addComponent(lbTituloConsultar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlConsultarLayout.createSequentialGroup()
                         .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbFechaInicio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(dtFechaInicio, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(lbFechaInicio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, 160)
+                            .addComponent(dtFechaInicio, javax.swing.GroupLayout.DEFAULT_SIZE, 160, 160))
+                        .addGap(6, 6, 6)
                         .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbFechaFin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(dtFechaFin, javax.swing.GroupLayout.DEFAULT_SIZE, 119, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(lbFechaFin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, 160)
+                            .addComponent(dtFechaFin, javax.swing.GroupLayout.DEFAULT_SIZE, 160, 160))
+                        .addGap(6, 6, 6)
                         .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbPrefijo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtPrefijo, javax.swing.GroupLayout.DEFAULT_SIZE, 99, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbFolio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtFolio, javax.swing.GroupLayout.DEFAULT_SIZE, 95, Short.MAX_VALUE)))
-                    .addComponent(lbCufe, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtCufe, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbPrefijo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, 130)
+                            .addComponent(txtPrefijo, javax.swing.GroupLayout.DEFAULT_SIZE, 130, 130)))
+                    .addComponent(lbCufe, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, 462)
+                    .addComponent(txtCufe, javax.swing.GroupLayout.DEFAULT_SIZE, 462, 462)
                     .addGroup(pnlConsultarLayout.createSequentialGroup()
                         .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbNombreEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbEmisor, 0, 242, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(lbNombreEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, 232)
+                            .addGroup(pnlConsultarLayout.createSequentialGroup()
+                                .addComponent(txtNombreEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, 196, 196)
+                                .addGap(0, 0, 0)
+                                .addComponent(btnBuscarEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(10, 10, 10)
                         .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbNitEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtNitEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, 202, Short.MAX_VALUE)))
+                            .addComponent(lbNitEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, 224)
+                            .addComponent(txtNitEmisor, javax.swing.GroupLayout.DEFAULT_SIZE, 224, 224)))
                     .addGroup(pnlConsultarLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -703,14 +693,12 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                 .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbFechaInicio)
                     .addComponent(lbFechaFin)
-                    .addComponent(lbPrefijo)
-                    .addComponent(lbFolio))
+                    .addComponent(lbPrefijo))
                 .addGap(4, 4, 4)
                 .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(dtFechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(dtFechaFin, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtPrefijo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtFolio, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtPrefijo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(8, 8, 8)
                 .addComponent(lbCufe, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(4, 4, 4)
@@ -721,7 +709,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                     .addComponent(lbNitEmisor))
                 .addGap(4, 4, 4)
                 .addGroup(pnlConsultarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(cmbEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNombreEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBuscarEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtNitEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -780,7 +769,7 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(pnlHistorialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lbTituloHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 1008, Short.MAX_VALUE)
+                    .addComponent(scrHistorial)
                     .addComponent(lbTotalRegistros, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -790,7 +779,7 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                 .addContainerGap()
                 .addComponent(lbTituloHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6)
-                .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE)
+                .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 168, Short.MAX_VALUE)
                 .addGap(4, 4, 4)
                 .addComponent(lbTotalRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(6, 6, 6))
@@ -806,7 +795,7 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
                     .addGroup(pnlSoporteMercantilLayout.createSequentialGroup()
                         .addComponent(pnlProcesar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(12, 12, 12)
-                        .addComponent(pnlConsultar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(pnlConsultar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(10, 10, 10))
         );
@@ -864,13 +853,17 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
         consultar();
     }//GEN-LAST:event_txtPrefijoActionPerformed
 
-    private void txtFolioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFolioActionPerformed
-        consultar();
-    }//GEN-LAST:event_txtFolioActionPerformed
-
     private void txtCufeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCufeActionPerformed
         consultar();
     }//GEN-LAST:event_txtCufeActionPerformed
+
+    private void txtNombreEmisorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreEmisorActionPerformed
+        consultar();
+    }//GEN-LAST:event_txtNombreEmisorActionPerformed
+
+    private void btnBuscarEmisorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarEmisorActionPerformed
+        buscarEmisor();
+    }//GEN-LAST:event_btnBuscarEmisorActionPerformed
 
     private void txtNitEmisorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNitEmisorActionPerformed
         consultar();
@@ -884,12 +877,12 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JProgressBar barraProgreso;
+    private Vista.Estilos.Componentes.BotonAccion btnBuscarEmisor;
     private Vista.Estilos.Componentes.BotonAccion btnCancelar;
     private Vista.Estilos.Componentes.BotonAccion btnConsultar;
     private Vista.Estilos.Componentes.BotonAccion btnExaminarXml;
     private Vista.Estilos.Componentes.BotonAccion btnSubirExcel;
     private Vista.Estilos.Componentes.BotonAccion btnSubirXml;
-    private Vista.Estilos.Componentes.CampoLista cmbEmisor;
     private datechooser.beans.DateChooserCombo dtFechaFin;
     private datechooser.beans.DateChooserCombo dtFechaInicio;
     private Vista.Estilos.Componentes.Etiqueta lbArchivoMasivo;
@@ -898,7 +891,6 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
     private Vista.Estilos.Componentes.Etiqueta lbEventos;
     private Vista.Estilos.Componentes.Etiqueta lbFechaFin;
     private Vista.Estilos.Componentes.Etiqueta lbFechaInicio;
-    private Vista.Estilos.Componentes.Etiqueta lbFolio;
     private Vista.Estilos.Componentes.Etiqueta lbNitEmisor;
     private Vista.Estilos.Componentes.Etiqueta lbNombreEmisor;
     private Vista.Estilos.Componentes.Etiqueta lbNotaExcel;
@@ -917,8 +909,8 @@ public class VistaSoporteMercantil extends javax.swing.JDialog {
     private Vista.Estilos.Componentes.CampoTexto txtArchivoXml;
     private javax.swing.JTextArea txtBitacora;
     private Vista.Estilos.Componentes.CampoTexto txtCufe;
-    private Vista.Estilos.Componentes.CampoTexto txtFolio;
     private Vista.Estilos.Componentes.CampoTexto txtNitEmisor;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreEmisor;
     private Vista.Estilos.Componentes.CampoTexto txtPrefijo;
     // End of variables declaration//GEN-END:variables
 }

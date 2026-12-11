@@ -46,6 +46,13 @@ public class DatosMaestra {
         return general != null ? s(general.getTelefonoEmpresa()) : "";
     }
 
+    public static final String CIUDAD_EMPRESA_PREDETERMINADA = "MEDELLIN";
+
+    public static String getCiudadEmpresa() {
+        String ciudad = general != null ? s(general.getCiudadEmpresa()).trim() : "";
+        return ciudad.isEmpty() ? CIUDAD_EMPRESA_PREDETERMINADA : ciudad;
+    }
+
     public static String getConfiguracionRegimen() {
         return general != null ? s(general.getConfiguracionRegimen()) : "";
     }

@@ -1,5 +1,6 @@
 package Procesos.Productos.Servicio;
 
+import Validaciones.Productos.ReglasDescripcionProducto;
 import Enums.ColumnaPlantillaProductos;
 import Enums.DetalleTipoProducto;
 import Utilidades.Contactos.Bodegas;
@@ -148,6 +149,8 @@ public class ServicioImportacionProductos {
             motivos.add("Falta la descripción");
         } else if (datos.descripcion.length() > LONGITUD_DESCRIPCION) {
             motivos.add("La descripción supera los " + LONGITUD_DESCRIPCION + " caracteres");
+        } else if (ReglasDescripcionProducto.errorDescripcion(datos.descripcion) != null) {
+            motivos.add(ReglasDescripcionProducto.errorDescripcion(datos.descripcion));
         }
 
         validarGrupo(texto(fila.getValor(ColumnaPlantillaProductos.GRUPO)), texto(fila.getValor(ColumnaPlantillaProductos.SUBGRUPO)), datos, motivos);

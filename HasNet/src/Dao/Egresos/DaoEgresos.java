@@ -7,6 +7,7 @@ package Dao.Egresos;
 
 import Dao.Generales.DaoGenerales;
 import Modelo.Egresos.ModeloDetalleEgreso;
+import Modelo.Egresos.ModeloEgreso;
 import Utilidades.BaseDatos.MySql_connection;
 import Utilidades.Constantes;
 import java.math.BigDecimal;
@@ -48,14 +49,53 @@ public class DaoEgresos {
         }
     }
 
-    public boolean actualizarImpoconsumo(String egreso, BigDecimal impoconsumo) {
-        try (PreparedStatement stmt = conexion().prepareStatement("UPDATE bdEgreso SET impoconsumo = ? WHERE Id = ?")) {
-            stmt.setBigDecimal(1, impoconsumo);
-            stmt.setString(2, egreso);
+    public boolean agregarEgreso(ModeloEgreso egreso) {
+        String sql = "INSERT INTO bdEgreso (Id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento, "
+                + "usuario, terminal, estado, tipo, ingresoAsociado, egreso, tipoComprobante, observaciones, "
+                + "total, cheque, banco, efectivo, subtotal, iva, impoconsumo) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
+            stmt.setString(1, egreso.getId());
+            stmt.setString(2, egreso.getNit());
+            stmt.setString(3, egreso.getRazon());
+            stmt.setString(4, egreso.getTelefono());
+            stmt.setString(5, egreso.getDireccion());
+            stmt.setString(6, egreso.getCred1());
+            stmt.setString(7, egreso.getCred2());
+            stmt.setString(8, egreso.getDeb1());
+            stmt.setString(9, egreso.getDeb2());
+            stmt.setString(10, egreso.getFecha());
+            stmt.setString(11, egreso.getDocumento());
+            stmt.setString(12, egreso.getUsuario());
+            stmt.setString(13, egreso.getTerminal());
+            stmt.setString(14, egreso.getEstado());
+            stmt.setString(15, egreso.getTipo());
+            stmt.setString(16, egreso.getIngresoAsociado());
+            stmt.setString(17, egreso.getEgreso());
+            stmt.setString(18, egreso.getTipoComprobante());
+            stmt.setString(19, vacioANulo(egreso.getObservaciones()));
+            stmt.setBigDecimal(20, valor(egreso.getTotal()));
+            stmt.setBigDecimal(21, valor(egreso.getCheque()));
+            stmt.setBigDecimal(22, valor(egreso.getBanco()));
+            stmt.setBigDecimal(23, valor(egreso.getEfectivo()));
+            stmt.setBigDecimal(24, valor(egreso.getSubtotal()));
+            stmt.setBigDecimal(25, valor(egreso.getIva()));
+            stmt.setBigDecimal(26, valor(egreso.getImpoconsumo()));
+
             return stmt.executeUpdate() > 0;
+
         } catch (SQLException e) {
-            System.err.println("Error al guardar el impoconsumo del egreso: " + e.getMessage());
+            System.err.println("Error al insertar el egreso: " + e.getMessage());
             return false;
         }
+    }
+
+    private static BigDecimal valor(BigDecimal numero) {
+        return numero == null ? BigDecimal.ZERO : numero;
+    }
+
+    private static String vacioANulo(String texto) {
+        return texto == null || texto.trim().isEmpty() ? null : texto.trim();
     }
 }

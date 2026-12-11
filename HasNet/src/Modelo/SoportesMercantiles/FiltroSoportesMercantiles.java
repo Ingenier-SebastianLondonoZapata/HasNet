@@ -7,7 +7,6 @@ public class FiltroSoportesMercantiles {
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
     private String prefijo = "";
-    private String folio = "";
     private String cufe = "";
     private String nombreEmisor = "";
     private String nitEmisor = "";
@@ -34,14 +33,6 @@ public class FiltroSoportesMercantiles {
 
     public void setPrefijo(String prefijo) {
         this.prefijo = limpiar(prefijo);
-    }
-
-    public String getFolio() {
-        return folio;
-    }
-
-    public void setFolio(String folio) {
-        this.folio = limpiar(folio);
     }
 
     public String getCufe() {

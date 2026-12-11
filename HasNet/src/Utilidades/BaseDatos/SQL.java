@@ -1,10 +1,7 @@
 package Utilidades.BaseDatos;
 
-import Modelo.Egresos.ModeloDetalleEgreso;
 import Modelo.Contactos.ModeloContacto;
-import Modelo.Maestra.modeloConfiguracion;
 import clases.Cartera.*;
-import clases.Egresos.*;
 import clases.Instancias;
 import clases.Laboratorio.*;
 import clases.Medico.*;
@@ -4724,23 +4721,6 @@ public class SQL {
         return ok;
     }
 
-    public ndEgreso getDatosEgreso(String id) {
-        String instruccion_sql = "select Id, nit, razon, telefono, direccion,total,subtotal,iva, cred1, cred2, deb1, deb2,cheque, banco, efectivo, "
-                + "fecha, documento,usuario,terminal,estado,tipo, ingresoAsociado, egreso, tipoComprobante "
-                + "from bdEgreso where Id = '" + id + "' or egreso = '" + id + "'  ;";
-        //columnas de la tabla que se        
-        String[] colName = {"Id", "nit", "razon", "telefono", "direccion", "total", "subtotal", "iva", "cred1", "cred2", "deb1", "deb2",
-            "cheque", "banco", "efectivo", "fecha", "documento", "usuario", "terminal", "estado", "tipo", "ingresoAsociado", "egreso", "tipoComprobante"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-//        System.out.println(instruccion_sql);
-        ndEgreso nodo = metodos.llenarEgreso(data);
-
-        return nodo;
-    }
-
     public boolean agregarNotasCredito(ndNotasCredito nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdNotasCredito(factura, producto, cantidad, NC,descripcion,plu,cant2,estado, porcIva, tercero, "
@@ -5351,24 +5331,6 @@ public class SQL {
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
         ndNc nodo = metodos.llenarNc(data);
         return nodo;
-    }
-
-    public boolean agregarEgreso(ndEgreso nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdEgreso(Id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento,"
-                + "usuario,terminal,estado,tipo, ingresoAsociado, egreso, tipoComprobante, total, cheque, banco, efectivo,subtotal,iva)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosEgreso(nodo), metodos.pasarValoresEgreso(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarEgreso(ModeloDetalleEgreso nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdEgresoCods(egreso, codigo, descripcion, factura,codigoUsuario, valor,subtotal,iva)"
-                + " values(?,?,?,?,?,?,?,?);";
-
-        ok = Agregar_Registro(metodos.pasarDatosEgreso(nodo), metodos.pasarValoresEgreso(nodo), instruccion_sql);
-        return ok;
     }
 
 //                                     ACTUALAZACION DE REGISTROS

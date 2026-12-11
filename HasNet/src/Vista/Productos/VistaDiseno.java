@@ -1460,6 +1460,13 @@ public class VistaDiseno extends javax.swing.JInternalFrame {
             return;
         }
 
+        String errorDescripcion = Validaciones.Productos.ReglasDescripcionProducto.errorDescripcion(txtDescripcion.getText());
+        if (errorDescripcion != null) {
+            ControladorAlertas.alert(errorDescripcion);
+            txtDescripcion.requestFocus();
+            return;
+        }
+
         calcularFilas();
 
         if (tblProductos.getRowCount() < 1) {

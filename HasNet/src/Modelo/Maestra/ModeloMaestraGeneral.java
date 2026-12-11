@@ -11,6 +11,16 @@ public class ModeloMaestraGeneral {
      */
     private String bodega;
 
+    private String ciudadEmpresa;
+
+    public String getCiudadEmpresa() {
+        return ciudadEmpresa;
+    }
+
+    public void setCiudadEmpresa(String ciudadEmpresa) {
+        this.ciudadEmpresa = ciudadEmpresa;
+    }
+
     public String getBodega() {
         return bodega;
     }

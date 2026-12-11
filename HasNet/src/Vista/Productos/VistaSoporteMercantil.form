@@ -53,7 +53,7 @@
                       <Group type="102" attributes="0">
                           <Component id="pnlProcesar" max="32767" attributes="0"/>
                           <EmptySpace min="12" pref="12" max="12" attributes="0"/>
-                          <Component id="pnlConsultar" max="32767" attributes="0"/>
+                          <Component id="pnlConsultar" max="-2" attributes="0"/>
                       </Group>
                       <Component id="pnlHistorial" max="32767" attributes="0"/>
                   </Group>
@@ -83,7 +83,7 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
+                      <EmptySpace min="-2" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="lbTituloProcesar" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
@@ -91,7 +91,7 @@
                                   <Component id="lbArchivoMasivo" max="32767" attributes="0"/>
                                   <Component id="lbArchivoXml" max="32767" attributes="0"/>
                               </Group>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
                                       <Component id="btnSubirExcel" min="-2" max="-2" attributes="0"/>
@@ -100,9 +100,9 @@
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <Component id="txtArchivoXml" max="32767" attributes="0"/>
-                                      <EmptySpace max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" max="-2" attributes="0"/>
                                       <Component id="btnExaminarXml" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" max="-2" attributes="0"/>
                                       <Component id="btnSubirXml" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
@@ -115,7 +115,7 @@
                           </Group>
                           <Component id="scrBitacora" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace max="-2" attributes="0"/>
+                      <EmptySpace min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -141,8 +141,8 @@
                       <Component id="lbEventos" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="6" pref="6" max="6" attributes="0"/>
                       <Group type="103" groupAlignment="2" attributes="0">
-                          <Component id="barraProgreso" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
-                          <Component id="btnCancelar" alignment="2" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="barraProgreso" alignment="2" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="btnCancelar" alignment="2" min="-2" pref="28" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="6" pref="6" max="6" attributes="0"/>
                       <Component id="scrBitacora" max="32767" attributes="0"/>
@@ -182,10 +182,10 @@
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbNotaExcel">
               <Properties>
                 <Property name="text" type="java.lang.String" value="&lt;html&gt;Suba el mismo archivo Excel que descarga de la DIAN (Hist&#xf3;rico &amp;gt; Descargar listado)&lt;/html&gt;"/>
+                <Property name="ajusteAlAncho" type="boolean" value="true"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Arial" size="11" style="0"/>
                 </Property>
-                <Property name="ajusteAlAncho" type="boolean" value="true"/>
               </Properties>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbArchivoXml">
@@ -222,10 +222,10 @@
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbEventos">
               <Properties>
                 <Property name="text" type="java.lang.String" value="&lt;html&gt;A cada factura se le env&#xed;an los eventos: &lt;b&gt;Acuse de recibo&lt;/b&gt;, &lt;b&gt;Recibo del bien o servicio&lt;/b&gt; y &lt;b&gt;Aceptaci&#xf3;n expresa&lt;/b&gt;. Los que ya est&#xe9;n registrados no se reenv&#xed;an.&lt;/html&gt;"/>
+                <Property name="ajusteAlAncho" type="boolean" value="true"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Arial" size="11" style="0"/>
                 </Property>
-                <Property name="ajusteAlAncho" type="boolean" value="true"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JProgressBar" name="barraProgreso">
@@ -276,36 +276,35 @@
                           <Component id="lbTituloConsultar" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFechaInicio" max="32767" attributes="0"/>
-                                  <Component id="dtFechaInicio" pref="119" max="32767" attributes="0"/>
+                                  <Component id="lbFechaInicio" max="160" attributes="0"/>
+                                  <Component id="dtFechaInicio" pref="160" max="160" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0"/>
+                              <EmptySpace min="6" pref="6" max="6" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFechaFin" max="32767" attributes="0"/>
-                                  <Component id="dtFechaFin" pref="119" max="32767" attributes="0"/>
+                                  <Component id="lbFechaFin" max="160" attributes="0"/>
+                                  <Component id="dtFechaFin" pref="160" max="160" attributes="0"/>
                               </Group>
-                              <EmptySpace max="-2" attributes="0"/>
+                              <EmptySpace min="6" pref="6" max="6" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbPrefijo" max="32767" attributes="0"/>
-                                  <Component id="txtPrefijo" pref="99" max="32767" attributes="0"/>
-                              </Group>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbFolio" max="32767" attributes="0"/>
-                                  <Component id="txtFolio" pref="95" max="32767" attributes="0"/>
+                                  <Component id="lbPrefijo" max="130" attributes="0"/>
+                                  <Component id="txtPrefijo" pref="130" max="130" attributes="0"/>
                               </Group>
                           </Group>
-                          <Component id="lbCufe" max="32767" attributes="0"/>
-                          <Component id="txtCufe" max="32767" attributes="0"/>
+                          <Component id="lbCufe" max="462" attributes="0"/>
+                          <Component id="txtCufe" pref="462" max="462" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNombreEmisor" max="32767" attributes="0"/>
-                                  <Component id="cmbEmisor" min="0" pref="242" max="32767" attributes="0"/>
+                                  <Component id="lbNombreEmisor" max="232" attributes="0"/>
+                                  <Group type="102" attributes="0">
+                                      <Component id="txtNombreEmisor" pref="196" max="196" attributes="0"/>
+                                      <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
+                                      <Component id="btnBuscarEmisor" min="-2" pref="36" max="-2" attributes="0"/>
+                                  </Group>
                               </Group>
-                              <EmptySpace max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lbNitEmisor" max="32767" attributes="0"/>
-                                  <Component id="txtNitEmisor" pref="202" max="32767" attributes="0"/>
+                                  <Component id="lbNitEmisor" max="224" attributes="0"/>
+                                  <Component id="txtNitEmisor" pref="224" max="224" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" attributes="0">
@@ -328,14 +327,12 @@
                           <Component id="lbFechaInicio" alignment="3" attributes="0"/>
                           <Component id="lbFechaFin" alignment="3" attributes="0"/>
                           <Component id="lbPrefijo" alignment="3" attributes="0"/>
-                          <Component id="lbFolio" alignment="3" attributes="0"/>
                       </Group>
                       <EmptySpace min="4" pref="4" max="4" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="dtFechaInicio" min="-2" pref="28" max="-2" attributes="0"/>
                           <Component id="dtFechaFin" min="-2" pref="28" max="-2" attributes="0"/>
                           <Component id="txtPrefijo" min="-2" pref="28" max="-2" attributes="0"/>
-                          <Component id="txtFolio" min="-2" pref="28" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="8" pref="8" max="8" attributes="0"/>
                       <Component id="lbCufe" min="-2" max="-2" attributes="0"/>
@@ -348,7 +345,8 @@
                       </Group>
                       <EmptySpace min="4" pref="4" max="4" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="cmbEmisor" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="txtNombreEmisor" min="-2" pref="28" max="-2" attributes="0"/>
+                          <Component id="btnBuscarEmisor" min="-2" pref="28" max="-2" attributes="0"/>
                           <Component id="txtNitEmisor" min="-2" pref="28" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="12" pref="12" max="12" attributes="0"/>
@@ -395,15 +393,6 @@
                 </Property>
               </Properties>
             </Component>
-            <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbFolio">
-              <Properties>
-                <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Folio"/>
-                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                  <Font name="Arial" size="13" style="1"/>
-                </Property>
-              </Properties>
-            </Component>
             <Component class="datechooser.beans.DateChooserCombo" name="dtFechaInicio">
             </Component>
             <Component class="datechooser.beans.DateChooserCombo" name="dtFechaFin">
@@ -411,11 +400,6 @@
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtPrefijo">
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtPrefijoActionPerformed"/>
-              </Events>
-            </Component>
-            <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtFolio">
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtFolioActionPerformed"/>
               </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbCufe">
@@ -450,7 +434,20 @@
                 </Property>
               </Properties>
             </Component>
-            <Component class="Vista.Estilos.Componentes.CampoLista" name="cmbEmisor">
+            <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNombreEmisor">
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtNombreEmisorActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="Vista.Estilos.Componentes.BotonAccion" name="btnBuscarEmisor">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/imagenes/comun/buscar1.png"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBuscarEmisorActionPerformed"/>
+              </Events>
             </Component>
             <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtNitEmisor">
               <Events>
@@ -476,7 +473,7 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="lbTituloHistorial" max="32767" attributes="0"/>
-                          <Component id="scrHistorial" pref="1008" max="32767" attributes="0"/>
+                          <Component id="scrHistorial" max="32767" attributes="0"/>
                           <Component id="lbTotalRegistros" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -489,7 +486,7 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="lbTituloHistorial" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="6" pref="6" max="6" attributes="0"/>
-                      <Component id="scrHistorial" pref="156" max="32767" attributes="0"/>
+                      <Component id="scrHistorial" pref="168" max="32767" attributes="0"/>
                       <EmptySpace min="4" pref="4" max="4" attributes="0"/>
                       <Component id="lbTotalRegistros" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>

@@ -1,10 +1,12 @@
 package Vista.Buscadores;
 
+import Dao.SoportesMercantiles.DaoSoportesMercantiles;
 import Dao.Terceros.DaoVehiculos;
 import Utilidades.BaseDatos.SQL;
 import Vista.Contactos.RegistradorPlacas;
 import clases.Instancias;
 import java.awt.Frame;
+import java.sql.SQLException;
 import javax.swing.table.DefaultTableModel;
 
 public final class BuscadoresCatalogo {
@@ -164,6 +166,24 @@ public final class BuscadoresCatalogo {
             configuracion.registroExterno(placa -> registrador.registrar(placa, contacto));
         }
         return new VistaBuscadorCatalogo(parent, modal, configuracion);
+    }
+
+    public static VistaBuscadorCatalogo emisoresSoportesMercantiles(Frame parent, boolean modal) {
+        ConfiguracionBuscadorCatalogo configuracion = new ConfiguracionBuscadorCatalogo("Buscador de emisores...",
+                BuscadoresCatalogo::emisoresSoportesMercantiles)
+                .filtro("Nombre", 0)
+                .filtro("NIT", 1)
+                .anchoFijo(1, 140);
+        return new VistaBuscadorCatalogo(parent, modal, configuracion);
+    }
+
+    private static DefaultTableModel emisoresSoportesMercantiles() {
+        try {
+            return new DaoSoportesMercantiles().buscadorEmisores();
+        } catch (SQLException ex) {
+            System.err.println("No se pudieron cargar los emisores de soportes mercantiles: " + ex.getMessage());
+            return new DefaultTableModel(new Object[]{"Nombre emisor", "NIT"}, 0);
+        }
     }
 
     private static SQL sql() {

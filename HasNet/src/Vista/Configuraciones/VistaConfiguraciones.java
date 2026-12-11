@@ -4287,6 +4287,9 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         general.setRegimenEmpresa(getCeldaTextoPorEtiqueta(tblInformacionEmpresa, "Régimen", 1).toUpperCase());
         general.setDireccionEmpresa(getCeldaTextoPorEtiqueta(tblInformacionEmpresa, "Dirección", 1).toUpperCase());
         general.setTelefonoEmpresa(getCeldaTextoPorEtiqueta(tblInformacionEmpresa, "Teléfono", 1).toUpperCase());
+        if (getFilaTabla(tblInformacionEmpresa, FILA_CIUDAD_EMPRESA) >= 0) {
+            general.setCiudadEmpresa(getCeldaTextoPorEtiqueta(tblInformacionEmpresa, FILA_CIUDAD_EMPRESA, 1).trim());
+        }
         general.setUsarLector(getCeldaBooleanaPorEtiqueta(tblConfiguraciones, OPCION_USAR_LECTOR, 1));
         general.setTituloFactura(obtenerTituloFactura());
         general.setPreciosConImpuesto(getCeldaBooleanaPorEtiqueta(tblConfiguraciones, "Precios con impuestos", 1));
@@ -6817,6 +6820,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         setFilaTabla(tblInformacionEmpresa, "Teléfono", 1, DatosMaestra.getTelefonoEmpresa());
         setFilaTabla(tblInformacionEmpresa, "Régimen", 1, DatosMaestra.getRegimenEmpresa());
         setFilaTabla(tblInformacionEmpresa, "Dirección", 1, DatosMaestra.getDireccionEmpresa());
+        setFilaTabla(tblInformacionEmpresa, FILA_CIUDAD_EMPRESA, 1, DatosMaestra.getCiudadEmpresa());
         inicializarTablaInformacionImpresion();
         setFilaTabla(tblInformacionImpresion, FILA_TIPO_IMPRESION, 1, etiquetaTipoImpresion(DatosMaestra.getTipoImpresion()));
         setFilaTabla(tblInformacionImpresion, "Pie de página", 1, DatosMaestra.getPiePagina());
@@ -7095,6 +7099,18 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
 
     }
 
+    private static final String FILA_CIUDAD_EMPRESA = "Ciudad";
+
+    private Object[] ciudadesEmpresa() {
+        javax.swing.JComboBox<Object> combo = new javax.swing.JComboBox<>();
+        Utilidades.Contactos.Regiones.cargarCiudades(combo, Utilidades.Contactos.Regiones.DEPARTAMENTO_PREDETERMINADO);
+        Object[] ciudades = new Object[combo.getItemCount()];
+        for (int i = 0; i < ciudades.length; i++) {
+            ciudades[i] = combo.getItemAt(i);
+        }
+        return ciudades;
+    }
+
     private void inicializarTablaInformacionEmpresa() {
         javax.swing.table.DefaultTableModel modelo = new javax.swing.table.DefaultTableModel(
                 new String[]{"Campo", "Valor"}, 0
@@ -7109,8 +7125,19 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         modelo.addRow(new Object[]{"Teléfono", ""});
         modelo.addRow(new Object[]{"Régimen", ""});
         modelo.addRow(new Object[]{"Dirección", ""});
+        if (instancias.getConfiguraciones().isFacturaElectronica()) {
+            modelo.addRow(new Object[]{FILA_CIUDAD_EMPRESA, ""});
+        }
 
-        tblInformacionEmpresa = new Vista.Estilos.Componentes.TablaEstilo(modelo);
+        tblInformacionEmpresa = new Vista.Estilos.Componentes.TablaEstilo(modelo) {
+            @Override
+            public javax.swing.table.TableCellEditor getCellEditor(int row, int column) {
+                if (column == 1 && FILA_CIUDAD_EMPRESA.equals(getValueAt(row, 0))) {
+                    return new javax.swing.DefaultCellEditor(new javax.swing.JComboBox<>(ciudadesEmpresa()));
+                }
+                return super.getCellEditor(row, column);
+            }
+        };
         prepararTablas(tblInformacionEmpresa);
         tblInformacionEmpresa.setFont(new java.awt.Font("Arial", 0, 16));
         tblInformacionEmpresa.setRowHeight(28);

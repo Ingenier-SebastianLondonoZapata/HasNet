@@ -305,7 +305,7 @@ public final class VistaFactura extends javax.swing.JPanel {
     }
 
     private void setearOpcionesAlIniciar() {
-        tblProductos.setDefaultRenderer(Object.class, new ModificarTablaVistaFactura(32, productosDisenados));
+        tblProductos.setDefaultRenderer(Object.class, new ModificarTablaVistaFactura(32, productosDisenados, 27));
         tblProductos.getColumnModel().getColumn(1).setCellRenderer(new WordWrapCellRenderer(productosDisenados, 32));
         instalarAjusteAltoDescripcion();
         chkSisteCredito.setEnabled(false);
@@ -342,7 +342,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         }
 
         if (instancias.getConfiguraciones().isProductosDetallados() || instancias.getConfiguraciones().isParqueadero()) {
-            establecerPropiedadTabla(27, 100, 200, 300);
+            establecerPropiedadTabla(27, 80, 100, 300);
         } else {
             establecerPropiedadTabla(27, 0, 0, 0);
         }
@@ -2521,7 +2521,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         pnlDatosAdicionalesLayout.setVerticalGroup(
             pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
-                .addGap(10, 10, 10)
+                .addGap(2, 2, 2)
                 .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jSeparator3)
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
@@ -2553,7 +2553,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                             .addComponent(lbObservaciones, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
                             .addComponent(lbCar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 0, 0)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 77, Short.MAX_VALUE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE))
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtDiasPlazo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -2567,7 +2567,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                         .addComponent(cmbVendedor, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(10, 10, 10)
                         .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
+                        .addGap(8, 8, 8)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 21, Short.MAX_VALUE)))
                 .addContainerGap())
@@ -2736,31 +2736,27 @@ public final class VistaFactura extends javax.swing.JPanel {
             pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlInformacionNotaDebitoLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addGroup(pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlInformacionNotaDebitoLayout.createSequentialGroup()
-                        .addGroup(pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbFacturaRelacionada, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbConceptoNotaDebito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtRelacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbConcepto, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addComponent(rdNotaDebitoPos))
+                .addComponent(lbFacturaRelacionada, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtRelacion, 80, 110, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(lbConceptoNotaDebito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbConcepto, 120, 160, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(rdNotaDebitoPos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
         pnlInformacionNotaDebitoLayout.setVerticalGroup(
             pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlInformacionNotaDebitoLayout.createSequentialGroup()
-                .addGap(5, 5, 5)
+                .addGap(12, 12, 12)
                 .addGroup(pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbFacturaRelacionada, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtRelacion, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
-                .addGroup(pnlInformacionNotaDebitoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtRelacion, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbConceptoNotaDebito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(3, 3, 3)
-                .addComponent(rdNotaDebitoPos)
+                    .addComponent(cmbConcepto, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(rdNotaDebitoPos))
                 .addGap(5, 5, 5))
         );
 
@@ -5921,10 +5917,16 @@ public final class VistaFactura extends javax.swing.JPanel {
 
     private void actualizarCamposNotaDebito() {
         boolean notaDebitoElectronica = esNotaDebito() && Constantes.esFacturacionElectronica(obtenerTipoComprobante());
+        boolean cambio = pnlInformacionNotaDebito.isVisible() != notaDebitoElectronica;
         pnlInformacionNotaDebito.setVisible(notaDebitoElectronica);
 
         if (!notaDebitoElectronica) {
             rdNotaDebitoPos.setSelected(false);
+        }
+
+        java.awt.Window ventana = javax.swing.SwingUtilities.getWindowAncestor(pnlInformacionNotaDebito);
+        if (cambio && ventana instanceof VistaInformacionAdicional && ventana.isVisible()) {
+            ventana.pack();
         }
     }
 
@@ -7262,6 +7264,34 @@ public final class VistaFactura extends javax.swing.JPanel {
         return daoProducto.obtenerDatosPluProducto(nodo, plu).getDescripcion();
     }
 
+    private BigDecimal porcentajeImpuesto(int fila, int columna) {
+        return big.getMoneda(String.valueOf(tblProductos.getValueAt(fila, columna))).divide(BigDecimal.valueOf(100));
+    }
+
+    private BigDecimal factorImpuestosIncluidos(int fila) {
+        BigDecimal factor = BigDecimal.ONE;
+        if (DatosMaestra.isPrecioVentaConIva()) {
+            factor = factor.add(porcentajeImpuesto(fila, Constantes.COLUMNA_PORCENTAJE_IVA));
+        }
+        if (DatosMaestra.isPrecioVentaConImpoconsumo()) {
+            factor = factor.add(porcentajeImpuesto(fila, Constantes.COLUMNA_PORCENTAJE_IMPOCONSUMO));
+        }
+        return factor;
+    }
+
+    private BigDecimal descuentoSinImpuestos(int fila) {
+        BigDecimal descuento = big.getMoneda(String.valueOf(tblProductos.getValueAt(fila, 6)));
+        return descuento.divide(factorImpuestosIncluidos(fila), 2, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal descuentosSinImpuestos() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (int i = 0; i < tblProductos.getRowCount(); i++) {
+            total = total.add(descuentoSinImpuestos(i));
+        }
+        return total;
+    }
+
     private void calcularTabla(int fila, boolean mostrarAlerta) {
 
         String idBodega = Bodegas.predeterminada();
@@ -7289,35 +7319,24 @@ public final class VistaFactura extends javax.swing.JPanel {
 
         BigDecimal descuento = validarDescuentoTabla(fila, subtotal, mostrarAlerta);
 
-        BigDecimal totalIva, totalImpoconsumo;
-        BigDecimal porcentajeIva = big.getMoneda(String.valueOf(tblProductos.getValueAt(fila, 7))).divide(BigDecimal.valueOf(100));
-        BigDecimal porcentajeImpoconsumo = big.getMoneda(String.valueOf(tblProductos.getValueAt(fila, 23))).divide(BigDecimal.valueOf(100));
-        BigDecimal valorBaseProducto = BigDecimal.ONE;
-        if (DatosMaestra.isPrecioVentaConIva()) {
-            valorBaseProducto = valorBaseProducto.add(porcentajeIva);
-        }
+        BigDecimal porcentajeIva = porcentajeImpuesto(fila, Constantes.COLUMNA_PORCENTAJE_IVA);
+        BigDecimal porcentajeImpoconsumo = porcentajeImpuesto(fila, Constantes.COLUMNA_PORCENTAJE_IMPOCONSUMO);
+        BigDecimal factorIncluido = factorImpuestosIncluidos(fila);
 
+        BigDecimal baseSinDescuento = subtotal.divide(factorIncluido, 2, RoundingMode.HALF_UP);
+        BigDecimal descuentoMostrado = big.getMoneda(big.setMonedaExacta(descuento));
+        BigDecimal descuentoBase = descuentoMostrado.divide(factorIncluido, 2, RoundingMode.HALF_UP);
+
+        BigDecimal valorConImpuestosIncluidos = subtotal.subtract(descuentoMostrado);
+        subtotal = baseSinDescuento.subtract(descuentoBase);
+        BigDecimal totalIva = subtotal.multiply(porcentajeIva).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal totalImpoconsumo = subtotal.multiply(porcentajeImpoconsumo).setScale(2, RoundingMode.HALF_UP);
         if (DatosMaestra.isPrecioVentaConImpoconsumo()) {
-            valorBaseProducto = valorBaseProducto.add(porcentajeImpoconsumo);
+            totalImpoconsumo = valorConImpuestosIncluidos.subtract(subtotal)
+                    .subtract(DatosMaestra.isPrecioVentaConIva() ? totalIva : BigDecimal.ZERO);
+        } else if (DatosMaestra.isPrecioVentaConIva()) {
+            totalIva = valorConImpuestosIncluidos.subtract(subtotal);
         }
-
-        valorBaseProducto = subtotal.divide(valorBaseProducto, 2);
-
-        if (DatosMaestra.isPrecioVentaConIva()) {
-            totalIva = valorBaseProducto.multiply(porcentajeIva);
-            subtotal = subtotal.subtract(totalIva);
-        } else {
-            totalIva = subtotal.multiply(porcentajeIva);
-        }
-
-        if (DatosMaestra.isPrecioVentaConImpoconsumo()) {
-            totalImpoconsumo = valorBaseProducto.multiply(porcentajeImpoconsumo);
-            subtotal = subtotal.subtract(totalImpoconsumo);
-        } else {
-            totalImpoconsumo = subtotal.multiply(porcentajeImpoconsumo);
-        }
-
-        subtotal = subtotal.subtract(descuento);
         total = subtotal.add(totalIva).add(totalImpoconsumo);
 
         if (rdTipoNormal.isSelected()) {
@@ -7421,9 +7440,10 @@ public final class VistaFactura extends javax.swing.JPanel {
         modeloFacturacionElectronica.setDsPorcentajeReteIva(chkReteIva.isSelected() ? big.getBigDecimal(15) : BigDecimal.ZERO);
         modeloFacturacionElectronica.setDsRetencionIva(big.getMoneda(txtRiva.getText()));
 
-        BigDecimal porcentajeDescuento = big.getMoneda(txtTotalDescuentos.getText()).divide(subtotal, 2, BigDecimal.ROUND_HALF_UP).multiply(big.getBigDecimal(100));
+        BigDecimal descuentosNetos = descuentosSinImpuestos();
+        BigDecimal porcentajeDescuento = descuentosNetos.divide(subtotal, 2, BigDecimal.ROUND_HALF_UP).multiply(big.getBigDecimal(100));
         modeloFacturacionElectronica.setDsPorcentajeDescuento(porcentajeDescuento);
-        modeloFacturacionElectronica.setDsDescuento(big.getMoneda(txtTotalDescuentos.getText()));
+        modeloFacturacionElectronica.setDsDescuento(descuentosNetos);
 
         BigDecimal valorBaseImponible = BigDecimal.ZERO;
         for (int i = 0; i < tblProductos.getRowCount(); i++) {
@@ -7434,13 +7454,13 @@ public final class VistaFactura extends javax.swing.JPanel {
         }
 
         modeloFacturacionElectronica.setValorBaseImponible(valorBaseImponible);
-        modeloFacturacionElectronica.setValorBrutoMasTributos(total.add(big.getMoneda(txtTotalDescuentos.getText())));
-        modeloFacturacionElectronica.setDescuentoTotal(big.getMoneda(txtTotalDescuentos.getText()));
+        modeloFacturacionElectronica.setValorBrutoMasTributos(total.add(descuentosNetos));
+        modeloFacturacionElectronica.setDescuentoTotal(descuentosNetos);
         modeloFacturacionElectronica.setCargoTotal(BigDecimal.ZERO);
         modeloFacturacionElectronica.setAnticipoTotal(BigDecimal.ZERO);
         modeloFacturacionElectronica.setValorTotalImpuestoConsumo(big.getMoneda(txtTotalImpoconsumo.getText()));
         modeloFacturacionElectronica.setMoneda("COP");
-        modeloFacturacionElectronica.setValorBruto(subtotal.add(big.getMoneda(txtTotalDescuentos.getText())));
+        modeloFacturacionElectronica.setValorBruto(subtotal.add(descuentosNetos));
         modeloFacturacionElectronica.setValorIva(big.getMoneda(txtTotalIva.getText()));
 
         if (notaDebito) {
@@ -7468,7 +7488,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         if (!notaDebito && rdPos.isSelected()) {
             Terminal datosTerminal = daoInicioSesion.obtenerTerminal(Constantes.obtenerIdTerminal());
             modeloFacturacionElectronica.setPlacaCaja(datosTerminal != null ? datosTerminal.getTerminal() : instancias.getTerminal());
-            modeloFacturacionElectronica.setUbicacionCaja(datosTerminal != null ? datosTerminal.getUbicacionCaja() : "");
+            modeloFacturacionElectronica.setUbicacionCaja(DatosMaestra.getCiudadEmpresa());
             modeloFacturacionElectronica.setCajero(instancias.getUsuarioLog().getNombre());
             modeloFacturacionElectronica.setTipoCaja("Sitio");
         }
@@ -7512,11 +7532,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             modeloIndividual.setValorConsumo(totalImpoconsumo);
             modeloIndividual.setUnidadMedida(tblProductos.getValueAt(i, Constantes.COLUMNA_UNIDAD_MEDIDA).toString());
 
-            BigDecimal valorTotalBruto = big.getMoneda(tblProductos.getValueAt(i, 2).toString()).multiply(big.getBigDecimal(tblProductos.getValueAt(i, 3).toString()));
-            if (DatosMaestra.isPrecioVentaConIva()) {
-                valorTotalBruto = valorTotalBruto.subtract(totalIva).subtract(totalImpoconsumo);
-            }
-
+            BigDecimal valorTotalBruto = big.getMoneda(tblProductos.getValueAt(i, Constantes.COLUMNA_SUBTOTAL).toString()).add(descuentoSinImpuestos(i));
             modeloIndividual.setValorTotalBruto(valorTotalBruto);
             modeloIndividual.setUnidadesEmpaque(big.getBigDecimal(tblProductos.getValueAt(i, 13)).divide(big.getBigDecimal(tblProductos.getValueAt(i, 3)), 2, RoundingMode.HALF_UP));
             modeloIndividual.setValorTotalImpuestosRetenciones(big.getMoneda(tblProductos.getValueAt(i, 8).toString()).add(big.getMoneda(tblProductos.getValueAt(i, 33).toString())));
@@ -7582,18 +7598,18 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
         }
 
-        BigDecimal valorBase = big.getMoneda(tblProductos.getValueAt(filaProducto, 4).toString());
-        BigDecimal descuentoProducto = big.getMoneda(tblProductos.getValueAt(filaProducto, 6).toString());
+        BigDecimal descuentoProducto = descuentoSinImpuestos(filaProducto);
+        BigDecimal valorBase = big.getMoneda(tblProductos.getValueAt(filaProducto, Constantes.COLUMNA_SUBTOTAL).toString()).add(descuentoProducto);
         ModeloDescuentos[] informacionDescuentos = new ModeloDescuentos[1];
 
-        if (big.getBigDecimal(tblProductos.getValueAt(filaProducto, 5)).compareTo(BigDecimal.ZERO) > 0) {
+        if (descuentoProducto.compareTo(BigDecimal.ZERO) > 0 && valorBase.compareTo(BigDecimal.ZERO) > 0) {
             ModeloDescuentos modeloDescuento = new ModeloDescuentos();
             modeloDescuento.setTipo(false);
             modeloDescuento.setRazonDescuento(descripcionDescuento);
             modeloDescuento.setValorDescuento(formatoDosDecimales.format(descuentoProducto).replace(",", "."));
             modeloDescuento.setValorBase(formatoDosDecimales.format(valorBase).replace(",", "."));
 
-            int porcentajeDescuento = Integer.parseInt(tblProductos.getValueAt(filaProducto, 5).toString());
+            BigDecimal porcentajeDescuento = descuentoProducto.multiply(big.getBigDecimal(100)).divide(valorBase, 2, RoundingMode.HALF_UP);
             modeloDescuento.setPorcentaje(formatoDosDecimales.format(porcentajeDescuento).replace(",", "."));
             modeloDescuento.setCodigoDescuento(codigoDescuento);
             informacionDescuentos[0] = modeloDescuento;
@@ -7616,7 +7632,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         }
 
         BigDecimal subtotal = big.getMoneda(txtSubTotal.getText()).add(instancias.getTotalPropina());
-        BigDecimal valorBase = big.getMoneda(txtTotalDescuentos.getText()).add(subtotal);
+        BigDecimal valorBase = descuentosSinImpuestos().add(subtotal);
         ModeloDescuentos[] informacionDescuentos = new ModeloDescuentos[1];
 
         if (descuentosDocumento.compareTo(BigDecimal.ZERO) > 0) {
@@ -7991,7 +8007,8 @@ public final class VistaFactura extends javax.swing.JPanel {
                 if (txtFechaFactura.getText().equals(txtVencimiento.getText())) {
                     devuelta = new VistaInformacionAdicional(null, true, big.getMoneda(txtTotal.getText().replace("Total: ", "")),
                             instancias, ID_CLIENTE_CARGADO, big.getMoneda(txtSubTotal.getText()), obtenerPanelInformacionAdicional(), txtDiasPlazo);
-                    devuelta.setValidacionAntesDePagar(() -> squemaFacturacion.validarClienteCargado(obtenerDatosClienteCargado()));
+                    devuelta.setValidacionAntesDePagar(() -> squemaFacturacion.validarClienteCargado(obtenerDatosClienteCargado())
+                            && validarComprobanteElectronico(tipoComprobanteValidado));
                     devuelta.mostrarConsecutivo(lbNumeroDocumento, lbNoFactura);
                     devuelta.show();
                 } else {

@@ -81,7 +81,14 @@ public final class CatalogoMigraciones {
             new Migracion("2026.12.07-eliminar-codigo-barras-productos",
                     "ALTER TABLE bdProductos DROP COLUMN IF EXISTS codigoBarras"),
             new Migracion("2026.12.07-codigo-producto-detalle-documentos",
-                    "ALTER TABLE bdDocumentosDetalle ADD COLUMN IF NOT EXISTS codigoProducto VARCHAR(255) CHARACTER SET utf8 NULL DEFAULT NULL AFTER producto")
+                    "ALTER TABLE bdDocumentosDetalle ADD COLUMN IF NOT EXISTS codigoProducto VARCHAR(255) CHARACTER SET utf8 NULL DEFAULT NULL AFTER producto"),
+            new Migracion("2026.12.09-ciudad-empresa-maestra",
+                    "ALTER TABLE bdMaestra ADD COLUMN IF NOT EXISTS ciudadEmpresa VARCHAR(100) CHARACTER SET utf8 NULL DEFAULT NULL AFTER telefonoEmpresa"),
+            new Migracion("2026.12.09-ciudad-empresa-medellin",
+                    "ALTER TABLE bdMaestra MODIFY COLUMN ciudadEmpresa VARCHAR(100) CHARACTER SET utf8 NULL DEFAULT 'MEDELLIN'",
+                    "UPDATE bdMaestra SET ciudadEmpresa = 'MEDELLIN' WHERE ciudadEmpresa IS NULL OR TRIM(ciudadEmpresa) = ''"),
+            new Migracion("2026.12.09-observaciones-egreso",
+                    "ALTER TABLE bdEgreso ADD COLUMN IF NOT EXISTS observaciones VARCHAR(300) CHARACTER SET utf8 NULL DEFAULT NULL AFTER tipo")
     ));
 
     public static final class Consultas {

@@ -90,7 +90,7 @@
               <Group type="103" groupAlignment="2" attributes="0">
                   <Group type="102" alignment="2" attributes="0">
                       <EmptySpace max="32767" attributes="0"/>
-                      <Component id="tabDatosTerceros" min="-2" max="1000" attributes="0"/>
+                      <Component id="tabDatosTerceros" min="-2" pref="780" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="103" alignment="1" groupAlignment="0" attributes="0">
@@ -338,14 +338,14 @@
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtNombreCompleto" max="32767" attributes="0"/>
-                                      <Component id="txtEmail" max="32767" attributes="0"/>
-                                      <Component id="txtDireccion" max="32767" attributes="0"/>
+                                      <Component id="txtNombreCompleto" min="0" max="32767" attributes="0"/>
+                                      <Component id="txtEmail" min="0" max="32767" attributes="0"/>
+                                      <Component id="txtDireccion" min="0" max="32767" attributes="0"/>
                                       <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="cmbTipoIdentificacion" pref="173" max="32767" attributes="0"/>
-                                              <Component id="cmbDepartamento" pref="173" max="32767" attributes="0"/>
-                                              <Component id="cmbCodigoPostal" pref="173" max="32767" attributes="0"/>
+                                              <Component id="cmbTipoIdentificacion" min="0" pref="188" max="32767" attributes="0"/>
+                                              <Component id="cmbDepartamento" min="0" pref="188" max="32767" attributes="0"/>
+                                              <Component id="cmbCodigoPostal" min="0" pref="188" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -355,9 +355,9 @@
                                           </Group>
                                           <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="txtIdentificacion" pref="196" max="32767" attributes="0"/>
-                                              <Component id="cmbCiudad" pref="196" max="32767" attributes="0"/>
-                                              <Component id="txtTelefono" pref="196" max="32767" attributes="0"/>
+                                              <Component id="txtIdentificacion" min="0" pref="211" max="32767" attributes="0"/>
+                                              <Component id="cmbCiudad" min="0" pref="211" max="32767" attributes="0"/>
+                                              <Component id="txtTelefono" min="0" pref="211" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
@@ -675,10 +675,10 @@
                                       </Group>
                                       <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="txtEps" pref="167" max="32767" attributes="0"/>
-                                              <Component id="txtccf" pref="167" max="32767" attributes="0"/>
-                                              <Component id="dtFechaIngreso" pref="167" max="32767" attributes="0"/>
-                                              <Component id="txtCargo" pref="167" max="32767" attributes="0"/>
+                                              <Component id="txtEps" min="0" pref="195" max="32767" attributes="0"/>
+                                              <Component id="txtccf" min="0" pref="195" max="32767" attributes="0"/>
+                                              <Component id="dtFechaIngreso" min="0" pref="195" max="32767" attributes="0"/>
+                                              <Component id="txtCargo" min="0" pref="195" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="separate" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -689,10 +689,10 @@
                                           </Group>
                                           <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="txtSalario" pref="167" max="32767" attributes="0"/>
-                                              <Component id="dtFechaRetiro" alignment="0" pref="167" max="32767" attributes="0"/>
-                                              <Component id="txtArl" alignment="0" pref="167" max="32767" attributes="0"/>
-                                              <Component id="cmbUsuarios" alignment="0" pref="167" max="32767" attributes="0"/>
+                                              <Component id="txtSalario" min="0" pref="195" max="32767" attributes="0"/>
+                                              <Component id="dtFechaRetiro" alignment="0" min="0" pref="195" max="32767" attributes="0"/>
+                                              <Component id="txtArl" alignment="0" min="0" pref="195" max="32767" attributes="0"/>
+                                              <Component id="cmbUsuarios" alignment="0" min="0" pref="195" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
@@ -723,7 +723,7 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                           <Component id="lbCiudad8" max="32767" attributes="0"/>
-                                          <Component id="txtccf" pref="28" max="32767" attributes="0"/>
+                                          <Component id="txtccf" min="0" pref="28" max="32767" attributes="0"/>
                                       </Group>
                                       <Component id="lbCupo2" min="-2" pref="28" max="-2" attributes="0"/>
                                       <Component id="txtSalario" min="-2" pref="28" max="-2" attributes="0"/>
@@ -950,7 +950,7 @@
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="btnEliminarVehiculo" min="-2" pref="160" max="-2" attributes="0"/>
                                       </Group>
-                                      <Component id="jScrollPane3" max="32767" attributes="0"/>
+                                      <Component id="jScrollPane3" min="0" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" max="-2" attributes="0"/>
                               </Group>
@@ -1103,7 +1103,7 @@
                               <Group type="102" attributes="0">
                                   <EmptySpace min="-2" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="jScrollPane4" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jScrollPane4" alignment="0" min="0" max="32767" attributes="0"/>
                                       <Group type="102" alignment="0" attributes="0">
                                           <Component id="btnAgregarBodega" min="-2" pref="177" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
@@ -1268,16 +1268,16 @@
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="txtCupo" pref="167" max="32767" attributes="0"/>
-                                              <Component id="cmbLista" pref="167" max="32767" attributes="0"/>
+                                              <Component id="txtCupo" min="0" pref="138" max="32767" attributes="0"/>
+                                              <Component id="cmbLista" min="0" pref="138" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                           <Component id="lbPlazo" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                          <Component id="txtPlazo" pref="167" max="32767" attributes="0"/>
+                                          <Component id="txtPlazo" min="0" pref="138" max="32767" attributes="0"/>
                                       </Group>
-                                      <Component id="cmbVendedor" max="32767" attributes="0"/>
-                                      <Component id="jScrollPane1" max="32767" attributes="0"/>
+                                      <Component id="cmbVendedor" min="0" max="32767" attributes="0"/>
+                                      <Component id="jScrollPane1" min="0" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
@@ -1296,7 +1296,7 @@
                                   <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                       <Component id="lbEmail8" max="32767" attributes="0"/>
-                                      <Component id="cmbLista" pref="28" max="32767" attributes="0"/>
+                                      <Component id="cmbLista" min="0" pref="28" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="3" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
@@ -1465,17 +1465,17 @@
                                   <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" attributes="0">
-                                          <Component id="txtOcupacion" max="32767" attributes="0"/>
+                                          <Component id="txtOcupacion" min="0" max="32767" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="btnBuscTerceros1" min="-2" pref="54" max="-2" attributes="0"/>
                                       </Group>
                                       <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="cmbNaturaleza" pref="244" max="32767" attributes="0"/>
-                                              <Component id="dtFechaNacimiento" pref="167" max="32767" attributes="0"/>
-                                              <Component id="cmbSexo" pref="167" max="32767" attributes="0"/>
-                                              <Component id="txtTipoCliente" pref="167" max="32767" attributes="0"/>
-                                              <Component id="txtBarrio" pref="167" max="32767" attributes="0"/>
+                                              <Component id="cmbNaturaleza" min="0" pref="215" max="32767" attributes="0"/>
+                                              <Component id="dtFechaNacimiento" min="0" pref="215" max="32767" attributes="0"/>
+                                              <Component id="cmbSexo" min="0" pref="215" max="32767" attributes="0"/>
+                                              <Component id="txtTipoCliente" min="0" pref="215" max="32767" attributes="0"/>
+                                              <Component id="txtBarrio" min="0" pref="215" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -1497,10 +1497,10 @@
                                                   <Component id="cmbRut" min="-2" pref="60" max="-2" attributes="0"/>
                                                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                               </Group>
-                                              <Component id="txtLugarNacimiento" pref="167" max="32767" attributes="0"/>
-                                              <Component id="cmbEstadoCivil" pref="266" max="32767" attributes="0"/>
-                                              <Component id="txtTarjeta" pref="167" max="32767" attributes="0"/>
-                                              <Component id="txtCelular" pref="167" max="32767" attributes="0"/>
+                                              <Component id="txtLugarNacimiento" min="0" pref="237" max="32767" attributes="0"/>
+                                              <Component id="cmbEstadoCivil" min="0" pref="237" max="32767" attributes="0"/>
+                                              <Component id="txtTarjeta" min="0" pref="237" max="32767" attributes="0"/>
+                                              <Component id="txtCelular" min="0" pref="237" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
@@ -1909,11 +1909,11 @@
                                               <Component id="txtNombrePadre" max="32767" attributes="0"/>
                                               <Component id="txtNombreResponsable" max="32767" attributes="0"/>
                                               <Group type="102" alignment="0" attributes="0">
-                                                  <Component id="cmbParentesco" pref="167" max="32767" attributes="0"/>
+                                                  <Component id="cmbParentesco" pref="206" max="32767" attributes="0"/>
                                                   <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                                   <Component id="lbCiudad22" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                                  <Component id="txtTelefonoResponsable" pref="167" max="32767" attributes="0"/>
+                                                  <Component id="txtTelefonoResponsable" pref="207" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -2098,11 +2098,11 @@
                                               <Group type="103" groupAlignment="0" attributes="0">
                                                   <Group type="102" attributes="0">
                                                       <Group type="103" groupAlignment="0" attributes="0">
-                                                          <Component id="txtCodigoEps" pref="167" max="32767" attributes="0"/>
-                                                          <Component id="cmbRegimen" pref="167" max="32767" attributes="0"/>
-                                                          <Component id="cmbTrabajador" pref="167" max="32767" attributes="0"/>
-                                                          <Component id="txtSangre" pref="167" max="32767" attributes="0"/>
-                                                          <Component id="txtCodigoReferido" pref="167" max="32767" attributes="0"/>
+                                                          <Component id="txtCodigoEps" pref="232" max="32767" attributes="0"/>
+                                                          <Component id="cmbRegimen" pref="232" max="32767" attributes="0"/>
+                                                          <Component id="cmbTrabajador" pref="232" max="32767" attributes="0"/>
+                                                          <Component id="txtSangre" pref="232" max="32767" attributes="0"/>
+                                                          <Component id="txtCodigoReferido" pref="232" max="32767" attributes="0"/>
                                                       </Group>
                                                       <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -2115,9 +2115,9 @@
                                                               </Group>
                                                               <EmptySpace max="-2" attributes="0"/>
                                                               <Group type="103" groupAlignment="0" attributes="0">
-                                                                  <Component id="cmbAfiliado" pref="167" max="32767" attributes="0"/>
-                                                                  <Component id="cmbZona" pref="167" max="32767" attributes="0"/>
-                                                                  <Component id="txtReligion" pref="167" max="32767" attributes="0"/>
+                                                                  <Component id="cmbAfiliado" pref="232" max="32767" attributes="0"/>
+                                                                  <Component id="cmbZona" pref="232" max="32767" attributes="0"/>
+                                                                  <Component id="txtReligion" pref="232" max="32767" attributes="0"/>
                                                               </Group>
                                                           </Group>
                                                       </Group>

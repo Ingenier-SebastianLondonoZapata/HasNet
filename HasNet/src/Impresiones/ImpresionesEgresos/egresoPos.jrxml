@@ -19,6 +19,7 @@
     e.fecha AS fecha,
     e.usuario AS usuario,
     e.tipo AS tipo,
+    e.observaciones AS observaciones,
     e.tipoComprobante AS tipoComprobante,
     e.total AS total,
     e.subtotal AS subtotal,
@@ -47,6 +48,7 @@ ORDER BY c.Id]]>
 	<field name="fecha" class="java.sql.Timestamp"/>
 	<field name="usuario" class="java.lang.String"/>
 	<field name="tipo" class="java.lang.String"/>
+	<field name="observaciones" class="java.lang.String"/>
 	<field name="tipoComprobante" class="java.lang.String"/>
 	<field name="total" class="java.math.BigDecimal"/>
 	<field name="subtotal" class="java.math.BigDecimal"/>
@@ -437,6 +439,15 @@ ORDER BY c.Id]]>
 					<font fontName="Arial" size="7" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["SON: " + $P{letras}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" isRemoveLineWhenBlank="true" x="0" y="96" width="190" height="10" forecolor="#2C3E50">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{observaciones} != null && !$F{observaciones}.trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["OBSERVACIONES: " + $F{observaciones}.trim()]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement positionType="Float" x="20" y="124" width="150" height="1" forecolor="#2C3E50"/>

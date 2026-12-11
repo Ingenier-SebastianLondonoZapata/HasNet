@@ -222,7 +222,7 @@ public class DaoHistorialMovimientos {
                 break;
             default:
                 sql = "SELECT e.Id AS id, e.cred1 AS cliente, e.usuario AS usuario, e.fecha AS fecha, "
-                        + "COALESCE(e.tipo, '') AS observaciones, COALESCE(e.subtotal, 0) AS subtotal, COALESCE(e.iva, 0) AS iva, "
+                        + "COALESCE(NULLIF(TRIM(e.observaciones), ''), e.tipo, '') AS observaciones, COALESCE(e.subtotal, 0) AS subtotal, COALESCE(e.iva, 0) AS iva, "
                         + "COALESCE(e.total, 0) AS total, COALESCE(e.anulada, 0) AS anulada, '' AS bodega, e.egreso AS referencia "
                         + "FROM bdEgreso e WHERE e.Id = ?";
                 break;

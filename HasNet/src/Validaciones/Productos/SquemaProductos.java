@@ -78,7 +78,10 @@ public class SquemaProductos {
             errores.add("Debe ingresar la descripción");
         } else if (datos.getDescripcion().length() > LONGITUD_MAXIMA_DESCRIPCION) {
             errores.add("La descripción no puede superar " + LONGITUD_MAXIMA_DESCRIPCION + " caracteres");
+        } else if (ReglasDescripcionProducto.errorDescripcion(datos.getDescripcion()) != null) {
+            errores.add(ReglasDescripcionProducto.errorDescripcion(datos.getDescripcion()));
         }
+        errores.addAll(ReglasDescripcionProducto.erroresListas(datos.getListas()));
 
         if (requiereUnidad && estaVacio(datos.getUnd())) {
             errores.add("Debe ingresar la unidad de medida");

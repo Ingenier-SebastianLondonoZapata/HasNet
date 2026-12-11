@@ -22,6 +22,7 @@
     e.fecha AS fecha,
     e.usuario AS usuario,
     e.tipo AS tipo,
+    e.observaciones AS observaciones,
     e.tipoComprobante AS tipoComprobante,
     e.total AS total,
     e.subtotal AS subtotal,
@@ -50,6 +51,7 @@ ORDER BY c.Id]]>
 	<field name="fecha" class="java.sql.Timestamp"/>
 	<field name="usuario" class="java.lang.String"/>
 	<field name="tipo" class="java.lang.String"/>
+	<field name="observaciones" class="java.lang.String"/>
 	<field name="tipoComprobante" class="java.lang.String"/>
 	<field name="total" class="java.math.BigDecimal"/>
 	<field name="subtotal" class="java.math.BigDecimal"/>
@@ -616,6 +618,24 @@ ORDER BY c.Id]]>
 			<line>
 				<reportElement x="562" y="4" width="1" height="37" forecolor="#B8C1CA" uuid="415ee1f2-615f-4786-a0d1-f70b323f26b5"/>
 			</line>
+			<staticText>
+				<reportElement x="4" y="62" width="80" height="12" forecolor="#5F6B77">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{observaciones} != null && !$F{observaciones}.trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[OBSERVACIONES:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="84" y="62" width="479" height="30" forecolor="#2C3E50">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{observaciones} != null && !$F{observaciones}.trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{observaciones}.trim()]]></textFieldExpression>
+			</textField>
 			<line>
 				<reportElement x="2" y="94" width="178" height="1" forecolor="#2C3E50" uuid="cfd76d1b-6e2b-47ac-8331-eb4f3c0e32ef"/>
 			</line>

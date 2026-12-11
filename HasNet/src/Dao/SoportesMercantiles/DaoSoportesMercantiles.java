@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import javax.swing.table.DefaultTableModel;
 
 public class DaoSoportesMercantiles extends AbstractDao {
 
@@ -74,16 +75,22 @@ public class DaoSoportesMercantiles extends AbstractDao {
         return eventos;
     }
 
-    public List<String> nombresEmisores() throws SQLException {
-        List<String> nombres = new ArrayList<>();
-        String sql = "SELECT DISTINCT nombreEmisor FROM " + TABLA + " WHERE nombreEmisor IS NOT NULL AND nombreEmisor <> '' ORDER BY nombreEmisor";
+    public DefaultTableModel buscadorEmisores() throws SQLException {
+        DefaultTableModel modelo = new DefaultTableModel(new Object[]{"Nombre emisor", "NIT"}, 0) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return false;
+            }
+        };
+        String sql = "SELECT nombreEmisor, MAX(nitEmisor) AS nitEmisor FROM " + TABLA
+                + " WHERE nombreEmisor IS NOT NULL AND nombreEmisor <> '' GROUP BY nombreEmisor ORDER BY nombreEmisor";
         try (PreparedStatement ps = getConnection().prepareStatement(sql);
                 ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                nombres.add(rs.getString("nombreEmisor"));
+                modelo.addRow(new Object[]{rs.getString("nombreEmisor"), rs.getString("nitEmisor")});
             }
         }
-        return nombres;
+        return modelo;
     }
 
     public List<RegistroSoporteMercantil> consultar(FiltroSoportesMercantiles filtro) throws SQLException {
@@ -102,17 +109,13 @@ public class DaoSoportesMercantiles extends AbstractDao {
             sql.append(" AND prefijo = ?");
             parametros.add(filtro.getPrefijo());
         }
-        if (!filtro.getFolio().isEmpty()) {
-            sql.append(" AND folio = ?");
-            parametros.add(filtro.getFolio());
-        }
         if (!filtro.getCufe().isEmpty()) {
             sql.append(" AND cufe = ?");
             parametros.add(filtro.getCufe());
         }
         if (!filtro.getNombreEmisor().isEmpty()) {
-            sql.append(" AND nombreEmisor = ?");
-            parametros.add(filtro.getNombreEmisor());
+            sql.append(" AND nombreEmisor LIKE ?");
+            parametros.add("%" + filtro.getNombreEmisor() + "%");
         }
         if (!filtro.getNitEmisor().isEmpty()) {
             sql.append(" AND nitEmisor LIKE ?");

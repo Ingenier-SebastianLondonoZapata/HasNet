@@ -4,8 +4,6 @@ import Utilidades.DatosMaestra;
 import clases.Cartera.ndCxc;
 import clases.Cartera.ndCxp;
 import clases.Cartera.ndNc;
-import clases.Egresos.ndEgreso;
-import Modelo.Egresos.ModeloDetalleEgreso;
 import clases.Laboratorio.ndConsultaLaboratorio;
 import clases.Medico.ndAyudaDiagnostica;
 import clases.Medico.ndCamposOrdenPredeterminada;
@@ -1792,38 +1790,6 @@ public class metodosGenerales {
         return nodo;
     }
 
-    public ndEgreso llenarEgreso(Object[] vector) {
-
-        ndEgreso nodo = new ndEgreso();
-
-        nodo.setId((String) vector[0]);
-        nodo.setNit((String) vector[1]);
-        nodo.setRazon(String.valueOf(vector[2]));
-        nodo.setTelefono(String.valueOf(vector[3]));
-        nodo.setDireccion(String.valueOf(vector[4]));
-        nodo.setTotal(String.valueOf(vector[5]));
-        nodo.setSubtotal(String.valueOf(vector[6]));
-        nodo.setIva(String.valueOf(vector[7]));
-        nodo.setCred1(String.valueOf(vector[8]));
-        nodo.setCred2(String.valueOf(vector[9]));
-        nodo.setDeb1(String.valueOf(vector[10]));
-        nodo.setDeb2(String.valueOf(vector[11]));
-        nodo.setCheque(String.valueOf(vector[12]));
-        nodo.setBanco(String.valueOf(vector[13]));
-        nodo.setEfectivo(String.valueOf(vector[14]));
-        nodo.setFecha(String.valueOf(vector[15]));
-        nodo.setDocumento(String.valueOf(vector[16]));
-        nodo.setUsuario(String.valueOf(vector[17]));
-        nodo.setTerminal(String.valueOf(vector[18]));
-        nodo.setEstado(String.valueOf(vector[19]));
-        nodo.setTipo(String.valueOf(vector[20]));
-        nodo.setIngresoAsociado((String) vector[21]);
-        nodo.setEgreso((String) vector[22]);
-        nodo.setTipoComprobante((String) vector[23]);
-
-        return nodo;
-    }
-
     public Object[] pasarDatosAbonos(ndGarantia nodo) {
 
         Object[] vector = {nodo.getId(), nodo.getCliente(), nodo.getVendedor(), nodo.getRed(), nodo.getFechaFactura(),
@@ -1975,29 +1941,6 @@ public class metodosGenerales {
 
     public Object[] pasarValoresNC(ndNc nodo) {
         Object[] vector = {nodo.getValor(), nodo.getRestante()};
-        return vector;
-    }
-
-    public Object[] pasarDatosEgreso(ndEgreso nodo) {
-        Object[] vector = {nodo.getId(), nodo.getNit(), nodo.getRazon(), nodo.getTelefono(), nodo.getDireccion(),
-            nodo.getCred1(), nodo.getCred2(), nodo.getDeb1(), nodo.getDeb2(), nodo.getFecha(),
-            nodo.getDocumento(), nodo.getUsuario(), nodo.getTerminal(), nodo.getEstado(), nodo.getTipo(), nodo.getIngresoAsociado(),
-            nodo.getEgreso(), nodo.getTipoComprobante()};
-        return vector;
-    }
-
-    public Object[] pasarValoresEgreso(ndEgreso nodo) {
-        Object[] vector = {nodo.getTotal(), nodo.getCheque(), nodo.getBanco(), nodo.getEfectivo(), nodo.getSubtotal(), nodo.getIva()};
-        return vector;
-    }
-
-    public Object[] pasarDatosEgreso(ModeloDetalleEgreso nodo) {
-        Object[] vector = {nodo.getEgreso(), nodo.getCodigo(), nodo.getDescripcion(), nodo.getFactura(), nodo.getCodigoUsuario()};
-        return vector;
-    }
-
-    public Object[] pasarValoresEgreso(ModeloDetalleEgreso nodo) {
-        Object[] vector = {nodo.getValor(), nodo.getSubtotal(), nodo.getIva()};
         return vector;
     }
 

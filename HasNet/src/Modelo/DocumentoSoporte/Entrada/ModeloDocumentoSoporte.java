@@ -68,6 +68,15 @@ public class ModeloDocumentoSoporte implements DatosClienteAsignable {
     String numeroNotaCreditoReferencia;
     String conceptoNotaCreditoReferencia;
     String descripcionNotaCreditoReferencia;
+    String dsObservacion;
+
+    public String getDsObservacion() {
+        return dsObservacion;
+    }
+
+    public void setDsObservacion(String dsObservacion) {
+        this.dsObservacion = dsObservacion;
+    }
 
     public String getDsPrefijo() {
         return dsPrefijo;
