@@ -6046,8 +6046,28 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
     }
 
     private void refrescarResolucionesEnDocumentos() {
-        instancias.getFactura().actualizarTablaResoluciones();
-        instancias.getIngresos().actualizarTablaResoluciones();
+        refrescarResolucionesEnVista(instancias::getFactura);
+        refrescarResolucionesEnVista(instancias::getFacturaCreditos);
+        refrescarResolucionesEnVista(instancias::getMesa1);
+        try {
+            if (instancias.getIngresos() != null) {
+                instancias.getIngresos().actualizarTablaResoluciones();
+            }
+        } catch (NullPointerException e) {
+        }
+        if (instancias.getGastos() != null) {
+            instancias.getGastos().actualizarTablaResoluciones();
+        }
+    }
+
+    private void refrescarResolucionesEnVista(java.util.function.Supplier<Vista.Ventas.VistaFactura> vista) {
+        try {
+            Vista.Ventas.VistaFactura factura = vista.get();
+            if (factura != null) {
+                factura.refrescarResoluciones();
+            }
+        } catch (NullPointerException e) {
+        }
     }
 
     private int idResolucionDeLaFila(int fila) {

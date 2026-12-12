@@ -54,7 +54,8 @@ public class squemaCompras extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    public boolean validacionesCompra(ModeloContacto datosVendedor, String tipoProceso, String numeroFactura, String tipoIngreso, String diasPlazo) {
+    public boolean validacionesCompra(ModeloContacto datosVendedor, String tipoProceso, String numeroFactura, String tipoIngreso, String diasPlazo,
+            boolean faltaTipoEgreso) {
 
         List<Object> errores_validacion = new ArrayList<>();
         List<Object> alertas_validacion = new ArrayList<>();
@@ -66,6 +67,10 @@ public class squemaCompras extends javax.swing.JPanel {
         if (tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
             if (numeroFactura.equals("") && !tipoIngreso.equals("OTRO INGRESO")) {
                 errores_validacion.add("Debe ingresar el número de la factura");
+            }
+
+            if (faltaTipoEgreso) {
+                errores_validacion.add("Seleccione si desea generar el gasto de la compra");
             }
 
             Boolean existeFactura = instancias.getSql().existeFacturaCompra(datosVendedor.getIdSistema(), numeroFactura);

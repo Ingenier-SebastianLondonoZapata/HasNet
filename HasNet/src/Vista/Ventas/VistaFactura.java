@@ -1038,6 +1038,26 @@ public final class VistaFactura extends javax.swing.JPanel {
         } else {
             rdMediaCarta.setSelected(true);
         }
+        aplicarBloqueoImpresionPos(filaResolucionSeleccionada());
+    }
+
+    private int filaResolucionSeleccionada() {
+        for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
+            if (Boolean.TRUE.equals(tblComprobantes.getValueAt(i, 2))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private void aplicarBloqueoImpresionPos(int fila) {
+        boolean resolucionPos = !esNotaDebito() && fila >= 0 && fila < tblComprobantes.getRowCount()
+                && Constantes.FACTURACION_ELECTRONICA_POS.equals(tblComprobantes.getValueAt(fila, 7));
+        if (resolucionPos) {
+            rdPos.setSelected(true);
+        }
+        rdCarta.setEnabled(!resolucionPos);
+        rdMediaCarta.setEnabled(!resolucionPos);
     }
 
     public int getCantidadProductos() {
@@ -4859,9 +4879,11 @@ public final class VistaFactura extends javax.swing.JPanel {
 
     public void actualizarResolucion(int fila) {
         if (tblComprobantes.getRowCount() == 0 || esNotaDebito()) {
+            aplicarBloqueoImpresionPos(-1);
             return;
         }
 
+        aplicarBloqueoImpresionPos(fila);
         if (Constantes.FACTURACION_ELECTRONICA_POS.equals(tblComprobantes.getValueAt(fila, 7))) {
             rdPos.setSelected(true);
         } else if (Constantes.FACTURACION_ELECTRONICA.equals(tblComprobantes.getValueAt(fila, 7))) {
@@ -4902,11 +4924,11 @@ public final class VistaFactura extends javax.swing.JPanel {
                 numeracion = "NUMERACION DESDE " + desde + " HASTA " + hasta;
             }
 
-            actualizarConsecutivo(fila);
             instancias.setInformacionResolucionEmpresa("\n" + resolucion + "\n" + numeracion);
         } else {
             instancias.setInformacionResolucionEmpresa("");
         }
+        actualizarConsecutivo(fila);
         instancias.setResolucion(resolucion + "\n" + numeracion);
 
         //        if (null != instancias.getDiasAlertaResolucion()) {
@@ -6004,6 +6026,24 @@ public final class VistaFactura extends javax.swing.JPanel {
             return;
         }
 
+        cargarResoluciones(null);
+    }
+
+    public void refrescarResoluciones() {
+        if (esNotaDebito() || tblComprobantes.getRowCount() == 0) {
+            return;
+        }
+        Object idSeleccionado = null;
+        for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
+            if (Boolean.TRUE.equals(tblComprobantes.getValueAt(i, 2))) {
+                idSeleccionado = tblComprobantes.getValueAt(i, 0);
+                break;
+            }
+        }
+        cargarResoluciones(idSeleccionado);
+    }
+
+    private void cargarResoluciones(Object idSeleccionado) {
         while (tblComprobantes.getRowCount() > 0) {
             modeloComprobantes.removeRow(0);
         }
@@ -6017,8 +6057,15 @@ public final class VistaFactura extends javax.swing.JPanel {
         if (tblComprobantes.getRowCount() == 0) {
             return;
         }
-        tblComprobantes.setValueAt(true, 0, 2);
-        actualizarResolucion(0);
+        int fila = 0;
+        for (int i = 0; idSeleccionado != null && i < tblComprobantes.getRowCount(); i++) {
+            if (String.valueOf(idSeleccionado).equals(String.valueOf(tblComprobantes.getValueAt(i, 0)))) {
+                fila = i;
+                break;
+            }
+        }
+        tblComprobantes.setValueAt(true, fila, 2);
+        actualizarResolucion(fila);
     }
 
     public String getTipoProceso() {

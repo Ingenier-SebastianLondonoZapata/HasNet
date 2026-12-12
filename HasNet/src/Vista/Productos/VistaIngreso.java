@@ -46,7 +46,6 @@ import Utilidades.DocumentosElectronicos;
 import Utilidades.Numeros;
 import Utilidades.Utilidades;
 import Dao.Productos.DaoProducto;
-import formularios.Tesoreria.dlgTipoEgreso;
 import formularios.Ventas.dlgTipoDescuento;
 import Procesos.Inventario.Vista.VistaMovimientoDetalleProducto;
 import Vista.Contactos.VistaBuscadorContactos;
@@ -228,6 +227,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
                 txtDiasPlazo.setVisible(false);
                 lbDiasPlazo.setVisible(false);
+                lbTipoEgreso.setVisible(false);
+                cmbTipoEgreso.setVisible(false);
                 break;
             default:
                 break;
@@ -349,6 +350,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         lbNumero = new Vista.Estilos.Componentes.Etiqueta();
         lbDiasPlazo = new Vista.Estilos.Componentes.Etiqueta();
         txtDiasPlazo = new Vista.Estilos.Componentes.CampoTexto();
+        lbTipoEgreso = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoEgreso = new Vista.Estilos.Componentes.CampoLista();
         txtNumero = new Vista.Estilos.Componentes.CampoTexto();
         lbProducto1 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -883,14 +886,14 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     .addComponent(txtNit, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
                     .addComponent(btnBuscTerceros, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
                     .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
-                .addGap(5, 5, 5)
+                .addGap(3, 3, 3)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE)
                     .addComponent(lbNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
                 .addGap(3, 3, 3)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lbNombre1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, 30, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lbNombre1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE))
                 .addGap(3, 3, 3))
         );
 
@@ -1031,6 +1034,18 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 txtDiasPlazoKeyTyped(evt);
             }
         });
+
+        lbTipoEgreso.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lbTipoEgreso.setIcon(new Vista.Estilos.IconoAccion(Vista.Estilos.IconoAccion.Tipo.AYUDA, new java.awt.Color(52, 152, 219)));
+        lbTipoEgreso.setText("Gasto");
+        lbTipoEgreso.setToolTipText("<html>Solo aplica para compras de contado (sin días de plazo).<br><b>NO GENERAR:</b> no se registra el gasto.<br><b>LOCAL:</b> gasto visible en el cuadre de caja.<br><b>GENERAL:</b> gasto no visible en el cuadre de caja.</html>");
+        lbTipoEgreso.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbTipoEgreso.setHorizontalTextPosition(javax.swing.SwingConstants.LEADING);
+
+        cmbTipoEgreso.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "NO GENERAR", "LOCAL", "GENERAL" }));
+        cmbTipoEgreso.setToolTipText("<html>Solo aplica para compras de contado (sin días de plazo).<br><b>NO GENERAR:</b> no se registra el egreso.<br><b>LOCAL:</b> egreso visible en el cuadre de caja.<br><b>GENERAL:</b> egreso no visible en el cuadre de caja.</html>");
+        cmbTipoEgreso.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbTipoEgreso.setName("Egreso"); // NOI18N
 
         txtNumero.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNumero.setToolTipText("Número de factura del ingreso.");
@@ -1206,6 +1221,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                             .addComponent(lbTipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbNumero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbDiasPlazo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbTipoEgreso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbNumero3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1213,6 +1229,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                             .addComponent(cmbTipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtNumero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtDiasPlazo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbTipoEgreso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(cmbTipoImpresion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(15, 15, 15))
@@ -1246,6 +1263,10 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(lbDiasPlazo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtDiasPlazo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(3, 3, 3)
+                        .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lbTipoEgreso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbTipoEgreso, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(3, 3, 3)
                         .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(lbNumero3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1436,7 +1457,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         if (!saltarPasos && tipoProceso.equals("ingreso")) {
             if (contado) {
-                String tipo = new dlgTipoEgreso(null, true).seleccionar();
+                String tipo = tipoEgresoSeleccionado();
                 instancias.getGastos().setSaltarPasos(true);
                 if (!tipo.equals("")) {
                     BigDecimal subtotal = big.getMoneda(txtTotal.getText()).subtract(big.getMoneda(txtTotalIva.getText()));
@@ -1666,6 +1687,8 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         txtNombre.setText("");
         txtTelefono.setText("");
         txtDiasPlazo.setText("");
+        cmbTipoEgreso.setSelectedIndex(0);
+        actualizarTipoEgreso();
         txtFechaFactura.setSelectedDate(metodos.haciaDate2(metodosGenerales.fecha()));
         actualizarVencimiento();
         cmbTipo.setSelectedIndex(0);
@@ -1781,6 +1804,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
     private void txtDiasPlazoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiasPlazoKeyReleased
         actualizarVencimiento();
+        actualizarTipoEgreso();
 
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             txtCodigoProducto.requestFocus();
@@ -2499,9 +2523,32 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         return modal.mostrar();
     }
 
+    private boolean esCompraDeContado() {
+        String plazo = txtDiasPlazo.getText().trim();
+        return plazo.isEmpty() || plazo.equals("0");
+    }
+
+    private void actualizarTipoEgreso() {
+        boolean contado = esCompraDeContado();
+        if (!contado) {
+            cmbTipoEgreso.setSelectedIndex(0);
+        }
+        cmbTipoEgreso.setEnabled(contado);
+    }
+
+    private String tipoEgresoSeleccionado() {
+        Object seleccion = cmbTipoEgreso.getSelectedItem();
+        String tipo = seleccion == null ? "" : seleccion.toString().trim();
+        return tipo.equals("LOCAL") || tipo.equals("GENERAL") ? tipo : "";
+    }
+
     private boolean validarDatosCompra() {
         ModeloContacto datosVendedor = DATOS_CLIENTE_CARGADO == null ? new ModeloContacto() : DATOS_CLIENTE_CARGADO;
-        if (!squemaCompras.validacionesCompra(datosVendedor, tipoProceso, txtNumero.getText(), cmbTipo.getSelectedItem().toString(), txtDiasPlazo.getText())) {
+        actualizarTipoEgreso();
+        boolean faltaTipoEgreso = !saltarPasos && tipoProceso.equals(TipoDocumento.COMPRA.getValor()) && esCompraDeContado()
+                && cmbTipoEgreso.getSelectedItem().toString().trim().isEmpty();
+        if (!squemaCompras.validacionesCompra(datosVendedor, tipoProceso, txtNumero.getText(), cmbTipo.getSelectedItem().toString(),
+                txtDiasPlazo.getText(), faltaTipoEgreso)) {
             return false;
         }
 
@@ -3900,6 +3947,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private javax.swing.ButtonGroup buttonGroup1;
     private Vista.Estilos.Componentes.CampoLista cmbRtf;
     private Vista.Estilos.Componentes.CampoLista cmbTipo;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoEgreso;
     private Vista.Estilos.Componentes.CampoLista cmbTipoImpresion;
     private Vista.Estilos.Componentes.Etiqueta etiqTotal;
     private Vista.Estilos.Componentes.Etiqueta etiqTotal1;
@@ -3929,6 +3977,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     private Vista.Estilos.Componentes.Etiqueta lbProducto2;
     private Vista.Estilos.Componentes.Etiqueta lbSubtotal;
     private Vista.Estilos.Componentes.Etiqueta lbTipo;
+    private Vista.Estilos.Componentes.Etiqueta lbTipoEgreso;
     private Vista.Estilos.Componentes.Etiqueta lbTotalDescuento;
     private Vista.Estilos.Componentes.Etiqueta lbVendedor1;
     private Vista.Estilos.Componentes.PanelTarjeta pblBotones;

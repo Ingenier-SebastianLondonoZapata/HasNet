@@ -1907,7 +1907,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         return detalladoProductos;
     }
 
-    private void actualizarTablaResoluciones() {
+    public void actualizarTablaResoluciones() {
         DefaultTableModel modeloComprobantes = (DefaultTableModel) tblComprobantes.getModel();;
         while (tblComprobantes.getRowCount() > 0) {
             modeloComprobantes.removeRow(0);
