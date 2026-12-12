@@ -1,14 +1,20 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.Veterinario.ndGuarderia;
 import clases.Veterinario.ndMascota;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
-import formularios.terceros.buscClientes;
+import Modelo.Productos.ModeloProducto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -18,6 +24,7 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class infGuarderia extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -29,14 +36,14 @@ public class infGuarderia extends javax.swing.JInternalFrame {
 
     public void actualizarPrecios() {
         
-        ndProducto nodo = instancias.getSql().getDatosProducto("GD1", "bdProductos");
+        ModeloProducto nodo = daoProducto.obtenerDatosProducto("GD1", Bodegas.predeterminada());
         try {
             txtValorHora.setText(big.setMoneda(big.getBigDecimal(nodo.getL1())));
         } catch (Exception e) {
             txtValorHora.setText("Sin establecer");
         }
 
-        ndProducto nodo1 = instancias.getSql().getDatosProducto("GD2", "bdProductos");
+        ModeloProducto nodo1 = daoProducto.obtenerDatosProducto("GD2", Bodegas.predeterminada());
         try {
             txtValorDia.setText(big.setMoneda(big.getBigDecimal(nodo1.getL1())));
         } catch (Exception e) {
@@ -47,6 +54,8 @@ public class infGuarderia extends javax.swing.JInternalFrame {
     public infGuarderia() {
 
         initComponents();
+
+        Vista.Estilos.TotalEnLetras.aplicar(txtTotal);
 
         Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
         dimBarra = Barra.getPreferredSize();
@@ -120,7 +129,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblGuarderia.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblGuarderia.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblGuarderia.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -163,10 +172,10 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon3.setText("CC/NIT:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setName("Descripción"); // NOI18N
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -179,11 +188,11 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Cliente:");
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Descripción"); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -191,11 +200,11 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon2.setText("Telefono:");
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTelefono.setName("Descripción"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -204,10 +213,10 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon.setText("Codigo:");
 
-        txtCodigoMascota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigoMascota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigoMascota.setName("Descripción"); // NOI18N
         txtCodigoMascota.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -220,11 +229,11 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon4.setText("Mascota:");
 
         txtMascota.setEditable(false);
-        txtMascota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtMascota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtMascota.setName("Nombre Mascota"); // NOI18N
         txtMascota.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -232,21 +241,21 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon17.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon17.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbRazon17.setText("Observaciones");
 
         txtObservacion.setColumns(20);
-        txtObservacion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtObservacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtObservacion.setLineWrap(true);
         txtObservacion.setRows(3);
         txtObservacion.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         jScrollPane2.setViewportView(txtObservacion);
 
         btnBuscMascotas.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscMascotas.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscMascotas.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscMascotas.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscMascotas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscMascotas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscMascotas.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscMascotas.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscMascotas.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -258,8 +267,8 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -271,8 +280,8 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         btnNuevo.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/nuevo.png"))); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO");
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -284,8 +293,8 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         btnAggProductos.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProductos.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAggProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnAggProductos.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnAggProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnAggProductos.setText("AGREGAR PRODUCTOS");
         btnAggProductos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggProductos.setEnabled(false);
@@ -298,9 +307,9 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -311,7 +320,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        txtIdTercero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdTercero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdTercero.setName("Descripción"); // NOI18N
         txtIdTercero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -344,7 +353,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(0, 0, 0)
                                 .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(lbRazon2, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -368,7 +377,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(118, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -411,19 +420,19 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon6.setText("Fecha Entrada:");
 
-        lbRazon10.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon10.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon10.setText("Total días:");
 
         jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
 
-        lbRazon7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon7.setText("Valor por día:");
 
         txtValorDia.setEditable(false);
-        txtValorDia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtValorDia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtValorDia.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorDia.setText("0");
         txtValorDia.setName("Descripción"); // NOI18N
@@ -433,11 +442,11 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon12.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon12.setText("Valor por hora:");
 
         txtValorHora.setEditable(false);
-        txtValorHora.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtValorHora.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtValorHora.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorHora.setText("0");
         txtValorHora.setName("Descripción"); // NOI18N
@@ -448,7 +457,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         txtTotalHoras.setEditable(false);
-        txtTotalHoras.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtTotalHoras.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtTotalHoras.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotalHoras.setName("Descripción"); // NOI18N
         txtTotalHoras.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -457,14 +466,14 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon8.setText("Total horas:");
 
-        lbRazon11.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon11.setText("Hora Entrada:");
 
         txthEntrada.setEditable(false);
-        txthEntrada.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txthEntrada.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txthEntrada.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txthEntrada.setName("Descripción"); // NOI18N
         txthEntrada.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -474,7 +483,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         txtfEntrada.setEditable(false);
-        txtfEntrada.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtfEntrada.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtfEntrada.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtfEntrada.setName("Descripción"); // NOI18N
         txtfEntrada.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -484,7 +493,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         });
 
         txtTotalDias.setEditable(false);
-        txtTotalDias.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtTotalDias.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtTotalDias.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotalDias.setName("Descripción"); // NOI18N
         txtTotalDias.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -493,11 +502,11 @@ public class infGuarderia extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon15.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon15.setText("TOTAL GUARDERIA:");
 
         txtTotal.setEditable(false);
-        txtTotal.setFont(new java.awt.Font("Century Gothic", 1, 26)); // NOI18N
+        txtTotal.setFont(new java.awt.Font("Arial", 1, 26)); // NOI18N
         txtTotal.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotal.setName("Descripción"); // NOI18N
         txtTotal.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -628,11 +637,11 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
             if (btnGuardar.getText().equalsIgnoreCase("GUARDAR")) {
                 Guardar();
             } else {
@@ -660,7 +669,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
 
         txtObservacion.setText("");
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
 
         btnAggProductos.setEnabled(false);
@@ -766,7 +775,7 @@ public class infGuarderia extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtIdTerceroKeyReleased
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), true, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), true, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtId);
@@ -918,12 +927,12 @@ public class infGuarderia extends javax.swing.JInternalFrame {
 
                 txtTotal.setText(big.setMoneda(totalAPagar));
                 btnGuardar.setBackground(new java.awt.Color(241, 148, 138));
-                btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/salida.png"))); // NOI18N
+                btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/salida.png"))); // NOI18N
                 btnGuardar.setText("SALIDA");
 
             } else {
                 btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-                btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+                btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
                 btnGuardar.setText("GUARDAR");
             }
         } else {
@@ -1017,16 +1026,16 @@ public class infGuarderia extends javax.swing.JInternalFrame {
         ndGuarderia nodo = metodos.llenarGuarderia(vector);
 
         if (!instancias.getSql().agregarGuarderia(nodo)) {
-            metodos.msgError(this, "Hubo un error al guardar este registro");
+            ControladorAlertas.alertFail("Hubo un error al guardar este registro");
             return;
         }
 
         modelo.addRow(new Object[]{txtCodigoMascota.getText(), txtNombre.getText(), metodosGenerales.fecha(), metodosGenerales.hora(), id});
         if (!instancias.getSql().aumentarConsecutivo("GUARDERIA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("GUARDERIA")[0]) + 1)) {
-            metodos.msgError(this, "Hubo un problema al guardar en el consecutivo");
+            ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo");
         }
 
-        metodos.msgExito(this, "Guardería registrada con éxito");
+        ControladorAlertas.alertSuccess("Guardería registrada con éxito");
         txtCodigoMascota.requestFocus();
         idGuarderia = "";
         btnNuevoActionPerformed(null);

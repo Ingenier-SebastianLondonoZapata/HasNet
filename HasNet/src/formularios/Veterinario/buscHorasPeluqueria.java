@@ -1,5 +1,8 @@
 package formularios.Veterinario;
 
+import Utilidades.DatosMaestra;
+import Controlador.Alertas.ControladorAlertas;
+
 import formularios.Agenda.*;
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
@@ -24,6 +27,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
     public buscHorasPeluqueria(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste);
         this.getRootPane().registerKeyboardAction(accion("cerrar", this), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
     }
 
@@ -57,7 +61,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Horas peluqueria...");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -102,7 +106,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(2).setMaxWidth(100);
         }
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -114,7 +118,7 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
             }
         });
 
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste.setText("Seleccionar");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -122,11 +126,11 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
             }
         });
 
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd1.setSelected(true);
         rd1.setText("Estado");
 
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd2.setText("Hora");
         rd2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -184,10 +188,10 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
         }
 
         if (cont == 0) {
-            metodos.msgError(null, "Debe seleccionar una hora");
+            ControladorAlertas.alertFail("Debe seleccionar una hora");
             return;
         } else if (cont > 1) {
-            metodos.msgError(null, "Solo se puede escojer una hora");
+            ControladorAlertas.alertFail("Solo se puede escojer una hora");
             return;
         } else {
             seleccionados = seleccionados.substring(0, seleccionados.length() - 2);
@@ -289,9 +293,9 @@ public class buscHorasPeluqueria extends javax.swing.JDialog {
         int contador = 0;
 
         try {
-            horaIni = Integer.parseInt(instancias.getConfigAgenda()[0]);
-            horaFin = Integer.parseInt(instancias.getConfigAgenda()[1]);
-            intervalo = Integer.parseInt(instancias.getConfigAgenda()[2]);
+            horaIni = Integer.parseInt(DatosMaestra.getHoraInicioAgenda());
+            horaFin = Integer.parseInt(DatosMaestra.getHoraFinAgenda());
+            intervalo = Integer.parseInt(DatosMaestra.getIntervaloAgenda());
         } catch (Exception e) {
         }
 

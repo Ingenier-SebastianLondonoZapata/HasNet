@@ -12,12 +12,12 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.KeyStroke;
 
-public class vistaDevuelta extends javax.swing.JDialog {
+public class VistaDevuelta extends javax.swing.JDialog {
 
     Instancias instancias = Instancias.getInstancias();
     metodosGenerales metodos = new metodosGenerales();
 
-    public vistaDevuelta(java.awt.Frame parent, boolean modal, Instancias instancias, BigDecimal devuelta) {
+    public VistaDevuelta(java.awt.Frame parent, boolean modal, Instancias instancias, BigDecimal devuelta) {
         super(parent, modal);
         initComponents();
         this.setLocationRelativeTo(null);
@@ -47,34 +47,29 @@ public class vistaDevuelta extends javax.swing.JDialog {
     private void initComponents() {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
-        jPanel1 = new javax.swing.JPanel();
-        btnCerrar = new javax.swing.JButton();
-        lbEtiqueta2 = new javax.swing.JLabel();
-        txtCambio = new javax.swing.JTextField();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        btnCerrar = new Vista.Estilos.Componentes.BotonAccion();
+        lbEtiqueta2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCambio = new Vista.Estilos.Componentes.CampoTexto();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Forma de pago");
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 5));
 
-        btnCerrar.setBackground(new java.awt.Color(255, 153, 153));
-        btnCerrar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         btnCerrar.setText("CERRAR");
-        btnCerrar.setBorder(null);
         btnCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCerrarActionPerformed(evt);
             }
         });
 
-        lbEtiqueta2.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        lbEtiqueta2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbEtiqueta2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbEtiqueta2.setText("DEVUELTA");
 
         txtCambio.setEditable(false);
-        txtCambio.setFont(new java.awt.Font("Century Gothic", 1, 48)); // NOI18N
+        txtCambio.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
         txtCambio.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCambio.setText("0");
         txtCambio.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -149,13 +144,13 @@ public class vistaDevuelta extends javax.swing.JDialog {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(vistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(vistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(vistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(vistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaDevuelta.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
         //</editor-fold>
@@ -164,7 +159,7 @@ public class vistaDevuelta extends javax.swing.JDialog {
 
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                vistaDevuelta dialog = new vistaDevuelta(new javax.swing.JFrame(), true, null, new BigDecimal(BigInteger.ZERO));
+                VistaDevuelta dialog = new VistaDevuelta(new javax.swing.JFrame(), true, null, new BigDecimal(BigInteger.ZERO));
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -178,10 +173,10 @@ public class vistaDevuelta extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCerrar;
+    private Vista.Estilos.Componentes.BotonAccion btnCerrar;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lbEtiqueta2;
-    private javax.swing.JTextField txtCambio;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
+    private Vista.Estilos.Componentes.Etiqueta lbEtiqueta2;
+    private Vista.Estilos.Componentes.CampoTexto txtCambio;
     // End of variables declaration//GEN-END:variables
 }

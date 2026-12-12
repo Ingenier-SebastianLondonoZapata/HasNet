@@ -1,9 +1,11 @@
 package clases.recordatorios;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.metodosGenerales;
 import formularios.recordatorios.infRecordatorios;
-import Vista.Aterrizaje.vistaMenu;
+import Vista.Aterrizaje.VistaMenu;
 
 public class alertaRecordatorio extends Thread {
 
@@ -20,7 +22,7 @@ public class alertaRecordatorio extends Thread {
         metodos = new metodosGenerales();
         instancias = Instancias.getInstancias();
         System.out.println("entro al Cronometro");
-        vistaMenu menu = new vistaMenu();
+        VistaMenu menu = new VistaMenu();
 
         int minutosCont = 0, segundosCont = 0, horasCont = 0;
 
@@ -41,7 +43,7 @@ public class alertaRecordatorio extends Thread {
 //                    System.out.println("datos 2 " + metodosGenerales.hora());
                     if (datos[i][2].equals(metodosGenerales.hora())) {
 //                        System.out.println("HORAS IGUALES");
-                        if (metodos.msgPregunta(null, "TIENE UN RECORDATORIO PARA ESTA HORA ¿Desea revisarlo?") == 0) {
+                        if (ControladorAlertas.option("TIENE UN RECORDATORIO PARA ESTA HORA ¿Desea revisarlo?")) {
                             menu.llamarRecordatorio();
                             infRecordatorios inf = new infRecordatorios();
                             inf.llamarRecordatorios();
@@ -57,7 +59,7 @@ public class alertaRecordatorio extends Thread {
 //                System.out.println("hora 2 " + Integer.parseInt(datos[i][2].toString().split(":")[0]));
                     if (datos[i][3].equals("hora")) {
                         if (minutosCont == 10 || minutosCont == 20 || minutosCont == 30 || minutosCont == 40 || minutosCont == 50 || minutosCont == 0) {
-                            if (metodos.msgPregunta(null, "TIENE UN RECORDATORIO ATRASADO ¿Desea revisarlo?") == 0) {
+                            if (ControladorAlertas.option("TIENE UN RECORDATORIO ATRASADO ¿Desea revisarlo?")) {
                                 menu.llamarRecordatorio();
                                 infRecordatorios inf = new infRecordatorios();
                                 inf.llamarRecordatorios();
@@ -72,7 +74,7 @@ public class alertaRecordatorio extends Thread {
             for (int i = 0; i < datos.length; i++) {
                 if (datos[i][3].equals("dias")) {
                     if (horasCont == 3 || horasCont == 6 || horasCont == 9) {
-                        metodos.msgAdvertencia(null, "Tiene recordatorios para hoy");
+                        ControladorAlertas.alert("Tiene recordatorios para hoy");
                     }
                 }
             }

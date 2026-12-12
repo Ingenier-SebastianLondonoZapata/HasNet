@@ -1,9 +1,11 @@
 package configuracion;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import Modelo.Maestra.modeloConfiguracion;
 import clases.Instancias;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
+import Modelo.Productos.ModeloProducto;
 import java.awt.Dimension;
 import java.io.File;
 import java.io.IOException;
@@ -23,8 +25,7 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private JComponent Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
     private Dimension dimBarra = null;
     Object[][] grupos;
-    ndProducto nodoProducto;
-    modeloConfiguracion nodoConf;
+    ModeloProducto nodoProducto;
 
     public infPlantillas() {
         initComponents();
@@ -85,15 +86,15 @@ public class infPlantillas extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("PRODUCTOS");
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pdfPlanilla.png"))); // NOI18N
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/pdfPlanilla.png"))); // NOI18N
 
-        btnProducto1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnProducto1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnProducto1.setText("Descargar al escritorio");
         btnProducto1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -101,21 +102,21 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setText("MANUALES");
 
         jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
 
-        jLabel9.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel9.setText("GENERALIDADES Y TERCEROS");
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pdfPlanilla.png"))); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/pdfPlanilla.png"))); // NOI18N
 
-        btnProducto2.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnProducto2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnProducto2.setText("Descargar al escritorio");
         btnProducto2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -123,15 +124,15 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel11.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("CARTERA");
 
-        jLabel12.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pdfPlanilla.png"))); // NOI18N
+        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/pdfPlanilla.png"))); // NOI18N
 
-        btnProducto3.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnProducto3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnProducto3.setText("Descargar al escritorio");
         btnProducto3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -139,15 +140,15 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel13.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel13.setText("TESORERIA");
 
-        jLabel14.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel14.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pdfPlanilla.png"))); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/pdfPlanilla.png"))); // NOI18N
 
-        btnProducto4.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnProducto4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnProducto4.setText("Descargar al escritorio");
         btnProducto4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -155,15 +156,15 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel15.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel15.setText("VENTAS");
 
-        jLabel16.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel16.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pdfPlanilla.png"))); // NOI18N
+        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/pdfPlanilla.png"))); // NOI18N
 
-        btnProducto5.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnProducto5.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnProducto5.setText("Descargar al escritorio");
         btnProducto5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -256,19 +257,19 @@ public class infPlantillas extends javax.swing.JInternalFrame {
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("PLANTILLAS");
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("DE PRODUCTOS");
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/planilla.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/planilla.png"))); // NOI18N
 
-        btnProducto.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnProducto.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnProducto.setText("Descargar al escritorio");
         btnProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -276,7 +277,7 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             }
         });
 
-        btnCompras.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnCompras.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnCompras.setText("Descargar al escritorio");
         btnCompras.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -284,11 +285,11 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/planilla.png"))); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/planilla.png"))); // NOI18N
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("DE COMPRAS");
 
@@ -340,19 +341,19 @@ public class infPlantillas extends javax.swing.JInternalFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        jLabel17.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel17.setText("ACCESOS RAPIDOS");
 
-        jLabel18.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel18.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel18.setText("EN FACTURACIÓN");
 
-        jLabel19.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel19.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/docs.png"))); // NOI18N
+        jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/configuracion/docs.png"))); // NOI18N
 
-        btnCompras1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        btnCompras1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnCompras1.setText("Descargar al escritorio");
         btnCompras1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -442,8 +443,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductoActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\PLANTILLA_PRODUCTOS.xls");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -457,9 +458,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Plantilla descargada con exito");
+        ControladorAlertas.alertSuccess("Plantilla descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir la plantilla?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir la plantilla?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -470,8 +471,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnComprasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComprasActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\PLANTILLA_COMPRA.xls");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -485,9 +486,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Plantilla descargada con exito");
+        ControladorAlertas.alertSuccess("Plantilla descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir la plantilla?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir la plantilla?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -498,8 +499,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnProducto1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProducto1ActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\PRODUCTOS.pdf");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -513,9 +514,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Manual descargada con exito");
+        ControladorAlertas.alertSuccess("Manual descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir el manual?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir el manual?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -526,8 +527,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnProducto2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProducto2ActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\GENERALIDADES_Y_TERCEROS.pdf");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -541,9 +542,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Manual descargada con exito");
+        ControladorAlertas.alertSuccess("Manual descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir el manual?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir el manual?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -554,8 +555,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnProducto3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProducto3ActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\CARTERA.pdf");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -569,9 +570,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Manual descargada con exito");
+        ControladorAlertas.alertSuccess("Manual descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir el manual?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir el manual?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -582,8 +583,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnProducto4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProducto4ActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\TESORERIA.pdf");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -597,9 +598,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Manual descargada con exito");
+        ControladorAlertas.alertSuccess("Manual descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir el manual?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir el manual?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -610,8 +611,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnProducto5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProducto5ActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\VENTAS.pdf");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -625,9 +626,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Manual descargada con exito");
+        ControladorAlertas.alertSuccess("Manual descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir el manual?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir el manual?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {
@@ -638,8 +639,8 @@ public class infPlantillas extends javax.swing.JInternalFrame {
     private void btnCompras1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompras1ActionPerformed
         File archivo = new File(System.getProperty("user.home") + "\\Desktop\\ACCESOS_RAPIDOS.pdf");
         if (archivo.exists()) {
-            metodos.msgAdvertenciaAjustado(this, "¡ El archivo ya existe !");
-            if (metodos.msgPregunta(this, "¿Desea reemplazarlo?") != 0) {
+            ControladorAlertas.alert("¡ El archivo ya existe !");
+            if (!ControladorAlertas.option("¿Desea reemplazarlo?")) {
                 return;
             }
         }
@@ -653,9 +654,9 @@ public class infPlantillas extends javax.swing.JInternalFrame {
             Logger.getLogger(infPlantillas.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-        metodos.msgExito(this, "Documento descargada con exito");
+        ControladorAlertas.alertSuccess("Documento descargada con exito");
 
-        if (metodos.msgPregunta(this, "¿Desea abrir el documento?") == 0) {
+        if (ControladorAlertas.option("¿Desea abrir el documento?")) {
             try {
                 Runtime.getRuntime().exec("rundll32 SHELL32.DLL,ShellExec_RunDLL " + destino);
             } catch (IOException e) {

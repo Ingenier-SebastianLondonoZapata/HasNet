@@ -13,6 +13,7 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
     
     public vistaProblemasInicioSesion() {
         initComponents();
+        Utilidades.IconoAplicacion.aplicar(this);
 
         this.setLocationRelativeTo(null);
         this.cargarUsuariosLogeados();
@@ -36,14 +37,13 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TanFacil.Click");
         setBackground(new java.awt.Color(51, 51, 51));
-        setIconImage(new ImageIcon(getClass().getResource("/imagenes/icono.png")).getImage());
         setUndecorated(true);
         setResizable(false);
 
         jPanel2.setBackground(new java.awt.Color(204, 204, 204));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
 
-        btnSalida.setFont(new java.awt.Font("Arial Black", 0, 36)); // NOI18N
+        btnSalida.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         btnSalida.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         btnSalida.setText("<");
         btnSalida.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -52,7 +52,7 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
             }
         });
 
-        tblUsuarios.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblUsuarios.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblUsuarios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -97,10 +97,10 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
         lbGato.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/InicioSesion/lineaRecuperarPassword.jpg"))); // NOI18N
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         btnCambiar.setBackground(new java.awt.Color(46, 204, 113));
-        btnCambiar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnCambiar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnCambiar.setText("CAMBIAR ESTADO");
         btnCambiar.setEnabled(false);
         btnCambiar.addActionListener(new java.awt.event.ActionListener() {
@@ -189,11 +189,41 @@ public class vistaProblemasInicioSesion extends javax.swing.JFrame {
     }//GEN-LAST:event_tblUsuariosMouseClicked
 
     private void btnCambiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarActionPerformed
+        if (!confirmarIdentidad(idUsuarioSeleccionado)) {
+            return;
+        }
         instancias.getSql().usuarioActivo("OFF", "", idUsuarioSeleccionado);
         alertas.alertSuccess("Estado actualizado");
         cargarUsuariosLogeados();
         reiniciarCampos();
     }//GEN-LAST:event_btnCambiarActionPerformed
+
+    private boolean confirmarIdentidad(String usuario) {
+        long minutos = Utilidades.Seguridad.ControlIntentosSesion.minutosBloqueoRestantes(usuario);
+        if (minutos > 0) {
+            alertas.alertFail("Demasiados intentos fallidos. Intente de nuevo en " + minutos + " minuto(s)");
+            return false;
+        }
+        javax.swing.JPasswordField campo = new javax.swing.JPasswordField(18);
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(this, new Object[]{"Contraseña del usuario " + usuario + ":", campo},
+                "Confirmar identidad", javax.swing.JOptionPane.OK_CANCEL_OPTION, javax.swing.JOptionPane.PLAIN_MESSAGE);
+        char[] contrasena = campo.getPassword();
+        try {
+            if (opcion != javax.swing.JOptionPane.OK_OPTION) {
+                return false;
+            }
+            Modelo.Usuarios.ModeloUsuario modelo = new Dao.Configuraciones.DaoUsuarios().consultar(usuario);
+            if (modelo == null || !Utilidades.Seguridad.ContrasenasSeguras.verificar(contrasena, modelo.getContra())) {
+                Utilidades.Seguridad.ControlIntentosSesion.registrarFallo(usuario);
+                alertas.alertFail("Contraseña incorrecta");
+                return false;
+            }
+            Utilidades.Seguridad.ControlIntentosSesion.registrarExito(usuario);
+            return true;
+        } finally {
+            java.util.Arrays.fill(contrasena, ' ');
+        }
+    }
 
     private void reiniciarCampos() {
         txtNombre.setText("");

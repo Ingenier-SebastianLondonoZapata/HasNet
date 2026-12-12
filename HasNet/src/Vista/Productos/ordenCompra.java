@@ -1,5 +1,6 @@
 package Vista.Productos;
 
+import Enums.TipoDocumento;
 import static java.awt.Component.CENTER_ALIGNMENT;
 import java.awt.Dimension;
 import javax.swing.JComponent;
@@ -15,6 +16,7 @@ public class ordenCompra extends javax.swing.JInternalFrame {
     public VistaIngreso getPnlIngreso() {
         return pnlIngreso;
     }
+
     public void setPnlIngreso(VistaIngreso pnlIngreso) {
         this.pnlIngreso = pnlIngreso;
     }
@@ -29,7 +31,7 @@ public class ordenCompra extends javax.swing.JInternalFrame {
         setBorder(null);
         repaint();
 
-        pnlIngreso = new VistaIngreso("ordenCompra");
+        pnlIngreso = new VistaIngreso(TipoDocumento.ORDEN_COMPRA.getValor());
         pnlIngreso.setSize(pnlContenedor.getSize());
         pnlContenedor.add(pnlIngreso, CENTER_ALIGNMENT);
         pnlContenedor.revalidate();
@@ -44,7 +46,7 @@ public class ordenCompra extends javax.swing.JInternalFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlContenedor = new javax.swing.JPanel();
 
-        pnlContenedor.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenedor.setBackground(new java.awt.Color(251, 252, 253));
         pnlContenedor.addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 pnlContenedorComponentResized(evt);

@@ -1,5 +1,12 @@
 package formularios.Oftalmologia;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
+import Impresiones.ImpresionesOftalmologia.GeneradorReporteOftalmologia;
 import clases.Instancias;
 import clases.Medico.ndConsultaClinica;
 import clases.Medico.ndFormulaMedica;
@@ -7,13 +14,13 @@ import clases.Medico.ndHistoriaClinica;
 import clases.Medico.ndMedicamentos;
 import clases.Medico.ndTablaFormula;
 import clases.Oftalmologia.ndTablaFormulaOf;
-import clases.productos.ndProducto;
+import Modelo.Productos.ModeloProducto;
 import Utilidades.BaseDatos.SQL;
 import clases.Veterinario.ndFormulaVeterinaria;
 import clases.big;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyVetoException;
@@ -24,6 +31,7 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -100,8 +108,8 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
         btnGuardar = new javax.swing.JButton();
         btnBuscTerceros2 = new javax.swing.JButton();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -114,23 +122,23 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("FORMULA MEDICA");
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbNit.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Formula Medica:  *");
 
-        lbRazon6.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon6.setText("Estado Civil:");
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Sexo:");
 
-        lbRazon2.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Tipo De Documento:");
 
         txtNacimiento.setEditable(false);
@@ -171,7 +179,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Fecha:");
 
         txtId.setEditable(false);
@@ -196,7 +204,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Fecha De Nacimiento:");
 
         txtFecha.setEditable(false);
@@ -218,7 +226,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Identificación:");
 
         txtSexo.setEditable(false);
@@ -232,10 +240,10 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon3.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon3.setText("Nombre Y Apellidos:");
 
-        lbRazon7.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon7.setText("Edad:");
 
         txtEstado.setEditable(false);
@@ -249,7 +257,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon8.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon8.setText("Historia:");
 
         txtHistoria.setEditable(false);
@@ -260,7 +268,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon10.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon10.setText("Aseguradora:");
 
         txtAseguradora.setEditable(false);
@@ -274,7 +282,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel11.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("Volver");
         jLabel11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -285,7 +293,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
         });
 
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_1.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_1.png"))); // NOI18N
         jLabel9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel9.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -415,7 +423,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             tblFormula.getColumnModel().getColumn(3).setMaxWidth(200);
         }
 
-        lbRazon9.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("Prescripcion:");
 
         txtPrescripcion.setName("Prescripcion"); // NOI18N
@@ -425,7 +433,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon11.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon11.setText("Posologia:");
 
         txtPosologia.setName("Posologia"); // NOI18N
@@ -435,7 +443,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon12.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon12.setText("Cantidad:");
 
         txtCantidad.setName("Posologia"); // NOI18N
@@ -458,7 +466,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon13.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon13.setText("Medida:");
 
         cmbMedida.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Seleccione...", "Unidad", "Tableta", "Frasco", "Caja", "Cm" }));
@@ -468,7 +476,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon14.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon14.setText("Observaciones:");
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
@@ -535,9 +543,9 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR       ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -554,9 +562,9 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros2.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros2.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnBuscTerceros2.setText("REIMPRIMIR");
         btnBuscTerceros2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros2.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -642,7 +650,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (tblFormula.getRowCount() < 1) {
-            metodos.msgError(this, "Falta agregar la prescripcion y la posologia");
+            ControladorAlertas.alertFail("Falta agregar la prescripcion y la posologia");
             return;
         }
 
@@ -651,18 +659,18 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
         Object[] campos2 = {txtHistoria, txtFecha};
         String faltantes2 = metodos.camposVacios(campos2);
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             String id = "FORMOF-" + instancias.getSql().getNumConsecutivo("FORMOF")[0];
             ndFormulaVeterinaria nodo = instancias.getSql().getDatosFormulaMedicaVeterinaria(id);
 
             if (nodo.getId() != null) {
-                metodos.msgError(this, "La Formula Medica ya existe");
+                ControladorAlertas.alertFail("La Formula Medica ya existe");
                 txtId.requestFocus();
                 return;
             }
@@ -671,7 +679,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
 
             nodo = metodos.llenarFormulaVeterinaria(vector);
             if (!instancias.getSql().agregarFormulaMedicaOf(nodo)) {
-                metodos.msgError(this, "Hubo un problema al guardar la Formula Medica");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la Formula Medica");
                 return;
             }
 
@@ -685,7 +693,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
                 ndTablaFormulaOf nodo2 = metodos.llenarTablaFormulaOf(vector2);
                 aux2 = aux2 + "Prescripcion: " + tblFormula.getValueAt(i, 0).toString() + "\tPosologia: " + tblFormula.getValueAt(i, 1).toString() + "\tMedida:" + tblFormula.getValueAt(i, 3).toString() + "\n";
                 if (!instancias.getSql().agregarTablaFormulaOf(nodo2)) {
-                    metodos.msgError(this, "Hubo un problema al guardar el TablaFormula");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar el TablaFormula");
                     return;
                 }
             }
@@ -693,14 +701,14 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
 
             //CAMBIAR CONSECUTIVO FORMULA MEDICA
             if (!instancias.getSql().aumentarConsecutivo("FORMOF", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("FORMOF")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la formula medica");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la formula medica");
             }
 
             txtId.setText("FORMOF-" + instancias.getSql().getNumConsecutivo("FORMOF")[0]);
 
             limpiar();
 
-            metodos.msgExito(this, "Formula medica registrado con éxito");
+            ControladorAlertas.alertSuccess("Formula medica registrado con éxito");
 
 //            System.out.println("historia " + txtHistoria.getText());
 //            ndHistoriaClinica historia = instancias.getSql().getDatosHistClinica1(txtHistoria.getText());
@@ -711,8 +719,8 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
 //            int aux = Integer.parseInt(con[2]);
 //            aux++;
 //            instancias.getSql().modificarConsecutivoHistoria(historia.getId(), con[0] + "&" + con[1] + "&" + aux + "&" + con[3]);
-            if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
-                instancias.getReporte().verFormulaMedicaOf(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
+            if (ControladorAlertas.option("¿Desea imprimir?")) {
+                new GeneradorReporteOftalmologia(instancias).verFormulaMedicaOf(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
                         txtNombres.getText(), txtSexo.getText(), txtEstado.getText(), txtEdad.getText(), txtNacimiento.getText());
             }
 
@@ -724,7 +732,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
 
 //                btnNuevoActionPerformed(evt);             
 //            } catch (Exception e) {
-//                metodos.msgError(this, "Hubo un problema al guardar el FormulaMedica");
+//                ControladorAlertas.alertFail("Hubo un problema al guardar el FormulaMedica");
 //            }
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
@@ -779,7 +787,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
     private void txtIdentificacionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdentificacionKeyReleased
 
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            ndProducto nodo = instancias.getSql().getDatosProducto(txtIdentificacion.getText().replace("'", "//"), "bdProductos");
+            ModeloProducto nodo = daoProducto.obtenerDatosProducto(txtIdentificacion.getText().replace("'", "//"), Bodegas.predeterminada());
 
             if (nodo.getCodigo() == null) {
                 txtFecha.requestFocus();
@@ -854,7 +862,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             String medida;
 
             if (cmbMedida.getSelectedItem() == "Seleccione...") {
-                metodos.msgError(this, "Seleccione una medida del medicamento");
+                ControladorAlertas.alertFail("Seleccione una medida del medicamento");
                 return;
             }
 
@@ -890,7 +898,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
     public void reimprimir(String consecutivo) {
 
 //       nuevaFormula(instancias.getSql().getDatosHistClinica(instancias.getSql().getDatosConsultaClinica(instancias.getSql().getDatosFormulaMedica(consecutivo).getHistoria()).getHistoria()));
-        instancias.getReporte().verFormulaMedicaOf(consecutivo, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
+        new GeneradorReporteOftalmologia(instancias).verFormulaMedicaOf(consecutivo, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
                 txtNombres.getText(), txtSexo.getText(), txtEstado.getText(), txtEdad.getText(), txtNacimiento.getText());
     }
 
@@ -916,7 +924,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
             modelo.removeRow(fila);
 
         } else {
-            metodos.msgAdvertencia(this, "Seleccione un item");
+            ControladorAlertas.alert("Seleccione un item");
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
@@ -961,7 +969,7 @@ public class infFormulaMedicaOf extends javax.swing.JInternalFrame {
     }
 
     public void ventanaReimpresion(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtId);

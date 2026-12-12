@@ -1,17 +1,22 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
 import formularios.Agenda.*;
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.Veterinario.ndMascota;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
 import formularios.Agenda.ndAgenda;
-import formularios.productos.buscProductos;
-import formularios.terceros.buscClientes;
-import formularios.terceros.nuevoTercero;
+import Vista.Productos.VistaBuscadorProductos;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.Image;
@@ -29,6 +34,7 @@ import javax.swing.KeyStroke;
 import javax.swing.table.DefaultTableModel;
 
 public class infPeluqueriaInfo extends javax.swing.JDialog {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -253,7 +259,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        jLabel13.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel13.setText("X");
         jLabel13.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -264,17 +270,17 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtEncargado.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtEncargado.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtEncargado.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEncargado.setText("ENCARGADO");
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Codigo:");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCodigo.setName("Codigo"); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -284,9 +290,9 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnBuscTerceros1.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros1.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscTerceros1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -297,11 +303,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Nombre:");
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Nombre"); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -309,11 +315,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion6.setText("Raza:");
 
         txtRaza.setEditable(false);
-        txtRaza.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRaza.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRaza.setName("Edad"); // NOI18N
         txtRaza.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -329,11 +335,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion5.setText("Genero:");
 
         txtGenero.setEditable(false);
-        txtGenero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtGenero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtGenero.setName("Edad"); // NOI18N
         txtGenero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -349,11 +355,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion4.setText("Edad: ");
 
         txtEdad.setEditable(false);
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEdad.setName("Edad"); // NOI18N
         txtEdad.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -369,11 +375,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbEmail8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbEmail8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail8.setText("Dieta:");
 
         txtDieta.setEditable(false);
-        txtDieta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDieta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDieta.setName("Edad"); // NOI18N
         txtDieta.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -389,11 +395,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbEmail10.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbEmail10.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail10.setText("Temp:");
 
         txtTemp.setEditable(false);
-        txtTemp.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTemp.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTemp.setName("Edad"); // NOI18N
         txtTemp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -409,11 +415,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbEmail11.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbEmail11.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail11.setText("Especie:");
 
         txtEspecie.setEditable(false);
-        txtEspecie.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEspecie.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEspecie.setName("Edad"); // NOI18N
         txtEspecie.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -429,18 +435,18 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbEmail12.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbEmail12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbEmail12.setText("Observaciones de la mascota");
 
         txtObv.setColumns(20);
-        txtObv.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtObv.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtObv.setRows(2);
         txtObv.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtObv.setEnabled(false);
         jScrollPane4.setViewportView(txtObv);
 
-        lbProxima.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbProxima.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbProxima.setText("PROXIMA PELUQUERIA:");
 
         try {
@@ -448,7 +454,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
             e1.printStackTrace();
         }
-        dtProxima.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtProxima.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         dtProxima.addCommitListener(new datechooser.events.CommitListener() {
             public void onCommit(datechooser.events.CommitEvent evt) {
                 dtProximaOnCommit(evt);
@@ -480,7 +486,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
                             .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addGroup(jPanel8Layout.createSequentialGroup()
                                     .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addGap(0, 0, 0)
                                     .addComponent(btnBuscTerceros1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -563,13 +569,13 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         );
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel10.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Propietario", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel10.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Propietario", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("Cedula:");
 
         txtNombrePropietario.setEditable(false);
-        txtNombrePropietario.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombrePropietario.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombrePropietario.setName("Nombre"); // NOI18N
         txtNombrePropietario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -582,11 +588,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit3.setText("Telefono:");
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setName("Codigo"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -597,7 +603,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setName("Codigo"); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -605,13 +611,13 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Nombre:");
 
         btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -623,7 +629,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         txtCelular.setEditable(false);
-        txtCelular.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCelular.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCelular.setName("Codigo"); // NOI18N
         txtCelular.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -634,21 +640,21 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lbNit4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit4.setText("Celular:");
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit5.setText("Pelu No.");
 
-        txtCita.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        txtCita.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         txtCita.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtCita.setText("2");
 
-        jLabel9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel9.setText("Estado:");
 
         txtEstado.setEditable(false);
-        txtEstado.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEstado.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEstado.setText("Registrada");
         txtEstado.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txtEstado.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -734,8 +740,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -747,8 +753,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -765,8 +771,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnModificar.setBackground(new java.awt.Color(93, 173, 226));
-        btnModificar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnModificar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnModificar.setText("MODIFICAR");
         btnModificar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnModificar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -778,8 +784,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnConfirmar.setBackground(new java.awt.Color(46, 204, 113));
-        btnConfirmar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
+        btnConfirmar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnConfirmar.setText("CONFIRMAR");
         btnConfirmar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnConfirmar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -791,8 +797,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnFinalizar.setBackground(new java.awt.Color(46, 204, 113));
-        btnFinalizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnFinalizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
+        btnFinalizar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnFinalizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnFinalizar.setText("FACTURAR");
         btnFinalizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnFinalizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -804,8 +810,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnCancelar.setBackground(new java.awt.Color(241, 148, 138));
-        btnCancelar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnCancelar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnCancelar.setText("CANCELAR");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -856,9 +862,9 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         );
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, " ", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, " ", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        txtServicio.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtServicio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtServicio.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtServicio.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -866,15 +872,15 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel7.setText("Servicio:");
 
-        jLabel12.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel12.setText("Observaciones");
 
         txtObservaciones.setColumns(20);
-        txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtObservaciones.setLineWrap(true);
         txtObservaciones.setRows(2);
         txtObservaciones.setDisabledTextColor(new java.awt.Color(51, 51, 51));
@@ -882,9 +888,9 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         jScrollPane2.setViewportView(txtObservaciones);
 
         btnBuscarProductos.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscarProductos.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscarProductos.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscarProductos.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscarProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscarProductos.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscarProductos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscarProductos.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -895,10 +901,10 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel8.setText("Hora Cita:");
 
-        txthora.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txthora.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txthora.setToolTipText("00:00");
         txthora.setDisabledTextColor(new java.awt.Color(51, 51, 51));
         txthora.setName("Hora Cita"); // NOI18N
@@ -919,9 +925,9 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         });
 
         btnBuscarHoras.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscarHoras.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscarHoras.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscarHoras.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarHoras.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscarHoras.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscarHoras.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscarHoras.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscarHoras.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -932,10 +938,10 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lblMedicoNuevo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lblMedicoNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblMedicoNuevo.setText("Encargado:");
 
-        cmbMedicoNuevo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbMedicoNuevo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbMedicoNuevo.setName("Nuevo Medico"); // NOI18N
         cmbMedicoNuevo.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -943,7 +949,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         });
 
-        lblNuevaFecha.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lblNuevaFecha.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblNuevaFecha.setText("Fecha:");
 
         try {
@@ -952,7 +958,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
         e1.printStackTrace();
     }
-    dtNuevaCita.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+    dtNuevaCita.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
     dtNuevaCita.addCommitListener(new datechooser.events.CommitListener() {
         public void onCommit(datechooser.events.CommitEvent evt) {
             dtNuevaCitaOnCommit(evt);
@@ -989,7 +995,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(txtServicio, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(0, 0, 0)
                                 .addComponent(btnBuscarProductos, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(cmbMedicoNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 358, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1025,7 +1031,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             .addContainerGap())
     );
 
-    txtIdProd.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txtIdProd.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txtIdProd.setDisabledTextColor(new java.awt.Color(51, 51, 51));
     txtIdProd.addKeyListener(new java.awt.event.KeyAdapter() {
         public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1033,7 +1039,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         }
     });
 
-    txtIdTercero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+    txtIdTercero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     txtIdTercero.setDisabledTextColor(new java.awt.Color(51, 51, 51));
     txtIdTercero.addKeyListener(new java.awt.event.KeyAdapter() {
         public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1066,7 +1072,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     txtIdProd.getAccessibleContext().setAccessibleName("IdProducto");
     txtIdTercero.getAccessibleContext().setAccessibleName("IdTercero");
 
-    tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+    tblRegistros.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
     tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
         new Object [][] {
             {"No vino", null},
@@ -1090,8 +1096,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     jScrollPane3.setViewportView(tblRegistros);
 
     btnInasistencia.setBackground(new java.awt.Color(241, 148, 138));
-    btnInasistencia.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
-    btnInasistencia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+    btnInasistencia.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+    btnInasistencia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
     btnInasistencia.setText("Inasistencia");
     btnInasistencia.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnInasistencia.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1103,8 +1109,8 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     });
 
     btnAgregarProductos.setBackground(new java.awt.Color(204, 204, 204));
-    btnAgregarProductos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
-    btnAgregarProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/producto.png"))); // NOI18N
+    btnAgregarProductos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+    btnAgregarProductos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/producto.png"))); // NOI18N
     btnAgregarProductos.setText("Agregar productos");
     btnAgregarProductos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnAgregarProductos.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1213,16 +1219,16 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(null, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
 //        Object[][] agendas = sql.getRegistrosAgendasHora(metodos.fechaConsulta(metodos.fecha(fecha)), atiende, txthora.getText());
 //        if (agendas.length > 0) {
-//            metodos.msgError(null, "Ya hay una cita registrada a esta hora");
+//            ControladorAlertas.alertFail("Ya hay una cita registrada a esta hora");
 //            return;
 //        }
-        if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             boolean gestion;
             if (metodos.desdeDate(metodos.haciaDate(metodosGenerales.fecha())).equals(metodos.desdeDate(dtProxima.getCurrent()))
@@ -1240,15 +1246,15 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             ndAgenda nodo = metodos.llenarAgenda(vector);
 
             if (!instancias.getSql().agregarPeluqueria(nodo)) {
-                metodos.msgError(null, "Hubo un problema al guardar la Agenda");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la Agenda");
                 return;
             }
 
             if (!instancias.getSql().aumentarConsecutivo("PELU", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("PELU")[0]) + 1)) {
-                metodos.msgError(null, "Hubo un problema al guardar en el consecutivo de la peluqueria");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la peluqueria");
                 return;
             }
-            metodos.msgExito(null, "Cita Registrada Exitosamente");
+            ControladorAlertas.alertSuccess("Cita Registrada Exitosamente");
         } else {
             return;
         }
@@ -1264,7 +1270,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         if (txtEstado.getText().equals("Confirmada") || txtEstado.getText().equals("Atendido")) {
-            metodos.msgError(null, "Esta cita se encuentra confirmada y no se puede modificar");
+            ControladorAlertas.alertFail("Esta cita se encuentra confirmada y no se puede modificar");
         } else {
             int op = 0;
             if (dtNuevaCita.isVisible()) {
@@ -1278,10 +1284,10 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
                 String faltantes = metodos.camposVacios(campos);
 
                 if (!faltantes.equals("")) {
-                    metodos.msgAdvertencia(null, "No puede continuar, faltan los siguientes campos: " + faltantes);
+                    ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
                     return;
                 }
-                if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+                if (ControladorAlertas.option("¿Desea continuar?")) {
                     String fechaNueva = metodos.desdeDate(dtNuevaCita.getCurrent());
                     String idCita = txtCita.getText();
 
@@ -1306,18 +1312,18 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
                         nodoAgenda.getDescripcion(), nodoAgenda.getaCargo(), nodoAgenda.getObservacion()};
 
                     if (!instancias.getSql().AgregarPeluqueriaAntigua(vectorAntiguo)) {
-                        metodos.msgError(null, "Hubo un problema al guardar la Agenda Antigüa");
+                        ControladorAlertas.alertFail("Hubo un problema al guardar la Agenda Antigüa");
                         return;
                     }
 
                     if (!instancias.getSql().modificarPeluqueria(nodo)) {
-                        metodos.msgError(null, "Hubo un problema al guardar la Agenda");
+                        ControladorAlertas.alertFail("Hubo un problema al guardar la Agenda");
                         return;
                     }
 
-                    metodos.msgExito(null, "Cita Actualizada Exitosamente");
+                    ControladorAlertas.alertSuccess("Cita Actualizada Exitosamente");
 
-//                    if (metodos.msgPregunta(null, "¿Desea imprimir?") == 0) {
+//                    if (ControladorAlertas.option("¿Desea imprimir?")) {
 ////                        instancias.getReporte().verCita(txtCita.getText(), instancias.getInformacionEmpresa());
 //                    }
                     instancias.getPeluqueria().cargarAgendas(instancias.getMedico());
@@ -1329,21 +1335,21 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        if (metodos.msgPregunta(null, "¿Desea limpiar la peluqueria?") == 0) {
+        if (ControladorAlertas.option("¿Desea limpiar la peluqueria?")) {
             limpiar();
         }
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         if (txtEstado.getText().equals("Confirmada") || txtEstado.getText().equals("Atendido")) {
-            metodos.msgError(null, "Esta cita se encuentra confirmada y no se puede cancelar");
-        } else if (metodos.msgPregunta(null, "¿Cancelar esta cita?") == 0) {
+            ControladorAlertas.alertFail("Esta cita se encuentra confirmada y no se puede cancelar");
+        } else if (ControladorAlertas.option("¿Cancelar esta cita?")) {
 
             if (!instancias.getSql().modificarPeluqueria(txtCita.getText(), "Cancelada", "")) {
-                metodos.msgError(null, "Error la cita no pudo ser cancelada");
+                ControladorAlertas.alertFail("Error la cita no pudo ser cancelada");
                 return;
             }
-            metodos.msgExito(null, "Cita Cancelada");
+            ControladorAlertas.alertSuccess("Cita Cancelada");
 
             instancias.getPeluqueria().cargarAgendas(instancias.getMedico());
             instancias.getPeluqueria().cargarAgendas();
@@ -1379,11 +1385,11 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
     private void btnFinalizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinalizarActionPerformed
         if (txtEstado.getText().equals("Atendido")) {
-            metodos.msgError(null, "Esta cita ya se encuentra Finalizada");
+            ControladorAlertas.alertFail("Esta cita ya se encuentra Finalizada");
             return;
         }
 
-        if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
             this.dispose();
 
             boolean gestion;
@@ -1411,16 +1417,16 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
     private void btnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarActionPerformed
         if (txtEstado.getText().equals("Confirmada") || txtEstado.getText().equals("Atendido")) {
-            metodos.msgError(null, "Esta cita ya se encuentra confirmada");
+            ControladorAlertas.alertFail("Esta cita ya se encuentra confirmada");
             return;
         }
 
-        if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
             if (!instancias.getSql().modificarPeluqueria(txtCita.getText(), "Confirmada", "")) {
-                metodos.msgError(null, "No fue posible modificar el estado de la Cita");
+                ControladorAlertas.alertFail("No fue posible modificar el estado de la Cita");
                 return;
             }
-            metodos.msgExito(null, "Cita Confirmada");
+            ControladorAlertas.alertSuccess("Cita Confirmada");
             instancias.getPeluqueria().cargarAgendas(instancias.getMedico());
             instancias.getPeluqueria().cargarAgendas();
             this.dispose();
@@ -1430,7 +1436,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     private void txthoraFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txthoraFocusLost
         if (!revisarHora()) {
             if (!txthora.getText().equals("")) {
-                metodos.msgError(null, "Por favor ingrese una hora valida: '00:00'.");
+                ControladorAlertas.alertFail("Por favor ingrese una hora valida: '00:00'.");
                 txthora.requestFocus();
             }
         }
@@ -1438,14 +1444,14 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
     private void btnInasistenciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInasistenciaActionPerformed
         if (txtEstado.getText().equals("Confirmada") || txtEstado.getText().equals("Atendido")) {
-            metodos.msgError(null, "Esta cita ya se encuentra confirmada");
-        } else if (metodos.msgPregunta(null, "¿Dar por inasistencia?") == 0) {
+            ControladorAlertas.alertFail("Esta cita ya se encuentra confirmada");
+        } else if (ControladorAlertas.option("¿Dar por inasistencia?")) {
 
             if (!instancias.getSql().modificarPeluqueria(txtCita.getText(), "No vino", "")) {
-                metodos.msgError(null, "Error al inactivar la cita");
+                ControladorAlertas.alertFail("Error al inactivar la cita");
                 return;
             }
-            metodos.msgExito(null, "Cita inactivada");
+            ControladorAlertas.alertSuccess("Cita inactivada");
             instancias.getPeluqueria().cargarAgendas(instancias.getMedico());
             instancias.getPeluqueria().cargarAgendas();
             this.dispose();
@@ -1796,7 +1802,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(null, rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(null, rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtId);
@@ -1862,7 +1868,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
         if (nodo.getId() != null) {
             if (nodo.isActivo()) {
-                metodos.msgError(null, "Este cliente esta inactivado");
+                ControladorAlertas.alertFail("Este cliente esta inactivado");
                 lbNit4.requestFocus();
                 return;
             }
@@ -1956,7 +1962,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
         txtIdProd.setText(nodoAgenda.getMotivo());
 
         try {
-            ndProducto producto = instancias.getSql().getDatosProducto(nodoAgenda.getMotivo(), "bdProductos");
+            ModeloProducto producto = daoProducto.obtenerDatosProducto(nodoAgenda.getMotivo(), Bodegas.predeterminada());
             if (!producto.getCodigo().equalsIgnoreCase("")) {
                 cargarProducto(nodoAgenda.getMotivo());
             }
@@ -2012,7 +2018,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
     }
 
 //    public void ventanaProductos(String codigo) {
-//        buscProductos buscar = new buscProductos(null, rootPaneCheckingEnabled, false);
+//        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, rootPaneCheckingEnabled, false);
 //        buscar.setLocationRelativeTo(null);
 //        buscar.setClaseBuscador("Agenda");
 //        buscar.cargarTablaProductos(false);
@@ -2023,7 +2029,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 //        buscar.show();
 //    }
     public void ventanaProductos(String codigo) {
-        buscProductos buscar = new buscProductos(null, true, false, "peluqueria", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, true, false, "peluqueria");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtServicio);
@@ -2034,18 +2040,13 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
 
     public void cargarProducto(String cod) {
 
-        ndProducto nodo = null;
+        ModeloProducto nodo = null;
 
         String CodigoProd = "";
         if (cod.equals("")) {
             CodigoProd = "";
         } else {
-            Object[][] listado = instancias.getSql().getCodigosRelacionados(cod, " where codigo");
-            if (listado.length > 0) {
-                cod = listado[0][0].toString();
-            }
-
-            nodo = instancias.getSql().getDatosProducto(cod, "bdProductos");
+            nodo = daoProducto.obtenerDatosProducto(cod, Bodegas.predeterminada());
             if (nodo.getIdSistema() != null) {
                 CodigoProd = nodo.getIdSistema();
             }
@@ -2072,7 +2073,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             }
         } else {
             instancias.getFactura().cargarClienteYProducto("1010", new String[][]{new String[]{txtServicio.getText(), "1"}});
-            if (metodos.msgPregunta(null, "¿Desea registrar este cliente?") == 0) {
+            if (ControladorAlertas.option("¿Desea registrar este cliente?")) {
                 try {
                     instancias.getClientes().setSelected(true);
                 } catch (Exception e) {

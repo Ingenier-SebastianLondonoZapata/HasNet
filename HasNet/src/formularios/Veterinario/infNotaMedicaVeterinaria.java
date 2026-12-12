@@ -1,12 +1,15 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesMedico.GeneradorReporteMedico;
 import clases.Instancias;
 import clases.Medico.ndNotaEnfermeria;
 import Utilidades.BaseDatos.SQL;
 //import clases.Ventas.ndNotaEnfermeria;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import javax.swing.JComponent;
@@ -72,20 +75,20 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("NOTA DE ENFERMERIA");
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon6.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon6.setText("Estado Civil:");
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Sexo:");
 
-        lbRazon2.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Tipo De Documento:");
 
         txtNacimiento.setEditable(false);
@@ -136,7 +139,7 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Fecha De Nac:");
 
         txtEdad.setEditable(false);
@@ -150,7 +153,7 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Identificación:");
 
         txtSexo.setEditable(false);
@@ -164,10 +167,10 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon3.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon3.setText("Nombre Y Apellidos:");
 
-        lbRazon7.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon7.setText("Edad:");
 
         txtEstado.setEditable(false);
@@ -181,7 +184,7 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon9.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("NOTA No.:");
 
         txtId.setEditable(false);
@@ -270,9 +273,9 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         );
 
         btnBuscTerceros.setBackground(new java.awt.Color(247, 196, 69));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/cliente.png"))); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/cliente.png"))); // NOI18N
         btnBuscTerceros.setText("TERCEROS");
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -284,9 +287,9 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         });
 
         btnNuevo.setBackground(new java.awt.Color(255, 204, 51));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/nuevo.png"))); // NOI18N
+        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO     ");
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -298,9 +301,9 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR   ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setEnabled(false);
@@ -318,7 +321,7 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         });
 
         jLabel5.setBackground(new java.awt.Color(102, 153, 0));
-        jLabel5.setFont(new java.awt.Font("Calibri", 1, 20)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("INFORMACIÓN NOTA DE ENFERMERIA");
@@ -338,9 +341,9 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         });
 
         btnGuardar1.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnGuardar1.setText("IMPRIMIR");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -357,9 +360,9 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         });
 
         btnModificar.setBackground(new java.awt.Color(0, 0, 0));
-        btnModificar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnModificar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnModificar.setForeground(new java.awt.Color(255, 255, 255));
-        btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnModificar.setText("MODIFICAR  ");
         btnModificar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnModificar.setEnabled(false);
@@ -386,13 +389,13 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
                         .addComponent(btnBuscTerceros)
                         .addGap(15, 15, 15)
-                        .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(15, 15, 15)
                         .addComponent(btnModificar)
                         .addGap(15, 15, 15)
-                        .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(15, 15, 15)
-                        .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 725, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jPanel11, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 725, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -570,7 +573,7 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtIdentificacion);
@@ -585,44 +588,44 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         Object[] campos2 = {txtInfo};
         String faltantes2 = metodos.camposVacios(campos2);
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             try {
                 String id = "NOTAP-" + instancias.getSql().getNumConsecutivo("NOTAP")[0];
                 ndNotaEnfermeria nodo = instancias.getSql().getDatosNotasEnfermeria(txtId.getText());
                 if (nodo.getId() != null) {
-                    metodos.msgError(this, "Esta nota ya existe");
+                    ControladorAlertas.alertFail("Esta nota ya existe");
                     txtId.requestFocus();
                     return;
                 }
                 Object[] vector = {id, txtIdentificacion.getText(), metodosGenerales.fecha(), txtInfo.getText()};
                 nodo = metodos.llenarNotaEnfermeria(vector);
                 if (!instancias.getSql().agregarNotasEnfermeria(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al guardar la nota");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar la nota");
                     return;
                 }
                 txtId.setText("NOTAP-" + instancias.getSql().getNumConsecutivo("NOTAP")[0]);
                 if (!instancias.getSql().aumentarConsecutivo("NOTAP", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("NOTAP")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la nota");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la nota");
                     return;
                 }
 
-                metodos.msgExito(this, "Nota registrada con éxito");
-                if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
+                ControladorAlertas.alertSuccess("Nota registrada con éxito");
+                if (ControladorAlertas.option("¿Desea imprimir?")) {
 
-                    instancias.getReporte().verNotaEnfermeria(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
+                    new GeneradorReporteMedico(instancias).verNotaEnfermeria(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
                             txtNombres.getText(), txtSexo.getText(), txtEstado.getText(), txtEdad.getText() + " Años", txtNacimiento.getText(), false);
 
                 }
                 actualizarCMB(txtIdentificacion.getText());
                 btnNuevoActionPerformed(evt);
             } catch (Exception e) {
-                metodos.msgError(this, "Hubo un problema al guardar la nota");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la nota");
             }
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
@@ -684,10 +687,10 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
         Object[] campos = {txtId};
         String faltantes = metodos.camposVacios(campos);
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
 //            try {
             String id = "NOTAP-" + jComboBox1.getSelectedItem().toString().substring(0, 1);
@@ -696,19 +699,19 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
             Object[] vector = {id, txtIdentificacion.getText(), metodosGenerales.fecha(), txtInfo.getText()};
             ndNotaEnfermeria nodo = metodos.llenarNotaEnfermeria(vector);
             if (!instancias.getSql().modificarNotasEnfermeria(nodo)) {
-                metodos.msgError(this, "Hubo un problema al modificar la nota de proceso");
+                ControladorAlertas.alertFail("Hubo un problema al modificar la nota de proceso");
                 return;
             }
-            metodos.msgExito(this, "Nota de proceso modificada con éxito");
+            ControladorAlertas.alertSuccess("Nota de proceso modificada con éxito");
 
             //btnNuevoActionPerformed(evt);
-            if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
-                instancias.getReporte().verNotaEnfermeria(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
+            if (ControladorAlertas.option("¿Desea imprimir?")) {
+                new GeneradorReporteMedico(instancias).verNotaEnfermeria(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
                         txtNombres.getText(), txtSexo.getText(), txtEstado.getText(), txtEdad.getText() + " Años", txtNacimiento.getText(), false);
             }
             jComboBox1.setSelectedIndex(0);
 //            } catch (Exception e) {
-//                metodos.msgError(this, "Hubo un problema al modificar la nota de proceso");
+//                ControladorAlertas.alertFail("Hubo un problema al modificar la nota de proceso");
 //            }
         }
     }//GEN-LAST:event_btnModificarActionPerformed
@@ -721,7 +724,7 @@ public class infNotaMedicaVeterinaria extends javax.swing.JInternalFrame {
     public void imprimir(String id) {
         if (id.equals("TODOS")) {
         } else {
-            instancias.getReporte().verNotaEnfermeria(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
+            new GeneradorReporteMedico(instancias).verNotaEnfermeria(id, instancias.getInformacionEmpresa(), txtIdentificacion.getText(), txtTipoDocu.getText(),
                     txtNombres.getText(), txtSexo.getText(), txtEstado.getText(), txtEdad.getText() + " Años", txtNacimiento.getText(), false);
         }
     }

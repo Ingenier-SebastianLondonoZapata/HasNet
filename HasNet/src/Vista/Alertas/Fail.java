@@ -20,8 +20,9 @@ public class Fail extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         
+        AjustadorTextoAlerta.ajustarMensaje(lbMensaje, message, 560);
+        pack();
         this.setLocationRelativeTo(null);
-        lbMensaje.setText(message);
     }
 
     /**
@@ -37,13 +38,13 @@ public class Fail extends javax.swing.JDialog {
         jLabel2 = new javax.swing.JLabel();
         lbMensaje = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        btnAceptar = new javax.swing.JButton();
+        btnAceptar = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(231, 76, 60), 2));
         jPanel1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jPanel1KeyReleased(evt);
@@ -51,10 +52,12 @@ public class Fail extends javax.swing.JDialog {
         });
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(192, 57, 43));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Error !");
 
-        lbMensaje.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
+        lbMensaje.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
+        lbMensaje.setForeground(new java.awt.Color(44, 62, 80));
         lbMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje.setText("Message error.");
         lbMensaje.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -64,9 +67,7 @@ public class Fail extends javax.swing.JDialog {
         });
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-
-        btnAceptar.setBackground(new java.awt.Color(255, 153, 153));
-        btnAceptar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnAceptar.setVariante("PRIMARIO");
         btnAceptar.setText("ACEPTAR");
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -109,7 +110,7 @@ public class Fail extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
-                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -188,7 +189,7 @@ public class Fail extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAceptar;
+    private Vista.Estilos.Componentes.BotonAccion btnAceptar;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

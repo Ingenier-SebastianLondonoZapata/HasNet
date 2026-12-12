@@ -22,7 +22,6 @@ public final class buscSeriales extends javax.swing.JDialog {
     private String opc, tipo;
     private String claseBuscador = "";
     int pos = 1;
-    Object[] datos;
 
     public String getClaseBuscador() {
         return claseBuscador;
@@ -35,10 +34,10 @@ public final class buscSeriales extends javax.swing.JDialog {
     public buscSeriales(java.awt.Frame parent, boolean modal, boolean buscarInactivos, String lugar) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste);
 
         tblRegistros.setDefaultRenderer(Object.class, new IconCellRenderer());
         instancias = Instancias.getInstancias();
-        datos = instancias.getSql().getDatosMaestra();
         tipo = lugar;
 
         cargarTablaProductos(buscarInactivos);
@@ -107,11 +106,11 @@ public final class buscSeriales extends javax.swing.JDialog {
 
         filtro = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        txtId = new javax.swing.JTextField();
-        btnEste = new javax.swing.JButton();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
+        btnEste = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Seriales...");
@@ -124,13 +123,13 @@ public final class buscSeriales extends javax.swing.JDialog {
             }
         });
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("PRODUCTOS CON SERIALES");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", null, null},
@@ -176,7 +175,7 @@ public final class buscSeriales extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(2).setMaxWidth(150);
         }
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -188,8 +187,6 @@ public final class buscSeriales extends javax.swing.JDialog {
             }
         });
 
-        btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -430,13 +427,13 @@ public final class buscSeriales extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEste;
+    private Vista.Estilos.Componentes.BotonAccion btnEste;
     private javax.swing.ButtonGroup filtro;
-    private javax.swing.JLabel jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtId;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
     // End of variables declaration//GEN-END:variables
 //
 //    private void registerKeyboardAction(ActionListener accionTeclas, String cerrar, KeyStroke CTRL_G, int WHEN_IN_FOCUSED_WINDOW) {

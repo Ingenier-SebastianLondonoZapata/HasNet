@@ -1,18 +1,25 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
 import clases.Instancias;
 import clases.Medico.ndCamposOrdenPredeterminada;
 import clases.Medico.ndOrdenServicio;
 import Utilidades.BaseDatos.SQL;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
-import formularios.productos.buscProductos;
+import Modelo.Productos.ModeloProducto;
+import Vista.Productos.VistaBuscadorProductos;
 import java.awt.event.KeyEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
 public class infPredeterminarCampos extends javax.swing.JDialog {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     DefaultTableModel modelo;
     TableRowSorter modeloOrdenado;
@@ -77,7 +84,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("ORDEN DE SERVICIO");
 
@@ -90,7 +97,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
 
         lbCambiarTamano.setBackground(new java.awt.Color(153, 255, 153));
         lbCambiarTamano.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lbCambiarTamano.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/expandir.png"))); // NOI18N
+        lbCambiarTamano.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/medico/expandir.png"))); // NOI18N
         lbCambiarTamano.setToolTipText("Expandir/Contraer Menu");
         lbCambiarTamano.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
         lbCambiarTamano.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -127,25 +134,25 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Concepto:");
 
-        lbRazon.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Causa Externa:");
 
-        lbRazon5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Finalidad:");
 
-        lbRazon11.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon11.setText("Descripción Servicio:");
 
-        lbRazon13.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon13.setText("Ambito Procedimiento:");
 
-        lbRazon14.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon14.setText("Personal que atiende:");
 
-        lbRazon15.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon15.setText("Forma:");
 
         cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consultas", "Procedimientos de diagnósticos", "Procedimientos terapéuticos no quirúrgicos", "Procedimientos terapéuticos quirúrgicos", "Procedimientos de promoción y prevención", "Estancias", "Honorarios", "Derechos de sala", "Materiales e insumos", "Banco de sangre", "Prótesis y órtesis", "Medicamentos POS", "Medicamentos no POS", "Traslado de pacientes" }));
@@ -211,7 +218,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon19.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon19.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon19.setText("Valor:");
 
         txtValor.setEditable(false);
@@ -230,7 +237,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon23.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon23.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon23.setText("Tipo:");
 
         rdProcedimiento.setBackground(new java.awt.Color(255, 255, 255));
@@ -257,7 +264,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon25.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon25.setText("Acto quirurgico:");
 
         cmbActoQuirurgico.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Unico o unilateral", "Múltiple o bilateral, misma vía, diferente especialidad", "Múltiple o bilateral, misma vía, igual especialidad", "Múltiple o bilateral, diferente vía, diferente especialidad", "Múltiple o bilateral, diferente vía, igual especialidad" }));
@@ -278,7 +285,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
             }
         });
 
-        lbRazon28.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon28.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon28.setText("Codigo Consulta:");
 
         cmbCodigoConsulta.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consulta de Medicina General electiva", "Consulta de Medicina Especializada electiva", "Consulta de Medicina General de control", "Consulta de Medicina Especializada de control" }));
@@ -290,9 +297,9 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
         });
 
         btnGuardar1.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR       ");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -574,18 +581,18 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
         Object[] campos2 = {txtaCobrar,};
         String faltantes2 = metodos.camposVacios(campos2);
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(null, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(null, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
-        if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
             //
             try {
 
                 String valor = "0";
                 try {
-                    ndProducto prod = instancias.getSql().getDatosProducto(txtaCobrar.getText(), "bdProductos");
+                    ModeloProducto prod = daoProducto.obtenerDatosProducto(txtaCobrar.getText(), Bodegas.predeterminada());
                     System.out.println(valor);
                     valor = prod.getL1();
                 } catch (Exception e) {
@@ -614,21 +621,21 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
 
                 if (registrar) {
                     if (!instancias.getSql().agregarCamposOrdenPredeterminada(nodo)) {
-                        metodos.msgError(null, "Hubo un problema al guardar la Orden Predeterminada");
+                        ControladorAlertas.alertFail("Hubo un problema al guardar la Orden Predeterminada");
                         return;
                     }
 
                 } else {
                     if (!instancias.getSql().modificarCamposOrdenPredeterminada(nodo)) {
-                        metodos.msgError(null, "Hubo un problema al modificar la Orden Predeterminada");
+                        ControladorAlertas.alertFail("Hubo un problema al modificar la Orden Predeterminada");
                         return;
                     }
 
                 }
-                metodos.msgExito(null, "Orden Predeterminada modificada con éxito");
+                ControladorAlertas.alertSuccess("Orden Predeterminada modificada con éxito");
                 this.dispose();
             } catch (Exception e) {
-                metodos.msgError(null, "Hubo un problema al guardar el OrdenServicio");
+                ControladorAlertas.alertFail("Hubo un problema al guardar el OrdenServicio");
             }
         }
     }//GEN-LAST:event_btnGuardar1ActionPerformed
@@ -897,7 +904,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
 
     public void cargarProducto(String codigo, int sw) {
 
-        ndProducto nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+        ModeloProducto nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
 
         if (nodo.getCodigo() != null) {
             txtValor.setText(big.setMoneda(big.getBigDecimal(nodo.getL1())));
@@ -911,7 +918,7 @@ public class infPredeterminarCampos extends javax.swing.JDialog {
     }
 
     public void ventanaProductos(String codigo) {
-        buscProductos buscar = new buscProductos(null, rootPaneCheckingEnabled, false, "", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, rootPaneCheckingEnabled, false, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtaCobrar);

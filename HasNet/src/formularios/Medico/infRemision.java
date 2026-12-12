@@ -1,13 +1,16 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesMedico.GeneradorReporteMedico;
 import clases.Instancias;
 import clases.Medico.ndHistoriaClinica;
 import clases.Medico.ndIncapacidad;
 import clases.Medico.ndRemision;
 import clases.big;
 import clases.metodosGenerales;
-import clases.ndUsuario;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Usuarios.ModeloUsuarioSesion;
+import Modelo.Contactos.ModeloContacto;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.event.ActionEvent;
@@ -112,15 +115,15 @@ public class infRemision extends javax.swing.JInternalFrame {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("TIPO DE REMISIÓN");
 
         buttonGroup1.add(chkUrgente);
-        chkUrgente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkUrgente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkUrgente.setText("Urgente");
 
         buttonGroup1.add(chkPrioritaria);
-        chkPrioritaria.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        chkPrioritaria.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         chkPrioritaria.setText("Prioritaria");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
@@ -153,11 +156,11 @@ public class infRemision extends javax.swing.JInternalFrame {
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("RESUMEN DE HALLAZGOS");
 
         txtResumen.setColumns(20);
-        txtResumen.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtResumen.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtResumen.setLineWrap(true);
         txtResumen.setRows(1);
         txtResumen.setName("Descripcion"); // NOI18N
@@ -169,7 +172,7 @@ public class infRemision extends javax.swing.JInternalFrame {
         jScrollPane3.setViewportView(txtResumen);
 
         txtTratamientos.setColumns(20);
-        txtTratamientos.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtTratamientos.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtTratamientos.setLineWrap(true);
         txtTratamientos.setRows(1);
         txtTratamientos.setName("Descripcion"); // NOI18N
@@ -180,14 +183,14 @@ public class infRemision extends javax.swing.JInternalFrame {
         });
         jScrollPane4.setViewportView(txtTratamientos);
 
-        lbRazon10.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon10.setText("TRATAMIENTOS RECIBIDOS");
 
-        lbRazon11.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon11.setText("AYUDAS DIAGNOSTICAS");
 
         txtAyudas.setColumns(20);
-        txtAyudas.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtAyudas.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtAyudas.setLineWrap(true);
         txtAyudas.setRows(1);
         txtAyudas.setName("Descripcion"); // NOI18N
@@ -199,7 +202,7 @@ public class infRemision extends javax.swing.JInternalFrame {
         jScrollPane5.setViewportView(txtAyudas);
 
         txtMotivo.setColumns(20);
-        txtMotivo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtMotivo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtMotivo.setLineWrap(true);
         txtMotivo.setRows(1);
         txtMotivo.setName("Descripcion"); // NOI18N
@@ -210,16 +213,16 @@ public class infRemision extends javax.swing.JInternalFrame {
         });
         jScrollPane6.setViewportView(txtMotivo);
 
-        lbRazon12.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon12.setText("MOTIVO DE REMISIÓN");
 
         jSeparator6.setForeground(new java.awt.Color(0, 0, 0));
 
-        lbRazon13.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbRazon13.setText("DIAGNÓSTICO ");
 
-        txtCie1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCie1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCie1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCie1.setEnabled(false);
         txtCie1.setName("Cie"); // NOI18N
@@ -234,7 +237,7 @@ public class infRemision extends javax.swing.JInternalFrame {
             }
         });
 
-        txtDiagnostico1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDiagnostico1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDiagnostico1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDiagnostico1.setEnabled(false);
         txtDiagnostico1.setName("Diagnostico"); // NOI18N
@@ -244,7 +247,7 @@ public class infRemision extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCie2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCie2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCie2.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCie2.setEnabled(false);
         txtCie2.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -261,7 +264,7 @@ public class infRemision extends javax.swing.JInternalFrame {
             }
         });
 
-        txtDiagnostico2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDiagnostico2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDiagnostico2.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDiagnostico2.setEnabled(false);
         txtDiagnostico2.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -270,22 +273,22 @@ public class infRemision extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon14.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon14.setText("1.");
 
-        lbRazon15.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon15.setText("2.");
 
         buttonGroup2.add(rbtMediacarta);
-        rbtMediacarta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rbtMediacarta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rbtMediacarta.setText("Media carta");
 
         buttonGroup2.add(rbtCarta);
-        rbtCarta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rbtCarta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rbtCarta.setSelected(true);
         rbtCarta.setText("Carta");
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit5.setText("Tipo Impresión:");
 
         javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
@@ -386,8 +389,8 @@ public class infRemision extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -404,8 +407,8 @@ public class infRemision extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros2.setBackground(new java.awt.Color(247, 220, 111));
-        btnBuscTerceros2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnBuscTerceros2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnBuscTerceros2.setText("REIMPRIMIR");
         btnBuscTerceros2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros2.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -440,11 +443,11 @@ public class infRemision extends javax.swing.JInternalFrame {
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
         jPanel12.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("ESPECIALIDAD Y/O PROCEDIMIENTO");
 
         txtEspecialidad.setColumns(20);
-        txtEspecialidad.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtEspecialidad.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtEspecialidad.setLineWrap(true);
         txtEspecialidad.setRows(1);
         txtEspecialidad.setName("Especialidad"); // NOI18N
@@ -456,7 +459,7 @@ public class infRemision extends javax.swing.JInternalFrame {
         jScrollPane2.setViewportView(txtEspecialidad);
 
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_2.png"))); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_2.png"))); // NOI18N
         jLabel10.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel10.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -464,7 +467,7 @@ public class infRemision extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel12.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel12.setText("Volver");
         jLabel12.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -571,7 +574,7 @@ public class infRemision extends javax.swing.JInternalFrame {
         }
 
         if (!seleccionado) {
-            metodos.msgError(this, "Seleccione el tipo de remisión");
+            ControladorAlertas.alertFail("Seleccione el tipo de remisión");
             return;
         }
 
@@ -579,11 +582,11 @@ public class infRemision extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             String conse = "REMISION-" + instancias.getSql().getNumConsecutivo("REMISION")[0];
             String especialidad = txtEspecialidad.getText();
@@ -607,7 +610,7 @@ public class infRemision extends javax.swing.JInternalFrame {
             } catch (Exception e) {
             }
 
-            ndUsuario medico1 = instancias.getUsuarioLog();
+            ModeloUsuarioSesion medico1 = instancias.getUsuarioLog();
             String medico;
             String cedulaMedico;
 
@@ -616,7 +619,7 @@ public class infRemision extends javax.swing.JInternalFrame {
                 medico = datosMedico[0][1].toString();
                 cedulaMedico = datosMedico[0][0].toString();
             } catch (Exception e) {
-                ndUsuario nodo1 = instancias.getSql().getDatosUsuario(medico1.getUsuario());
+                ModeloUsuarioSesion nodo1 = instancias.getSql().getDatosUsuario(medico1.getUsuario());
                 medico = nodo1.getNombre();
                 cedulaMedico = nodo1.getUsuario();
             }
@@ -628,24 +631,24 @@ public class infRemision extends javax.swing.JInternalFrame {
             ndRemision nodo = metodos.llenarRemision(vector);
 
             if (!instancias.getSql().agregarRemision(nodo)) {
-                metodos.msgError(this, "Hubo un problema al guardar la remisión");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la remisión");
                 return;
             }
 
             //CAMBIAR CONSECUTIVO INCAPACIDAD
             if (!instancias.getSql().aumentarConsecutivo("REMISION", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("REMISION")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la remisión");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la remisión");
             }
 
             limpiar();
 
-            metodos.msgExito(this, "Remisión registrado con éxito");
-            if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
+            ControladorAlertas.alertSuccess("Remisión registrado con éxito");
+            if (ControladorAlertas.option("¿Desea imprimir?")) {
                 String tipo1 = "";
                 if (rbtCarta.isSelected()) {
                     tipo1 = "Completa";
                 }
-                instancias.getReporte().verRemision(conse, instancias.getInformacionEmpresa(), instancias.getUsuario(), tipo1);
+                new GeneradorReporteMedico(instancias).verRemision(conse, instancias.getInformacionEmpresa(), instancias.getUsuario(), tipo1);
             }
 
             try {
@@ -793,7 +796,7 @@ public class infRemision extends javax.swing.JInternalFrame {
         if (rbtCarta.isSelected()) {
             tipo = "Completa";
         }
-        instancias.getReporte().verRemision(consecutivo, instancias.getInformacionEmpresa(), instancias.getUsuario(), tipo);
+        new GeneradorReporteMedico(instancias).verRemision(consecutivo, instancias.getInformacionEmpresa(), instancias.getUsuario(), tipo);
 
     }
 

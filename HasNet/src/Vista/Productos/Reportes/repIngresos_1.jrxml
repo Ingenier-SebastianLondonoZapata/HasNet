@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repIngresos_1" language="java" whenNoDataType="NoDataSection" pageWidth="1320" pageHeight="612" orientation="Landscape" columnWidth="1300" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10">
+	<style name="celda" fontName="Arial" fontSize="8" vAlign="Middle">
+		<box leftPadding="3" rightPadding="3"><topPen lineWidth="0.25" lineColor="#9E9E9E"/><leftPen lineWidth="0.25" lineColor="#9E9E9E"/><bottomPen lineWidth="0.25" lineColor="#9E9E9E"/><rightPen lineWidth="0.25" lineColor="#9E9E9E"/></box>
+	</style>
+	<style name="encabezado" style="celda" mode="Opaque" backcolor="#E8EEF7" hAlign="Center" isBold="true"/>
+	<style name="total" style="celda" mode="Opaque" backcolor="#F2F2F2" hAlign="Right" isBold="true"/>
+	<style name="pago" style="celda" hAlign="Center">
+		<conditionalStyle><conditionExpression><![CDATA[Boolean.TRUE.equals($F{credito})]]></conditionExpression><style forecolor="#D35400" isBold="true"/></conditionalStyle>
+	</style>
+	<parameter name="cliente" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="encabezado" class="java.lang.String"/>
+	<parameter name="simbolo" class="java.lang.String"><defaultValueExpression><![CDATA["$"]]></defaultValueExpression></parameter>
+	<parameter name="cadenaDecimales" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="patronMoneda" class="java.lang.String" isForPrompting="false"><defaultValueExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></defaultValueExpression></parameter>
+	<queryString><![CDATA[SELECT * FROM (SELECT i.id AS id, i.tipo AS tipo, i.concepto AS concepto, i.fechaFactura AS fechaFactura, i.hora AS hora,
+ i.proveedor AS proveedor, t.id AS idProveedor, t.nombre AS nombre, i.credito = 1 AS credito, i.subtotal AS subtotal, i.descuentos AS descuentos,
+ i.iva AS iva, i.impoconsumo AS impoconsumo, i.rtFuente AS rtFuente, i.porRtFuente AS porRtFuente, i.rtIva AS rtIva, i.total AS total,
+ i.bodega AS bodega, i.terminal AS terminal, i.anulada AS anulada
+ FROM bdIngreso i LEFT JOIN bdTerceros t ON t.idSistema = i.proveedor WHERE i.id LIKE 'ING-%') ingresos $P!{cliente}
+ORDER BY REGEXP_REPLACE(SUBSTR(id, 5), '[0-9]', '') ASC, CAST(REGEXP_REPLACE(SUBSTR(id, 5), '[^0-9]', '') AS SIGNED) ASC, id ASC]]></queryString>
+	<field name="id" class="java.lang.String"/>
+	<field name="tipo" class="java.lang.String"/>
+	<field name="concepto" class="java.lang.String"/>
+	<field name="fechaFactura" class="java.util.Date"/>
+	<field name="idProveedor" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="credito" class="java.lang.Boolean"/>
+	<field name="subtotal" class="java.math.BigDecimal"/>
+	<field name="descuentos" class="java.math.BigDecimal"/>
+	<field name="iva" class="java.math.BigDecimal"/>
+	<field name="impoconsumo" class="java.math.BigDecimal"/>
+	<field name="rtFuente" class="java.math.BigDecimal"/>
+	<field name="porRtFuente" class="java.math.BigDecimal"/>
+	<field name="rtIva" class="java.math.BigDecimal"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<field name="bodega" class="java.lang.String"/>
+	<variable name="suma_subtotal" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{subtotal}]]></variableExpression></variable>
+	<variable name="suma_descuentos" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{descuentos}]]></variableExpression></variable>
+	<variable name="suma_iva" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{iva}]]></variableExpression></variable>
+	<variable name="suma_impoconsumo" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{impoconsumo}]]></variableExpression></variable>
+	<variable name="suma_rtFuente" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{rtFuente}]]></variableExpression></variable>
+	<variable name="suma_rtIva" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{rtIva}]]></variableExpression></variable>
+	<variable name="suma_total" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{total}]]></variableExpression></variable>
+	<variable name="cant_0" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA["FACTURA".equals($F{tipo}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression></variable>
+	<variable name="valor_0" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA["FACTURA".equals($F{tipo}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression></variable>
+	<variable name="cant_1" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA["DOC. EQUIVALENTE".equals($F{tipo}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression></variable>
+	<variable name="valor_1" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA["DOC. EQUIVALENTE".equals($F{tipo}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression></variable>
+	<variable name="cant_2" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA["OTRO INGRESO".equals($F{tipo}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression></variable>
+	<variable name="valor_2" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA["OTRO INGRESO".equals($F{tipo}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression></variable>
+	<variable name="cant_3" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA["INVENTARIO INICIAL".equals($F{tipo}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression></variable>
+	<variable name="valor_3" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA["INVENTARIO INICIAL".equals($F{tipo}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression></variable>
+	<variable name="cant_4" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA[!Boolean.TRUE.equals($F{credito}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression></variable>
+	<variable name="valor_4" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[!Boolean.TRUE.equals($F{credito}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression></variable>
+	<variable name="cant_5" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA[Boolean.TRUE.equals($F{credito}) ? Integer.valueOf(1) : Integer.valueOf(0)]]></variableExpression></variable>
+	<variable name="valor_5" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[Boolean.TRUE.equals($F{credito}) ? $F{total} : java.math.BigDecimal.ZERO]]></variableExpression></variable>
+	<title>
+		<band height="40">
+			<textField><reportElement x="0" y="0" width="1300" height="20"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="14" isBold="true"/></textElement><textFieldExpression><![CDATA["REPORTE DE COMPRAS TOTALIZADO"]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement x="0" y="22" width="1300" height="14"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$P{encabezado}]]></textFieldExpression></textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="18">
+			<staticText><reportElement style="encabezado" x="0" y="0" width="68" height="18"/><text><![CDATA[Documento]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="68" y="0" width="62" height="18"/><text><![CDATA[Fecha]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="130" y="0" width="92" height="18"/><text><![CDATA[Tipo]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="222" y="0" width="80" height="18"/><text><![CDATA[Factura]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="302" y="0" width="82" height="18"/><text><![CDATA[CC/NIT]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="384" y="0" width="201" height="18"/><text><![CDATA[Proveedor]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="585" y="0" width="58" height="18"/><text><![CDATA[Pago]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="643" y="0" width="92" height="18"/><text><![CDATA[Subtotal]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="735" y="0" width="75" height="18"/><text><![CDATA[Descuento]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="810" y="0" width="82" height="18"/><text><![CDATA[IVA]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="892" y="0" width="80" height="18"/><text><![CDATA[Impoconsumo]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="972" y="0" width="92" height="18"/><text><![CDATA[Rte. fuente]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="1064" y="0" width="75" height="18"/><text><![CDATA[Rte. IVA]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="1139" y="0" width="95" height="18"/><text><![CDATA[Total]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="1234" y="0" width="66" height="18"/><text><![CDATA[Bodega]]></text></staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15">
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="0" y="0" width="68" height="15"/><textElement textAlignment="Left"></textElement><textFieldExpression><![CDATA[$F{id}]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="68" y="0" width="62" height="15"/><textElement textAlignment="Center"></textElement><textFieldExpression><![CDATA[$F{fechaFactura}]]></textFieldExpression><patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="130" y="0" width="92" height="15"/><textElement textAlignment="Left"></textElement><textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="222" y="0" width="80" height="15"/><textElement textAlignment="Left"></textElement><textFieldExpression><![CDATA[$F{concepto}]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="302" y="0" width="82" height="15"/><textElement textAlignment="Left"></textElement><textFieldExpression><![CDATA[$F{idProveedor} == null || "0".equals($F{idProveedor}.trim()) ? null : $F{idProveedor}]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true" isStretchWithOverflow="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="384" y="0" width="201" height="15"/><textElement textAlignment="Left"></textElement><textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="pago" stretchType="RelativeToTallestObject" x="585" y="0" width="58" height="15"/><textElement textAlignment="Center"></textElement><textFieldExpression><![CDATA[Boolean.TRUE.equals($F{credito}) ? "CR" + (char) 201 + "DITO" : "CONTADO"]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="643" y="0" width="92" height="15"/><textElement textAlignment="Right"></textElement><textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="735" y="0" width="75" height="15"/><textElement textAlignment="Right"></textElement><textFieldExpression><![CDATA[$F{descuentos} == null || $F{descuentos}.signum() == 0 ? null : $F{descuentos}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="810" y="0" width="82" height="15"/><textElement textAlignment="Right"></textElement><textFieldExpression><![CDATA[$F{iva} == null || $F{iva}.signum() == 0 ? null : $F{iva}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="892" y="0" width="80" height="15"/><textElement textAlignment="Right"></textElement><textFieldExpression><![CDATA[$F{impoconsumo} == null || $F{impoconsumo}.signum() == 0 ? null : $F{impoconsumo}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="972" y="0" width="92" height="15"/><textElement textAlignment="Right"></textElement><textFieldExpression><![CDATA[$F{rtFuente} == null || $F{rtFuente}.signum() == 0 ? null : new java.text.DecimalFormat($P{patronMoneda}).format($F{rtFuente}) + ($F{porRtFuente} == null || $F{porRtFuente}.signum() == 0 ? "" : " (" + new java.text.DecimalFormat("#,##0.##").format($F{porRtFuente}) + "%)")]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="1064" y="0" width="75" height="15"/><textElement textAlignment="Right"></textElement><textFieldExpression><![CDATA[$F{rtIva} == null || $F{rtIva}.signum() == 0 ? null : $F{rtIva}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="1139" y="0" width="95" height="15"/><textElement textAlignment="Right"><font fontName="Arial" size="8" isBold="true"/></textElement><textFieldExpression><![CDATA[$F{total}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="celda" stretchType="RelativeToTallestObject" x="1234" y="0" width="66" height="15"/><textElement textAlignment="Left"></textElement><textFieldExpression><![CDATA[$F{bodega}]]></textFieldExpression></textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="14">
+			<textField><reportElement x="1140" y="0" width="160" height="14"><printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{IS_IGNORE_PAGINATION})]]></printWhenExpression></reportElement><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA["P" + (char) 225 + "gina " + $V{PAGE_NUMBER}]]></textFieldExpression></textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="125" splitType="Prevent">
+			<textField><reportElement style="total" x="0" y="0" width="643" height="17"/><textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + ($V{REPORT_COUNT}.intValue() == 1 ? " compra)" : " compras)")]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="643" y="0" width="92" height="17"/><textFieldExpression><![CDATA[$V{suma_subtotal}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="735" y="0" width="75" height="17"/><textFieldExpression><![CDATA[$V{suma_descuentos}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="810" y="0" width="82" height="17"/><textFieldExpression><![CDATA[$V{suma_iva}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="892" y="0" width="80" height="17"/><textFieldExpression><![CDATA[$V{suma_impoconsumo}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="972" y="0" width="92" height="17"/><textFieldExpression><![CDATA[$V{suma_rtFuente}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="1064" y="0" width="75" height="17"/><textFieldExpression><![CDATA[$V{suma_rtIva}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="total" x="1139" y="0" width="95" height="17"/><textFieldExpression><![CDATA[$V{suma_total}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="total" x="1234" y="0" width="66" height="17"/><text><![CDATA[]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="0" y="30" width="170" height="16"/><textElement textAlignment="Left"/><text><![CDATA[RESUMEN POR TIPO DE INGRESO]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="170" y="30" width="60" height="16"/><text><![CDATA[Compras]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="230" y="30" width="110" height="16"/><text><![CDATA[Total]]></text></staticText>
+			<staticText><reportElement style="celda" x="0" y="46" width="170" height="15"/><text><![CDATA[Facturas]]></text></staticText>
+			<textField><reportElement style="celda" x="170" y="46" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{cant_0}]]></textFieldExpression></textField>
+			<textField><reportElement style="celda" x="230" y="46" width="110" height="15"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$V{valor_0}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="celda" x="0" y="61" width="170" height="15"/><text><![CDATA[Documentos equivalentes]]></text></staticText>
+			<textField><reportElement style="celda" x="170" y="61" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{cant_1}]]></textFieldExpression></textField>
+			<textField><reportElement style="celda" x="230" y="61" width="110" height="15"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$V{valor_1}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="celda" x="0" y="76" width="170" height="15"/><text><![CDATA[Otros ingresos]]></text></staticText>
+			<textField><reportElement style="celda" x="170" y="76" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{cant_2}]]></textFieldExpression></textField>
+			<textField><reportElement style="celda" x="230" y="76" width="110" height="15"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$V{valor_2}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="celda" x="0" y="91" width="170" height="15"/><text><![CDATA[Inventario inicial]]></text></staticText>
+			<textField><reportElement style="celda" x="170" y="91" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{cant_3}]]></textFieldExpression></textField>
+			<textField><reportElement style="celda" x="230" y="91" width="110" height="15"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$V{valor_3}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="total" x="0" y="106" width="170" height="15"/><textElement textAlignment="Left"/><text><![CDATA[TOTAL]]></text></staticText>
+			<textField><reportElement style="total" x="170" y="106" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
+			<textField><reportElement style="total" x="230" y="106" width="110" height="15"/><textFieldExpression><![CDATA[$V{suma_total}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="encabezado" x="370" y="30" width="170" height="16"/><textElement textAlignment="Left"/><text><![CDATA[RESUMEN POR FORMA DE PAGO]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="540" y="30" width="60" height="16"/><text><![CDATA[Compras]]></text></staticText>
+			<staticText><reportElement style="encabezado" x="600" y="30" width="110" height="16"/><text><![CDATA[Total]]></text></staticText>
+			<staticText><reportElement style="celda" x="370" y="46" width="170" height="15"/><text><![CDATA[Contado]]></text></staticText>
+			<textField><reportElement style="celda" x="540" y="46" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{cant_4}]]></textFieldExpression></textField>
+			<textField><reportElement style="celda" x="600" y="46" width="110" height="15"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$V{valor_4}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="celda" x="370" y="61" width="170" height="15"/><text><![CDATA[Crédito]]></text></staticText>
+			<textField><reportElement style="celda" x="540" y="61" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{cant_5}]]></textFieldExpression></textField>
+			<textField><reportElement style="celda" x="600" y="61" width="110" height="15"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[$V{valor_5}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+			<staticText><reportElement style="total" x="370" y="76" width="170" height="15"/><textElement textAlignment="Left"/><text><![CDATA[TOTAL]]></text></staticText>
+			<textField><reportElement style="total" x="540" y="76" width="60" height="15"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression></textField>
+			<textField><reportElement style="total" x="600" y="76" width="110" height="15"/><textFieldExpression><![CDATA[$V{suma_total}]]></textFieldExpression><patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression></textField>
+		</band>
+	</summary>
+	<noData>
+		<band height="60">
+			<textField><reportElement x="0" y="0" width="1300" height="20"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="14" isBold="true"/></textElement><textFieldExpression><![CDATA["REPORTE DE COMPRAS TOTALIZADO"]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement x="0" y="22" width="1300" height="14"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$P{encabezado}]]></textFieldExpression></textField>
+			<staticText><reportElement x="0" y="40" width="1300" height="16"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9"/></textElement><text><![CDATA[No se encontraron compras con los filtros seleccionados]]></text></staticText>
+		</band>
+	</noData>
+</jasperReport>

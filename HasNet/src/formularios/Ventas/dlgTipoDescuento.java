@@ -1,5 +1,6 @@
 package formularios.Ventas;
 
+import Utilidades.DatosMaestra;
 import Controlador.Alertas.ControladorAlertas;
 import Enums.TipoDocumento;
 import clases.Instancias;
@@ -34,7 +35,7 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
         this.setLocationRelativeTo(null);
         btnQuitarDesc.setVisible(false);
 
-        if (instancias.getDescuento().equals("peso")) {
+        if (DatosMaestra.isDescuentoValor()) {
             txtPorcentajeDescuento.setEnabled(false);
         } else {
             txtDescuento.setEnabled(false);
@@ -84,36 +85,34 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        jPanel1 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
         jPanel2 = new javax.swing.JPanel();
-        txtDescuento = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        txtPorcentajeDescuento = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        cmbTipoDescuento = new javax.swing.JComboBox();
-        jLabel7 = new javax.swing.JLabel();
-        cmbRazonDescuento = new javax.swing.JComboBox();
+        txtDescuento = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtPorcentajeDescuento = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbTipoDescuento = new Vista.Estilos.Componentes.CampoLista();
+        jLabel7 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbRazonDescuento = new Vista.Estilos.Componentes.CampoLista();
         jPanel3 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnQuitarDesc = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnQuitarDesc = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel5 = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModal(true);
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("DESCUENTO AL PRODUCTO");
+        jLabel1.setText("APLICAR DESCUENTO");
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtDescuento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDescuento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDescuento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDescuento.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -124,10 +123,10 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel4.setText("Descuento en valor:");
 
-        txtPorcentajeDescuento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtPorcentajeDescuento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPorcentajeDescuento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPorcentajeDescuento.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -138,19 +137,19 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel3.setText("Descuento en %:");
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel2.setText("Tipo descuento:");
 
-        cmbTipoDescuento.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        cmbTipoDescuento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbTipoDescuento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "DESCUENTO_NO_CONDICIONADO", "DESCUENTO_CONDICIONADO" }));
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel7.setText("Razón:");
 
-        cmbRazonDescuento.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        cmbRazonDescuento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbRazonDescuento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "IMPUESTO_ASUMIDO", "PAGUE_UNO_LLEVE_OTRO", "DESCUENTOS_CONTRACTUALES", "DESCUENTOS_PRONTO_PAGO", "ENVIO_GRATIS", "DESCUENTOS_ESPECIFICOS_INVENTARIOS", "DESCUENTO_MONTO_COMPRA", "DESCUENTO_TEMPORADA", "DESCUENTO_ACTUALIZACION_PRODUCTOS_SERVICIOS", "DESCUENTO_GENERAL", "DESCUENTO_VOLUMEN", "OTRO_DESCUENTO", "CUOTA_COPAGO", "CUOTA_MODERADORA" }));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -202,15 +201,8 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
-        btnGuardar.setText("ACEPTAR");
+        btnGuardar.setText("APLICAR DESCUENTO");
         btnGuardar.setToolTipText("Ctrl+G");
-        btnGuardar.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -222,15 +214,8 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             }
         });
 
-        btnQuitarDesc.setBackground(new java.awt.Color(241, 148, 138));
-        btnQuitarDesc.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnQuitarDesc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
         btnQuitarDesc.setText("QUITAR DESCUENTO");
         btnQuitarDesc.setToolTipText("Ctrl+G");
-        btnQuitarDesc.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnQuitarDesc.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnQuitarDesc.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnQuitarDesc.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnQuitarDesc.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnQuitarDescActionPerformed(evt);
@@ -248,9 +233,9 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnQuitarDesc, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnQuitarDesc, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -263,7 +248,7 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("X");
         jLabel5.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -277,12 +262,12 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addGap(15, 15, 15)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(19, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -323,7 +308,7 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
         BigDecimal porcentajeDescuento = null;
         BigDecimal descuento = null;
 
-        if (instancias.getDescuento().equals("peso")) {
+        if (DatosMaestra.isDescuentoValor()) {
             descuento = big.getMoneda(txtDescuento.getText());
             BigDecimal porcentajeAplicado = descuento.multiply(big.getBigDecimal("100")).divide(subtotalProductoSeleccionado, 2, RoundingMode.HALF_DOWN);
             if (porcentajeAplicado.compareTo(big.getBigDecimal("100")) >= 0) {
@@ -360,6 +345,8 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             instancias.getMesa1().cargarDescuento(numeroFilaSeleccionada, porcentajeDescuento, descuento, obtenerDescripcionDescuento());
         } else if (lugarPeticion.equals(TipoDocumento.COMPRA.getValor())) {
             instancias.getIngresos().cargarDescuento(numeroFilaSeleccionada, porcentajeDescuento, descuento, obtenerDescripcionDescuento());
+        } else if (lugarPeticion.equals(TipoDocumento.ORDEN_COMPRA.getValor())) {
+            instancias.getOrdenCompra().cargarDescuento(numeroFilaSeleccionada, porcentajeDescuento, descuento, obtenerDescripcionDescuento());
         }
 
         this.dispose();
@@ -414,6 +401,8 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
             instancias.getMesa1().cargarDescuento(numeroFilaSeleccionada, null, null, SIN_DESCUENTO);
         } else if (lugarPeticion.equals(TipoDocumento.COMPRA.getValor())) {
             instancias.getIngresos().cargarDescuento(numeroFilaSeleccionada, null, null, SIN_DESCUENTO);
+        } else if (lugarPeticion.equals(TipoDocumento.ORDEN_COMPRA.getValor())) {
+            instancias.getOrdenCompra().cargarDescuento(numeroFilaSeleccionada, null, null, SIN_DESCUENTO);
         }
 
         this.dispose();
@@ -432,14 +421,14 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
     }//GEN-LAST:event_txtDescuentoKeyReleased
 
     private boolean validarDatosEnCero() {
-        if (instancias.getDescuento().equals("peso")
-                && ("".equals(txtDescuento.getText()) || "$ 0".equals(txtDescuento.getText()))) {
+        if (DatosMaestra.isDescuentoValor()
+                &&("".equals(txtDescuento.getText()) || "$ 0".equals(txtDescuento.getText()))) {
 
             ControladorAlertas.alert("Debe ingresar el valor del descuento");
             txtDescuento.requestFocus();
             return false;
 
-        } else if (instancias.getDescuento().equals("porcentaje")
+        } else if (DatosMaestra.isDescuentoPorcentaje()
                 && ("".equals(txtPorcentajeDescuento.getText()) || "0".equals(txtPorcentajeDescuento.getText()))) {
 
             ControladorAlertas.alert("Debe ingresar el procentaje del descuento");
@@ -455,20 +444,20 @@ public class dlgTipoDescuento extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnQuitarDesc;
-    private javax.swing.JComboBox cmbRazonDescuento;
-    private javax.swing.JComboBox cmbTipoDescuento;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnQuitarDesc;
+    private Vista.Estilos.Componentes.CampoLista cmbRazonDescuento;
+    private Vista.Estilos.Componentes.CampoLista cmbTipoDescuento;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
+    private Vista.Estilos.Componentes.Etiqueta jLabel5;
+    private Vista.Estilos.Componentes.Etiqueta jLabel7;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JTextField txtDescuento;
-    private javax.swing.JTextField txtPorcentajeDescuento;
+    private Vista.Estilos.Componentes.CampoTexto txtDescuento;
+    private Vista.Estilos.Componentes.CampoTexto txtPorcentajeDescuento;
     // End of variables declaration//GEN-END:variables
 }

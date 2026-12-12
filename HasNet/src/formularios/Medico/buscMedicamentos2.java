@@ -16,6 +16,7 @@ public class buscMedicamentos2 extends javax.swing.JDialog {
     public buscMedicamentos2(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste);
 
         instancias = Instancias.getInstancias();
 
@@ -52,7 +53,7 @@ public class buscMedicamentos2 extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Antecedentes");
 
-        tblRegistros.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -119,7 +120,7 @@ public class buscMedicamentos2 extends javax.swing.JDialog {
                     .addComponent(txtId)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(

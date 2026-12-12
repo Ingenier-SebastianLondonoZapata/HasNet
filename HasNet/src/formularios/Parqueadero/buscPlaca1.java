@@ -4,7 +4,7 @@ import formularios.terceros.*;
 import clases.Instancias;
 import clases.metodosGenerales;
 import Vista.Ventas.VistaFactura;
-import formularios.productos.buscProductos;
+import Vista.Productos.VistaBuscadorProductos;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
@@ -44,6 +44,7 @@ public class buscPlaca1 extends javax.swing.JDialog {
     public buscPlaca1(java.awt.Frame parent, boolean modal, boolean buscarInactivos) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste);
         instancias = Instancias.getInstancias();
         try {
             tblRegistros.getSelectionModel().setSelectionInterval(0, 0);
@@ -95,15 +96,15 @@ public class buscPlaca1 extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         filtro.add(rd1);
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         rd1.setSelected(true);
         rd1.setText("Nombre");
 
         filtro.add(rd2);
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         rd2.setText("Placa");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -128,7 +129,7 @@ public class buscPlaca1 extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtIdActionPerformed(evt);
@@ -141,7 +142,7 @@ public class buscPlaca1 extends javax.swing.JDialog {
         });
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -317,13 +318,13 @@ public class buscPlaca1 extends javax.swing.JDialog {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(buscProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaBuscadorProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(buscProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaBuscadorProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(buscProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaBuscadorProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(buscProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(VistaBuscadorProductos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
 

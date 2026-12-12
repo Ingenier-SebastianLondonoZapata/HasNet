@@ -91,14 +91,14 @@ public class ConsultaFacturaElectronicaDTO {
     public ConsultaFacturaElectronicaDTO crearModeloFactura(String respuesta) throws JSONException {
         JSONObject datosFactura = new JSONArray(respuesta).getJSONObject(0);
         ConsultaFacturaElectronicaDTO modeloFactura = new ConsultaFacturaElectronicaDTO();
-        modeloFactura.setPrefijo(datosFactura.getString("prefijo"));
-        modeloFactura.setNumero(datosFactura.getString("numero"));
-        modeloFactura.setFecha(datosFactura.getString("fecha"));
-        modeloFactura.setCufe(datosFactura.getString("cufe"));
-        modeloFactura.setQRCode(datosFactura.getString("QRCode"));
-        modeloFactura.setPDF(datosFactura.getString("PDF"));
-        modeloFactura.setXML(datosFactura.getString("XML"));
-        modeloFactura.setAttachDocument(datosFactura.getString("AttachDocument"));
+        modeloFactura.setPrefijo(datosFactura.get("prefijo").toString());
+        modeloFactura.setNumero(datosFactura.get("numero").toString());
+        modeloFactura.setFecha(datosFactura.get("fecha").toString());
+        modeloFactura.setCufe(datosFactura.get("cufe").toString());
+        modeloFactura.setQRCode(datosFactura.get("QRCode").toString());
+        modeloFactura.setPDF(datosFactura.get("PDF").toString());
+        modeloFactura.setXML(datosFactura.get("XML").toString());
+        modeloFactura.setAttachDocument(datosFactura.get("AttachDocument").toString());
         return modeloFactura;
     }
 }

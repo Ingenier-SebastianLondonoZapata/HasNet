@@ -1,5 +1,7 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.metodosGenerales;
@@ -95,7 +97,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblIncluye.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblIncluye.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblIncluye.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -142,8 +144,8 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         btnGuardar1.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -155,8 +157,8 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
         });
 
         btnNuevo1.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnNuevo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/nuevo.png"))); // NOI18N
+        btnNuevo1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnNuevo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo1.setText("NUEVO");
         btnNuevo1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -171,7 +173,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
         txtDescripcion.setRows(3);
         jScrollPane1.setViewportView(txtDescripcion);
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit2.setText("Descripción");
 
@@ -180,7 +182,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
 
         txtNombre.setName("Nombre Grupo"); // NOI18N
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit3.setText("Nombre:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -201,7 +203,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnNuevo1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNuevo1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -290,7 +292,7 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
     private void btnGuardar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardar1ActionPerformed
         if (!guardar) {
             if (txtDescripcion.getText().equals("")) {
-                metodos.msgError(this, "Ingrese una descripción");
+                ControladorAlertas.alertFail("Ingrese una descripción");
                 txtDescripcion.requestFocusInWindow();
                 return;
             }
@@ -299,26 +301,26 @@ public class infFormatosDeTextos extends javax.swing.JInternalFrame {
             for (int i = 0; i < tblIncluye.getRowCount(); i++) {
                 campo = (String) tblIncluye.getValueAt(i, 0);
                 if (txtNombre.getText().equalsIgnoreCase(campo)) {
-                    metodos.msgError(this, "Ya existe una plantilla con este nombre");
+                    ControladorAlertas.alertFail("Ya existe una plantilla con este nombre");
                     return;
                 }
             }
 
             if (!instancias.getSql().agregarPlantillaDeTexto(new Object[]{txtNombre.getText(), txtDescripcion.getText(), true})) {
-                metodos.msgError(this, "Hubo un problema al guardar el incluye del producto");
+                ControladorAlertas.alertFail("Hubo un problema al guardar el incluye del producto");
                 return;
             }
 
-            metodos.msgExito(this, "Plantilla registrada con exito");
+            ControladorAlertas.alertSuccess("Plantilla registrada con exito");
 
             cargarTabla();
         } else {
 
             if (!instancias.getSql().modificarPlantillaDeTexto(txtIdIncluye.getText(), txtNombre.getText(), txtDescripcion.getText(), checkActivo.isSelected())) {
-                metodos.msgError(this, "Hubo un problema al modificar el incluye del producto");
+                ControladorAlertas.alertFail("Hubo un problema al modificar el incluye del producto");
                 return;
             }
-            metodos.msgExito(this, "Plantilla modificada correctamente");
+            ControladorAlertas.alertSuccess("Plantilla modificada correctamente");
             txtDescripcion.setText("");
             txtNombre.setText("");
             checkActivo.setSelected(false);

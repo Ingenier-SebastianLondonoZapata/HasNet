@@ -1,5 +1,8 @@
 package formularios.Ventas;
 
+import Utilidades.DatosMaestra;
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.metodosGenerales;
 import java.awt.event.ActionEvent;
@@ -9,10 +12,8 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.KeyStroke;
 
-
 public class dlgPedirContrasena extends javax.swing.JDialog {
 
-    
     private metodosGenerales metodos;
     private String opc;
 
@@ -37,18 +38,18 @@ public class dlgPedirContrasena extends javax.swing.JDialog {
         };
         return a;
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lbTelefono3 = new javax.swing.JLabel();
+        lbTelefono3 = new Vista.Estilos.Componentes.Etiqueta();
         jPasswordField1 = new javax.swing.JPasswordField();
-        jButton1 = new javax.swing.JButton();
+        jButton1 = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        lbTelefono3.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbTelefono3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTelefono3.setText("Contraseña Seguridad Admin:");
 
         jButton1.setText("Aceptar");
@@ -93,7 +94,7 @@ public class dlgPedirContrasena extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        if (Instancias.getInstancias().getSegundaClave().equals(jPasswordField1.getText())) {
+        if (DatosMaestra.getContrasenaPermisos().equals(jPasswordField1.getText())) {
             switch (opc) {
                 case "caja":
                     dlgRecogidaParcial parcial = new dlgRecogidaParcial(null, true, opc);
@@ -110,12 +111,12 @@ public class dlgPedirContrasena extends javax.swing.JDialog {
             }
 
         } else {
-            metodos.msgError(null, "Contraseña incorrecta");
+            ControladorAlertas.alertFail("Contraseña incorrecta");
         }
     }//GEN-LAST:event_jButton1ActionPerformed
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private Vista.Estilos.Componentes.BotonAccion jButton1;
     private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JLabel lbTelefono3;
+    private Vista.Estilos.Componentes.Etiqueta lbTelefono3;
     // End of variables declaration//GEN-END:variables
 }

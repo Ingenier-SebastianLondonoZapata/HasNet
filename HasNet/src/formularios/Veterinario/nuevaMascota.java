@@ -1,12 +1,14 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.Veterinario.ndHistoria;
 import clases.Veterinario.ndMascota;
 import clases.big;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.event.KeyEvent;
 
 public class nuevaMascota extends javax.swing.JDialog {
@@ -94,10 +96,10 @@ public class nuevaMascota extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbTelefono.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbTelefono.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono.setText("Teléfono: ");
 
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTelefono.setEnabled(false);
         txtTelefono.setName("Teléfono"); // NOI18N
@@ -110,7 +112,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.setEnabled(false);
         txtNombre.setName("Razón social"); // NOI18N
@@ -120,10 +122,10 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon.setText("Razón social: ");
 
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit.setName("Nit"); // NOI18N
         txtNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -131,7 +133,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("CC/Nit: *");
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
@@ -179,11 +181,11 @@ public class nuevaMascota extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Mascota: *");
 
         txtCodigo.setEditable(false);
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setName("Codigo"); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -197,10 +199,10 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("Nombre: *");
 
-        txtNombreMascota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombreMascota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombreMascota.setName("Nombre"); // NOI18N
         txtNombreMascota.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -213,7 +215,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbDireccion2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion2.setText("F.Nacimiento:*");
 
         try {
@@ -221,7 +223,7 @@ public class nuevaMascota extends javax.swing.JDialog {
         } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
             e1.printStackTrace();
         }
-        txtFecha.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        txtFecha.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFecha.addSelectionChangedListener(new datechooser.events.SelectionChangedListener() {
             public void onSelectionChange(datechooser.events.SelectionChangedEvent evt) {
                 txtFechaOnSelectionChange(evt);
@@ -233,17 +235,17 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
         });
 
-        lbTelefono1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbTelefono1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTelefono1.setText("Especie: *");
 
-        cmbEspecie.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbEspecie.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbEspecie.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Perro", "Gato", "Ave" }));
 
-        lbTelefono2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbTelefono2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono2.setText("Raza:");
 
         txtRaza.setBackground(new java.awt.Color(255, 204, 204));
-        txtRaza.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRaza.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRaza.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtRazaKeyReleased(evt);
@@ -302,8 +304,8 @@ public class nuevaMascota extends javax.swing.JDialog {
         );
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -315,8 +317,8 @@ public class nuevaMascota extends javax.swing.JDialog {
         });
 
         btnEliminar.setBackground(new java.awt.Color(241, 148, 138));
-        btnEliminar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnEliminar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnEliminar.setText("CANCELAR");
         btnEliminar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnEliminar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -394,17 +396,17 @@ public class nuevaMascota extends javax.swing.JDialog {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(null, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             //REGISTRAR UNA NUEVA MASCOTA;
             ndMascota nodoMascota = instancias.getSql().getDatosMascota(txtCodigo.getText());
 
             if (nodoMascota.getCliente() != null) {
-                metodos.msgError(null, "La mascota ya existe");
+                ControladorAlertas.alertFail("La mascota ya existe");
                 txtCodigo.requestFocus();
                 return;
             }
@@ -416,7 +418,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             nodoMascota = metodos.llenarMascota(vectorMascota);
 
             if (!instancias.getSql().agregarMascota(nodoMascota)) {
-                metodos.msgError(null, "Error al guardar la mascota");
+                ControladorAlertas.alertFail("Error al guardar la mascota");
                 return;
             }
 
@@ -426,15 +428,15 @@ public class nuevaMascota extends javax.swing.JDialog {
             ndHistoria nodoHist = metodos.llenarHistoria(vectorHist);
 
             if (!instancias.getSql().agregarHistoria(nodoHist)) {
-                metodos.msgError(null, "Error al abrir la historia");
+                ControladorAlertas.alertFail("Error al abrir la historia");
                 return;
             }
 
             if (!instancias.getSql().aumentarConsecutivo("HIST", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("HIST")[0]) + 1)) {
-                metodos.msgError(null, "Hubo un problema al guardar en el consecutivo de las historias clinicas");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de las historias clinicas");
             }
 
-            metodos.msgExito(null, "Mascota registrado con éxito");
+            ControladorAlertas.alertSuccess("Mascota registrado con éxito");
 
             System.out.println(opc);
             switch (opc) {
@@ -462,7 +464,7 @@ public class nuevaMascota extends javax.swing.JDialog {
             }
 
 //            } catch (Exception e) {
-//                metodos.msgError(null, "Hubo un problema al guardar el Tercero");
+//                ControladorAlertas.alertFail("Hubo un problema al guardar el Tercero");
 //            }
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
@@ -555,7 +557,7 @@ public class nuevaMascota extends javax.swing.JDialog {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, true, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, true, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtNit);

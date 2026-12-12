@@ -1,11 +1,13 @@
 package formularios.recordatorios;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.cambiarColorTabla;
 import clases.metodosGenerales;
 import clases.recordatorios.ndRecordatorio;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import formularios.terceros.buscEmpleados;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -145,14 +147,14 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("RECORDATORIOS");
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        lbltipodoc.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbltipodoc.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbltipodoc.setText("Tipo Documento:");
 
         txtId.setName("Tipo Documento"); // NOI18N
@@ -162,22 +164,22 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel3.setText("Nombre Completo:");
 
         txtNombre.setEditable(false);
         txtNombre.setName("Primer Nombre"); // NOI18N
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel2.setText("Telefono:");
 
         txtTelefono.setEditable(false);
         txtTelefono.setName("Telefono"); // NOI18N
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR   ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -194,9 +196,9 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         });
 
         btnConfirmarCita.setBackground(new java.awt.Color(0, 153, 153));
-        btnConfirmarCita.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnConfirmarCita.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnConfirmarCita.setForeground(new java.awt.Color(255, 255, 255));
-        btnConfirmarCita.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/historia.png"))); // NOI18N
+        btnConfirmarCita.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/historia.png"))); // NOI18N
         btnConfirmarCita.setText("FINALIZAR");
         btnConfirmarCita.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnConfirmarCita.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -208,9 +210,9 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(102, 102, 255));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR ");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -221,10 +223,10 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
             }
         });
 
-        lblMedicoNuevo.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lblMedicoNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblMedicoNuevo.setText("Tipo:");
 
-        cmbTipoRecordatorio.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        cmbTipoRecordatorio.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         cmbTipoRecordatorio.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "LLAMADA", "RECORDATORIO", "CITA", "CARTERA", "OTRO" }));
         cmbTipoRecordatorio.setName("Nuevo Medico"); // NOI18N
         cmbTipoRecordatorio.addItemListener(new java.awt.event.ItemListener() {
@@ -234,9 +236,9 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         });
 
         btnCancelar.setBackground(new java.awt.Color(204, 204, 204));
-        btnCancelar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnCancelar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(255, 255, 255));
-        btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnCancelar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnCancelar.setText("CANCELAR");
         btnCancelar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -247,7 +249,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
             }
         });
 
-        lbltipodoc1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbltipodoc1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbltipodoc1.setText("Record. No.:");
 
         txtCita.setEditable(false);
@@ -258,7 +260,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel12.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel12.setText("Descripción:");
 
         txtDescripcion.setColumns(20);
@@ -273,7 +275,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel1.setText("FECHA:");
 
         dtFecha.setWeekStyle(datechooser.view.WeekDaysStyle.SHORT);
@@ -283,7 +285,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
         e1.printStackTrace();
     }
-    dtFecha.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 16));
+    dtFecha.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 16));
     dtFecha.addCommitListener(new datechooser.events.CommitListener() {
         public void onCommit(datechooser.events.CommitEvent evt) {
             dtFechaOnCommit(evt);
@@ -295,17 +297,17 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         }
     });
 
-    lbltipodoc2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    lbltipodoc2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     lbltipodoc2.setText("Hora:");
 
     cmbHora1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", " " }));
 
     cmbHora2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
 
-    lbltipodoc3.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+    lbltipodoc3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
     lbltipodoc3.setText(":");
 
-    lblMedicoNuevo1.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+    lblMedicoNuevo1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
     lblMedicoNuevo1.setText("Asunto:");
 
     txtAsunto.setName("Tipo Documento"); // NOI18N
@@ -316,8 +318,8 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     });
 
     btnBuscPaciente.setBackground(new java.awt.Color(204, 255, 204));
-    btnBuscPaciente.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-    btnBuscPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/listadoPequeño.png"))); // NOI18N
+    btnBuscPaciente.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+    btnBuscPaciente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/listadoPequeño.png"))); // NOI18N
     btnBuscPaciente.setText("Clientes");
     btnBuscPaciente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     btnBuscPaciente.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -328,22 +330,22 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         }
     });
 
-    jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    jLabel4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     jLabel4.setText("Celular:");
 
     txtCelular.setEditable(false);
     txtCelular.setName("Telefono"); // NOI18N
 
-    jLabel5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    jLabel5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     jLabel5.setText("Dirección:");
 
     txtDireccion.setEditable(false);
     txtDireccion.setName("Telefono"); // NOI18N
 
-    lblMedicoNuevo2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+    lblMedicoNuevo2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
     lblMedicoNuevo2.setText("Estado:");
 
-    cmbEstado.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+    cmbEstado.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
     cmbEstado.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "PENDIENTE", "FINALIZADO", "CANCELADO", " " }));
     cmbEstado.setName("Nuevo Medico"); // NOI18N
     cmbEstado.addItemListener(new java.awt.event.ItemListener() {
@@ -354,16 +356,16 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
 
     rdDia.setBackground(new java.awt.Color(255, 255, 255));
     grupoAlerta.add(rdDia);
-    rdDia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+    rdDia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
     rdDia.setSelected(true);
     rdDia.setText("Día");
 
     rdHora.setBackground(new java.awt.Color(255, 255, 255));
     grupoAlerta.add(rdHora);
-    rdHora.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+    rdHora.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
     rdHora.setText("Hora");
 
-    lblMedicoNuevo3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+    lblMedicoNuevo3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
     lblMedicoNuevo3.setText("Alerta Por:");
 
     lbTipoTercero.setForeground(new java.awt.Color(255, 255, 255));
@@ -532,7 +534,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
             .addGap(15, 15, 15))
     );
 
-    tblRegistros.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+    tblRegistros.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
     tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
         new Object [][] {
 
@@ -593,10 +595,10 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     jPanel3.setBackground(new java.awt.Color(255, 255, 255));
     jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder("Filtros"));
 
-    lblMedicoNuevo4.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+    lblMedicoNuevo4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
     lblMedicoNuevo4.setText("Estado:");
 
-    cmbEstado1.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+    cmbEstado1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
     cmbEstado1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "PENDIENTE", "FINALIZADO", "CANCELADO" }));
     cmbEstado1.setName("Nuevo Medico"); // NOI18N
     cmbEstado1.addItemListener(new java.awt.event.ItemListener() {
@@ -605,10 +607,10 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         }
     });
 
-    lblMedicoNuevo5.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+    lblMedicoNuevo5.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
     lblMedicoNuevo5.setText("Tipo:");
 
-    cmbTipoRecordatorio1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+    cmbTipoRecordatorio1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
     cmbTipoRecordatorio1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "LLAMADA", "RECORDATORIO", "CITA", "CARTERA", "OTRO" }));
     cmbTipoRecordatorio1.setName("Nuevo Medico"); // NOI18N
     cmbTipoRecordatorio1.addItemListener(new java.awt.event.ItemListener() {
@@ -622,10 +624,10 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         }
     });
 
-    lblMedicoNuevo6.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+    lblMedicoNuevo6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
     lblMedicoNuevo6.setText("Nombre:");
 
-    txtFiltroNombre.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+    txtFiltroNombre.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
     txtFiltroNombre.setName("Primer Nombre"); // NOI18N
     txtFiltroNombre.addKeyListener(new java.awt.event.KeyAdapter() {
         public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -728,10 +730,10 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
             //
 //            try {
             if (btnGuardar.getText().equals("GUARDAR")) {
@@ -750,14 +752,14 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
                 ndRecordatorio nodo = metodos.llenarRecordatorio(vector);
 
                 if (!instancias.getSql().agregarRecordatorio(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al guardar la Agenda");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar la Agenda");
                     return;
                 }
 
-                metodos.msgExito(this, "Recordatorio registrado con exito");
+                ControladorAlertas.alertSuccess("Recordatorio registrado con exito");
 
                 if (!instancias.getSql().aumentarConsecutivo("RECORDATORIO", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("RECORDATORIO")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la cita");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la cita");
                 }
             } else {
                 String tipoAlerta;
@@ -776,10 +778,10 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
                 nodo = metodos.llenarRecordatorio(vector);
 
                 if (!instancias.getSql().modificarRecordatorio(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al guardar la Agenda");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar la Agenda");
                     return;
                 }
-                metodos.msgExito(this, "Recordatorio modificado con exito");
+                ControladorAlertas.alertSuccess("Recordatorio modificado con exito");
             }
 
             btnLimpiarActionPerformed(null);
@@ -876,7 +878,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
 //            else {
 //                if (tblRegistros.getValueAt(tblRegistros.getSelectedRow(), 4).equals("Confirmada")) {
 //                } else {
-//                    if (metodos.msgPregunta(this, "¿Desar Confirmar la Cita?") == 0) {
+//                    if (ControladorAlertas.option("¿Desar Confirmar la Cita?")) {
 //                        confirmarOrden();
 //                    }
 //                }
@@ -951,12 +953,12 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
 
         if (tblRegistros.getValueAt(tblRegistros.getSelectedRow(), 8).equals("FINALIZADO") || tblRegistros.getValueAt(tblRegistros.getSelectedRow(), 8).equals("CANCELADO")) {
-            metodos.msgError(this, "Esta cita ya se ecuentra finalizada");
+            ControladorAlertas.alertFail("Esta cita ya se ecuentra finalizada");
         } else {
             instancias.getSql().cambiarEstadoRecordatorio("CANCELADO", txtCita.getText());
             btnLimpiarActionPerformed(null);
             cargarTabla("PENDIENTE");
-            metodos.msgExito(this, "Recordatorio Cancelado");
+            ControladorAlertas.alertSuccess("Recordatorio Cancelado");
 //            metodos.alertaRecordatorios();
         }
     }//GEN-LAST:event_btnCancelarActionPerformed
@@ -992,12 +994,12 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     private void btnConfirmarCitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarCitaActionPerformed
 
         if (tblRegistros.getValueAt(tblRegistros.getSelectedRow(), 8).equals("FINALIZADO") || tblRegistros.getValueAt(tblRegistros.getSelectedRow(), 8).equals("CANCELADO")) {
-            metodos.msgError(this, "Esta cita ya se ecuentra finalizada");
+            ControladorAlertas.alertFail("Esta cita ya se ecuentra finalizada");
         } else {
             instancias.getSql().cambiarEstadoRecordatorio("FINALIZADO", txtCita.getText());
             btnLimpiarActionPerformed(null);
             cargarTabla("PENDIENTE");
-            metodos.msgExito(this, "Recordatorio finalizado");
+            ControladorAlertas.alertSuccess("Recordatorio finalizado");
         }
 
 
@@ -1038,7 +1040,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtId);
@@ -1058,7 +1060,7 @@ public class infRecordatorios extends javax.swing.JInternalFrame {
     }
     
     public void ventanaProveedor(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), false, true, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), false, true, null, "");
         buscar.setLocationRelativeTo(null);
         buscar.setTipoBuscador("");
         instancias.setBusClientes(buscar);

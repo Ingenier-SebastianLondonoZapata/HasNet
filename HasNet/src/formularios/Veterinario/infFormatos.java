@@ -1,10 +1,14 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesVeterinario.GeneradorReporteVeterinario;
+import Utilidades.DatosMaestra;
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import javax.swing.JComponent;
@@ -14,10 +18,7 @@ public class infFormatos extends javax.swing.JInternalFrame {
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias = Instancias.getInstancias();
     private JComponent Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
-       Object[] datos;
-
     public void consultarMaestros() {
-        datos = instancias.getSql().getDatosMaestra();
     }
 
     public infFormatos() {
@@ -67,11 +68,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Anestesia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Anestesia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnAnestesia.setBackground(new java.awt.Color(255, 255, 255));
-        btnAnestesia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        btnAnestesia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnAnestesia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnAnestesia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnAnestesia.setText("GENERAR");
         btnAnestesia.setEnabled(false);
         btnAnestesia.addActionListener(new java.awt.event.ActionListener() {
@@ -103,11 +104,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Consentimiento Informado", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Consentimiento Informado", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnConsentimiento.setBackground(new java.awt.Color(255, 255, 255));
-        btnConsentimiento.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        btnConsentimiento.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnConsentimiento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnConsentimiento.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnConsentimiento.setText("GENERAR");
         btnConsentimiento.setEnabled(false);
         btnConsentimiento.addActionListener(new java.awt.event.ActionListener() {
@@ -136,11 +137,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("REPORTE DE FORMATOS");
 
-        cmbTipos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbTipos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbTipos.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Seleccione un tipo...", "Anestesia", "Consentimiento", "Visitas", "Eutanasia", "Negativa" }));
         cmbTipos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -149,8 +150,8 @@ public class infFormatos extends javax.swing.JInternalFrame {
         });
 
         btnGenerar.setBackground(new java.awt.Color(255, 255, 255));
-        btnGenerar.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        btnGenerar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnGenerar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnGenerar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnGenerar.setText("GENERAR");
         btnGenerar.setEnabled(false);
         btnGenerar.addActionListener(new java.awt.event.ActionListener() {
@@ -220,16 +221,16 @@ public class infFormatos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit2.setText("Cedula:");
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Nombre:");
 
         btnBuscTerceros1.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros1.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscTerceros1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -268,7 +269,7 @@ public class infFormatos extends javax.swing.JInternalFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(txtCedula, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBuscTerceros1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtIdSistema, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -294,11 +295,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Eutanasia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Eutanasia", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnEutanasia.setBackground(new java.awt.Color(255, 255, 255));
-        btnEutanasia.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        btnEutanasia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnEutanasia.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnEutanasia.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnEutanasia.setText("GENERAR");
         btnEutanasia.setEnabled(false);
         btnEutanasia.addActionListener(new java.awt.event.ActionListener() {
@@ -325,11 +326,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Negativa de servicio", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Negativa de servicio", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnNegativa.setBackground(new java.awt.Color(255, 255, 255));
-        btnNegativa.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        btnNegativa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnNegativa.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnNegativa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnNegativa.setText("GENERAR");
         btnNegativa.setEnabled(false);
         btnNegativa.addActionListener(new java.awt.event.ActionListener() {
@@ -356,11 +357,11 @@ public class infFormatos extends javax.swing.JInternalFrame {
         );
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Visitas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Visitas", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnVisitas.setBackground(new java.awt.Color(255, 255, 255));
-        btnVisitas.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        btnVisitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnVisitas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnVisitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnVisitas.setText("GENERAR");
         btnVisitas.setEnabled(false);
         btnVisitas.addActionListener(new java.awt.event.ActionListener() {
@@ -486,7 +487,7 @@ public class infFormatos extends javax.swing.JInternalFrame {
 
         if (nodo.getId() != null) {
             if (nodo.isActivo()) {
-                metodos.msgError(null, "Este cliente esta inactivado");
+                ControladorAlertas.alertFail("Este cliente esta inactivado");
                 return;
             }
 
@@ -545,46 +546,46 @@ public class infFormatos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnAnestesiaKeyTyped
 
     private void btnAnestesiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnestesiaActionPerformed
-        instancias.getReporte().ver_Formato(datos[86].toString(), "informacionAnestesia");
+        new GeneradorReporteVeterinario(instancias).ver_Formato(DatosMaestra.getFormatoImpresion(), "informacionAnestesia");
         Object[] vector = {"Anestesia", txtIdSistema.getText(), metodos.fechaConsulta(metodosGenerales.fechaHora())};
         if (!instancias.getSql().agregarFormatosVeterinario(vector)) {
-            metodos.msgError(this, "Hubo un problema al guardar el formato de anestesia");
+            ControladorAlertas.alertFail("Hubo un problema al guardar el formato de anestesia");
             return;
         }
     }//GEN-LAST:event_btnAnestesiaActionPerformed
 
     private void btnConsentimientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsentimientoActionPerformed
-        instancias.getReporte().ver_Formato(datos[86].toString(), "Consentimiento");
+        new GeneradorReporteVeterinario(instancias).ver_Formato(DatosMaestra.getFormatoImpresion(), "Consentimiento");
         Object[] vector = {"Consentimiento", txtIdSistema.getText(), metodos.fechaConsulta(metodosGenerales.fechaHora())};
         if (!instancias.getSql().agregarFormatosVeterinario(vector)) {
-            metodos.msgError(this, "Hubo un problema al guardar el formato de anestesia");
+            ControladorAlertas.alertFail("Hubo un problema al guardar el formato de anestesia");
             return;
         }
     }//GEN-LAST:event_btnConsentimientoActionPerformed
 
     private void btnEutanasiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEutanasiaActionPerformed
-        instancias.getReporte().ver_Formato(datos[86].toString(), "eutanasia");
+        new GeneradorReporteVeterinario(instancias).ver_Formato(DatosMaestra.getFormatoImpresion(), "eutanasia");
         Object[] vector = {"Eutanasia", txtIdSistema.getText(), metodos.fechaConsulta(metodosGenerales.fechaHora())};
         if (!instancias.getSql().agregarFormatosVeterinario(vector)) {
-            metodos.msgError(this, "Hubo un problema al guardar el formato de anestesia");
+            ControladorAlertas.alertFail("Hubo un problema al guardar el formato de anestesia");
             return;
         }
     }//GEN-LAST:event_btnEutanasiaActionPerformed
 
     private void btnNegativaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNegativaActionPerformed
-        instancias.getReporte().ver_Formato(datos[86].toString(), "negativaServicio");
+        new GeneradorReporteVeterinario(instancias).ver_Formato(DatosMaestra.getFormatoImpresion(), "negativaServicio");
         Object[] vector = {"Negativa", txtIdSistema.getText(), metodos.fechaConsulta(metodosGenerales.fechaHora())};
         if (!instancias.getSql().agregarFormatosVeterinario(vector)) {
-            metodos.msgError(this, "Hubo un problema al guardar el formato de anestesia");
+            ControladorAlertas.alertFail("Hubo un problema al guardar el formato de anestesia");
             return;
         }
     }//GEN-LAST:event_btnNegativaActionPerformed
 
     private void btnVisitasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisitasActionPerformed
-        instancias.getReporte().ver_Formato(datos[86].toString(), "hospitalaria");
+        new GeneradorReporteVeterinario(instancias).ver_Formato(DatosMaestra.getFormatoImpresion(), "hospitalaria");
         Object[] vector = {"Visitas", txtIdSistema.getText(), metodos.fechaConsulta(metodosGenerales.fechaHora())};
         if (!instancias.getSql().agregarFormatosVeterinario(vector)) {
-            metodos.msgError(this, "Hubo un problema al guardar el formato de anestesia");
+            ControladorAlertas.alertFail("Hubo un problema al guardar el formato de anestesia");
             return;
         }
     }//GEN-LAST:event_btnVisitasActionPerformed
@@ -606,7 +607,7 @@ public class infFormatos extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtIdSistemaKeyTyped
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), false, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), false, false, null, "");
         buscar.setOpc("factura");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);

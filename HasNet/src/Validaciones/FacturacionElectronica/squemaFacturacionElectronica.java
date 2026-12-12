@@ -8,7 +8,7 @@ package Validaciones.FacturacionElectronica;
 import Controlador.Alertas.ControladorAlertas;
 import Utilidades.Constantes;
 import clases.Instancias;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
@@ -133,7 +133,7 @@ public class squemaFacturacionElectronica extends javax.swing.JPanel {
             errores_validacion.add("El cliente debe tener dígito de verificación");
         }
 
-        if (vendedor.equals("Seleccione un vendedor") || vendedor.equals("") || vendedor.equals(" ")) {
+        if (Utilidades.Contactos.SeleccionEmpleado.nombre(vendedor).isEmpty()) {
             errores_validacion.add("Debe seleccionar un vendedor");
         }
 

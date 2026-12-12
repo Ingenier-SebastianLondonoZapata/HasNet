@@ -1,12 +1,15 @@
 package formularios.Labotario;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesLaboratorio.GeneradorReporteLaboratorio;
 import formularios.Medico.*;
 import clases.Instancias;
 import clases.Medico.ndNotaEnfermeria;
 import Utilidades.BaseDatos.SQL;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.event.ActionEvent;
@@ -118,16 +121,16 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon6.setText("Sexo:");
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("EPS:");
 
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Telefono:");
 
-        txtRemitido.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtRemitido.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtRemitido.setName("Fecha De Nacimiento"); // NOI18N
         txtRemitido.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -139,7 +142,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         });
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtTelefono.setName("Tipo De Documento"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -151,7 +154,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         });
 
         txtNombres.setEditable(false);
-        txtNombres.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNombres.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNombres.setName("Nombre Y Apellidos"); // NOI18N
         txtNombres.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -167,7 +170,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        txtIdentificacion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtIdentificacion.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtIdentificacion.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtIdentificacion.setEnabled(false);
         txtIdentificacion.setName("No. Identificacion"); // NOI18N
@@ -180,11 +183,11 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon5.setText("Remitido por:");
 
         txtNumeroOrden.setEditable(false);
-        txtNumeroOrden.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNumeroOrden.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNumeroOrden.setName("Edad"); // NOI18N
         txtNumeroOrden.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -200,11 +203,11 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Identificación:");
 
         txtEps.setEditable(false);
-        txtEps.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEps.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEps.setName("Sexo"); // NOI18N
         txtEps.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -215,14 +218,14 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon3.setText("Paciente:");
 
-        lbRazon7.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon7.setText("N. Registro:");
 
         txtSexo.setEditable(false);
-        txtSexo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtSexo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtSexo.setName("Estado Civil"); // NOI18N
         txtSexo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -233,11 +236,11 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("Edad");
 
         txtEdad.setEditable(false);
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtEdad.setName("Edad"); // NOI18N
         txtEdad.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -326,9 +329,9 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         btnImprimir.setBackground(new java.awt.Color(0, 153, 153));
-        btnImprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnImprimir.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnImprimir.setForeground(new java.awt.Color(255, 255, 255));
-        btnImprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnImprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnImprimir.setText("RE-IMPRIMIR");
         btnImprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnImprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -345,9 +348,9 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR   ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -364,9 +367,9 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(0, 153, 153));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -388,9 +391,9 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(282, Short.MAX_VALUE)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15)
                 .addComponent(btnImprimir)
                 .addGap(228, 228, 228))
@@ -413,7 +416,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         txtTecnica.setRows(3);
         jScrollPane2.setViewportView(txtTecnica);
 
-        lbNit15.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit15.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit15.setText("TECNICA");
 
@@ -421,7 +424,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         txtObservaciones.setRows(3);
         jScrollPane3.setViewportView(txtObservaciones);
 
-        lbNit16.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit16.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit16.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit16.setText("OBSERVACIONES");
 
@@ -456,14 +459,14 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        lbNit11.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lbNit11.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit11.setText("PRUEBA INMUNOLOGICA DE EMBARAZO");
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        txtLote.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtLote.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtLote.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtLote.setName("No. Identificacion"); // NOI18N
         txtLote.addActionListener(new java.awt.event.ActionListener() {
@@ -480,7 +483,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        txtFecha.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtFecha.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtFecha.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtFecha.setName("No. Identificacion"); // NOI18N
         txtFecha.addActionListener(new java.awt.event.ActionListener() {
@@ -497,19 +500,19 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit26.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit26.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit26.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbNit26.setText("Lote:");
 
-        lbNit46.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit46.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit46.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbNit46.setText("Fecha Exp:");
 
-        lbNit53.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit53.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit53.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbNit53.setText("Marca:");
 
-        txtMarca.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        txtMarca.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         txtMarca.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMarca.setName("No. Identificacion"); // NOI18N
         txtMarca.addActionListener(new java.awt.event.ActionListener() {
@@ -526,7 +529,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
             }
         });
 
-        cmbResultado.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        cmbResultado.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         cmbResultado.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "NEGATIVO", "POSITIVO" }));
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -572,9 +575,9 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         );
 
         jLabel10.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_1.png"))); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_1.png"))); // NOI18N
         jLabel10.setText("VOLVER A LA CONSULTA");
         jLabel10.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel10.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -711,7 +714,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtIdentificacion);
@@ -722,7 +725,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (cmbResultado.getSelectedIndex() == 0) {
-            metodos.msgError(this, "Seleccione el resultado");
+            ControladorAlertas.alertFail("Seleccione el resultado");
             return;
         }
 
@@ -730,28 +733,28 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             String id = "EMBARAZO-" + instancias.getSql().getNumConsecutivo("EMBARAZO")[0];
 
             if (!instancias.getSql().agregarEmbarazo(id, txtIdentificacion.getText(), txtNumeroOrden.getText(), txtRemitido.getText(), metodosGenerales.fecha(),
                     cmbResultado.getSelectedItem().toString(), txtTecnica.getText(), txtObservaciones.getText(), txtLote.getText(), txtFecha.getText(), txtMarca.getText())) {
-                metodos.msgError(this, "Hubo un problema al guardar");
+                ControladorAlertas.alertFail("Hubo un problema al guardar");
                 return;
             }
 
             if (!instancias.getSql().aumentarConsecutivo("EMBARAZO", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("EMBARAZO")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo");
                 return;
             }
 
-            metodos.msgExito(this, "Examen registrado con éxito");
+            ControladorAlertas.alertSuccess("Examen registrado con éxito");
 
-            if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
+            if (ControladorAlertas.option("¿Desea imprimir?")) {
                 String legal = "", pie;
                 try {
                     legal = instancias.getLegal();
@@ -763,7 +766,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
                 } catch (Exception ex) {
                     pie = "";
                 }
-                instancias.getReporte().ver_Examen(id, instancias.getInformacionEmpresa(), legal, pie, txtEdad.getText(), "embarazo");
+                new GeneradorReporteLaboratorio(instancias).ver_Examen(id, instancias.getInformacionEmpresa(), legal, pie, txtEdad.getText(), "embarazo");
             }
             btnLimpiarActionPerformed(evt);
         }
@@ -877,7 +880,7 @@ public class infEmbarazo extends javax.swing.JInternalFrame {
         } catch (Exception ex) {
             pie = "";
         }
-        instancias.getReporte().ver_Examen(consecutivo, instancias.getInformacionEmpresa(), legal, pie, txtEdad.getText(), "embarazo");
+        new GeneradorReporteLaboratorio(instancias).ver_Examen(consecutivo, instancias.getInformacionEmpresa(), legal, pie, txtEdad.getText(), "embarazo");
     }
 
     public void cargar(String nit, String numero) {

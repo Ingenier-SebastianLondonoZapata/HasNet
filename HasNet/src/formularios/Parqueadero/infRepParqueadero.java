@@ -1,11 +1,17 @@
 package formularios.Parqueadero;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
 import clases.Instancias;
-import clases.productos.ndProducto;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
 import clases.metodosGenerales;
-import formularios.productos.buscProductos;
-import formularios.terceros.buscClientes;
+import Vista.Productos.VistaBuscadorProductos;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.util.Calendar;
@@ -13,6 +19,7 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 
 public class infRepParqueadero extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -79,10 +86,10 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("CC/Nit:");
 
-        lbNit14.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit14.setText("Placa:");
 
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -103,10 +110,10 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
             }
         });
 
-        lbBodega.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbBodega.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbBodega.setText("Servicio:");
 
-        txtCodigo1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 txtCodigo1KeyPressed(evt);
@@ -154,9 +161,9 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
         btnAggProv.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProv.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProv.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProv.setForeground(new java.awt.Color(255, 255, 255));
-        btnAggProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
+        btnAggProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProv.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggProv.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -165,9 +172,9 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         });
 
         btnRemProv.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProv.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProv.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProv.setForeground(new java.awt.Color(153, 0, 0));
-        btnRemProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnRemProv.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProv.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRemProv.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -176,9 +183,9 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         });
 
         btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
-        btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
+        btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -187,9 +194,9 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         });
 
         btnRemCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemCliente.setForeground(new java.awt.Color(153, 0, 0));
-        btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRemCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -198,9 +205,9 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         });
 
         btnAggProd1.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggProd1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnAggProd1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnAggProd1.setForeground(new java.awt.Color(255, 255, 255));
-        btnAggProd1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
+        btnAggProd1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggProd1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAggProd1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -209,9 +216,9 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         });
 
         btnRemProd1.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemProd1.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        btnRemProd1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnRemProd1.setForeground(new java.awt.Color(153, 0, 0));
-        btnRemProd1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnRemProd1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemProd1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnRemProd1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -260,11 +267,11 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
 
-        cmbCientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbCientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        cmbProveedor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbProveedor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        cmbProducto1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbProducto1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
@@ -292,24 +299,24 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit10.setText("Fecha final");
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit13.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit13.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit13.setText("Versión:");
 
         btnImpresa.setBackground(new java.awt.Color(255, 255, 255));
-        btnImpresa.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnImpresa.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnImpresa.setSelected(true);
         btnImpresa.setText("En pantalla");
         btnImpresa.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         btnImpresa.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
-        lbNit15.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbNit15.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbNit15.setText("Fecha inicial:");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
@@ -357,7 +364,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton6.setBackground(new java.awt.Color(46, 204, 113));
-        jButton6.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jButton6.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jButton6.setText("Generar");
         jButton6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton6.addActionListener(new java.awt.event.ActionListener() {
@@ -467,7 +474,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
     private void btnAggProvActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAggProvActionPerformed
         if (yaEsta(cmbProveedor, txtPlaca.getText())) {
-            metodos.msgAdvertencia(null, "Ya cargo este proveedor");
+            ControladorAlertas.alert("Ya cargo este proveedor");
         } else {
             cmbProveedor.addItem(txtPlaca.getText());
             cmbProveedor.setSelectedItem(txtPlaca.getText());
@@ -482,11 +489,11 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
     private void btnAggClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAggClienteActionPerformed
         if (txtCliente.getText().equals("")) {
-            metodos.msgError(null, "Cargue primero un cliente");
+            ControladorAlertas.alertFail("Cargue primero un cliente");
         } else {
 
             if (yaEsta(cmbCientes, txtCliente.getText())) {
-                metodos.msgAdvertencia(null, "Ya cargo este cliente");
+                ControladorAlertas.alert("Ya cargo este cliente");
             } else {
                 cmbCientes.addItem(txtCliente.getText());
                 cmbCientes.setSelectedItem(txtCliente.getText());
@@ -502,11 +509,11 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
     private void btnAggProd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAggProd1ActionPerformed
         if (txtCodigo1.getText().equals("")) {
-            metodos.msgError(null, "Cargue primero un producto");
+            ControladorAlertas.alertFail("Cargue primero un producto");
         } else {
 
             if (yaEsta(cmbProducto1, txtCodigo1.getText())) {
-                metodos.msgAdvertencia(null, "Ya cargo este producto");
+                ControladorAlertas.alert("Ya cargo este producto");
             } else {
                 cmbProducto1.addItem(txtCodigo1.getText());
                 cmbProducto1.setSelectedItem(txtCodigo1.getText());
@@ -521,7 +528,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnRemProd1ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        if (metodos.msgPregunta(null, "¿Esta seguro?") == 0) {
+        if (ControladorAlertas.option("¿Esta seguro?")) {
             String sql = "where";
 
             if (cmbCientes.getItemCount() > 0) {
@@ -576,7 +583,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 //                tipo = "xls";
 //                instancias.setRutaAguardar(metodos.obtenerRuta(this, "Reporte de ventas " + metodosGenerales.dia() + " de " + metodosGenerales.mesEnPalabra() + " del " + metodosGenerales.anho()));
 //            }
-            instancias.getReporte().ver_RepParqueadero(sql, enca, tipo);
+            instancias.getReporte().ver_RepParqueadero(sql, enca);
         }
     }//GEN-LAST:event_jButton6ActionPerformed
 
@@ -592,7 +599,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtCliente);
@@ -613,7 +620,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
             if (nit.length() == 0) {
                 ventanaPlacas("");
             } else if (nit.length() < 5) {
-                metodos.msgAdvertenciaAjustado(this, "Placa inválida");
+                ControladorAlertas.alert("Placa inválida");
             } else {
                 btnAggProvActionPerformed(null);
             }
@@ -622,16 +629,11 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
 
     public void cargarProducto(String codigo) {
         String CodigoProd = "";
-        ndProducto nodo = null;
+        ModeloProducto nodo = null;
         if (codigo.equals("")) {
             CodigoProd = "";
         } else {
-            Object[][] listado = instancias.getSql().getCodigosRelacionados(codigo, " where codigo");
-            if (listado.length > 0) {
-                codigo = listado[0][0].toString();
-            }
-
-            nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+            nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
             if (nodo.getIdSistema() != null) {
                 CodigoProd = nodo.getIdSistema();
             }
@@ -659,7 +661,7 @@ public class infRepParqueadero extends javax.swing.JInternalFrame {
     }
 
     public void ventanaProducto(String nit) {
-        buscProductos buscar = new buscProductos(null, true, false, "parqueadero", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, true, false, "parqueadero");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtCodigo1);

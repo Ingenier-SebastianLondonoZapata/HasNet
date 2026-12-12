@@ -1,18 +1,23 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
 import Modelo.Inventario.UltimoPonderado;
 import clases.Instancias;
 import clases.Veterinario.ndMascota;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProdTraslBodega;
-import clases.productos.ndProducto;
-import Modelo.Terceros.ModeloContacto;
-import inventario.servicio.ServicioActualizacionPonderado;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
+import Procesos.Inventario.Servicio.ServicioActualizacionPonderado;
 import Vista.Productos.VistaInventarioInicial;
-import formularios.productos.buscProductos;
-import formularios.productos.dlgCompraDetallada1;
-import formularios.productos.seleccionarPLU;
+import Vista.Productos.VistaBuscadorProductos;
+import Procesos.Inventario.Vista.VistaMovimientoDetalleProducto;
+import Vista.Productos.VistaSeleccionarPLU;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
@@ -24,13 +29,14 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.KeyStroke;
+import Utilidades.DatosMaestra;
 import javax.swing.table.DefaultTableModel;
 
 public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     private ServicioActualizacionPonderado servicioActualizacionPonderado = new ServicioActualizacionPonderado();
 
-    Object[] datos;
     private Instancias instancias;
     metodosGenerales metodos = new metodosGenerales();
     DefaultTableModel modeloPro;
@@ -41,6 +47,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
     public dlgAgregarProductosHistorial(java.awt.Frame parent, boolean modal, String conse, String cliente, String mascota) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtValor);
 
         this.setLocationRelativeTo(null);
         this.setTitle("Productos adicionales al servicio...");
@@ -54,7 +61,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         cargarCliente(cliente);
         cargarMascota(mascota);
 
-        Object[][] productos = instancias.getSql().getProductosProductosServiciosAdicionales(conse);
+        /*Object[][] productos = instancias.getSql().getProductosProductosServiciosAdicionales(conse);
 
         if (productos != null) {
             for (int i = 0; i < productos.length; i++) {
@@ -68,7 +75,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                 evento.setKeyCode(KeyEvent.VK_ENTER);
                 tblViejoKeyReleased(evento);
             }
-        }
+        }*/
 
         tblViejo.removeEditor();
         tblViejo.setEnabled(false);
@@ -135,8 +142,8 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         lbDireccion5 = new javax.swing.JLabel();
         txtGenero = new javax.swing.JTextField();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -152,10 +159,10 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         pnlFormulario.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         pnlFormulario.setPreferredSize(new java.awt.Dimension(835, 801));
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit5.setText("Cant:");
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -234,7 +241,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             tblProductos.getColumnModel().getColumn(14).setMaxWidth(0);
         }
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCant.setText("1");
         txtCant.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -251,10 +258,10 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit.setText("Productos:");
 
-        txtCodProducto.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCodProducto.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCodProducto.setName("combo"); // NOI18N
         txtCodProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -268,9 +275,9 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         });
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
-        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -281,11 +288,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbTitulo5.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
+        lbTitulo5.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
         lbTitulo5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTitulo5.setText("Historial de compras");
 
-        tblViejo.setFont(new java.awt.Font("Century Gothic", 0, 22)); // NOI18N
+        tblViejo.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         tblViejo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -363,15 +370,15 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             tblViejo.getColumnModel().getColumn(14).setMaxWidth(0);
         }
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         lbNit8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbNit8.setText("TOTAL:");
 
-        txtValor.setFont(new java.awt.Font("Century Gothic", 1, 28)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 1, 28)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtValor.setText("0");
 
-        lbTitulo6.setFont(new java.awt.Font("Century Gothic", 0, 24)); // NOI18N
+        lbTitulo6.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbTitulo6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbTitulo6.setText("X");
         lbTitulo6.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -383,7 +390,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jButton2.setBackground(new java.awt.Color(0, 204, 102));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jButton2.setText("GUARDAR ");
         jButton2.setBorder(null);
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -393,7 +400,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         });
 
         btnSalir.setBackground(new java.awt.Color(255, 153, 153));
-        btnSalir.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnSalir.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnSalir.setText("CANCELAR");
         btnSalir.setBorder(null);
         btnSalir.addActionListener(new java.awt.event.ActionListener() {
@@ -408,9 +415,9 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(312, 312, 312)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -426,12 +433,12 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Propietario", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Propietario", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("Cedula:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtId.setEnabled(false);
         txtId.setName("Codigo"); // NOI18N
@@ -441,11 +448,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Nombre:");
 
         txtNombrePropietario.setEditable(false);
-        txtNombrePropietario.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombrePropietario.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombrePropietario.setName("Nombre"); // NOI18N
         txtNombrePropietario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -458,11 +465,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit3.setText("Telefono:");
 
         txtTelefono.setEditable(false);
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setName("Codigo"); // NOI18N
         txtTelefono.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -511,12 +518,12 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
         );
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel8.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Codigo:");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCodigo.setEnabled(false);
         txtCodigo.setName("Codigo"); // NOI18N
@@ -526,11 +533,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Nombre:");
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setName("Nombre"); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -538,11 +545,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion6.setText("Raza:");
 
         txtRaza.setEditable(false);
-        txtRaza.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRaza.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRaza.setName("Edad"); // NOI18N
         txtRaza.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -558,11 +565,11 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
         });
 
-        lbDireccion5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion5.setText("Genero:");
 
         txtGenero.setEditable(false);
-        txtGenero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtGenero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtGenero.setName("Edad"); // NOI18N
         txtGenero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -648,7 +655,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                         .addComponent(lbNit, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtCodProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
@@ -743,7 +750,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                 tblProductos.setValueAt(j, tblProductos.getSelectedRow(), i);
             }
 
-            ndProducto nodo = instancias.getSql().getDatosProducto(tblProductos.getValueAt(fila, 0).toString(), "bdProductos");
+            ModeloProducto nodo = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(fila, 0).toString(), Bodegas.predeterminada());
 
             valor = big.getMoneda(String.valueOf(tblProductos.getValueAt(fila, 2)));
             cantidad = big.getMoneda(String.valueOf(tblProductos.getValueAt(fila, 3)).replace(".", ","));
@@ -763,13 +770,13 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                     tblProductos.setValueAt(cantidad, fila, 10);
                     break;
                 case "2":
-                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidad2())), fila, 10);
+                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidadLista(2))), fila, 10);
                     break;
                 case "3":
-                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidad3())), fila, 10);
+                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidadLista(3))), fila, 10);
                     break;
                 case "4":
-                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidad4())), fila, 10);
+                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidadLista(4))), fila, 10);
                     break;
             }
 
@@ -794,7 +801,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             String codigo = txtCodProducto.getText();
             plu = true;
             cargarProducto(codigo.replace("'", "//"), txtCant.getText(), "", "", "", 1);
-        } else if (evt.getKeyCode() == KeyEvent.VK_MULTIPLY) {
+        } else if (Utilidades.Utilidades.esTeclaMultiplicar(evt, txtCodProducto.getText())) {
             double cantidad = 1;
             try {
                 cantidad = Double.parseDouble(txtCodProducto.getText().replace("*", ""));
@@ -850,7 +857,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                 tblViejo.setValueAt(j, tblViejo.getSelectedRow(), i);
             }
 
-            ndProducto nodo = instancias.getSql().getDatosProducto(tblViejo.getValueAt(fila, 0).toString(), "bdProductos");
+            ModeloProducto nodo = daoProducto.obtenerDatosProducto(tblViejo.getValueAt(fila, 0).toString(), Bodegas.predeterminada());
 
             valor = big.getMoneda(String.valueOf(tblViejo.getValueAt(fila, 2)));
             cantidad = big.getMoneda(String.valueOf(tblViejo.getValueAt(fila, 3)).replace(".", ","));
@@ -870,13 +877,13 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                     tblViejo.setValueAt(cantidad, fila, 10);
                     break;
                 case "2":
-                    tblViejo.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidad2())), fila, 10);
+                    tblViejo.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidadLista(2))), fila, 10);
                     break;
                 case "3":
-                    tblViejo.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidad3())), fila, 10);
+                    tblViejo.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidadLista(3))), fila, 10);
                     break;
                 case "4":
-                    tblViejo.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidad4())), fila, 10);
+                    tblViejo.setValueAt(cantidad.multiply(big.getBigDecimal(nodo.getCantidadLista(4))), fila, 10);
                     break;
             }
 
@@ -894,19 +901,19 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         if (tblProductos.getRowCount() == 0) {
-            metodos.msgError(null, "No ha añadido ningun producto");
+            ControladorAlertas.alertFail("No ha añadido ningun producto");
         } else {
 
             int xyz = tblProductos.getRowCount();
             if (xyz > 0) {
                 for (int i = 0; i < xyz; i++) {
                     if (tblProductos.getValueAt(i, 3).equals("0")) {
-                        metodos.msgError(null, "Las cantidades de los productos deben de ser mayor a 0");
+                        ControladorAlertas.alertFail("Las cantidades de los productos deben de ser mayor a 0");
                         return;
                     }
 
                     if (tblProductos.getValueAt(i, 2).equals(this.simbolo + " 0")) {
-                        metodos.msgError(null, "Los valores de los productos deben de ser mayor a " + this.simbolo + " 0");
+                        ControladorAlertas.alertFail("Los valores de los productos deben de ser mayor a " + this.simbolo + " 0");
                         return;
                     }
 
@@ -917,7 +924,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                 }
             }
 
-            if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+            if (ControladorAlertas.option("¿Desea continuar?")) {
 
                 //PROCESO GUARDAR VENTA
                 for (int i = 0; i < tblProductos.getRowCount(); i++) {
@@ -931,14 +938,14 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
                         big.getMoneda((String) tblProductos.getValueAt(i, 14))
                     };
 
-                    ndProdTraslBodega nodoTras = metodos.llenarProdTralBodega(vectVenta);
+                    /*ndProdTraslBodega nodoTras = metodos.llenarProdTralBodega(vectVenta);
 
                     if (!instancias.getSql().agregarProductosAdicionales(nodoTras)) {
-                        metodos.msgError(null, "Hubo un problema al guardar el prestamo");
-                    }
+                        ControladorAlertas.alertFail("Hubo un problema al guardar el prestamo");
+                    }*/
                 }
 
-                metodos.msgExito(null, "Productos guardados exitoso");
+                ControladorAlertas.alertSuccess("Productos guardados exitoso");
                 this.dispose();
             }
         }
@@ -1025,7 +1032,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             tblProductos.removeEditor();
             cargarTotales();
         } else {
-            metodos.msgAdvertencia(null, "Seleccione un producto");
+            ControladorAlertas.alert("Seleccione un producto");
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
@@ -1053,28 +1060,23 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             if (!idPro.equals("")) {
                 if (idPro.equals(idProd)) {
                     if (!imei.equals("")) {
-                        metodos.msgError(null, "El imei '" + imei + "' ya esta cargado.");
+                        ControladorAlertas.alertFail("El imei '" + imei + "' ya esta cargado.");
                         return;
                     } else {
-                        metodos.msgError(null, "Este producto con el lote '" + lote + "' ya se cargó.");
+                        ControladorAlertas.alertFail("Este producto con el lote '" + lote + "' ya se cargó.");
                         return;
                     }
                 }
             }
         }
 
-        ndProducto nodo = null;
+        ModeloProducto nodo = null;
 
         String codigoProd = "";
         if (codigo.equals("")) {
             codigoProd = "";
         } else {
-            Object[][] listado = instancias.getSql().getCodigosRelacionados(codigo, " where codigo");
-            if (listado.length > 0) {
-                codigo = listado[0][0].toString();
-            }
-
-            nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+            nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
             if (nodo.getCodigo() != null) {
                 codigoProd = nodo.getCodigo();
             }
@@ -1082,7 +1084,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
 
         if (!codigoProd.equals("")) {
             if (instancias.getSql().getProdActivo(nodo.getCodigo())) {
-                metodos.msgError(null, "Este producto esta inactivo");
+                ControladorAlertas.alertFail("Este producto esta inactivo");
                 lbNit.requestFocus();
                 return;
             }
@@ -1090,29 +1092,29 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             if (this.plu) {
                 this.plu = false;
                 int cant = 0;
-                if (nodo.isPlu2()) {
+                if (nodo.isPluLista(2)) {
                     cant++;
                 }
-                if (nodo.isPlu3()) {
+                if (nodo.isPluLista(3)) {
                     cant++;
                 }
-                if (nodo.isPlu4()) {
+                if (nodo.isPluLista(4)) {
                     cant++;
                 }
-                if (nodo.getPlu5()) {
+                if (nodo.isPluLista(5)) {
                     cant++;
                 }
-                if (nodo.getPlu6()) {
+                if (nodo.isPluLista(6)) {
                     cant++;
                 }
-                if (nodo.getPlu7()) {
+                if (nodo.isPluLista(7)) {
                     cant++;
                 }
-                if (nodo.getPlu8()) {
+                if (nodo.isPluLista(8)) {
                     cant++;
                 }
                 if (cant > 0) {
-                    seleccionarPLU pluu = new seleccionarPLU(null, true, "bdProductos");
+                    VistaSeleccionarPLU pluu = new VistaSeleccionarPLU(null, true, "bdProductos");
                     pluu.setInstancias(instancias, nodo.getCodigo());
                     pluu.setOpc("trasladoBodega");
                     pluu.setVisible(true);
@@ -1125,39 +1127,39 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             String lista = nodo.getL1();
             switch (plu) {
                 case 2:
-                    cant2 = nodo.getCantidad2();
-                    desc = nodo.getDescripcion2();
-                    lista = nodo.getL2();
+                    cant2 = nodo.getCantidadLista(2).toPlainString();
+                    desc = nodo.getDescripcionLista(2);
+                    lista = nodo.getPrecioLista(2).toPlainString();
                     break;
                 case 3:
-                    cant2 = nodo.getCantidad3();
-                    desc = nodo.getDescripcion3();
-                    lista = nodo.getL3();
+                    cant2 = nodo.getCantidadLista(3).toPlainString();
+                    desc = nodo.getDescripcionLista(3);
+                    lista = nodo.getPrecioLista(3).toPlainString();
                     break;
                 case 4:
-                    cant2 = nodo.getCantidad4();
-                    desc = nodo.getDescripcion4();
-                    lista = nodo.getL4();
+                    cant2 = nodo.getCantidadLista(4).toPlainString();
+                    desc = nodo.getDescripcionLista(4);
+                    lista = nodo.getPrecioLista(4).toPlainString();
                     break;
                 case 5:
-                    cant2 = nodo.getCantidad5();
-                    desc = nodo.getDescripcion5();
-                    lista = nodo.getL5();
+                    cant2 = nodo.getCantidadLista(5).toPlainString();
+                    desc = nodo.getDescripcionLista(5);
+                    lista = nodo.getPrecioLista(5).toPlainString();
                     break;
                 case 6:
-                    cant2 = nodo.getCantidad6();
-                    desc = nodo.getDescripcion6();
-                    lista = nodo.getL6();
+                    cant2 = nodo.getCantidadLista(6).toPlainString();
+                    desc = nodo.getDescripcionLista(6);
+                    lista = nodo.getPrecioLista(6).toPlainString();
                     break;
                 case 7:
-                    cant2 = nodo.getCantidad7();
-                    desc = nodo.getDescripcion7();
-                    lista = nodo.getL7();
+                    cant2 = nodo.getCantidadLista(7).toPlainString();
+                    desc = nodo.getDescripcionLista(7);
+                    lista = nodo.getPrecioLista(7).toPlainString();
                     break;
                 case 8:
-                    cant2 = nodo.getCantidad8();
-                    desc = nodo.getDescripcion8();
-                    lista = nodo.getL8();
+                    cant2 = nodo.getCantidadLista(8).toPlainString();
+                    desc = nodo.getDescripcionLista(8);
+                    lista = nodo.getPrecioLista(8).toPlainString();
                     break;
             }
 
@@ -1178,8 +1180,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
 
             if (!tipo.equals("") && imei.equals("") && lote.equals("")) {
-                dlgCompraDetallada1 compraDetallada = new dlgCompraDetallada1(null, true, tipo, nodo.getIdSistema(), null, "Salida", "traslados",
-                        "bdProductos", "123-22");
+                VistaMovimientoDetalleProducto compraDetallada = new VistaMovimientoDetalleProducto(null, true, nodo, null, "Salida", "traslados", BigDecimal.ZERO);
                 compraDetallada.setLocationRelativeTo(null);
                 compraDetallada.setVisible(true);
                 return;
@@ -1211,7 +1212,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
 
                 cargarTotales();
                 txtCodProducto.setText("");
-                txtCant.setText(datos[87].toString());
+                txtCant.setText(DatosMaestra.getCantidadEstablecidaAlCargar());
                 return;
             }
         }
@@ -1231,28 +1232,23 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             if (!idPro.equals("")) {
                 if (idPro.equals(idProd)) {
                     if (!imei.equals("")) {
-                        metodos.msgError(null, "El imei '" + imei + "' ya esta cargado.");
+                        ControladorAlertas.alertFail("El imei '" + imei + "' ya esta cargado.");
                         return;
                     } else {
-                        metodos.msgError(null, "Este producto con el lote '" + lote + "' ya se cargó.");
+                        ControladorAlertas.alertFail("Este producto con el lote '" + lote + "' ya se cargó.");
                         return;
                     }
                 }
             }
         }
 
-        ndProducto nodo = null;
+        ModeloProducto nodo = null;
 
         String codigoProd = "";
         if (codigo.equals("")) {
             codigoProd = "";
         } else {
-            Object[][] listado = instancias.getSql().getCodigosRelacionados(codigo, " where codigo");
-            if (listado.length > 0) {
-                codigo = listado[0][0].toString();
-            }
-
-            nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+            nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
             if (nodo.getCodigo() != null) {
                 codigoProd = nodo.getCodigo();
             }
@@ -1260,7 +1256,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
 
         if (!codigoProd.equals("")) {
             if (instancias.getSql().getProdActivo(nodo.getCodigo())) {
-                metodos.msgError(null, "Este producto esta inactivo");
+                ControladorAlertas.alertFail("Este producto esta inactivo");
                 lbNit.requestFocus();
                 return;
             }
@@ -1268,29 +1264,29 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             if (this.plu) {
                 this.plu = false;
                 int cant = 0;
-                if (nodo.isPlu2()) {
+                if (nodo.isPluLista(2)) {
                     cant++;
                 }
-                if (nodo.isPlu3()) {
+                if (nodo.isPluLista(3)) {
                     cant++;
                 }
-                if (nodo.isPlu4()) {
+                if (nodo.isPluLista(4)) {
                     cant++;
                 }
-                if (nodo.getPlu5()) {
+                if (nodo.isPluLista(5)) {
                     cant++;
                 }
-                if (nodo.getPlu6()) {
+                if (nodo.isPluLista(6)) {
                     cant++;
                 }
-                if (nodo.getPlu7()) {
+                if (nodo.isPluLista(7)) {
                     cant++;
                 }
-                if (nodo.getPlu8()) {
+                if (nodo.isPluLista(8)) {
                     cant++;
                 }
                 if (cant > 0) {
-                    seleccionarPLU pluu = new seleccionarPLU(null, true, "bdProductos");
+                    VistaSeleccionarPLU pluu = new VistaSeleccionarPLU(null, true, "bdProductos");
                     pluu.setInstancias(instancias, nodo.getCodigo());
                     pluu.setOpc("trasladoBodega");
                     pluu.setVisible(true);
@@ -1303,39 +1299,39 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             String lista = nodo.getL1();
             switch (plu) {
                 case 2:
-                    cant2 = nodo.getCantidad2();
-                    desc = nodo.getDescripcion2();
-                    lista = nodo.getL2();
+                    cant2 = nodo.getCantidadLista(2).toPlainString();
+                    desc = nodo.getDescripcionLista(2);
+                    lista = nodo.getPrecioLista(2).toPlainString();
                     break;
                 case 3:
-                    cant2 = nodo.getCantidad3();
-                    desc = nodo.getDescripcion3();
-                    lista = nodo.getL3();
+                    cant2 = nodo.getCantidadLista(3).toPlainString();
+                    desc = nodo.getDescripcionLista(3);
+                    lista = nodo.getPrecioLista(3).toPlainString();
                     break;
                 case 4:
-                    cant2 = nodo.getCantidad4();
-                    desc = nodo.getDescripcion4();
-                    lista = nodo.getL4();
+                    cant2 = nodo.getCantidadLista(4).toPlainString();
+                    desc = nodo.getDescripcionLista(4);
+                    lista = nodo.getPrecioLista(4).toPlainString();
                     break;
                 case 5:
-                    cant2 = nodo.getCantidad5();
-                    desc = nodo.getDescripcion5();
-                    lista = nodo.getL5();
+                    cant2 = nodo.getCantidadLista(5).toPlainString();
+                    desc = nodo.getDescripcionLista(5);
+                    lista = nodo.getPrecioLista(5).toPlainString();
                     break;
                 case 6:
-                    cant2 = nodo.getCantidad6();
-                    desc = nodo.getDescripcion6();
-                    lista = nodo.getL6();
+                    cant2 = nodo.getCantidadLista(6).toPlainString();
+                    desc = nodo.getDescripcionLista(6);
+                    lista = nodo.getPrecioLista(6).toPlainString();
                     break;
                 case 7:
-                    cant2 = nodo.getCantidad7();
-                    desc = nodo.getDescripcion7();
-                    lista = nodo.getL7();
+                    cant2 = nodo.getCantidadLista(7).toPlainString();
+                    desc = nodo.getDescripcionLista(7);
+                    lista = nodo.getPrecioLista(7).toPlainString();
                     break;
                 case 8:
-                    cant2 = nodo.getCantidad8();
-                    desc = nodo.getDescripcion8();
-                    lista = nodo.getL8();
+                    cant2 = nodo.getCantidadLista(8).toPlainString();
+                    desc = nodo.getDescripcionLista(8);
+                    lista = nodo.getPrecioLista(8).toPlainString();
                     break;
             }
 
@@ -1356,9 +1352,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
             }
 
             if (!tipo.equals("") && imei.equals("") && lote.equals("")) {
-
-                dlgCompraDetallada1 compraDetallada = new dlgCompraDetallada1(null, true, tipo, nodo.getIdSistema(), null, "Salida", "traslados",
-                        "bdProductos", "123-22");
+                VistaMovimientoDetalleProducto compraDetallada = new VistaMovimientoDetalleProducto(null, true, nodo, null, "Salida", "traslados", BigDecimal.ZERO);
                 compraDetallada.setLocationRelativeTo(null);
                 compraDetallada.setVisible(true);
                 return;
@@ -1390,7 +1384,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
 
                 cargarTotales();
                 txtCodProducto.setText("");
-                txtCant.setText(datos[87].toString());
+                txtCant.setText(DatosMaestra.getCantidadEstablecidaAlCargar());
                 return;
             }
         }
@@ -1399,7 +1393,7 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
     }
 
     public void ventanaProductos(String codigo) {
-        buscProductos buscar = new buscProductos(null, true, false, "", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, true, false, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtCodProducto);
@@ -1431,7 +1425,6 @@ public class dlgAgregarProductosHistorial extends javax.swing.JDialog {
     }
 
     public void consultarMaestros() {
-        datos = instancias.getSql().getDatosMaestra();
     }
 
     public static void main(String args[]) {

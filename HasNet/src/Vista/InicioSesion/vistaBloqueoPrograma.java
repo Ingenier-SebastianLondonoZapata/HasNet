@@ -6,6 +6,7 @@ public class vistaBloqueoPrograma extends javax.swing.JFrame {
     
     public vistaBloqueoPrograma() {
         initComponents();
+        Utilidades.IconoAplicacion.aplicar(this);
         this.setLocationRelativeTo(null);
     }
     
@@ -26,7 +27,6 @@ public class vistaBloqueoPrograma extends javax.swing.JFrame {
         setTitle("TanFacil.Click");
         setAlwaysOnTop(true);
         setBackground(new java.awt.Color(51, 51, 51));
-        setIconImage(new ImageIcon(getClass().getResource("/imagenes/icono.png")).getImage());
         setUndecorated(true);
         setResizable(false);
 
@@ -36,7 +36,7 @@ public class vistaBloqueoPrograma extends javax.swing.JFrame {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/InicioSesion/sistemaBloqueo.png"))); // NOI18N
 
-        jLabel2.setFont(new java.awt.Font("Arial Black", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         jLabel2.setText("SISTEMA BLOQUEADO");
 
         jLabel3.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N

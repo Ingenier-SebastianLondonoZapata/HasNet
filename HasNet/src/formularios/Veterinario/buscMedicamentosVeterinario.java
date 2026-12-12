@@ -1,5 +1,7 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.metodosGenerales;
@@ -23,6 +25,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
     public buscMedicamentosVeterinario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste1);
 
         instancias = Instancias.getInstancias();
 
@@ -60,7 +63,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -98,7 +101,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
             tblRegistros.getColumnModel().getColumn(0).setMaxWidth(50);
         }
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -111,7 +114,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
         });
 
         btnEste1.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste1.setText("REGISTRAR");
         btnEste1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -120,7 +123,7 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
         });
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste.setText("Seleccionar");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -139,10 +142,10 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(txtId)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnEste1, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnEste1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(0, 118, Short.MAX_VALUE)
-                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 129, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -252,25 +255,25 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
 
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
         if (txtId.getText().equals("")) {
-            metodos.msgError(null, "Ingrese el nombre del medicamento");
+            ControladorAlertas.alertFail("Ingrese el nombre del medicamento");
             return;
         }
 
         String aux = instancias.getSql().getDatosMedicamentosVeterinario(txtId.getText().toUpperCase());
         if (aux == null) {
-            if (metodos.msgPregunta(null, "¿Desea agregar el medicamento?") == 0) {
+            if (ControladorAlertas.option("¿Desea agregar el medicamento?")) {
 
                 if (!instancias.getSql().agregarMedicamentoVeterinario(txtId.getText().toUpperCase())) {
-                    metodos.msgError(null, "Error al guardar el medicamento");
+                    ControladorAlertas.alertFail("Error al guardar el medicamento");
                     return;
                 }
-                metodos.msgExito(null, "Medicamento ingresado con exito");
+                ControladorAlertas.alertSuccess("Medicamento ingresado con exito");
                 this.setInstancia(instancias);
                 noEncontrado(txtId.getText());
                 btnEsteActionPerformed(evt);
             }
         } else {
-            metodos.msgError(null, "El medicamento ya existe");
+            ControladorAlertas.alertFail("El medicamento ya existe");
             return;
         }
     }//GEN-LAST:event_btnEste1ActionPerformed

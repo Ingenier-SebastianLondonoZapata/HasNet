@@ -43,13 +43,13 @@ public class opcionesDibujo extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setBackground(new java.awt.Color(204, 0, 0));
-        jLabel1.setFont(new java.awt.Font("Calibri", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("OPCIONES");
         jLabel1.setOpaque(true);
 
-        jButton2.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton2.setText("1");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -57,7 +57,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton11.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton11.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton11.setText("2");
         jButton11.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -65,7 +65,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton12.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton12.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton12.setText("3");
         jButton12.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -73,7 +73,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton13.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton13.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton13.setText("4");
         jButton13.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -81,7 +81,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton14.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton14.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton14.setText("5");
         jButton14.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -89,7 +89,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton15.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton15.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton15.setText("6");
         jButton15.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -97,7 +97,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton16.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton16.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton16.setText("7");
         jButton16.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -105,7 +105,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton17.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton17.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton17.setText("8");
         jButton17.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -113,7 +113,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton18.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton18.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton18.setText("9");
         jButton18.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -121,7 +121,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        txtNum.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        txtNum.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtNum.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtNumKeyReleased(evt);
@@ -135,7 +135,7 @@ public class opcionesDibujo extends javax.swing.JDialog {
             }
         });
 
-        jButton3.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jButton3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton3.setText("0");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

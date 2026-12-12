@@ -21,6 +21,7 @@ public class buscEpsPrecargadas extends javax.swing.JDialog {
     public buscEpsPrecargadas(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste1);
         instancias = Instancias.getInstancias();
 
         tblRegistros.setModel(instancias.getSql().getRegistrosEpsPrecargadas());
@@ -73,14 +74,14 @@ public class buscEpsPrecargadas extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd1.setSelected(true);
         rd1.setText("Descripción");
 
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rd2.setText("Codigo");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -92,7 +93,7 @@ public class buscEpsPrecargadas extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -126,7 +127,7 @@ public class buscEpsPrecargadas extends javax.swing.JDialog {
         jScrollPane1.setViewportView(tblRegistros);
 
         btnEste1.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste1.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste1.setText("SELECCIONAR");
         btnEste1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

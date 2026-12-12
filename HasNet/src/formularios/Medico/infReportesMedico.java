@@ -1,5 +1,7 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import formularios.productos.*;
 import clases.Instancias;
 import clases.metodosGenerales;
@@ -63,7 +65,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
             .addGap(0, 630, Short.MAX_VALUE)
         );
 
-        jComboBox1.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jComboBox1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Reporte de ordenes", "Reporte de formulas", "Certificado estudiante", "Certificado medico", "Certificado OyS" }));
         jComboBox1.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -71,7 +73,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel1.setText("Seleccione:");
 
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
@@ -145,7 +147,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
                 jPanel1.setVisible(true);
             } else {
                 jComboBox1.setSelectedIndex(0);
-                metodos.msgAdvertencia(null, "No tiene permisos para esta función");
+                ControladorAlertas.alert("No tiene permisos para esta función");
             }
         }
 
@@ -161,7 +163,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
                 jPanel1.setVisible(true);
             } else {
                 jComboBox1.setSelectedIndex(0);
-                metodos.msgAdvertencia(null, "No tiene permisos para esta función");
+                ControladorAlertas.alert("No tiene permisos para esta función");
             }
         }
 
@@ -177,7 +179,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
                 jPanel1.setVisible(true);
             } else {
                 jComboBox1.setSelectedIndex(0);
-                metodos.msgAdvertencia(null, "No tiene permisos para esta función");
+                ControladorAlertas.alert("No tiene permisos para esta función");
             }
         }
 
@@ -193,7 +195,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
                 jPanel1.setVisible(true);
             } else {
                 jComboBox1.setSelectedIndex(0);
-                metodos.msgAdvertencia(null, "No tiene permisos para esta función");
+                ControladorAlertas.alert("No tiene permisos para esta función");
             }
         }
 
@@ -209,7 +211,7 @@ public class infReportesMedico extends javax.swing.JInternalFrame {
                 jPanel1.setVisible(true);
             } else {
                 jComboBox1.setSelectedIndex(0);
-                metodos.msgAdvertencia(null, "No tiene permisos para esta función");
+                ControladorAlertas.alert("No tiene permisos para esta función");
             }
         }
     }

@@ -1,13 +1,16 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesMedico.GeneradorReporteMedico;
 import clases.Instancias;
 import clases.Medico.ndAyudaDiagnostica;
 import clases.Medico.ndHistoriaClinica;
 import clases.Medico.ndTablaDiagnostica;
-import clases.productos.ndProducto;
+import Modelo.Productos.ModeloProducto;
 import clases.big;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.event.ActionEvent;
@@ -107,8 +110,8 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         btnGuardar = new javax.swing.JButton();
         btnBuscTerceros2 = new javax.swing.JButton();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -124,14 +127,14 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
         jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit.setText("Diag No:");
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon4.setText("Sexo:");
 
         txtNombres.setEditable(false);
-        txtNombres.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombres.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombres.setName("Nombre Y Apellidos"); // NOI18N
         txtNombres.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -148,7 +151,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         txtId.setEditable(false);
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setName("Diag No."); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -160,7 +163,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         txtIdentificacion.setEditable(false);
-        txtIdentificacion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdentificacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdentificacion.setName("No. Identificacion"); // NOI18N
         txtIdentificacion.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -172,7 +175,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         txtEdad.setEditable(false);
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEdad.setName("Edad"); // NOI18N
         txtEdad.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -183,11 +186,11 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Identificación:");
 
         txtSexo.setEditable(false);
-        txtSexo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtSexo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtSexo.setName("Sexo"); // NOI18N
         txtSexo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -198,13 +201,13 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon3.setText("Nombre completo:");
 
-        lbRazon7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon7.setText("Edad:");
 
-        jLabel11.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("Volver");
         jLabel11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -215,7 +218,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_2.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_2.png"))); // NOI18N
         jLabel9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel9.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -224,7 +227,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         txtIdSistema.setEditable(false);
-        txtIdSistema.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdSistema.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdSistema.setName("No. Identificacion"); // NOI18N
         txtIdSistema.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -300,7 +303,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         jPanel14.setBackground(new java.awt.Color(255, 255, 255));
         jPanel14.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        tblDiagostico.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblDiagostico.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblDiagostico.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -313,10 +316,10 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         tblDiagostico.setRowHeight(24);
         jScrollPane2.setViewportView(tblDiagostico);
 
-        lbRazon9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon9.setText("Concepto:");
 
-        jTextField1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jTextField1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jTextField1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jTextField1KeyReleased(evt);
@@ -324,9 +327,9 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         btnBuscarConceptos.setBackground(new java.awt.Color(255, 255, 255));
-        btnBuscarConceptos.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscarConceptos.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscarConceptos.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscarConceptos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/listadoPequeño.png"))); // NOI18N
+        btnBuscarConceptos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/listadoPequeño.png"))); // NOI18N
         btnBuscarConceptos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
         btnBuscarConceptos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscarConceptos.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -380,20 +383,20 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
         jScrollPane1.setViewportView(txtObservaciones);
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Observaciones");
 
         buttonGroup1.add(rbtMediacarta);
-        rbtMediacarta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rbtMediacarta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rbtMediacarta.setText("Media carta");
 
         buttonGroup1.add(rbtCarta);
-        rbtCarta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rbtCarta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rbtCarta.setSelected(true);
         rbtCarta.setText("Carta");
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit5.setText("Tipo Impresión:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -433,8 +436,8 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -451,8 +454,8 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros2.setBackground(new java.awt.Color(247, 220, 111));
-        btnBuscTerceros2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnBuscTerceros2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnBuscTerceros2.setText("REIMPRIMIR");
         btnBuscTerceros2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros2.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -540,7 +543,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (tblDiagostico.getRowCount() < 1) {
-            metodos.msgError(this, "Falta agregar los conceptos");
+            ControladorAlertas.alertFail("Falta agregar los conceptos");
             return;
         }
 
@@ -548,16 +551,16 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             String id = "ADIAG-" + instancias.getSql().getNumConsecutivo("ADIAG")[0];
             ndAyudaDiagnostica nodo = instancias.getSql().getDatosAyudaDiagnostica(id);
             if (nodo.getId() != null) {
-                metodos.msgError(this, "La ayuda diagnostica ya existe");
+                ControladorAlertas.alertFail("La ayuda diagnostica ya existe");
                 txtId.requestFocus();
                 return;
             }
@@ -568,7 +571,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
             nodo = metodos.llenarAyudaDiagnostica(vector);
 
             if (!instancias.getSql().agregarAyudaDiagnostica(nodo)) {
-                metodos.msgError(this, "Error al guardar la ayuda diagnostica");
+                ControladorAlertas.alertFail("Error al guardar la ayuda diagnostica");
                 return;
             }
 
@@ -578,32 +581,32 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
                 ndTablaDiagnostica nodo2 = metodos.llenarTablaDiagnostica(vector2);
 
                 if (!instancias.getSql().agregarTablaDiagnosticaMedica(nodo2)) {
-                    metodos.msgError(this, "Error al guardar la tabla diagnostica");
+                    ControladorAlertas.alertFail("Error al guardar la tabla diagnostica");
                     return;
                 }
             }
 
             //CAMBIAR CONSECUTIVO AYUDA DISGNOSTICA
             if (!instancias.getSql().aumentarConsecutivo("ADIAG", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ADIAG")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la ayuda diagnostica");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la ayuda diagnostica");
             }
 
             txtId.setText("ADIAG-" + instancias.getSql().getNumConsecutivo("ADIAG")[0]);
 
-            metodos.msgExito(this, "Ayuda registrado con éxito");
+            ControladorAlertas.alertSuccess("Ayuda registrado con éxito");
             ndHistoriaClinica historia = instancias.getSql().getDatosHistClinica(historiaClinica);
             String con[] = historia.getConsecutivos().split("&");
             int aux = Integer.parseInt(con[1]);
             aux++;
 
             instancias.getSql().modificarConsecutivoHistoria(historia.getId(), con[0] + "&" + aux + "&" + con[2] + "&" + con[3]);
-            if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
+            if (ControladorAlertas.option("¿Desea imprimir?")) {
                 String tipo = "";
                 if (rbtCarta.isSelected()) {
                     tipo = "Completa";
                 }
 
-                instancias.getReporte().verAyudaDiagnostica(id, instancias.getInformacionEmpresa(), instancias.getUsuario(), tipo);
+                new GeneradorReporteMedico(instancias).verAyudaDiagnostica(id, instancias.getInformacionEmpresa(), instancias.getUsuario(), tipo);
             }
 
             limpiar();
@@ -647,7 +650,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
             modelo.removeRow(fila);
 
         } else {
-            metodos.msgAdvertencia(this, "Seleccione un item");
+            ControladorAlertas.alert("Seleccione un item");
         }
 
         /*
@@ -798,7 +801,7 @@ public class infAyudaDiagnostico extends javax.swing.JInternalFrame {
         if (rbtCarta.isSelected()) {
             tipo = "Completa";
         }
-        instancias.getReporte().verAyudaDiagnostica(consecutivo, instancias.getInformacionEmpresa(), nodo.getUsuarioRegistro(), tipo);
+        new GeneradorReporteMedico(instancias).verAyudaDiagnostica(consecutivo, instancias.getInformacionEmpresa(), nodo.getUsuarioRegistro(), tipo);
     }
 
 

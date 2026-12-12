@@ -7,6 +7,15 @@ public class ModeloDetalleEgreso {
     private String egreso, codigo, descripcion, factura, codigoUsuario;
     private BigDecimal valor, iva, subtotal;
     private int porcentajeIva;
+    private String tipoImpuesto = "IVA";
+
+    public String getTipoImpuesto() {
+        return tipoImpuesto;
+    }
+
+    public void setTipoImpuesto(String tipoImpuesto) {
+        this.tipoImpuesto = tipoImpuesto;
+    }
 
     public String getEgreso() {
         return egreso;

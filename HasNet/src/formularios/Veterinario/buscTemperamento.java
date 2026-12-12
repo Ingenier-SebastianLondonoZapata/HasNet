@@ -1,5 +1,7 @@
 package formularios.Veterinario;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.metodosGenerales;
 import java.awt.event.KeyEvent;
@@ -18,6 +20,7 @@ public class buscTemperamento extends javax.swing.JDialog {
     public buscTemperamento(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste1);
         this.tipo = tipo;
 
     }
@@ -39,7 +42,7 @@ public class buscTemperamento extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -52,7 +55,7 @@ public class buscTemperamento extends javax.swing.JDialog {
         });
 
         btnEste1.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste1.setText("REGISTRAR");
         btnEste1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -60,7 +63,7 @@ public class buscTemperamento extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -99,7 +102,7 @@ public class buscTemperamento extends javax.swing.JDialog {
         }
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste.setText("Seleccionar");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -121,7 +124,7 @@ public class buscTemperamento extends javax.swing.JDialog {
                         .addComponent(btnEste1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(0, 127, Short.MAX_VALUE)
-                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnEste, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 131, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -224,12 +227,12 @@ public class buscTemperamento extends javax.swing.JDialog {
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
         String aux = instancias.getSql().getDatosRazas(txtId.getText());
         if (aux == null) {
-            if (metodos.msgPregunta(null, "¿Agregar el temperamento?") == 0) {
+            if (ControladorAlertas.option("¿Agregar el temperamento?")) {
                 if (!instancias.getSql().agregarTemperamento(txtId.getText().toUpperCase())) {
-                    metodos.msgError(null, "Error al guardar");
+                    ControladorAlertas.alertFail("Error al guardar");
                     return;
                 }
-                metodos.msgExito(null, "Temperamento ingresado con exito");
+                ControladorAlertas.alertSuccess("Temperamento ingresado con exito");
                 this.setInstancia(instancias);
                 noEncontrado(txtId.getText());
                 btnEsteActionPerformed(evt);

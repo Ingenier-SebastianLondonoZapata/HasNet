@@ -13,5 +13,5 @@ import java.text.DecimalFormat;
  */
 public class Numeros {
 
-    public static final DecimalFormat formatoDosDecimales = new DecimalFormat("#.00");
+    public static final DecimalFormat formatoDosDecimales = new DecimalFormat("0.00");
 }

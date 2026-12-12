@@ -1,5 +1,7 @@
 package formularios.Parqueadero;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.cambiarColorTabla;
@@ -118,7 +120,7 @@ public class dlgCascos extends javax.swing.JDialog {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblCascos.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        tblCascos.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         tblCascos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -148,8 +150,8 @@ public class dlgCascos extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -166,7 +168,7 @@ public class dlgCascos extends javax.swing.JDialog {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -177,7 +179,7 @@ public class dlgCascos extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        txtCascos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCascos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
@@ -238,7 +240,7 @@ public class dlgCascos extends javax.swing.JDialog {
         String cascos = txtCascos.getText();
 
         if (cascos.equals("")) {
-            metodos.msgAdvertencia(null, "No ha seleccionado ningún lugar para guardar el casco");
+            ControladorAlertas.alert("No ha seleccionado ningún lugar para guardar el casco");
             return;
         }
 
@@ -248,7 +250,7 @@ public class dlgCascos extends javax.swing.JDialog {
             instancias.getSql().asignarCasco(espacio.toString(), placa1, "");
         }
 
-        metodos.msgExito(null, "Cascos guardados con exito.");
+        ControladorAlertas.alertSuccess("Cascos guardados con exito.");
         instancias.setProcesoCompletoCascos(true);
         this.dispose();
     }//GEN-LAST:event_btnGuardarActionPerformed
@@ -257,7 +259,7 @@ public class dlgCascos extends javax.swing.JDialog {
         String id = tblCascos.getValueAt(tblCascos.getSelectedRow(), tblCascos.getSelectedColumn()).toString();
 
         if (id.length() >= 5 && !id.contains("Seleccionado")) {
-            metodos.msgAdvertenciaAjustado(null, "Este espacio esta ocupado.");
+            ControladorAlertas.alert("Este espacio esta ocupado.");
         } else {
             String[] validador = id.split(", ");
             if (validador.length > 1) {

@@ -1,15 +1,19 @@
 package formularios.Parqueadero;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Dao.Productos.DaoProducto;
+
 import clases.IconCellRenderer;
 import clases.Instancias;
 import clases.Parqueadero.ndParqueadero;
 import Utilidades.BaseDatos.SQL;
-import clases.productos.ndProducto;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
 import clases.big;
 import clases.metodosGenerales;
 import formularios.Ventas.dlgPedirContrasena;
-import formularios.productos.buscProductos;
+import Vista.Productos.VistaBuscadorProductos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.math.BigDecimal;
@@ -23,6 +27,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
 public class infParqueadero extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -71,8 +76,8 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         tblParqueo = new javax.swing.JTable();
         txtPlaca = new javax.swing.JTextField();
 
-        popModificar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        popModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar pequeño.png"))); // NOI18N
+        popModificar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        popModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar pequeño.png"))); // NOI18N
         popModificar.setText("Modificar");
         popModificar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -81,7 +86,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         });
         jPopupMenu1.add(popModificar);
 
-        popAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
+        popAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popAnular.setText("Eliminar");
         popAnular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -95,9 +100,9 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Disponiblidad", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14), new java.awt.Color(0, 0, 0))); // NOI18N
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Disponiblidad", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14), new java.awt.Color(0, 0, 0))); // NOI18N
 
-        tblCupo.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        tblCupo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblCupo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -132,14 +137,14 @@ public class infParqueadero extends javax.swing.JInternalFrame {
             tblCupo.getColumnModel().getColumn(2).setMaxWidth(50);
         }
 
-        btnCascos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        btnCascos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/casco.png"))); // NOI18N
+        btnCascos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnCascos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/parqueadero/casco.png"))); // NOI18N
         btnCascos.setText(" DISPONIBLES (1) ");
 
         btnGuardar3.setBackground(new java.awt.Color(204, 204, 204));
-        btnGuardar3.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar3.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnGuardar3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnGuardar3.setText("REFRESCAR PÁG");
         btnGuardar3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar3.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -178,7 +183,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblServicios.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        tblServicios.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblServicios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -231,9 +236,9 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         );
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Dentro del parqueadero", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
+        jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Dentro del parqueadero", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12), new java.awt.Color(0, 0, 0))); // NOI18N
 
-        tblParqueo.setFont(new java.awt.Font("Calibri", 0, 18)); // NOI18N
+        tblParqueo.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblParqueo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -286,7 +291,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         }
 
         txtPlaca.setBackground(new java.awt.Color(204, 204, 204));
-        txtPlaca.setFont(new java.awt.Font("Century Gothic", 1, 110)); // NOI18N
+        txtPlaca.setFont(new java.awt.Font("Arial", 1, 110)); // NOI18N
         txtPlaca.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -374,13 +379,13 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 
             if (cupo <= 0) {
                 if (datos1[0][7].equals("1")) {
-                    if (metodos.msgPregunta(this, "¿No hay cupo para este servicio. ¿Desea continuar?") == 0) {
+                    if (ControladorAlertas.option("¿No hay cupo para este servicio. ¿Desea continuar?")) {
                         dlgParqueo parqueo = new dlgParqueo(null, true, tblServicios.getValueAt(tblServicios.getSelectedRow(), 2).toString(), tblServicios.getValueAt(tblServicios.getSelectedRow(), 0).toString(), "");
                         parqueo.setLocationRelativeTo(null);
                         parqueo.setVisible(true);
                     }
                 } else {
-                    metodos.msgError(this, "No hay cupo para este servicio.");
+                    ControladorAlertas.alertFail("No hay cupo para este servicio.");
                 }
             } else {
                 dlgParqueo parqueo = new dlgParqueo(null, true, tblServicios.getValueAt(tblServicios.getSelectedRow(), 2).toString(),
@@ -402,7 +407,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
                 modificarParqueadero();
             }
         } else {
-            metodos.msgAdvertencia(this, "Seleccione un producto");
+            ControladorAlertas.alert("Seleccione un producto");
         }
     }//GEN-LAST:event_popModificarActionPerformed
 
@@ -416,7 +421,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //                eliminarParqueadero();
             }
         } else {
-            metodos.msgAdvertencia(this, "Seleccione un producto");
+            ControladorAlertas.alert("Seleccione un producto");
         }
     }//GEN-LAST:event_popAnularActionPerformed
 
@@ -462,10 +467,10 @@ public class infParqueadero extends javax.swing.JInternalFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             if (tblParqueo.getSelectedColumn() == 5) {
                 if (!instancias.getSql().cambiarObservacionParqueadero(tblParqueo.getValueAt(tblParqueo.getSelectedRow(), 0).toString(), tblParqueo.getValueAt(tblParqueo.getSelectedRow(), 5).toString())) {
-                    metodos.msgError(this, "No fue posible guardar la observación");
+                    ControladorAlertas.alertFail("No fue posible guardar la observación");
                     tblParqueo.setValueAt("", tblParqueo.getSelectedRow(), 5);
                 } else {
-                    metodos.msgExito(this, "Observación guardada exitosamente.");
+                    ControladorAlertas.alertSuccess("Observación guardada exitosamente.");
                     txtPlaca.setText("");
                     actualizarTablas();
                     txtPlaca.requestFocus();
@@ -492,7 +497,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //        nodoParqueadero.setObservacion("CANCELADA... " + nodoParqueadero.getObservacion());
 //
 //        if (!instancias.getSql().modificarParqueaderoAutos(nodoParqueadero)) {
-//            metodos.msgError(this, "No fue posible Eliminar el parqueo");
+//            ControladorAlertas.alertFail("No fue posible Eliminar el parqueo");
 //            return;
 //        }
 //
@@ -540,19 +545,19 @@ public class infParqueadero extends javax.swing.JInternalFrame {
                 modelo.setValueAt(datos[i][1], i, 2);
 
                 if (datos[i][0].equals("PROD-000000000")) {
-                    img = new ImageIcon(getClass().getResource("/imagenes/moto.png"));
+                    img = new ImageIcon(getClass().getResource("/imagenes/parqueadero/moto.png"));
                     modelo.setValueAt(new JLabel(img), i, 1);
                 } else if (datos[i][0].equals("PROD-000000001")) {
-                    img = new ImageIcon(getClass().getResource("/imagenes/carro.png"));
+                    img = new ImageIcon(getClass().getResource("/imagenes/parqueadero/carro.png"));
                     modelo.setValueAt(new JLabel(img), i, 1);
                 } else if (datos[i][0].equals("PROD-000000002")) {
-                    img = new ImageIcon(getClass().getResource("/imagenes/bus.png"));
+                    img = new ImageIcon(getClass().getResource("/imagenes/parqueadero/bus.png"));
                     modelo.setValueAt(new JLabel(img), i, 1);
                 } else if (datos[i][0].equals("PROD-000000003")) {
-                    img = new ImageIcon(getClass().getResource("/imagenes/camion.png"));
+                    img = new ImageIcon(getClass().getResource("/imagenes/parqueadero/camion.png"));
                     modelo.setValueAt(new JLabel(img), i, 1);
                 } else if (datos[i][0].equals("PROD-000000004")) {
-                    img = new ImageIcon(getClass().getResource("/imagenes/buseta.png"));
+                    img = new ImageIcon(getClass().getResource("/imagenes/parqueadero/buseta.png"));
                     modelo.setValueAt(new JLabel(img), i, 1);
                 } else {
                     modelo.setValueAt(datos[i][0], i, 1);
@@ -631,7 +636,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //    }
 //    public void cargarProducto(String codigo) {
 //        txtCodProducto.setText(codigo);
-//        ndProducto producto = instancias.getSql().getDatosProducto(codigo);
+//        ModeloProducto producto = daoProducto.obtenerDatosProducto(codigo);
 //        txtProducto.setText(producto.getDescripcion());
 //        txtValorHoraDia.setText(big.setMoneda(big.getBigDecimal(producto.getL1())));
 //        txtValorHoraNoche.setText(big.setMoneda(big.getBigDecimal(producto.getL2())));
@@ -668,7 +673,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //                txtfEntrada.setText(metodos.fecha(nodoParqueadero.getfIngreso()));
 //                txtCodProducto.setText(nodoParqueadero.getProducto());
 //
-//                ndProducto producto = instancias.getSql().getDatosProducto1(nodoParqueadero.getProducto());
+//                ModeloProducto producto = instancias.getSql().getDatosProducto1(nodoParqueadero.getProducto());
 //
 //                txtProducto.setText(producto.getDescripcion());
 //                txtValorHoraDia.setText(big.setMoneda(big.getBigDecimal(producto.getL5())));
@@ -988,7 +993,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
     }
 
 //    public void ventanaProductos(String codigo) {
-//        buscProductos buscar = new buscProductos(null, rootPaneCheckingEnabled, false, "parqueadero");
+//        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, rootPaneCheckingEnabled, false, "parqueadero");
 //        buscar.setLocationRelativeTo(null);
 ////        buscar.setParque(false);
 //        instancias.setBusProductos(buscar);
@@ -1033,7 +1038,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //        if (txtfSalida.getText().equalsIgnoreCase("")) {
 //
 //            if (!sql.agregarParqueaderoAutos(nodo)) {
-//                metodos.msgError(this, "Hubo un error al guardar este registro");
+//                ControladorAlertas.alertFail("Hubo un error al guardar este registro");
 //                return;
 //            }
 //
@@ -1042,7 +1047,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //            instancias.getReporte().verTirilla1(instancias.getInformacionEmpresa(), instancias.getLegal(), id, "Original");
 //
 //            if (!instancias.getSql().aumentarConsecutivo("PRQ", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("PRQ")[0]) + 1)) {
-//                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo");
+//                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo");
 //            }
 //        }
 //        txtPlaca.requestFocus();
@@ -1053,7 +1058,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //    public void Salida() {
 //
 //        if (rbtCredito.isSelected() && txtNombre.getText().equals("VENTAS DE CONTADO")) {
-//            metodos.msgError(this, "No puede realizar ventas a credito a este cliente");
+//            ControladorAlertas.alertFail("No puede realizar ventas a credito a este cliente");
 //            rbtContado.setSelected(true);
 //            return;
 //        }
@@ -1061,7 +1066,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //        String ID = "";
 //
 //        if (!txtfEntrada.getText().equalsIgnoreCase("")) {
-//            if (metodos.msgPregunta(this, "¿Desea continuar") == 0) {
+//            if (ControladorAlertas.option("¿Desea continuar")) {
 //
 //                String id = this.codigo;
 //                ID = id;
@@ -1076,7 +1081,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //
 //                if (rbtCredito.isSelected()) {
 //                    if (txtDiasPlazo.getText().equals("")) {
-//                        metodos.msgError(this, "Ingrese los dias de plazo");
+//                        ControladorAlertas.alertFail("Ingrese los dias de plazo");
 //                        return;
 //                    }
 //                }
@@ -1097,7 +1102,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //                ndParqueadero nodo = metodos.llenarParqueaderoAutos(vector);
 //
 //                if (!instancias.getSql().modificarParqueaderoAutos(nodo)) {
-//                    metodos.msgError(this, "No fue posible Modificar el parqueo para marcar la salida");
+//                    ControladorAlertas.alertFail("No fue posible Modificar el parqueo para marcar la salida");
 //                    sql.anularDocumento(factura, "bdCaja");
 //                    return;
 //                }
@@ -1120,7 +1125,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //                        break;
 //                    }
 //                }
-////                if (metodos.msgPregunta(this, "¿Desea imprimir tirilla?") == 0) {
+////                if (ControladorAlertas.option("¿Desea imprimir tirilla?")) {
 ////                }
 //            }
 //
@@ -1137,7 +1142,7 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //        String id = this.codigo;
 //        for (int i = 0; i < tblAutos.getRowCount(); i++) {
 //            if (tblAutos.getValueAt(i, 0).equals(txtPlaca.getText())) {
-//                metodos.msgError(this, "Esta placa ya se encuentra registrada");
+//                ControladorAlertas.alertFail("Esta placa ya se encuentra registrada");
 //                return;
 //            }
 //        }
@@ -1152,10 +1157,10 @@ public class infParqueadero extends javax.swing.JInternalFrame {
 //        ndParqueadero nodo = metodos.llenarParqueaderoAutos(vector);
 //
 //        if (!instancias.getSql().modificarParqueaderoAutos(nodo)) {
-//            metodos.msgError(this, "No fue posible Modificar el parqueo");
+//            ControladorAlertas.alertFail("No fue posible Modificar el parqueo");
 //            return;
 //        }
-//        metodos.msgExito(this, "Modificado con exito");
+//        ControladorAlertas.alertSuccess("Modificado con exito");
 //
 //        txtPlaca.requestFocus();
 //        this.codigo = null;

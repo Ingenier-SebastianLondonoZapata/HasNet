@@ -1,21 +1,12 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Modelo.Ventas;
 
+import Modelo.Documentos.ModeloDocumento;
 import Utilidades.Fechas;
-import clases.big;
 import java.math.BigDecimal;
 
-/**
- *
- * @author sebastian.londono
- */
 public class ModeloDatosDocumento {
 
-    String identificadorFactura, identificadorCliente, vendedor, fechaFactura, fechaVencimiento, observaciones, resolucion, bodega;
+    String identificadorFactura, identificadorCliente, vendedor, fechaFactura, fechaVencimiento, observaciones, resolucion, bodega, estadoGeneral, estado2;
     BigDecimal subtotalGeneral, descuentoGeneral, ivaGeneral, impoconsumoGeneral, totalGeneral;
     boolean esAnulado;
 
@@ -135,7 +126,23 @@ public class ModeloDatosDocumento {
         this.bodega = bodega;
     }
 
-    public ModeloDatosDocumento(String identificadorFactura, String identificadorCliente, String vendedor, String fechaFactura, String fechaVencimiento, String observaciones, String resolucion, BigDecimal subtotalGeneral, BigDecimal descuentoGeneral, BigDecimal ivaGeneral, BigDecimal impoconsumoGeneral, BigDecimal totalGeneral, boolean esAnulado, String bodega) {
+    public String getEstadoGeneral() {
+        return estadoGeneral;
+    }
+
+    public void setEstadoGeneral(String estadoGeneral) {
+        this.estadoGeneral = estadoGeneral;
+    }
+
+    public String getEstado2() {
+        return estado2;
+    }
+
+    public void setEstado2(String estado2) {
+        this.estado2 = estado2;
+    }
+
+    public ModeloDatosDocumento(String identificadorFactura, String identificadorCliente, String vendedor, String fechaFactura, String fechaVencimiento, String observaciones, String resolucion, BigDecimal subtotalGeneral, BigDecimal descuentoGeneral, BigDecimal ivaGeneral, BigDecimal impoconsumoGeneral, BigDecimal totalGeneral, boolean esAnulado, String bodega, String estadoGeneral, String estado2) {
         this.identificadorFactura = identificadorFactura;
         this.identificadorCliente = identificadorCliente;
         this.vendedor = vendedor;
@@ -150,56 +157,29 @@ public class ModeloDatosDocumento {
         this.totalGeneral = totalGeneral;
         this.esAnulado = esAnulado;
         this.bodega = bodega;
+        this.estadoGeneral = estadoGeneral;
+        this.estado2 = estado2;
     }
 
-    public static ModeloDatosDocumento construirModelo(Object datos, BigDecimal impoConsumo) {
-
-        boolean esAnulada = obtenerValor(datos, "isAnulada");
+    public static ModeloDatosDocumento construirModelo(ModeloDocumento documento) {
         return new ModeloDatosDocumento(
-                String.valueOf(obtenerValor(datos, "getFactura")),
-                String.valueOf(obtenerValor(datos, "getCliente")),
-                String.valueOf(obtenerValor(datos, "getVendedor")),
-                Fechas.formatearFecha1(obtenerFecha(datos, "getFechaFactura")),
-                Fechas.formatearFecha1(obtenerFecha(datos, "getFechaVencimiento")),
-                String.valueOf(obtenerValor(datos, "getObservacion")),
-                String.valueOf(obtenerValor(datos, "getResolucion")),
-                big.getBigDecimal(obtenerNumero(datos, "getSubtotalGeneral")),
-                big.getBigDecimal(obtenerNumero(datos, "getDescuentoGeneral")),
-                big.getBigDecimal(obtenerNumero(datos, "getIvaGeneral")),
-                impoConsumo,
-                big.getBigDecimal(obtenerNumero(datos, "getTotalGeneral")),
-                esAnulada,
-                String.valueOf(obtenerValor(datos, "getBodega"))
+                documento.getFactura(),
+                documento.getCliente(),
+                documento.getVendedor(),
+                Fechas.formatearFecha1(documento.getFechaFactura()),
+                Fechas.formatearFecha1(documento.getFechaVencimiento()),
+                documento.getObservacion(),
+                documento.getResolucion(),
+                documento.getSubtotal(),
+                documento.getDescuento(),
+                documento.getIva(),
+                documento.getImpoconsumo(),
+                documento.getTotal(),
+                documento.isAnulada(),
+                documento.getBodega(),
+                documento.getEstadoGeneral(),
+                documento.getEstado2()
         );
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T> T obtenerValor(Object obj, String metodo) {
-        try {
-            return (T) obj.getClass().getMethod(metodo).invoke(obj);
-        } catch (Exception e) {
-            throw new RuntimeException("Error obteniendo valor: " + metodo, e);
-        }
-    }
-
-    private static String obtenerFecha(Object obj, String metodo) {
-        return String.valueOf(obtenerValor(obj, metodo));
-    }
-
-    private static Number obtenerNumero(Object obj, String metodo) {
-        Object valor = obtenerValor(obj, metodo);
-
-        if (valor instanceof Number) {
-            return (Number) valor;
-        } else if (valor instanceof String) {
-            try {
-                return new BigDecimal((String) valor);
-            } catch (NumberFormatException e) {
-                throw new RuntimeException("No se pudo convertir el String a BigDecimal: " + valor, e);
-            }
-        }
-
-        throw new RuntimeException("Tipo no válido para número en método: " + metodo);
     }
 
 }

@@ -2,7 +2,7 @@ package clases.productos;
 
 public class ndIngreso {
 
-    private String id, proveedor, fechaFactura, hora, fechaVencimiento, cxp, usuario, tipo, concepto, terminal, observaciones, fechaCargue, estado, modeloContable;
+    private String id, proveedor, fechaFactura, hora, fechaVencimiento, cxp, usuario, tipo, concepto, terminal, observaciones, fechaCargue, estado, tipoComprobante;
     private String total, descuentos, iva, subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, ica, efectivo, cheque, tarjeta, descFinanciero,
             descProntoPago, bodega; // NUMEROS 
     private boolean credito;
@@ -11,12 +11,12 @@ public class ndIngreso {
 
     }
 
-    public String getModeloContable() {
-        return modeloContable;
+    public String getTipoComprobante() {
+        return tipoComprobante;
     }
 
-    public void setModeloContable(String modeloContable) {
-        this.modeloContable = modeloContable;
+    public void setTipoComprobante(String tipoComprobante) {
+        this.tipoComprobante = tipoComprobante;
     }
 
     public String getBodega() {

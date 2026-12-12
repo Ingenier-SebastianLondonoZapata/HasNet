@@ -33,7 +33,7 @@ public class controladorFacturacionElectronica {
         JSONObject respuestaJSON = new JSONObject(respuesta);
         System.out.println("Respuesta web service: " + respuesta);
 
-        String estadoTransaccion = respuestaJSON.getJSONObject("estado").getString("codigo");
+        String estadoTransaccion = respuestaJSON.getJSONObject("estado").get("codigo").toString();
         if (estadoTransaccion.equals(ERROR) || estadoTransaccion.equals(ERRORDIAN)) {
             List<Object> listadoDetalles = new ArrayList<>();
             JSONArray listadoErrores = respuestaJSON.getJSONObject("estado").getJSONArray("errores");

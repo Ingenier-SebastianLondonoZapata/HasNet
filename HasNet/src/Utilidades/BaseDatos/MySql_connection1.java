@@ -6,6 +6,11 @@ import java.util.logging.Logger;
 
 public class MySql_connection1 {
 
+    private static final String PREFIJO = "pagos";
+    private static final String PARAMETROS_DEFECTO = "useUnicode=true&serverTimezone=UTC&sslMode=REQUIRED";
+    private static final String MILISEGUNDOS_CONEXION = "10000";
+    private static final String MILISEGUNDOS_LECTURA = "30000";
+
     private static Connection conexion = null;
     private static MySql_connection1 mysql_connection;
 
@@ -17,25 +22,35 @@ public class MySql_connection1 {
     }
 
     private MySql_connection1() {
-        String urlConexionBD = "jdbc:mysql://hasnet-db.cjauamo246oj.us-east-2.rds.amazonaws.com/HSPagos?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true";
-        //mysql -h hasnet-db.cjauamo246oj.us-east-2.rds.amazonaws.com -P 3306 -u HasNetUser -p --ssl-mode=VERIFY_IDENTITY --ssl-ca=./global-bundle.pem
+        conectar();
+    }
+
+    private static void conectar() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            conexion = DriverManager.getConnection(urlConexionBD, "HasNetUser", "cE4l~86jt4e:");
-
-            if (conexion != null) {
-                System.out.println("Conexión a la base de datos de pagos exitosa");
-            } else {
-                System.out.println("No se pudo conectar a la base de datos");
-            }
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(MySql_connection1.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (SQLException ex) {
-            Logger.getLogger(MySql_connection1.class.getName()).log(Level.SEVERE, null, ex);
+            String url = CredencialesBaseDatos.construirUrl(
+                    CredencialesBaseDatos.obtenerRequerido(PREFIJO + ".host"),
+                    PREFIJO,
+                    CredencialesBaseDatos.obtener(PREFIJO + ".baseDatos", "HSPagos"),
+                    PARAMETROS_DEFECTO);
+            java.util.Properties propiedades = CredencialesBaseDatos.propiedadesConexion(PREFIJO);
+            propiedades.setProperty("connectTimeout", MILISEGUNDOS_CONEXION);
+            propiedades.setProperty("socketTimeout", MILISEGUNDOS_LECTURA);
+            conexion = DriverManager.getConnection(url, propiedades);
+            System.out.println("Conexión a la base de datos de pagos exitosa");
+        } catch (ClassNotFoundException | SQLException | IllegalStateException ex) {
+            Logger.getLogger(MySql_connection1.class.getName()).log(Level.SEVERE, "No se pudo conectar a la base de datos de pagos", ex);
         }
     }
 
-    public Connection getConnection() {
+    public synchronized Connection getConnection() {
+        try {
+            if (conexion == null || conexion.isClosed()) {
+                conectar();
+            }
+        } catch (SQLException ex) {
+            conectar();
+        }
         return conexion;
     }
 

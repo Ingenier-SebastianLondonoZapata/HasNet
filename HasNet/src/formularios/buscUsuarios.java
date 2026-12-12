@@ -23,6 +23,7 @@ public class buscUsuarios extends javax.swing.JDialog {
     public buscUsuarios(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[]{rd1, rd2}, btnEste);
         instancias = Instancias.getInstancias();
         tblRegistros.setModel(instancias.getSql().getRegistrosUsuarios());
         modelo = (DefaultTableModel) tblRegistros.getModel();
@@ -67,7 +68,7 @@ public class buscUsuarios extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Usuario...");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -100,14 +101,14 @@ public class buscUsuarios extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtIdKeyReleased(evt);
             }
         });
 
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnEste.setText("Seleccionar");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -115,10 +116,10 @@ public class buscUsuarios extends javax.swing.JDialog {
             }
         });
 
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rd1.setText("Nombre");
 
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         rd2.setSelected(true);
         rd2.setText("Usuario");
 

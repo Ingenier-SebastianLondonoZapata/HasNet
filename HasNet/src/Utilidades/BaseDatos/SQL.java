@@ -1,11 +1,7 @@
 package Utilidades.BaseDatos;
 
-import Modelo.Egresos.ModeloDetalleEgreso;
-import Modelo.Terceros.ModeloContacto;
-import Modelo.Maestra.modeloConfiguracion;
-import Modelo.Maestra.ModeloResolucion;
+import Modelo.Contactos.ModeloContacto;
 import clases.Cartera.*;
-import clases.Egresos.*;
 import clases.Instancias;
 import clases.Laboratorio.*;
 import clases.Medico.*;
@@ -16,11 +12,8 @@ import clases.Veterinario.*;
 import clases.big;
 import clases.credito.*;
 import clases.metodosGenerales;
-import clases.ndMaestra;
-import clases.ndUsuario;
 import clases.productos.*;
 import clases.recordatorios.*;
-import clases.terceros.*;
 import formularios.Agenda.*;
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
@@ -28,6 +21,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.SQLXML;
 import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import Dao.Documentos.ConsultaDocumentos;
+import Dao.Documentos.ConsultaCartera;
+import Dao.Documentos.ConsultaFactura;
+import Dao.Documentos.ConsultaVista;
+import Dao.Documentos.DaoDocumentos;
+import Enums.TipoDocumento;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -36,12 +38,12 @@ import javax.swing.table.DefaultTableModel;
 public class SQL {
 
     private static String nombreBaseDatosUtilizada;
-    private metodosGenerales metodos = new metodosGenerales();
+    private final metodosGenerales metodos = new metodosGenerales();
     private static MySql_connection mysql;
 
     public void obtenerConexion(String nombreBaseDatos, Boolean esDesdeMultiempresas) {
-        this.nombreBaseDatosUtilizada = nombreBaseDatos;
-        this.mysql = MySql_connection.getMySql_connection(this.nombreBaseDatosUtilizada, esDesdeMultiempresas);
+        nombreBaseDatosUtilizada = nombreBaseDatos;
+        mysql = MySql_connection.getMySql_connection(nombreBaseDatosUtilizada, esDesdeMultiempresas);
     }
 
     public String getBaseDatos() {
@@ -56,76 +58,62 @@ public class SQL {
         String colName[] = {
             "subtotal", "iva", "total", "descuento", "Grupo", "utilidad", "impoconsumo", "nombreGrupo"
         };
-        String origen = " factura ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT Sum(factura.subtotal) AS subtotal, Sum(factura.iva) AS iva, "
-                + "Sum(factura.total) AS total, Sum(factura.descuento) AS descuento, factura.Grupo, Sum(factura.utilidad) AS utilidad, "
-                + "Sum(factura.impoconsumo) AS impoconsumo, factura.nombreGrupo from " + origen + sql + " GROUP BY factura.Grupo, factura.nombreGrupo, factura.anulada"
-                + " HAVING anulada = 0 ", "");
-        return dtDatos;
+        return consultarIndicador(colName, "SUM(factura.subtotal) AS subtotal, SUM(factura.iva) AS iva, SUM(factura.total) AS total, "
+                + "SUM(factura.descuento) AS descuento, factura.Grupo AS Grupo, SUM(factura.utilidad) AS utilidad, "
+                + "SUM(factura.impoconsumo) AS impoconsumo, factura.nombreGrupo AS nombreGrupo", sql, "GROUP BY factura.Grupo, factura.nombreGrupo");
     }
 
     public Object[][] getIndicadoresPor(String sql, String campo) {
         String colName[] = {
             "subtotal", "iva", "total", "descuento", campo, "utilidad", "impoconsumo"
         };
-        String origen = " factura ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT Sum(factura.subtotal) AS subtotal, Sum(factura.iva) AS iva, "
-                + "Sum(factura.total) AS total, Sum(factura.descuento) AS descuento, factura." + campo + ", Sum(factura.utilidad) AS utilidad, "
-                + "Sum(factura.impoconsumo) AS impoconsumo from " + origen + sql + " GROUP BY factura." + campo + ", factura.anulada"
-                + " HAVING ANULADA = 0 ", "");
-        return dtDatos;
+        return consultarIndicador(colName, "SUM(factura.subtotal) AS subtotal, SUM(factura.iva) AS iva, SUM(factura.total) AS total, "
+                + "SUM(factura.descuento) AS descuento, factura." + campo + " AS " + campo + ", SUM(factura.utilidad) AS utilidad, "
+                + "SUM(factura.impoconsumo) AS impoconsumo", sql, "GROUP BY factura." + campo);
     }
 
     public Object[][] getIndicadoresPorGeneral(String sql) {
         String colName[] = {
             "subtotal", "iva", "total", "descuento", "Mes", "utilidad", "impoconsumo"
         };
-        String origen = " factura ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT Sum(factura.subtotal) AS subtotal, Sum(factura.iva) AS iva, "
-                + "Sum(factura.total) AS total, Sum(factura.descuento) AS descuento, Sum(factura.utilidad) AS utilidad, "
-                + "Sum(factura.impoconsumo) AS impoconsumo, Month(fechaFactura) AS Mes, Year(fechaFactura) AS Ano "
-                + "FROM " + origen + sql + " GROUP BY Month(fechaFactura), Year(fechaFactura), factura.anulada HAVING anulada = 0 ", "");
-        return dtDatos;
+        return consultarIndicador(colName, "SUM(factura.subtotal) AS subtotal, SUM(factura.iva) AS iva, SUM(factura.total) AS total, "
+                + "SUM(factura.descuento) AS descuento, SUM(factura.utilidad) AS utilidad, SUM(factura.impoconsumo) AS impoconsumo, "
+                + "MONTH(factura.fechaFactura) AS Mes, YEAR(factura.fechaFactura) AS Ano", sql,
+                "GROUP BY MONTH(factura.fechaFactura), YEAR(factura.fechaFactura)");
     }
 
     public Object[][] getIndicadoresPorProductoMes(String sql) {
         String colName[] = {
             "subtotal", "iva", "total", "descuento", "Mes", "utilidad", "impoconsumo", "Codigo", "descripcion"
         };
-        String origen = " factura ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT Sum(factura.subtotal) AS subtotal, Sum(factura.iva) AS iva, "
-                + "Sum(factura.total) AS total, Sum(factura.descuento) AS descuento, Sum(factura.utilidad) AS utilidad, "
-                + "Sum(factura.impoconsumo) AS impoconsumo, Month(fechaFactura) AS Mes, Year(fechaFactura) AS Ano, factura.Codigo, factura.descripcion "
-                + "FROM " + origen + sql + " GROUP BY Month(fechaFactura), Year(fechaFactura), factura.Codigo, factura.descripcion, factura.anulada "
-                + "HAVING anulada = 0 ", "");
-        return dtDatos;
+        return consultarIndicador(colName, "SUM(factura.subtotal) AS subtotal, SUM(factura.iva) AS iva, SUM(factura.total) AS total, "
+                + "SUM(factura.descuento) AS descuento, SUM(factura.utilidad) AS utilidad, SUM(factura.impoconsumo) AS impoconsumo, "
+                + "MONTH(factura.fechaFactura) AS Mes, YEAR(factura.fechaFactura) AS Ano, factura.Codigo AS Codigo, factura.descripcion AS descripcion", sql,
+                "GROUP BY MONTH(factura.fechaFactura), YEAR(factura.fechaFactura), factura.Codigo, factura.descripcion");
     }
 
     public Object[][] getIndicadoresPorProductos(String sql, String agrupar) {
         String colName[] = {
             "subtotal", "iva", "total", "descuento", "Codigo", "utilidad", "impoconsumo", "descripcion", "cant2"
         };
-        String origen = " factura ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT Sum(factura.subtotal) AS subtotal, Sum(factura.iva) AS iva, "
-                + "Sum(factura.total) AS total, Sum(factura.descuento) AS descuento, factura.Codigo, Sum(factura.utilidad) AS utilidad, "
-                + "Sum(factura.impoconsumo) AS impoconsumo, factura.descripcion, Sum(factura.cant2) AS cant2 from " + origen + sql + " GROUP BY factura.Codigo, "
-                + "factura.descripcion, factura.anulada HAVING anulada = 0 "
-                + "ORDER BY Sum(FACTURA." + agrupar + ") DESC", "");
-        return dtDatos;
+        return consultarIndicador(colName, "SUM(factura.subtotal) AS subtotal, SUM(factura.iva) AS iva, SUM(factura.total) AS total, "
+                + "SUM(factura.descuento) AS descuento, factura.Codigo AS Codigo, SUM(factura.utilidad) AS utilidad, "
+                + "SUM(factura.impoconsumo) AS impoconsumo, factura.descripcion AS descripcion, SUM(factura.cant2) AS cant2", sql,
+                "GROUP BY factura.Codigo, factura.descripcion ORDER BY SUM(factura." + agrupar + ") DESC");
     }
 
     public Object[][] getIndicadoresPorCliente(String sql) {
         String colName[] = {
             "subtotal", "iva", "total", "descuento", "cliente", "utilidad", "impoconsumo", "nombre"
         };
-        String origen = " factura ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT Sum(factura.subtotal) AS subtotal, Sum(factura.iva) AS iva, "
-                + "Sum(factura.total) AS total, Sum(factura.descuento) AS descuento, factura.cliente, Sum(factura.utilidad) AS utilidad, "
-                + "Sum(factura.impoconsumo) AS impoconsumo, factura.nombre from " + origen + sql + " GROUP BY factura.cliente, factura.nombre, factura.anulada "
-                + "HAVING anulada = 0 ", "");
-        return dtDatos;
+        return consultarIndicador(colName, "SUM(factura.subtotal) AS subtotal, SUM(factura.iva) AS iva, SUM(factura.total) AS total, "
+                + "SUM(factura.descuento) AS descuento, factura.cliente AS cliente, SUM(factura.utilidad) AS utilidad, "
+                + "SUM(factura.impoconsumo) AS impoconsumo, factura.nombre AS nombre", sql, "GROUP BY factura.cliente, factura.nombre");
     }
 
+    private Object[][] consultarIndicador(String[] colName, String columnas, String condicion, String agrupacion) {
+        return consultarFilas(colName, ConsultaFactura.consulta(columnas, ConsultaFactura.y(condicion, "factura.anulada = 0"), agrupacion));
+    }
     public boolean cambiarEstadoGeneral(String estado, String id, String tabla) {
         boolean ok = false;
         String instruccion_sql = "update " + tabla + " set estado=? where Id = '" + id + "' ;";
@@ -495,7 +483,7 @@ public class SQL {
 
     public boolean eliminarPonderadoIngreso(String tabla, String id) {
         boolean ok = false;
-        ok = eliminar_registro(tabla, " ingreso = '" + id + "'");
+        ok = eliminar_registro(tabla, "ingreso = ?", id);
         return ok;
     }
 
@@ -543,18 +531,6 @@ public class SQL {
             }
         };
         return datos;
-    }
-
-    public String getCantProsponer() {
-        String instruccion_sql = "select prosponer from configuracion; ";
-        //columnas de la tabla que se
-        String[] colName = {"prosponer"};
-        boolean[] cadena = {true};
-        try {
-            return GetRegistro(colName, cadena, instruccion_sql)[0].toString();
-        } catch (Exception e) {
-            return "3";
-        }
     }
 
     public String getFacturaNotaCredito(String nc) {
@@ -626,20 +602,6 @@ public class SQL {
                 + "mucosa, llenadoCapilar, caracteristicas, hidratacion, nutricional, organosSentidos, ganglios, proximoControl, fotos, examenes, endocrino)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosConsulta(nodo), null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarVersion(String version) {
-        boolean ok = false;
-        String instruccion_sql = "update configuracion set version=?; ";
-        ok = Actualizar_Registro(new Object[]{"", version}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarCantProsponer(int cant) {
-        boolean ok = false;
-        String instruccion_sql = "update configuracion set prosponer=?; ";
-        ok = Actualizar_Registro(new Object[]{"", cant}, null, instruccion_sql);
         return ok;
     }
 
@@ -810,35 +772,93 @@ public class SQL {
         return datos;
     }
 
-    public Object[][] getResumenVentas(String sql) {
+    public Object[][] getResumenVentas(String fechaInicio, String fechaFin) {
         String colName[] = {
             "efectivoGeneral", "subtotalGeneral", "ivaGeneral", "totalGeneral", "impoconsumo"
         };
-        String origen = " facturacion ";
-        Object dtDatos[][] = getDatos(colName, origen, " SELECT SUM(facturacion.efectivoGeneral) AS efectivoGeneral, SUM(facturacion.subtotalGeneral) AS subtotalGeneral,"
-                + "SUM(facturacion.ivaGeneral) AS ivaGeneral, SUM(facturacion.totalGeneral) AS totalGeneral, SUM(impoconsumo) AS impoconsumo "
-                + "FROM facturacion " + sql, sql);
-        return dtDatos;
+        return consultarFilas(colName, ConsultaVista.FACTURACION.consulta("SUM(facturacion.efectivoGeneral) AS efectivoGeneral, "
+                + "SUM(facturacion.subtotalGeneral) AS subtotalGeneral, SUM(facturacion.ivaGeneral) AS ivaGeneral, "
+                + "SUM(facturacion.totalGeneral) AS totalGeneral, SUM(facturacion.impoconsumo) AS impoconsumo",
+                "facturacion.fechaFactura BETWEEN ? AND ? AND facturacion.anulada = 0", ""), fechaInicio, fechaFin);
     }
 
-    public Object[][] getResumenCostos(String sql) {
-        String colName[] = {
-            "SumaDecantidad", "total"
-        };
-        String origen = " bdFactura ";
-        Object dtDatos[][] = getDatos(colName, origen, " SELECT SUM(bdFactura.cantidad) AS SumaDecantidad, SUM(bdCosteo.total) AS total "
-                + "FROM bdFactura INNER JOIN bdCosteo ON bdFactura.idCosteo = bdCosteo.Id " + sql, sql);
-        return dtDatos;
+    public Object[][] getResumenCostos(String fechaInicio, String fechaFin) {
+        String colName[] = {"SumaDecantidad", "total"};
+        String sql = "SELECT SUM(dd.cantidad) AS SumaDecantidad, SUM(c.total) AS total FROM" + ConsultaDocumentos.ORIGEN
+                + "INNER JOIN bdCosteo c ON d.idCosteo = c.Id WHERE " + ConsultaDocumentos.filtroTipos(DaoDocumentos.TIPOS_FACTURA)
+                + " AND d.fechaFactura >= ? AND d.fechaFactura <= ? AND d.anulada = 0";
+        return consultarFilas(colName, sql, fechaInicio, fechaFin);
     }
 
-    public Object[][] getResumenCostos1(String sql) {
+    public Object[][] getResumenCostos1(String fechaInicio, String fechaFin) {
+        String colName[] = {"total"};
+        String sql = "SELECT SUM(dd.cantidad * CAST(u.nuevoPonderado AS DOUBLE)) AS total FROM" + ConsultaDocumentos.ORIGEN
+                + "LEFT JOIN bdUltimoPonderado u ON dd.producto = u.producto WHERE " + ConsultaDocumentos.filtroTipos(DaoDocumentos.TIPOS_FACTURA)
+                + " AND d.fechaFactura >= ? AND d.fechaFactura <= ? AND d.anulada = 0";
+        return consultarFilas(colName, sql, fechaInicio, fechaFin);
+    }
+
+    public Object[][] getRegistrosFacturacionAutomatica(String filtro) {
         String colName[] = {
-            "total"
-        };
-        String origen = " bdFactura ";
-        Object dtDatos[][] = getDatos(colName, origen, " SELECT SUM(cantidad * CAST(nuevoPonderado AS DOUBLE)) AS total "
-                + "FROM bdFactura LEFT JOIN bdUltimoPonderado ON bdFactura.producto = bdUltimoPonderado.producto " + sql, sql);
-        return dtDatos;
+            "factura", "cliente", "totalGeneral", "descripcion", "fechaUltimoPago", "cantFacturados", "preparacion", "inicio", "hasta", "cantIncremento"};
+        String sql = "SELECT " + ConsultaDocumentos.columnas(TipoDocumento.CUENTA_COBRO, colName) + " FROM" + ConsultaDocumentos.ORIGEN
+                + "WHERE " + ConsultaDocumentos.filtroTipo(TipoDocumento.CUENTA_COBRO) + " AND (" + filtro + ") ORDER BY d.idDocumento, dd.linea";
+        return consultarFilas(colName, sql);
+    }
+
+    public Object[][] getProductosCongeladaImei(String imei) {
+        String colName[] = {"factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
+        return consultarFilas(colName, sentenciaProductosImei(Collections.singletonList(TipoDocumento.MESA), colName, false), imei + "%");
+    }
+
+    public Object[][] getProductosVentasImei(String imei) {
+        String colName[] = {"factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
+        return consultarFilas(colName, sentenciaProductosImei(DaoDocumentos.TIPOS_FACTURA, colName, false), imei + "%");
+    }
+
+    public Object[][] getProductosSeparesImei(String imei) {
+        String colName[] = {"factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
+        return consultarFilas(colName, sentenciaProductosImei(Collections.singletonList(TipoDocumento.PLAN_SEPARE), colName, false), imei + "%");
+    }
+
+    public Object[][] getProductosVentasAnuladasImei(String imei) {
+        String colName[] = {"factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
+        return consultarFilas(colName, sentenciaProductosImei(DaoDocumentos.TIPOS_FACTURA, colName, true), imei + "%");
+    }
+
+    private String sentenciaProductosImei(List<TipoDocumento> tipos, String[] colName, boolean anuladas) {
+        return "SELECT " + ConsultaDocumentos.columnas(tipos.get(0), colName) + " FROM" + ConsultaDocumentos.ORIGEN
+                + "WHERE " + ConsultaDocumentos.filtroTipos(tipos) + " AND dd.detalle LIKE ? AND d.anulada = " + (anuladas ? "1" : "0")
+                + " ORDER BY dd.idDetalle";
+    }
+
+    public Object[][] getDatosCongelada1() {
+        String colName[] = {"factura", "totalGeneral", "conseMesa", "turno"};
+        String sql = "SELECT d.factura AS factura, d.conseMesa AS conseMesa, d.totalGeneral AS totalGeneral, d.turno AS turno "
+                + "FROM bdDocumentos d WHERE " + ConsultaDocumentos.filtroTipo(TipoDocumento.MESA) + " ORDER BY d.idDocumento";
+        return consultarFilas(colName, sql);
+    }
+
+    public Object[][] facturasLote(String lote) {
+        String colName[] = {"factura"};
+        String sql = "SELECT d.factura AS factura FROM bdDocumentos d WHERE "
+                + ConsultaDocumentos.filtroTipos(DaoDocumentos.TIPOS_FACTURA) + " AND d.cxc = ? ORDER BY d.idDocumento";
+        return consultarFilas(colName, sql, lote);
+    }
+
+    public Object[] getCantFacturado(String valor) {
+        String[] colName = {"cantFacturados"};
+        boolean[] cadena = {true};
+        String sql = "SELECT d.cantFacturados AS cantFacturados FROM bdDocumentos d WHERE "
+                + ConsultaDocumentos.filtroTipo(TipoDocumento.CUENTA_COBRO) + " AND d.factura = ?";
+        return consultarRegistro(colName, cadena, sql, valor);
+    }
+
+    public Object[][] getProductosVenta(String factura) {
+        String colName[] = {
+            "producto", "cantidad", "descripcion", "plu", "cant2", "lista", "descuento", "preparacion", "conseMesa", "notaAnulacion", "rango",
+            "porcDescuento", "detalle", "idProd", "impoconsumo", "porcImpo"};
+        return consultarFilas(colName, sentenciaDocumento(TipoDocumento.MESA, colName, "d.factura"), factura);
     }
 
     public Object[][] getRemisiones(String id) {
@@ -938,13 +958,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean cambiarDescripcionEmpresa(String id, String observacion) {
-        boolean ok = false;
-        String instruccion_sql = "update bdMultiEmpresa set descripcion=? where id = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", observacion}, null, instruccion_sql);
-        return ok;
-    }
-
     public boolean cambiarObservacionParqueadero(String id, String observacion) {
         boolean ok = false;
         String instruccion_sql = "update bdParqueaderoAutos set observacion=? where Id='" + id + "' ;";
@@ -988,51 +1001,12 @@ public class SQL {
         return ok;
     }
 
-    public boolean modificarMontoBanco(BigDecimal monto, String numero) {
-        boolean ok = false;
-        String instruccion_sql = "update bdBancos set monto=? where numero = '" + numero + "' ;";
-        ok = Actualizar_Registro(null, new Object[]{monto}, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarParqueaderoAutos(ndParqueadero nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdParqueaderoAutos(Id, placa, producto, fIngreso, fSalida, hIngreso, hSalida,"
                 + " horas, dias, noches, full, observacion, estado, factura) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosParqueaderoAutos(nodo), null, instruccion_sql);
         return ok;
-    }
-
-    public Object[][] getImpresionesPendientes() {
-        String colName[] = {
-            "idFactura", "factura2", "valor", "impresora", "titulo", "observaciones", "tipo"
-        };
-        String origen = " bdImpresionesSistema";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select idFactura, factura2, valor, impresora, titulo, "
-                + "observaciones, tipo from ").append(origen).toString());
-
-        return dtDatos;
-    }
-
-    public Object[][] getResumenGerencial(String sql) {
-        String colName[] = {
-            "fechaFactura", "porcIva", "SumaDeiva", "SumaDesubtotal", "SumaDedescuento", "SumaDetotal", "producto", "cliente", "vendedor"
-        };
-        String origen = "repIvasVentas" + sql;
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select fechaFactura, porcIva, SumaDeiva, SumaDesubtotal, "
-                + "SumaDedescuento, SumaDetotal, producto, cliente, vendedor from ").append(origen).toString());
-
-        return dtDatos;
-    }
-
-    public Object[][] getReporteDeImpuestos(String sql, String tabla, String tipoPorc) {
-        String colName[] = {
-            "fechaFactura", tipoPorc, "SumaDeiva", "SumaDesubtotal", "SumaDedescuento", "SumaDetotal", "producto", "cliente", "vendedor"
-        };
-        String origen = tabla + sql;
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select fechaFactura, " + tipoPorc + ", SumaDeiva, SumaDesubtotal, "
-                + "SumaDedescuento, SumaDetotal, producto, cliente, vendedor from ").append(origen).toString());
-        return dtDatos;
     }
 
     public Object[][] getRegistrosParqueaderoAutos() {
@@ -1063,15 +1037,6 @@ public class SQL {
         Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select placa, hIngreso, fIngreso, observacion from ").append(origen).toString());
 
         return dtDatos;
-    }
-
-    public boolean agregarRegistrosIvas(String porc, BigDecimal base, BigDecimal subtotal, BigDecimal total, BigDecimal totalIva,
-            BigDecimal descuento) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdGenerarIvas(porc, base, subtotal, total, totalIva, descuento)"
-                + " values(?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{porc}, new Object[]{base, subtotal, total, totalIva, descuento}, instruccion_sql);
-        return ok;
     }
 
     public boolean agregarGeneracionInterfase(String numDocumento, String comprobante, String detalle, String numero, String cuenta,
@@ -1140,17 +1105,6 @@ public class SQL {
                 + "ingreso, ponderadoAntiguo, nuevoPonderado, ultimoCosto) values(?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(new Object[]{fecha, producto, cantidadAntigua, cantidadEntrante, nuevaCantidad,
             usuario, ingreso}, new Object[]{ponderadoAntiguo, nuevoPonderado, ultimoCosto}, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarComanda(String congelada, String factura, String cod, String producto, String opciones, String ingrediente,
-            String adiciones, String aderezos, String cant, String obv, String turno, String pedido, String consecutivo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdComanda (congelada, factura, cod, producto, opciones, ingredientes, adiciones,"
-                + " aderezos, cant, observaciones, turno, pedido, consecutivo)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{congelada, factura, cod, producto, opciones, ingrediente,
-            adiciones, aderezos, cant, obv, turno, pedido, consecutivo}, null, instruccion_sql);
         return ok;
     }
 
@@ -1233,27 +1187,11 @@ public class SQL {
         Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
     }
 
-    public boolean agregarDetalleOrdenServicio(String orden, String id, String nombreParte, Boolean inventario, String problemasDerecha, String problemasIzquierda, String observaciones, int num) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdDetalleOrdenServicio(ordenServicio, idParte, nombreParte, inventario, problemasDerecha, problemasIzquierda, observaciones, num)"
-                + " values(?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{orden, id, nombreParte, inventario, problemasDerecha, problemasIzquierda, observaciones}, new Object[]{num}, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarProductosRelacionados(String idProd, String prod, String nombre, String relacion, String nombreProd, String cant) {
         boolean ok = false;
         String instruccion_sql = "insert into bdRelacionados(idProducto, prod, nombre, relacion, nombreProd, cant)"
                 + " values(?,?,?,?,?,?);";
         ok = Agregar_Registro(new Object[]{idProd, prod, nombre, relacion, nombreProd, cant}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarCodigosRelacionados(String idProd, String cod) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdCodigosRelacionados(idProducto, codigo)"
-                + " values(?,?);";
-        ok = Agregar_Registro(new Object[]{idProd, cod}, null, instruccion_sql);
         return ok;
     }
 
@@ -1313,16 +1251,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getEstadoVehiculo(String orden) {
-        String colName[] = {
-            "idParte", "nombreParte", "problemasDerecha", "problemasIzquierda", "observaciones"
-        };
-        String origen = "bdDetalleOrdenServicio";
-        Object dtDatos[][] = getDatos(colName, origen, "select idParte, nombreParte, problemasDerecha, problemasIzquierda, observaciones from " + origen + " where ordenServicio = '" + orden + "' ", " where ordenServicio = '" + orden + "' ");
-
-        return dtDatos;
-    }
-
     public Object[][] getRegistrosLavadosPendientes() {
         String colName[] = {
             "id", "fechaRealizado", "placa", "nombre", "servicio", "empleado"
@@ -1330,51 +1258,6 @@ public class SQL {
         String origen = "bdLavado";
         Object dtDatos[][] = getDatos(colName, origen, "select id, fechaRealizado, placa, nombre, servicio, empleado from " + origen + " where liquidado = 'PENDIENTE'", " where liquidado = 'PENDIENTE'");
 
-        return dtDatos;
-    }
-
-    public Object[][] getTrasladosPendientes() {
-        String colName[] = {
-            "Id", "origen", "destino", "fecha", "diasPlazo", "BodegaDestino", "BodegaOrigen"
-        };
-        String origen = "traslados1";
-        Object dtDatos[][] = getDatos(colName, origen, "select Id, origen, destino, fecha, diasPlazo, BodegaDestino, BodegaOrigen from " + origen + " where estado = 'PENDIENTE' and anulada = false ", " where estado = 'PENDIENTE' and anulada = false ");
-        return dtDatos;
-    }
-
-    public Object[][] getPedidosPendientes(String condicion) {
-        String colName[] = {
-            "idFactura", "fechaFactura", "cliente", "totalGeneral", "nombre", "Id", "vendedor", "bodega"
-        };
-        String origen = "pedidos2";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, fechaFactura, cliente, totalGeneral, nombre, Id, vendedor, bodega "
-                + "from " + origen + " where " + condicion, " where " + condicion);
-        return dtDatos;
-    }
-
-    public Object[][] getOrdenesServicioPendientes() {
-        String colName[] = {
-            "idFactura", "fechaFactura", "cliente", "totalGeneral", "nombre", "bodega"
-        };
-        String origen = "oServicio2";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, fechaFactura, cliente, totalGeneral, nombre, bodega "
-                + "from " + origen + " where estadoGeneral = 'PENDIENTE' and anulada = false ", " where estadoGeneral = 'PENDIENTE' and anulada = false ");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosFacturacionAutomatica(String condicion) {
-        String colName[] = {
-            "idFactura", "cliente", "totalGeneral", "descripcion", "fechaUltimoPago", "cantFacturados", "preparacion", "inicio", "hasta", "cantIncremento"};
-        String origen = " bdCuentaCobro ";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, cliente, totalGeneral, descripcion, fechaUltimoPago, cantFacturados, preparacion, "
-                + "inicio, hasta, cantIncremento from bdCuentaCobro " + condicion, condicion);
-        return dtDatos;
-    }
-
-    public Object[][] getMesFacturado(String mes, String tercero) {
-        String colName[] = {"idFactura"};
-        String origen = " bdFactura ";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura from mesFacturado where mesFacturado = '" + mes + "' and cliente = '" + tercero + "'; ", "where mesFacturado = '" + mes + "' and cliente = '" + tercero + "' ");
         return dtDatos;
     }
 
@@ -1392,13 +1275,6 @@ public class SQL {
         return dtDatos[0][0].toString();
     }
 
-    public String getBodegaSepare(String id) {
-        String colName[] = {"bodega"};
-        String origen = " bdPlanSepare";
-        Object dtDatos[][] = getDatos(colName, origen, "select bodega FROM bdPlanSepare where idFactura = '" + id + "';", " where idFactura = '" + id + "' ");
-        return dtDatos[0][0].toString();
-    }
-
     public String getIdMedicamentoVeterinario(String id) {
         String colName[] = {"Id"};
         String origen = " bdMedicamentosVeterinaria";
@@ -1410,27 +1286,6 @@ public class SQL {
         String colName[] = {"idSistema"};
         String origen = " bdTerceros";
         Object dtDatos[][] = getDatos(colName, origen, "select idSistema FROM bdTerceros where nombre = '" + id + "'; ", " where nombre = '" + id + "' ");
-        return dtDatos[0][0].toString();
-    }
-
-    public String getBaseBodega(String id) {
-        String colName[] = {"base"};
-        String origen = " bdBodegas";
-        Object dtDatos[][] = getDatos(colName, origen, "select base FROM bdBodegas where abreviado = '" + id + "';", " where abreviado = '" + id + "' ");
-        return dtDatos[0][0].toString();
-    }
-
-    public String getComisionTarjeta(String nombre) {
-        String colName[] = {"comision"};
-        String origen = " bdTarjetas";
-        Object dtDatos[][] = getDatos(colName, origen, "select comision FROM bdTarjetas where franquisia = '" + nombre + "';", " where franquisia = '" + nombre + "' ");
-        return dtDatos[0][0].toString();
-    }
-
-    public String getTurno() {
-        String colName[] = {"turno1"};
-        String origen = " bdMaestra";
-        Object dtDatos[][] = getDatos(colName, origen, "select turno1 FROM bdMaestra ", "");
         return dtDatos[0][0].toString();
     }
 
@@ -1623,13 +1478,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarProblema(String nombre) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdProblemas(problema) values (?);";
-        ok = Agregar_Registro(new Object[]{nombre}, null, instruccion_sql);
-        return ok;
-    }
-
     public Object[][] getServiciosLavado(String id) {
         String colName[] = {
             "Id", "codServicio"};
@@ -1646,26 +1494,6 @@ public class SQL {
         String origen = " lavadero";
         Object dtDatos[][] = getDatos(colName, origen, "select id, observaciones, total, fecha, fechaRealizado, cliente, estadoGeneral, codServicio, servicio, valor, "
                 + "liquidado, pago, empleado, placa, oServicio, tipoVehiculo, marca from lavadero where id = '" + producto + "' ", " where id = '" + producto + "' ");
-        return dtDatos;
-    }
-
-    public Object[][] getProductosTraslados(String producto) {
-        String colName[] = {
-            "Id", "origen", "destino", "fecha", "unidades", "valor", "diasPlazo", "estado", "producto", "cantidad", "lista", "imeil",
-            "observacion", "total", "lote", "idProd"};
-        String origen = " traslados";
-        Object dtDatos[][] = getDatos(colName, origen, "select Id, origen, destino, fecha, unidades, valor, diasPlazo, estado, producto, cantidad, lista, imeil, "
-                + "observacion, total, lote, idProd from traslados where Id = '" + producto + "' and estadoProd = 'PENDIENTE' ",
-                " where Id = '" + producto + "' and estadoProd = 'PENDIENTE' ");
-        return dtDatos;
-    }
-
-    public Object[][] getProductosProductosServiciosAdicionales(String id) {
-        String colName[] = {
-            "producto", "cantidad", "lista", "imeil", "observacion", "total", "lote", "idProd"};
-        String origen = " bdProductosServiciosAdiciones";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, cantidad, lista, imeil, observacion, total, lote, idProd "
-                + "from bdProductosServiciosAdiciones where traslado = '" + id + "' ", " where traslado = '" + id + "' ");
         return dtDatos;
     }
 
@@ -1717,19 +1545,20 @@ public class SQL {
 
     public boolean eliminarArchivoAdjunto(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdArchivosAdjuntos", "nombre='" + id + "'");
+        ok = eliminar_registro("bdArchivosAdjuntos", "nombre = ?", id);
         return ok;
     }
 
     public DefaultTableModel getRegistrosUsuarios() {
         String columNames[] = {
-            "Usuario", "Nombre", "Contraseña"
+            "Usuario", "Nombre"
         };
-        String colName[] = {
-            "usuario", "nombre", "contra"
-        };
-        String origen = " bdUsuario";
-        Object dtDatos[][] = getDatos(colName, origen, "select usuario, nombre,contra from bdUsuario", " ");
+        java.util.List<String[]> usuarios = new Dao.Configuraciones.DaoUsuarios().listar();
+        Object dtDatos[][] = new Object[usuarios.size()][2];
+        for (int i = 0; i < usuarios.size(); i++) {
+            dtDatos[i][0] = usuarios.get(i)[0];
+            dtDatos[i][1] = usuarios.get(i)[1];
+        }
 
         DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
             public boolean isCellEditable(int row, int column) {
@@ -1783,60 +1612,6 @@ public class SQL {
         return dtDatos[0][0].toString();
     }
 
-    public String getMovimientoAsociado(String id) {
-        String colName[] = {"numero"};
-        String origen = " bdMovimientosBancos";
-        Object dtDatos[][] = getDatos(colName, origen, "select numero FROM bdMovimientosBancos where egreso ='" + id + "' ", " where egreso = '" + id + "' ");
-        return dtDatos[0][0].toString();
-    }
-
-    public boolean agregarFechasBloqueo(String fecha) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdLogErroresBloqueo(fecha) values (?);";
-        ok = Agregar_Registro(new Object[]{fecha}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarFechasBloqueo(String id, boolean habilitada) {
-        boolean ok = false;
-        String instruccion_sql = "update bdLogErroresBloqueo set habilitada=? where id=" + id + " ;";
-        ok = Actualizar_Registro(new Object[]{"", habilitada}, null, instruccion_sql);
-        return ok;
-    }
-
-    public DefaultTableModel getFechasBloqueadas() {
-        String[] columNames = {"Id", "Fecha", "Estado"};
-
-        String[] colName = {"Id", "fecha", "habilitada"};
-
-        String origen = " bdLogErroresBloqueo";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select Id, fecha, habilitada from ").append(origen).toString(), new Integer[]{2});
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
-            };
-            boolean[] canEdit = new boolean[]{
-                false, false, false
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit[columnIndex];
-            }
-        };
-        return datos;
-    }
-
-    public boolean eliminarFechaBloqueo(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdLogErroresBloqueo", "Id= " + id + " ");
-        return ok;
-    }
-
     public Object[][] obtenerArchivosAdjuntos(String historia, String fecha) {
         String[] colName = {
             "historia", "fecha", "nombre", "decripcion", "url"
@@ -1855,60 +1630,6 @@ public class SQL {
         String origen = " bdPonderado";
         Object dtDatos[][] = getDatos(colName, origen, "select fecha, ponderadoAntiguo, cantidadAntigua, nuevoPonderado, nuevaCantidad, usuario, ultimoCosto "
                 + "from bdPonderado where producto = '" + producto + "' ", " where producto = '" + producto + "' ");
-        return dtDatos;
-    }
-
-    public Object[][] getTotalizadoVentas(String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = " totalizadoVentas";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from totalizadoVentas ", "");
-        return dtDatos;
-    }
-
-    public Object[][] getTotalizadoNc(String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = " totalizadoNotasCredito";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from totalizadoNotasCredito ", "");
-        return dtDatos;
-    }
-
-    public Object[][] getTotalizadoAjusteEntrada(String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = " totalizadoAjusteEntrada";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from totalizadoAjusteEntrada ", "");
-        return dtDatos;
-    }
-
-    public Object[][] getTotalizadoAjusteSalida(String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = " totalizadoAjusteSalida";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from totalizadoAjusteSalida ", "");
-        return dtDatos;
-    }
-
-    public Object[][] getTotalizadoPlanSepares(String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = " totalizadoPlanSepares";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from totalizadoPlanSepares ", "");
-        return dtDatos;
-    }
-
-    public Object[][] getTotalizadoOServicio(String sql, String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = base;
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from " + base + sql, sql);
         return dtDatos;
     }
 
@@ -1967,15 +1688,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getTotalizadoAnuladas(String base) {
-        String colName[] = {
-            "codigo", "Expr1"
-        };
-        String origen = " totalizadoAnuladas";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, Expr1 from totalizadoAnuladas ", "");
-        return dtDatos;
-    }
-
     public Object[][] getTotalizadoArmados(String base) {
         String colName[] = {
             "codigo", "Expr1"
@@ -2008,16 +1720,6 @@ public class SQL {
         }
     }
 
-    public Object[][] getFechasBloqueo() {
-
-        String colName[] = {
-            "Id", "fecha"
-        };
-        String origen = " bdLogErroresBloqueo";
-        Object dtDatos[][] = getDatos(colName, origen, "select Id, fecha from bdLogErroresBloqueo where habilitada=false", " where habilitada=false ");
-        return dtDatos;
-
-    }
 
     public Object[][] getRegistrosExamenesHistoria(String historia, String bd) {
         String colName[] = {
@@ -2295,40 +1997,6 @@ public class SQL {
         return ok;
     }
 
-    /*public Object[] getUltimoPonderado(String producto) {
-        boolean ok = false;
-        String instruccion_sql = "select producto, ponderadoAntiguo, cantidadAntigua, cantidadEntrante, nuevoPonderado, nuevaCantidad, usuario, ultimoCosto, fecha"
-                + " from ultimoPonderado where producto = '" + producto + "' ";
-        String[] colName = {"producto", "ponderadoAntiguo", "cantidadAntigua", "cantidadEntrante", "nuevoPonderado", "nuevaCantidad", "usuario", "ultimoCosto", "fecha"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true};
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data;
-    }*/
-
-    public String obtenerUltimoCostoProducto(String codigoProducto) {
-        String instruccion_sql = "select ultimoCosto from ultimoPonderado where producto = '" + codigoProducto + "'; ";
-        String[] colName = {"ultimoCosto"};
-        boolean[] cadena = {true};
-
-        try {
-            return GetRegistro(colName, cadena, instruccion_sql)[0].toString();
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
-    public String getConsecutivoPonderado(String cod) {
-        String instruccion_sql = "select Id from ultimoPonderado1 where producto = '" + cod + "'; ";
-        String[] colName = {"Id"};
-        boolean[] cadena = {true};
-
-        try {
-            return GetRegistro(colName, cadena, instruccion_sql)[0].toString();
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
     public Object[] getUltimoPonderado1(String producto) {
         boolean ok = false;
         String instruccion_sql = "select producto, ponderadoAntiguo, cantidadAntigua, cantidadEntrante, nuevoPonderado, nuevaCantidad, usuario, ultimoCosto, fecha, ingreso "
@@ -2337,15 +2005,6 @@ public class SQL {
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true};
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
         return data;
-    }
-
-    public Object[][] getUltimosPonderados() {
-        String colName[] = {
-            "producto", "nuevoPonderado", "ultimoCosto", "Descripcion", "Grupo"
-        };
-        String origen = " ultimoPonderado";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, nuevoPonderado, ultimoCosto, Descripcion, Grupo FROM ultimoPonderado ", "");
-        return dtDatos;
     }
 
     public Object[] getDatosConvenioPendiente(String nit, String condicion) {
@@ -3328,18 +2987,6 @@ public class SQL {
         Actualizar_Registro(new Object[]{"", ""}, null, instruccion_sql);
     }
 
-    public void cambiarEstadoOrden1(String orden, String estado, String prod) {
-        //LISTO
-        String instruccion_sql = "update bdOServicio1 set estado2=? WHERE idFactura ='" + orden + "' AND producto = '" + prod + "' ;";
-        Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
-    }
-
-    public void cambiarEstadoOrden1(String orden, String estado) {
-        //LISTO
-        String instruccion_sql = "update bdOServicio1 set estado2=? WHERE idFactura ='" + orden + "' ;";
-        Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
-    }
-
     public void cambiarEstadoOrden(String orden, String estado) {
         //LISTO
         String instruccion_sql = "update bdOrdenServicio set estado2=? WHERE id='" + orden + "' ;";
@@ -3672,15 +3319,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public boolean AgregarNuevoTercero(Object[] dato) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdNuevoTercero(cc, primerNombre, segundoNombre, primerApellido, segundoApellido, "
-                + "telefono, usuario, fecha, celular, direccion, cedula)"
-                + "values(?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(dato, null, instruccion_sql);
-        return ok;
-    }
-
     public boolean AgregarContraremision(Object[] dato) {
         boolean ok = false;
         String instruccion_sql = "insert into bdContraremision(Id, fecha, hallazgos, nombres, apellidos, edad, tipoId, identificacion, telefono, tratamientos, "
@@ -3756,15 +3394,24 @@ public class SQL {
 
     public DefaultTableModel getRegistrosCxcSepare(String factura) {
         String columNames[] = {
-            "Factura", "Doc.Cliente", "Nom.Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cart.", "Estado", "Factura Interna", "cuotas"
+            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cartera", "Estado", "Factura Interna", "cuotas"
         };
         String colName[] = {
             factura + "2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "cuotas"
         };
-        String origen = " conCxcSepare";
-        String sql = "select " + factura + " AS " + factura + "2, cliente, nombre, fechaFactura, fechaVencimiento, valor, saldo, edadCartera, estadoVencimiento,factura,terminal,cuotas from conCxcSepare ORDER BY orden";
-
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append(sql).toString());
+        String numero = "facturaTerm".equals(factura) ? "d.factura" : "cx.factura";
+        String sql = "SELECT " + numero + " AS " + factura + "2, t.id AS cliente, t.nombre AS nombre, d.fechaFactura AS fechaFactura, "
+                + "d.fechaVencimiento AS fechaVencimiento, cx.valor AS valor, "
+                + ConsultaCartera.saldo("cx.valor", ConsultaCartera.abonosRealizadosInterno("d.factura")) + " AS saldo, "
+                + ConsultaCartera.EDAD_DIAS + " AS edadCartera, "
+                + ConsultaCartera.estadoVencimiento("d.fechaAlerta", "d.fechaVencimiento") + " AS estadoVencimiento, "
+                + "cx.factura AS factura, d.terminal AS terminal, cx.cuotas AS cuotas "
+                + "FROM bdDocumentos d "
+                + "INNER JOIN bdcxc cx ON cx.factura = d.factura "
+                + "INNER JOIN bdterceros t ON t.idSistema = d.cliente "
+                + "WHERE d.tipoDocumento = 'separe' AND d.anulada = 0 AND cx.factura <> '0' AND cx.tipo = 'SEPARE' AND cx.estado = 'PEND' "
+                + "ORDER BY " + ConsultaCartera.orden("d.fechaAlerta", "d.fechaVencimiento");
+        Object dtDatos[][] = consultarTabla(colName, new Integer[]{}, sql);
         DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -3795,17 +3442,17 @@ public class SQL {
 //    }
     public DefaultTableModel getRegistrosDomicilios(String factura) {
         String columNames[] = {
-            "Factura", "Doc.Cliente", "Nom.Cliente", "Fecha Factura", "Fecha Venc.", "Valor", "Saldo", "Edad", "Estado",
-            "Factura Interna", "cuotas", "Turno", "Domiciliario", "Sel"
+            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cartera", "Estado",
+            "Factura Interna", "cuotas", "Turno", "Domiciliario", "Seleccionar"
         };
         String colName[] = {
             factura + "2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura",
             "cuotas", "turno", "vendedor", "Sel"};
-        String origen = " conDomicilio";
-
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select facturaTerm AS " + factura + "2, cliente, nombre, fechaFactura, "
-                + "fechaVencimiento, valor, saldo, edadCartera, estadoVencimiento, factura, cuotas, turno, vendedor, false as sel"
-                + " from conDomicilio ORDER BY orden").toString(), new Integer[]{13});
+        String sql = "SELECT x.facturaTerm AS " + factura + "2, x.cliente, x.nombre, x.fechaFactura, x.fechaVencimiento, x.valor, x.saldo, x.edadCartera, "
+                + "x.estadoVencimiento, x.factura, x.cuotas, x.turno, x.vendedor, false AS sel FROM ("
+                + ConsultaCartera.cuentasPendientes(ConsultaCartera.CONSECUTIVO_DOMICILIO, "FACT", false, ConsultaCartera.EDAD_NUMERICA)
+                + ") x ORDER BY x.orden";
+        Object dtDatos2[][] = consultarTabla(colName, new Integer[]{13}, sql);
         DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
             public boolean isCellEditable(int row, int column) {
                 if (column == 13) {
@@ -3824,37 +3471,6 @@ public class SQL {
             }
         };
         return datos;
-    }
-
-    public Object[][] getRegistrosCuentaCobro1(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "ubicacion", "referencia", "estado", "plu", "cant2"};
-        String origen = " cuentaCobro";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, total, ubicacion,"
-                + " referencia,estado, plu, cant2 from cuentaCobro where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosPlanSepare(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "ubicacion",
-            "referencia", "estado", "plu", "cant2", "imei", "idProd"};
-        String origen = " planSepare";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, "
-                + "iva, total, ubicacion, referencia,estado, plu, cant2, imei, idProd from planSepare where idFactura = '" + factura + "' ",
-                " where idFactura = '" + factura + "'");
-        return dtDatos;
-    }
-
-    public void cambiarEstadoFactura(String estado, String id) {
-        String instruccion_sql = "update bdFactura set estado2=? WHERE factura ='" + id + "' ;";
-        Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
-    }
-
-    public void cambiarEstadoSepare(String estado, String id) {
-        String instruccion_sql = "update bdPlanSepare set estado2=? WHERE idFactura ='" + id + "' ;";
-        Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
     }
 
     //PEDIDOS
@@ -3891,22 +3507,6 @@ public class SQL {
         String instruccion_sql = "insert into facturaReportePedido (Id, Fecha, Pedidos, Consulta) values (?,?,?,?);";
         ok = Agregar_Registro(vector, null, instruccion_sql);
         return ok;
-    }
-
-    public Object[][] getRegistrosPedidos2(String factura) {
-        String colName[] = {
-            "producto", "Descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "total", "plu", "cliente", "vendedor"
-        };
-        String origen = " bdPedido ";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, Descripcion, lista, cantidad, subtotal, descuento, porcIva, iva,"
-                + " total, plu, cliente, vendedor from bdPedido where factura = '" + factura + "'", " where factura = '" + factura + "'");
-
-        return dtDatos;
-    }
-
-    public void cambiarEstadoPedido(String estado, String id) {
-        String instruccion_sql = "update bdPedido set estado2=? WHERE idFactura ='" + id + "' ;";
-        Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
     }
 
     public DefaultTableModel getReporteFacturaPedidos() {
@@ -4014,7 +3614,8 @@ public class SQL {
     public Object[][] getTecnicos() {
         String colName[] = {"nombre"};
         String origen = " bdTerceros";
-        Object dtDatos[][] = getDatos(colName, origen, "select nombre FROM bdTerceros where Cargo = 'Mecanico' AND activo=" + false + " ;", " where Cargo = 'Mecanico' AND activo=" + false + " ");
+        Object dtDatos[][] = getDatos(colName, origen, "select nombre FROM bdTerceros where Cargo IN ('Tecnico', 'Mecanico') AND activo=" + false + " ;",
+                " where Cargo IN ('Tecnico', 'Mecanico') AND activo=" + false + " ");
         return dtDatos;
     }
 
@@ -4032,112 +3633,7 @@ public class SQL {
         return dtDatos[0][0].toString();
     }
 
-    public String getVersion() {
-        String colName[] = {"version"};
-        String origen = " configuracion";
-        Object dtDatos[][] = getDatos(colName, origen, "select version FROM configuracion ", "");
-        return dtDatos[0][0].toString();
-    }
 
-    public int contadorFacturasAnuladas(String ini, String usuario) {
-        String colName[] = {"contAnuladas"};
-        String origen = " contadorFacturasAnuladas";
-        Object dtDatos[][] = getDatos(colName, origen, "select contAnuladas from " + origen + " where " + ini + " AND usuarioAnula = '" + usuario + "'",
-                " where " + ini + " AND usuarioAnula = '" + usuario + "'");
-
-        return Integer.parseInt(dtDatos[0][0].toString());
-    }
-
-    public boolean modificarPlanSepareFechaAnulacion(String fechaAnulacion, String usuarioAnula, String id, String nota, boolean anula, String anulacion) {
-        boolean ok = false;
-        String instruccion_sql = "update bdPlanSepare set fechaAnulacion=?, usuarioAnula=?, notaAnulacion=?, anulada=?, anula=? where factura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", fechaAnulacion, usuarioAnula, nota, anula, anulacion}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarPlantillaFechaAnulacion(String fechaAnulacion, String usuarioAnula, String id, String nota, boolean anula, String anulacion) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCuentaCobro set fechaAnulacion=?, usuarioAnula=?, notaAnulacion=?, anulada=?, anula=? where idFactura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", fechaAnulacion, usuarioAnula, nota, anula, anulacion}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarFacturaFechaAnulacion(String fechaAnulacion, String usuarioAnula, String id, String nota, boolean anula, String anulacion) {
-        boolean ok = false;
-        String instruccion_sql = "update bdFactura set fechaAnulacion=?, usuarioAnula=?, notaAnulacion=?, anulada=?, anula=? where factura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", fechaAnulacion, usuarioAnula, nota, anula, anulacion}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarPedidoFechaAnulacion(String fechaAnulacion, String usuarioAnula, String id, String nota, boolean anula, String anulacion) {
-        boolean ok = false;
-        String instruccion_sql = "update bdPedido set fechaAnulacion=?, usuarioAnula=?, notaAnulacion=?, anulada=?, anula=?, estadoGeneral=? where factura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", fechaAnulacion, usuarioAnula, nota, anula, anulacion, "ANULADA"}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarOServicioFechaAnulacion(String fechaAnulacion, String usuarioAnula, String id, String nota,
-            boolean anula, String anulacion) {
-        boolean ok = false;
-        String instruccion_sql = "update bdOServicio1 set fechaAnulacion=?, usuarioAnula=?, notaAnulacion=?, anulada=?, anula=?, estadoGeneral=? "
-                + "where factura = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", fechaAnulacion, usuarioAnula, nota, anula, anulacion, "ANULADA"}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean anularFacturaVerificadorFacturas(String id) {
-        boolean ok = false;
-        String instruccion_sql = "update bdVerificadorFacturas set anulada=? where factura = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", true}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarFechaUltimoPago(String id, String fecha, String cant) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCuentaCobro set fechaUltimoPago=?, cantFacturados=? where idFactura = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", fecha, cant}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarFechaUltimoPago(String id, String cant) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCuentaCobro set cantFacturados=? where idFactura = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", cant}, null, instruccion_sql);
-        return ok;
-    }
-
-    //CONSULTA QUE LLENA LA TABLA DE ALERTA CUMPLEAÑOS
-    public DefaultTableModel getRegistrosAlertasCumpleanos(String fecha) {
-
-        Object[] fecha2 = fecha.split("-");
-        String fechaCumpleanos = fecha2[2] + "/" + fecha2[1] + "/";
-
-        String columNames[] = {
-            "id", "Nombre", "Fecha Nac", "Teléfono", "Celular", "Dirección", "Se Gestionó"
-        };
-        String colName[] = {
-            "id", "nombre", "fecha", "telefono", "celular", "direccion", "gestiono"
-        };
-        String origen = " bdTerceros where fecha LIKE '" + fechaCumpleanos + "%' ";
-        Object dtDatos[][] = GetTabla(colName, origen, "select id, nombre, fecha, telefono, celular, direccion, false as gestiono from bdTerceros where fecha LIKE '" + fechaCumpleanos + "%' ", new Integer[]{6});
-
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
-            };
-            boolean[] canEdit = new boolean[]{
-                false, false, false, false, false, false, true};
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit[columnIndex];
-            }
-        };
-        return datos;
-    }
 
     public DefaultTableModel getRegistrosProductos2(String condicion) {
         String columNames[] = {
@@ -4174,43 +3670,17 @@ public class SQL {
         return datos;
     }
 
-    public String imagenGrupo(String consulta) {
-
-        String colName[] = {
-            "imagen"
-        };
-        String origen = " bdGrupo";
-        Object dtDatos[][] = getDatos(colName, origen, "select imagen FROM bdGrupo where codigo = '" + consulta + "' ", " where codigo = '" + consulta + "' ");
-        return dtDatos[0][0].toString();
-    }
-
 //    public boolean modificarEstadoProductosOrden(String id, String estado, String producto) {
 //        boolean ok = false;
-//        String instruccion_sql = "update bdOServicio1 set estadoGeneral=? where idFactura='" + id + "' and producto='" + producto + "';";
 //        ok = Actualizar_Registro(new Object[]{"", estado, producto}, null, instruccion_sql);
 //        return ok;
 //    }
 //    
 //    public boolean modificarEstadoProductosCotizacion(String id, String estado, String producto) {
 //        boolean ok = false;
-//        String instruccion_sql = "update bdOServicio1 set estadoGeneral=? where idFactura='" + id + "' and producto='" + producto + "';";
 //        ok = Actualizar_Registro(new Object[]{"", estado, producto}, null, instruccion_sql);
 //        return ok;
 //    }
-    public boolean modificarEstadosProcesos(String id, String estado, String producto, String tabla) {
-        boolean ok = false;
-        String instruccion_sql = "update " + tabla + " set estadoGeneral=? where idFactura='" + id + "' and producto ='" + producto + "';";
-        ok = Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarEstadoPedido(String id) {
-        boolean ok = false;
-        String instruccion_sql = "update bdPedido set estadoGeneral=? where idFactura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", "REVISADO"}, null, instruccion_sql);
-        return ok;
-    }
-    
     public Object[][] getTiposVehiculos() {
         String colName[] = {
             "nombre"
@@ -4225,13 +3695,6 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "insert into bdBloqueoAgenda(fecha, nombre, nota, idTercero, horas) values (?,?,?,?,?);";
         ok = Agregar_Registro(new Object[]{fecha, nombre, nota, idTercero, horas}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarTarjetas(String nombre, String comision) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTarjetas(franquisia, comision) values (?,?);";
-        ok = Agregar_Registro(new Object[]{nombre, comision}, null, instruccion_sql);
         return ok;
     }
 
@@ -4513,13 +3976,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarArticulo(String nombre, String tipo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdArticulos (nombreArticulo, tipo, estado) values (?,?,?);";
-        ok = Agregar_Registro(new Object[]{nombre, tipo, "ACTIVO"}, null, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarServicio(String nombre, String dias) {
         boolean ok = false;
         String instruccion_sql = "insert into bdListadoOrden (nombre, dias) values (?,?);";
@@ -4557,19 +4013,9 @@ public class SQL {
 
     public boolean agregarBaseCuadreDeCaja(Object[] datos, Object[] valores) {
         boolean ok = false;
-        String instruccion_sql = "insert into bdBaseCuadreCaja(terminal, usuario, fecha, activo, 50mil, 20mil, 10mil, 5mil, 2mil, 1mil, "
-                + "1000pesos, 500pesos, 200pesos, 100pesos, 50pesos, total) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+        String instruccion_sql = "insert into bdBaseCuadreCaja(terminal, usuario, fecha, activo, idCuadre, total) values (?,?,?,?,?,?);";
         ok = Agregar_Registro(datos, valores, instruccion_sql);
         return ok;
-    }
-
-    public Object[][] getTarjetas() {
-        String colName[] = {
-            "franquisia", "comision"};
-        String origen = " bdTarjetas";
-        Object dtDatos[][] = getDatos(colName, origen, "select franquisia, comision from bdTarjetas", "");
-
-        return dtDatos;
     }
 
     public DefaultTableModel getRegistrosCargos() {
@@ -4585,52 +4031,6 @@ public class SQL {
         return datos;
     }
 
-    public Object[][] getRegistrosPrefacturas(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "ubicacion1",
-            "referencia", "estado", "plu", "cant2", "vendedor", "cliente", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral",
-            "rango", "imei", "idProd"};
-        String origen = " factura";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, total, "
-                + "ubicacion1, referencia,estado, plu, cant2, vendedor, cliente, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, rango,"
-                + "imei, idProd from factura where factura = '" + factura + "'", " where factura = '" + factura + "'");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosPrefacturas(String factura, String terminal) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "ubicacion1",
-            "referencia", "estado", "plu", "cant2"};
-        String origen = " factura";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, total, ubicacion1, referencia,estado, plu, cant2 from factura where factura = '" + factura + "' and terminal = '" + terminal + "'", " where factura = '" + factura + "' and terminal = '" + terminal + "'");
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosCCobro(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "cliente", "vendedor",
-            "estado", "plu", "cant2", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "observacion", "estadoGeneral", "preparacion",
-            "inicio", "hasta", "cantIncremento", "cantFacturados", "fechaUltimoPago"};
-        String origen = " bdCuentaCobro ";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, "
-                + "total, cliente, vendedor, estado, plu, cant2, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, observacion, "
-                + "estadoGeneral, preparacion, inicio, hasta, cantIncremento, cantFacturados, fechaUltimoPago from bdCuentaCobro where idFactura = '" + factura + "'",
-                " where idFactura = '" + factura + "'");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosOrdenes(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "cliente", "vendedor",
-            "estado", "plu", "cant2", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "observacion", "estadoGeneral", "placaReal"};
-        String origen = " ordenServicio";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, "
-                + "total, cliente, vendedor, estado, plu, cant2, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, observacion, "
-                + "estadoGeneral, placaReal from ordenServicio where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
-        return dtDatos;
-    }
-
     public Object[][] getRegistrosTraslados(String factura) {
         String colName[] = {
             "Id", "producto", "Descripcion", "cantidad", "lista", "imeil", "destino", "BodegaDestino", "lote"
@@ -4643,23 +4043,10 @@ public class SQL {
 
 //    public Object[][] getRegistrosOrdenes1(String factura) {
 //        String colName[] = {
-//            "idFactura", "producto", "descripcion", "cantidad", "lista", "rango", "terminos", "notaAnulacion", "diasGarantia", "cliente", "estadoGeneral"
 //        };
 //        String origen = " ordenServicio";
-//        Object dtDatos[][] = getDatos(colName, origen, "select  idFactura, producto, descripcion, cantidad, lista, rango, terminos, notaAnulacion, diasGarantia, cliente, estadoGeneral "
-//                + " from ordenServicio where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
 //        return dtDatos;
 //    }
-    public Object[][] getRegistrosOrdenes1() {
-        String colName[] = {
-            "idFactura", "producto", "descripcion", "cantidad", "lista", "rango", "terminos", "notaAnulacion", "estadoGeneral"
-        };
-        String origen = " ordenServicio";
-        Object dtDatos[][] = getDatos(colName, origen, "select  idFactura, producto, descripcion, cantidad, lista, rango, terminos, notaAnulacion, estadoGeneral"
-                + " from ordenServicio ", "");
-        return dtDatos;
-    }
-
     public Object[][] getExamenesRealizados(String consulta) {
         String colName[] = {
             "cup", "nombre", "precio"};
@@ -4668,34 +4055,13 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getRegistrosPrefacturasTerminal(String factura, String terminal) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "ubicacion1", "referencia", "estado", "plu", "cant2", "anulada"};
-        String origen = " factura";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, total, ubicacion1, referencia,estado, plu, cant2, anulada from factura where idFactura = '" + factura + "' and terminal = '" + terminal + "'", " where idFactura = '" + factura + "' and terminal = '" + terminal + "'");
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosPrePedidos(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "ubicacion1",
-            "referencia", "estado", "plu", "cant2", "preparacion", "rango", "idProd"};
-        String origen = " pedidos";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva,"
-                + " iva, total, ubicacion1, referencia,estado, plu, cant2, preparacion, rango, idProd from pedidos where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
-
-        return dtDatos;
-    }
-
     public Object[][] getDatosNc(String id) {
         String colName[] = {
             "factura", "SumaNc", "total"
         };
-        String origen = " ConsultaNc";
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, SumaNc, total from ConsultaNc where factura2 = '" + id + "'; ", " where factura2 = '" + id + "'");
-
-        return dtDatos;
+        return consultarFilas(colName, "SELECT d.factura AS factura, SUM(n.valor) AS SumaNc, d.totalGeneral AS total "
+                + "FROM bdnc n INNER JOIN bdDocumentos d ON d.factura = n.factura AND " + ConsultaCartera.FACTURAS + " "
+                + "WHERE d.factura = ? GROUP BY d.factura, d.totalGeneral", id);
     }
 
     public Object[][] getMesasOcupadas() {
@@ -4706,22 +4072,6 @@ public class SQL {
         String origen = " bdMesas ";
         Object dtDatos[][] = getDatos(colName, origen, "select nombre, estado from bdMesas "
                 + "where estado = 'OCUPADO'; ", " where estado = 'OCUPADO'; ");
-        return dtDatos;
-    }
-
-    public Object[][] getDatosProductosGrupo(String grupo, Boolean conImpuestos) {
-
-        String pvp = "L1";
-        if (!conImpuestos) {
-            pvp = "pvp";
-        }
-
-        String colName[] = {
-            "Codigo", "Descripcion", "Grupo", pvp, "idSistema"
-        };
-        String origen = " productos1 ";
-        Object dtDatos[][] = getDatos(colName, origen, "select Codigo, Descripcion, Grupo, " + pvp + ", idSistema from productos1 "
-                + "where Grupo = '" + grupo + "' and activo = false ; ", " where Grupo = '" + grupo + "' and activo = false ");
         return dtDatos;
     }
 
@@ -4744,18 +4094,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getDatosProductosUnificados(String id) {
-        String colName[] = {
-            "productoUnificado", "Descripcion", "referencia", "L1", "fisico", "ubicacion1", "Codigo"
-        };
-        String origen = " conProductosUnificados ";
-//        System.out.println("select productoUnificado, Descripcion,referencia,L1,fisico,ubicacion1 from conProductosUnificados where productoPadre = '" + id + "'");
-        Object dtDatos[][] = getDatos(colName, origen, "select productoUnificado, Descripcion, referencia,"
-                + "L1,fisico,ubicacion1, Codigo from conProductosUnificados where productoPadre = '" + id + "'; ", " where productoPadre = '" + id + "'");
-
-        return dtDatos;
-    }
-
     // CONSULTA DE LOS PAGOS A PROVEEDORES -----------------------------------------------------
     public DefaultTableModel getRegistrosCxp() {
         String columNames[] = {
@@ -4768,9 +4106,9 @@ public class SQL {
         Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select ingreso, tipo, proveedor, nombre, "
                 + "fechaFactura,fechaVencimiento,valor, saldo, edadCartera, estadoVenc from ").append(origen).toString());
 
-        for (int i = 0; i < dtDatos.length; i++) {
-            String aux = dtDatos[i][1].toString();
-            dtDatos[i][1] = aux.replace("FACT-", "");
+        for (Object[] dtDato : dtDatos) {
+            String aux = dtDato[1].toString();
+            dtDato[1] = aux.replace("FACT-", "");
         }
 
         DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
@@ -4783,12 +4121,16 @@ public class SQL {
 
     //Obtener el estado de una cuenta(Anulada o no anulada)
     public boolean getDocumentoAnulado(String tabla, String condicion) {
+
         String instruccion_sql = "select anulada from " + tabla + " " + condicion + " ; ";
+        System.out.println("consulta completa: " + instruccion_sql);
+
         //columnas de la tabla que se
         String[] colName = {"anulada"};
         boolean[] cadena = {true};
         //se realiza la consulta
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
+        System.out.println("respuesta: " + data[0].toString());
         if (data[0].toString().equals("0")) {
             return false;
         } else {
@@ -4892,23 +4234,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getProductosAjuste(String ajuste) {
-        String colName[] = {
-            "producto", "cantidad", "idProd"
-        };
-        String origen = " bdTrasladosProd";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, cantidad, idProd FROM bdTrasladosProd where traslado = '" + ajuste + "'", " where traslado = '" + ajuste + "'");
-        return dtDatos;
-    }
-
-    public String tipoAjuste(String factura) {
-        String instruccion_sql = "select origen from bdTraslados where id = '" + factura + "'; ";
-        String[] colName = {"origen"};
-        boolean[] cadena = {true};
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data[0].toString();
-    }
-
     //    OBTENGO LOS REGISTROS DE LA CONSULTA DE PAGOS
     public Object[][] getRegistrosPagos(String ingreso) {
 
@@ -4957,17 +4282,11 @@ public class SQL {
     }
 
     public boolean usuarioActivo(String estado, String terminal, String usuario) {
-        boolean ok = false;
-        String instruccion_sql = "update bdUsuario set estado=?,terminal=? WHERE usuario='" + usuario + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", estado, terminal}, null, instruccion_sql);
-        return ok;
+        return new Dao.Configuraciones.DaoUsuarios().actualizarEstadoSesion(usuario, estado, terminal);
     }
 
     public boolean usuarioActivo(String estado, String terminal) {
-        boolean ok = false;
-        String instruccion_sql = "update bdUsuario set estado=?,terminal=? WHERE usuario='" + Instancias.getInstancias().getUsuario() + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", estado, terminal}, null, instruccion_sql);
-        return ok;
+        return usuarioActivo(estado, terminal, Instancias.getInstancias().getUsuario());
     }
 
     public Object[][] getUsuarioPlaca(String usuario) {
@@ -4984,40 +4303,6 @@ public class SQL {
         String instruccion_sql = "update bdProductos set ponderado=? WHERE Codigo='" + producto + "' ;";
         ok = Actualizar_Registro(null, new Object[]{ponderado}, instruccion_sql);
 
-        return ok;
-    }
-
-//    public boolean actualizarInventario(String producto, String inv) {
-//        boolean ok = false;
-//        String instruccion_sql = "update bdProductos set inventario=? WHERE Codigo='" + producto + "' ;";
-//        ok = Actualizar_Registro(null, new Object[]{inv}, instruccion_sql);
-//        return ok;
-//    }
-    public boolean devolucionTraslado(String traslado, String idProd, String dev, String campo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdTrasladosBodegasProd set estado=?, " + campo + "=? WHERE idProd = '" + idProd + "' and traslado = '" + traslado + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", "FINALIZADO", dev}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean devolucionTraslado1(String traslado, String prod, String dev, String campo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdTrasladosBodegasProd set estado=?, " + campo + "=? WHERE producto = '" + prod + "' and traslado = '" + traslado + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", "FINALIZADO", dev}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean anulacionPrestamo(String traslado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdTrasladosBodegas set tipo=? WHERE Id = '" + traslado + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", "ANULADO"}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean devolucionTraslado(String ingreso, String tipo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdTrasladosBodegas set devolucion=?, estado=?, tipo=? WHERE Id='" + ingreso + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", metodosGenerales.fecha(), "FINALIZADO", tipo}, null, instruccion_sql);
         return ok;
     }
 
@@ -5050,18 +4335,6 @@ public class SQL {
         return data[0].toString();
     }
 
-    public String getTotalRecogida(String fecha, String usuario) {
-        boolean ok = false;
-        String instruccion_sql = "select suma from conRecogidaParcial where usuario = '" + usuario + "' and " + fecha + ";";
-        String[] colName = {"suma"};
-        boolean[] cadena = {true};
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        if (data[0] == null) {
-            return "0";
-        }
-        return data[0].toString();
-    }
-
     public boolean desactivarBasesDeCaja(String fecha, String usuario) {
         boolean ok = false;
         String instruccion_sql = "update bdBaseCuadreCaja set activo=? "
@@ -5091,18 +4364,6 @@ public class SQL {
         String instruccion_sql = "update bdBaseCuadreCaja set idCuadre = ? where fecha = '" + fecha + "' ;";
         ok = Actualizar_Registro(new Object[]{"", cuadre}, null, instruccion_sql);
         return ok;
-    }
-
-    public String getTotalBaseCuadreCaja(String fecha, String usuario) {
-        boolean ok = false;
-        String instruccion_sql = "select suma from conBaseCuadreCaja where usuario = '" + usuario + "' and " + fecha + ";";
-        String[] colName = {"suma"};
-        boolean[] cadena = {true};
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        if (data[0] == null) {
-            return "0";
-        }
-        return data[0].toString();
     }
 
     public String getIngresoCxp(String factura) {
@@ -5173,6 +4434,18 @@ public class SQL {
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
         ndPrestamo nodo = metodos.llenarPrestamo(data);
         return nodo;
+    }
+
+    public String getContratoCreditoFactura(String factura) {
+        String instruccion_sql = "select contrato from bdPrestamo where factura = '" + factura.replace("'", "''") + "' limit 1;";
+        String[] colName = {"contrato"};
+        boolean[] cadena = {true};
+        try {
+            Object[] data = GetRegistro(colName, cadena, instruccion_sql);
+            return data[0] == null ? "" : data[0].toString().trim();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     public boolean agregarGrupo(String codigo, String nombre, String imagen, boolean descuento, boolean visualizar, String arancel) {
@@ -5448,48 +4721,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarBanco(Object[] dato, Object[] dato1) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdBancos(nombre, tipo, numero, descripcion, fecha, usuario, monto)"
-                + " values(?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(dato, dato1, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarMovimientoBanco(Object[] dato, Object[] dato1) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdMovimientosBancos(Id, cuenta, numero, nota, usuario, fecha, tipo, recibo, hora, nombreDoc, "
-                + "saldoActual, valorMovimiento, saldoFinal)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(dato, dato1, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarMovimientoBancoPendiente(Object[] dato, Object[] dato1) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdMovimientosBancosPendientes(nota, usuario, fecha, tipo, valorMovimiento)"
-                + " values(?,?,?,?,?);";
-        ok = Agregar_Registro(dato, dato1, instruccion_sql);
-        return ok;
-    }
-
-    public ndEgreso getDatosEgreso(String id) {
-        String instruccion_sql = "select Id, nit, razon, telefono, direccion,total,subtotal,iva, cred1, cred2, deb1, deb2,cheque, banco, efectivo, "
-                + "fecha, documento,usuario,terminal,estado,tipo, ingresoAsociado, egreso, modeloContable "
-                + "from bdEgreso where Id = '" + id + "' or egreso = '" + id + "'  ;";
-        //columnas de la tabla que se        
-        String[] colName = {"Id", "nit", "razon", "telefono", "direccion", "total", "subtotal", "iva", "cred1", "cred2", "deb1", "deb2",
-            "cheque", "banco", "efectivo", "fecha", "documento", "usuario", "terminal", "estado", "tipo", "ingresoAsociado", "egreso", "modeloContable"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-//        System.out.println(instruccion_sql);
-        ndEgreso nodo = metodos.llenarEgreso(data);
-
-        return nodo;
-    }
-
     public boolean agregarNotasCredito(ndNotasCredito nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdNotasCredito(factura, producto, cantidad, NC,descripcion,plu,cant2,estado, porcIva, tercero, "
@@ -5501,19 +4732,10 @@ public class SQL {
 
     public boolean eliminarProductoUnificado(String prod, String prod2) {
         boolean ok = false;
-        ok = eliminar_registro("bdProductosUnificados", "productoPadre='" + prod + "' AND productoUnificado='" + prod2 + "'");
+        ok = eliminar_registro("bdProductosUnificados", "productoPadre = ? AND productoUnificado = ?", prod, prod2);
         return ok;
     }
 
-//    public Object[][] getRegistrosPreventa(String factura) {
-//        String colName[] = {
-//            "producto", "Descripcion", "lista", "cantidad", "subtotal", "descuento", "porIva", "valIva", "total"
-//        };
-//        String origen = " conPreventa";
-//        Object dtDatos[][] = getDatos(colName, origen, "select producto, Descripcion, lista, cantidad, subtotal, descuento, porIva, valIva, total from conPreventa where factura = '" + factura + "'", " where factura = '" + factura + "'");
-//
-//        return dtDatos;
-//    }
     public Object[][] getNotasCredito(String tipo) {
 
         String colName[] = {
@@ -5523,17 +4745,6 @@ public class SQL {
         String origen = " bdNotasCredito";
         Object dtDatos[][] = getDatos(colName, origen, "select factura, producto, cantidad, NC,descripcion,plu,cant2,estado, porcIva, tercero, preparacion, conseMesa, lista, descuento, total, "
                 + "iva, subtotal, utilidad, porcDescuento, utilidad1 FROM bdNotasCredito where NC = '" + tipo + "' ", " where NC = '" + tipo + "'");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosFactura(String condicion) {
-        String colName[] = {
-            "tipo", "factura", "fechaFactura", "cliente", "nombre", "Id", "terminal"
-        };
-        String origen = " factura ";
-//        System.out.println("select 'Factura' as tipo, factura, fechaFactura,cliente,nombre,Id,terminal from factura " + condicion);
-        Object dtDatos[][] = getDatos(colName, origen, "select 'Factura' as tipo, factura, fechaFactura,cliente,nombre,Id,terminal from factura " + condicion, condicion);
-
         return dtDatos;
     }
 
@@ -5563,345 +4774,11 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "insert into bdAbonos(id, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
                 + "comprobante, cotizacion, anula, anulada, credito, cxc, usuario, observacion, fechaAlerta, terminal, estado, factura, resolucion, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, modeloContable, efectivo, nc, cheque, targeta, total, descuentos, iva, subtotal, rtIva, "
+                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, tipoComprobante, efectivo, nc, cheque, targeta, total, descuentos, iva, subtotal, rtIva, "
                 + "rtIca, rtFuente, otros, devuelta, copago)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosAbonos(nodo), metodos.pasarValoresGarantia(nodo), instruccion_sql);
         return ok;
-    }
-
-    public boolean agregarFactura(ndFactura nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdFactura(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, preparacion, "
-                + "turno, franquisia, comision, imei, lote, idProd, mesFacturado, porcPropina, idCosteo, hora, sisteCredito, bodega, modeloContable, efectivoGeneral, "
-                + "ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, "
-                + "ivaGeneral, subtotalGeneral, rtIva, rtIca, rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad, porcDescuento, "
-                + "cant2, porcIva, utilidad1, impuesto, impoGeneral, valorComision, totalFacturaComision, tarjetaCredito, totalPropina, porcImpo, impoconsumo, costo)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
-                + "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosFactura(nodo), metodos.pasarValoresFactura(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarOServicio1(ndOServicio1 nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdOServicio1(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, preparacion, bodega, "
-                + "efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, rtIva, rtIca, "
-                + "rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad, porcDescuento, cant2, porcIva, utilidad1)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosOServicio1(nodo), metodos.pasarValoresOServicio1(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarCuentaCobro(ndCongelada nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdCuentaCobro(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, preparacion, inicio, "
-                + "hasta, cantIncremento, bodega, efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, rtIva, rtIca, "
-                + "rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad, porcDescuento, cant2, porcIva, utilidad1, "
-                + "impoconsumoGeneral, porcImpo, impoconsumo)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
-                + "?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosCongelada(nodo), metodos.pasarValoresCongelada(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarCongelada(ndCongelada nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdCongelada(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, "
-                + "preparacion, turno, imei, idProd, bodega, efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, "
-                + "subtotalGeneral, rtIva, rtIca, rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad,"
-                + "porcDescuento, cant2, porcIva, utilidad1, impoconsumoGeneral, porcImpo, impoconsumo)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?"
-                + ",?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosCongelada(nodo), metodos.pasarValoresCongelada(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarPlanSepare(ndPlanSepare nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdPlanSepare(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, "
-                + "preparacion, imei, idProd, bodega, efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, rtIva, rtIca, "
-                + "rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad, porcDescuento, cant2, porcIva, utilidad1)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
-                + "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosPlanSepare(nodo), metodos.pasarValoresPlanSepare(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarPedido(ndPedido nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdPedido(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, preparacion, bodega, "
-                + "idProd, detalle, efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, rtIva, rtIca, "
-                + "rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad, porcDescuento, cant2, porcIva, utilidad1)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosPedido(nodo), metodos.pasarValoresPedido(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarCotizacion(ndCotizacion nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdCotizacion(idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
-                + "comprobante, cotizacion, anulada, anula, credito, cxc, usuario, observacion, anulada1, anula1, credito1, cxc1, usuario1, "
-                + "fechaAlerta, terminal, estadoGeneral, estado2, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, placa, "
-                + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, producto, NC, concepto, descripcion, plu, estado, tercero, preparacion, bodega,  "
-                + "efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, rtIva, rtIca, "
-                + "rtFuente, otros, devuelta, copago, lista, cantidad, descuento, total, iva, subtotal, utilidad, porcDescuento, cant2, porcIva, utilidad1)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosCotizacion(nodo), metodos.pasarValoresCotizacion(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public ndFactura getDatosFactura(String id) {
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, impuesto, turno, impoGeneral, franquisia, comision, "
-                + "valorComision, totalFacturaComision, imei, lote, idProd, mesFacturado, tarjetaCredito, totalPropina, porcPropina, idCosteo, hora, "
-                + "porcImpo, impoconsumo, sisteCredito, bodega, costo, modeloContable from bdFactura where factura = '" + id + "'; ";
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "impuesto", "turno", "impoGeneral", "franquisia", "comision", "valorComision", "totalFacturaComision",
-            "imei", "lote", "idProd", "mesFacturado", "tarjetaCredito", "totalPropina", "porcPropina", "idCosteo", "hora", "porcImpo", "impoconsumo",
-            "sisteCredito", "bodega", "costo", "modeloContable"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, false, true, true, true};
-
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        ndFactura nodo = metodos.llenarFactura(data);
-        return nodo;
-    }
-
-    public ndOServicio1 getDatosOServicio1(String id) {
-
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, bodega from bdOServicio1 where idFactura = '" + id + "'; ";
-
-        //columnas de la tabla que se
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "bodega"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndOServicio1 nodo = metodos.llenarOServicio1(data);
-
-        return nodo;
-    }
-
-    public ndPlanSepare getDatosPlanSepare(String id) {
-
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, imei, idProd, bodega from bdPlanSepare where idFactura = '" + id + "'; ";
-
-        //columnas de la tabla que se
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "imei", "idProd", "bodega"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndPlanSepare nodo = metodos.llenarPlanSepare(data);
-
-        return nodo;
-    }
-
-    public ndCongelada getDatosCuentaCobro(String id) {
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, inicio, hasta, cantIncremento, impoconsumoGeneral, porcImpo, "
-                + "impoconsumo, bodega from bdCuentaCobro where idFactura = '" + id + "'; ";
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "inicio", "hasta", "cantIncremento", "impoconsumoGeneral", "porcImpo", "impoconsumo", "bodega"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        ndCongelada nodo = metodos.llenarCongelada(data);
-        return nodo;
-    }
-
-    public ndCongelada getDatosCongelada(String id) {
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, turno, imei, idProd, impoconsumoGeneral, porcImpo, impoconsumo,"
-                + "bodega from bdCongelada where idFactura = '" + id + "'; ";
-
-        //columnas de la tabla que se
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "turno", "imei", "idProd", "impoconsumoGeneral", "porcImpo", "impoconsumo", "bodega"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndCongelada nodo = metodos.llenarCongelada(data);
-
-        return nodo;
-    }
-
-    public ndCongelada getDatosCongelada1(String id) {
-
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, turno, imei, idProd, impoconsumoGeneral, porcImpo, impoconsumo, "
-                + "bodega from bdCongelada where conseMesa = '" + id + "'; ";
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "turno", "imei", "idProd", "impoconsumoGeneral", "porcImpo", "impoconsumo", "bodega"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndCongelada nodo = metodos.llenarCongelada(data);
-
-        return nodo;
-    }
-
-    public ndPedido getDatosPedido(String id) {
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, bodega, idProd, detalle from bdPedido where idFactura = '" + id + "'; ";
-
-        //columnas de la tabla que se
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "bodega", "idProd", "detalle"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndPedido nodo = metodos.llenarPedido(data);
-        return nodo;
-    }
-
-    public ndCotizacion getDatosCotizacion(String id) {
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, bodega from bdCotizacion where idFactura = '" + id + "'; ";
-
-        //columnas de la tabla que se
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "bodega"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndCotizacion nodo = metodos.llenarCotizacion(data);
-
-        return nodo;
     }
 
     public ndGarantia getDatosAbonos(String id) {
@@ -5909,54 +4786,19 @@ public class SQL {
         String instruccion_sql = "select id, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivo, nc, cheque, targeta, comprobante, "
                 + "cotizacion, anula, anulada, credito, total, descuentos, iva, subtotal, cxc, usuario, rtIva, rtIca, rtFuente, otros, "
                 + "observacion,fechaAlerta,terminal,devuelta,estado,factura, resolucion,copago, placa, garantia, diasGarantia, rango, terminos, "
-                + "notaAnulacion, conseMesa, modeloContable from bdAbonos where id = '" + id + "' or factura = '" + id + "'; ";
+                + "notaAnulacion, conseMesa, tipoComprobante from bdAbonos where id = '" + id + "' or factura = '" + id + "'; ";
 
         //columnas de la tabla que se
         String[] colName = {"id", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivo", "nc", "cheque",
             "targeta", "comprobante", "cotizacion", "anula", "anulada", "credito", "total", "descuentos", "iva", "subtotal", "cxc",
             "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "fechaAlerta", "terminal", "devuelta", "estado", "factura",
-            "resolucion", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "modeloContable"};
+            "resolucion", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "tipoComprobante"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true,
             true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
         //se realiza la consulta
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
 
         ndGarantia nodo = metodos.llenarAbonos(data);
-
-        return nodo;
-    }
-
-    public ndFactura getDatosCajaTerminal(String id) {
-
-        String instruccion_sql = "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion, impuesto, turno, impoGeneral, franquisia, comision, "
-                + "valorComision, totalFacturaComision, imei, lote, idProd, mesFacturado, tarjetaCredito, totalPropina, porcPropina, idCosteo, hora,"
-                + "porcImpo, impoconsumo, sisteCredito, bodega, costo, modeloContable "
-                + "from bdFactura where factura = '" + id + "'; ";
-
-        String[] colName = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion", "impuesto", "turno", "impoGeneral", "franquisia", "comision", "valorComision", "totalFacturaComision",
-            "imei", "lote", "idProd", "mesFacturado", "tarjetaCredito", "totalPropina", "porcPropina", "idCosteo", "hora", "porcImpo", "impoconsumo",
-            "sisteCredito", "bodega", "costo", "modeloContable"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, false, true,
-            true, true, true, true, true, true, false, true, false, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, false, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndFactura nodo = metodos.llenarFactura(data);
 
         return nodo;
     }
@@ -5972,22 +4814,6 @@ public class SQL {
                 + "gastosManuales, abonosCartera, abonosSepare, ventasDomi, itemDomi, propinas, sisteCredito)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosCaja(nodo), metodos.pasarValoresCaja(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarOServicio(ndOServicio nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdOServicio(id, placa, tipo, modelo, numeroChasis, fechaCompra, marca, km, numeroMotor, color, problema)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosOServicio(nodo), null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarOServicio(ndOServicio nodo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdOServicio set placa=?, tipo=?, modelo=?, numeroChasis=?, fechaCompra=?, marca=?, km=?, numeroMotor=?, color=?, problema=? "
-                + " where id='" + nodo.getId() + "' ;";
-        ok = Actualizar_Registro(metodos.pasarDatosOServicio(nodo), null, instruccion_sql);
         return ok;
     }
 
@@ -6073,16 +4899,6 @@ public class SQL {
         return datos;
     }
 
-    public boolean agregarModificacionesPedido(String idModificaciones, String idFactura, String idProducto, String cantVieja,
-            String cantNueva, String obv, String fecha, String usuario) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdModificacionesPedido (idModificacionesPedido, idFactura, idProducto, cantVieja, cantNueva, "
-                + "observaciones, fecha, usuario) "
-                + "values (?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{idModificaciones, idFactura, idProducto, cantVieja, cantNueva, obv, fecha, usuario}, null, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarTalla(String talla) {
         boolean ok = false;
         String instruccion_sql = "insert into bdTalla (nombre) values (?);";
@@ -6133,25 +4949,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarProdCosteo(String prod, String cant, String cod, String us, String desc, String plu, String cant2, Boolean cambio) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdDisCosteo(producto, cantidad, codigo, usuario, plu, cantidad2, descripcion, opcionCambio)"
-                + " values(?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{prod, cant, cod, us, plu, cant2, desc, cambio}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarVerificarFactura(String factura, String cliente, String fact, String terminal, BigDecimal total, String fechaFactura,
-            String fechaVence, String fechaAlerta, String vendedor, String consecutivo, String placa, String turno) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdVerificadorFacturas(idFactura, cliente, factura, terminal, fechaFactura, fechaVencimiento, "
-                + "fechaAlerta, vendedor, consecutivo, placa, turno, total)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{factura, cliente, fact, terminal, fechaFactura, fechaVence, fechaAlerta,
-            vendedor, consecutivo, placa, turno}, new Object[]{total}, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarFormaPago(String id, String factura, String idFormaPago, String formaPago, BigDecimal valor, String relacion, String fecha,
             String hora, String usuario) {
         boolean ok = false;
@@ -6187,22 +4984,6 @@ public class SQL {
 
         ok = Agregar_Registro(new Object[]{egreso, codigo}, null, instruccion_sql);
         return ok;
-    }
-
-    public String getNombreClienteFactura(String factura) {
-        System.out.println("lo ultimo: " + factura);
-        String instruccion_sql = "SELECT bdTerceros.nombre FROM bdFactura JOIN bdTerceros ON bdFactura.cliente = bdTerceros.IdSistema "
-                + "WHERE bdFactura.factura = '" + factura + "' GROUP BY bdTerceros.nombre; ";
-        //columnas de la tabla que se
-        String[] colName = {"nombre"};
-        boolean[] cadena = {true};
-
-        try {
-            System.out.println("Nombre retornado: " + GetRegistro(colName, cadena, instruccion_sql)[0].toString());
-            return GetRegistro(colName, cadena, instruccion_sql)[0].toString();
-        } catch (Exception e) {
-            return "Sin_nombre";
-        }
     }
 
     public String getIDPago(String factura, String tipo) {
@@ -6350,73 +5131,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarProducto(ndProducto nodo, String tabla) {
-        boolean ok = false;
-        String instruccion_sql = "insert into " + tabla + " (idSistema, codigo, codigoBarras, Descripcion, Grupo, Sub_grupo, Proveedor, Usuario, unidad, "
-                + "referencia, ubicacion1,descripcion2,ubicacion2,cantidad2,descripcion3,ubicacion3,cantidad3,descripcion4,ubicacion4,cantidad4, "
-                + "descripcion5,ubicacion5,cantidad5, descripcion6,ubicacion6,cantidad6, descripcion7,ubicacion7, cantidad7, descripcion8,ubicacion8,"
-                + "cantidad8, plu2,plu3,plu4,plu5, plu6, plu7, plu8, terminal, claseBuscador, manejaInventario, porcentaje, compras, ventas, nc, "
-                + "ajusteEntrada, ajusteSalida, planSepare, pedidos, anulacion, inventarioInicial, ajusteInventario, fisicoInventario, armado, costeo,"
-                + "ordenServicio, congelada, trasladoBod, trasladoInternoEntrada, trasladoInternoSalida, impoconsumo, descripcionIngles, cubicaje, peso,"
-                + "codContable, codArancel, tipoProducto, cantMedida, marca, tipoProd, enTransito, codigo2, codigo3, codigo4, codigo5, codigo6, codigo7,"
-                + "codigo8, lenteMarco, adesivo, color, empaque, composicion, rmb, indVentas, descripcionLarga, notaDebito, IVA, L1, L2, L3, L4, L5, L6, L7, L8, minimo, "
-                + "costo, minima, maxima, IVAC, ponderado, impoconsumoVenta, impoconsumoCompra)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
-                + "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosProducto(nodo), metodos.pasarValoresProducto(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarProducto(ndProducto nodo, String tabla) {
-        boolean ok = false;
-        String instruccion_sql = "update " + tabla + " set codigo=?, codigoBarras=?, Descripcion=?, Grupo=?, Sub_grupo=?, Proveedor=?, Usuario=?, unidad=?, referencia=?, "
-                + "ubicacion1=?, descripcion2=?, ubicacion2=?, cantidad2=?, "
-                + "descripcion3=?, ubicacion3=?, cantidad3=?, descripcion4=?, ubicacion4=?, cantidad4=?, "
-                + "descripcion5=?, ubicacion5=?, cantidad5=?, descripcion6=?, ubicacion6=?, cantidad6=?, "
-                + "descripcion7=?, ubicacion7=?, cantidad7=?, descripcion8=?, ubicacion8=?, cantidad8=?, "
-                + "plu2=?, plu3=?, plu4=?, plu5=?, plu6=?, plu7=?, plu8=?, terminal=?, claseBuscador=?, manejaInventario=?, porcentaje=?, compras=?, ventas=?, nc=?, "
-                + "ajusteEntrada=?, ajusteSalida=?, planSepare=?, pedidos=?, anulacion=?, inventarioInicial=?, ajusteInventario=?, fisicoInventario=?, "
-                + "armado=?, costeo=?, ordenServicio=?, congelada=?, trasladoBod=?, trasladoInternoEntrada=?, trasladoInternoSalida=?, impoconsumo=?, "
-                + "descripcionIngles=?, cubicaje=?, peso=?, codContable=?, codArancel=?, tipoProducto=?, cantMedida=?, marca=?, tipoProd=?, enTransito=?, "
-                + "codigo2=?, codigo3=?, codigo4=?, codigo5=?, codigo6=?, codigo7=?, codigo8=?, lenteMarco=?, adesivo=?, color=?, empaque=?, composicion=?, rmb=?, indVentas=?, "
-                + "descripcionLarga=?, notaDebito=?, IVA=?, L1=?, L2=?, L3=?, L4=?, L5=?, L6=?, L7=?, L8=?, minimo=?, costo=?, minima=?, maxima=?, IVAC=?, ponderado=?, impoconsumoVenta=?, "
-                + "impoconsumoCompra=? where idSistema ='" + nodo.getIdSistema() + "' ;";
-        ok = Actualizar_Registro(metodos.pasarDatosProducto(nodo), metodos.pasarValoresProducto(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public ndProducto getDatosProducto(String cod, String tabla) {
-        String instruccion_sql = "select idSistema, codigo, codigoBarras, Descripcion, Grupo, Sub_grupo, Proveedor, IVA, L1, L2, L3, L4, L5, L6, L7, L8, Usuario, minimo, unidad, "
-                + "referencia,costo,minima, maxima,ubicacion1,descripcion2,ubicacion2,cantidad2,descripcion3,ubicacion3,cantidad3, descripcion4, ubicacion4,"
-                + "cantidad4, descripcion5, ubicacion5, cantidad5, descripcion6, ubicacion6, cantidad6, descripcion7, ubicacion7, cantidad7, descripcion8, "
-                + "ubicacion8, cantidad8, plu2, plu3, plu4, plu5, plu6, plu7, plu8, IVAC, ponderado, terminal, inventario, claseBuscador, manejaInventario, "
-                + "porcentaje, compras, ventas, nc, ajusteEntrada, ajusteSalida, planSepare, pedidos, anulacion, inventarioInicial, ajusteInventario, fisicoInventario, "
-                + "armado, costeo, ordenServicio, congelada, trasladoBod, trasladoInternoEntrada, trasladoInternoSalida, impoconsumo, descripcionIngles, cubicaje, peso, codContable, "
-                + "codArancel, tipoProducto, cantMedida, marca, tipoProd, enTransito, codigo2, codigo3, codigo4, codigo5, codigo6, codigo7, codigo8, lenteMarco, "
-                + "adesivo, color, empaque, composicion, rmb, indVentas, impoconsumoVenta, impoconsumoCompra, descripcionLarga, notaDebito from " + tabla + " where Codigo = '" + cod + "' OR codigoBarras = '" + cod + "' "
-                + " OR idSistema = '" + cod + "' OR codigo2 = '" + cod + "' OR codigo3 = '" + cod + "' OR codigo4 = '" + cod + "' "
-                + " OR codigo5 = '" + cod + "' OR codigo6 = '" + cod + "' OR codigo7 = '" + cod + "' OR codigo8 = '" + cod + "' ;";
-//                + "from " + tabla + " where Codigo = '" + cod + "' OR (codigoBarras = '" + cod + "' and codigoBarras <> '') OR idSistema = '" + cod + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"idSistema", "codigo", "codigoBarras", "Descripcion", "Grupo", "Sub_grupo", "Proveedor", "IVA", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "Usuario", "minimo",
-            "unidad", "referencia", "costo", "minima", "maxima", "ubicacion1", "descripcion2", "ubicacion2", "cantidad2", "descripcion3", "ubicacion3",
-            "cantidad3", "descripcion4", "ubicacion4", "cantidad4", "descripcion5", "ubicacion5", "cantidad5", "descripcion6", "ubicacion6", "cantidad6",
-            "descripcion7", "ubicacion7", "cantidad7", "descripcion8", "ubicacion8", "cantidad8", "plu2", "plu3", "plu4", "plu5", "plu6", "plu7", "plu8",
-            "IVAC", "ponderado", "terminal", "inventario", "claseBuscador", "manejaInventario", "porcentaje", "compras", "ventas", "nc", "ajusteEntrada",
-            "ajusteSalida", "planSepare", "pedidos", "anulacion", "inventarioInicial", "ajusteInventario", "fisicoInventario", "armado", "costeo", "ordenServicio", "congelada",
-            "trasladoBod", "trasladoInternoEntrada", "trasladoInternoSalida", "impoconsumo", "descripcionIngles", "cubicaje", "peso", "codContable", "codArancel", "tipoProducto",
-            "cantMedida", "marca", "tipoProd", "enTransito", "codigo2", "codigo3", "codigo4", "codigo5", "codigo6", "codigo7", "codigo8", "lenteMarco", "adesivo",
-            "color", "empaque", "composicion", "rmb", "indVentas", "impoconsumoVenta", "impoconsumoCompra", "descripcionLarga", "notaDebito"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false,
-            false, false, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        ndProducto nodo = metodos.llenarProducto(data);
-        return nodo;
-    }
-
     public boolean agregarProceso(ndProceso nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdProceso(codigo, nombre, und, observaciones)"
@@ -6426,26 +5140,10 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarBodega(ndBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdBodegas(codigo, nombre, direccion, telefono, usuario, ciudad, abreviado, filas, columnas, tipo)"
-                + " values(?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosBodega(nodo), null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarBodega(ndBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdBodegas set nombre=?, direccion=?, telefono=?, usuario=?, ciudad=?, abreviado=?, filas=?, columnas=?, tipo=? "
-                + "where codigo = '" + nodo.getCodigo() + "' ;";
-        ok = Actualizar_Registro(metodos.pasarDatosBodega(nodo), null, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarIngreso(ndIngreso nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdIngreso(id, proveedor, fechaFactura, fechaVencimiento,"
-                + "tipo, concepto, credito, cxp, usuario,terminal, observaciones, hora, estado, bodega, modeloContable, total, descuentos, iva, "
+                + "tipo, concepto, credito, cxp, usuario,terminal, observaciones, hora, estado, bodega, tipoComprobante, total, descuentos, iva, "
                 + "subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, rtIca, efectivo, cheque, tarjeta, descFinanciero, descProntoPago)"
                 + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosIngreso(nodo), metodos.pasarValoresIngreso(nodo), instruccion_sql);
@@ -6456,38 +5154,12 @@ public class SQL {
         //LISTO
         boolean ok = false;
         String instruccion_sql = "update bdIngreso set proveedor=?, fechaFactura=?, fechaVencimiento=?,"
-                + "tipo=?, concepto=?, credito=?, cxp=?, usuario=?,terminal=?, observaciones=?, hora=?, estado=?, bodega=?, modeloContable=?, total=?, descuentos=?, iva=?, "
+                + "tipo=?, concepto=?, credito=?, cxp=?, usuario=?,terminal=?, observaciones=?, hora=?, estado=?, bodega=?, tipoComprobante=?, total=?, descuentos=?, iva=?, "
                 + "subtotal=?, rtIva=?, rtFuente=?, porRtFuente=?, impoconsumo=?, rtIca=?, efectivo=?, cheque=?, tarjeta=?, descFinanciero=?, descProntoPago=? "
                 + "where Id='" + nodo.getId() + "' ;";
 
         ok = Actualizar_Registro(metodos.pasarDatosIngreso(nodo), metodos.pasarValoresIngreso(nodo), instruccion_sql);
         return ok;
-    }
-
-    public Object[][] getProductosInvInicialKardex1(String prod) {
-        String colName[] = {
-            "producto", "total", "costo"};
-        String instruccion_sql = "select producto, total, costo from bdInventarioInicial where producto = '" + prod + "' ";
-        Object dtDatos[][] = getDatos(colName, " bdInventarioInicial ", instruccion_sql, " where producto ='" + prod + "' ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosInvInicialKardex(String prod) {
-        String colName[] = {
-            "ingreso", "cantidad", "valor", "descuento", "subtotal", "iva", "porIva", "total"};
-        String instruccion_sql = "select ingreso, cantidad, valor, descuento, subtotal, iva, porIva, total from bdCompra where producto = '" + prod + "' and ingreso = 'ING-0' ";
-        Object dtDatos[][] = getDatos(colName, " bdCompra ", instruccion_sql, " where producto ='" + prod + "'  and ingreso = 'ING-0' ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosComprasKardex(String prod) {
-        String colName[] = {
-            "ingreso", "cantidad", "valor", "descuento", "subtotal", "iva", "porIva", "total"};
-        String instruccion_sql = "select ingreso, cantidad, valor, descuento, subtotal, iva, porIva, total from bdCompra where producto = '" + prod + "' and ingreso <> 'ING-0' ";
-        Object dtDatos[][] = getDatos(colName, " bdCompra ", instruccion_sql, " where producto ='" + prod + "'  and ingreso <> 'ING-0' ");
-        return dtDatos;
     }
 
     public Object[][] getAjustesMovimientos(String prod) {
@@ -6498,21 +5170,10 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getPrestamosMovimientos(String prod) {
-        String colName[] = {
-            "Id", "origen", "tipo", "fecha", "valor", "usuario"};
-        String instruccion_sql = "select Id, origen, tipo, fecha, valor, usuario from bdTrasladosBodegas where Id = '" + prod + "' ";
-        Object dtDatos[][] = getDatos(colName, " bdTrasladosBodegas ", instruccion_sql, " where Id = '" + prod + "' ");
-        return dtDatos;
-    }
-
     public Object[][] getVentasMovimientos(String prod, Boolean estado) {
         String colName[] = {
-            "idFactura", "cliente", "nombre", "fechaFactura", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "usuario", "notaAnulacion"};
-        String instruccion_sql = "select idFactura, cliente, nombre, fechaFactura, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, "
-                + "usuario, notaAnulacion from facturacion where factura = '" + prod + "' ";
-        Object dtDatos[][] = getDatos(colName, " facturacion ", instruccion_sql, " where factura = '" + prod + "' ");
-        return dtDatos;
+            "factura", "cliente", "nombre", "fechaFactura", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "usuario", "notaAnulacion"};
+        return consultarFilas(colName, ConsultaVista.FACTURACION.consulta(ConsultaVista.FACTURACION.columnas(colName), "d.factura = ?", ""), prod);
     }
 
     public Object[][] getNotasCreditoMovimientos(String prod) {
@@ -6525,19 +5186,20 @@ public class SQL {
 
     public Object[][] getSeparesMovimientos(String fact) {
         String colName[] = {
-            "idFactura", "IdCliente", "nombre", "fechaFactura", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "usuario"};
-        String instruccion_sql = "select idFactura, IdCliente, nombre, fechaFactura, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, "
-                + "usuario from separacion where idFactura = '" + fact + "' ";
-        Object dtDatos[][] = getDatos(colName, " separacion ", instruccion_sql, " where idFactura = '" + fact + "' ");
-        return dtDatos;
+            "factura", "IdCliente", "nombre", "fechaFactura", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "usuario"};
+        return consultarFilas(colName, "SELECT d.factura AS factura, t.id AS IdCliente, t.nombre AS nombre, d.fechaFactura AS fechaFactura, "
+                + "d.subtotalGeneral AS subtotalGeneral, d.descuentoGeneral AS descuentoGeneral, d.ivaGeneral AS ivaGeneral, "
+                + "d.totalGeneral AS totalGeneral, d.usuario AS usuario "
+                + "FROM bdDocumentos d INNER JOIN bdterceros t ON t.idSistema = d.cliente "
+                + "WHERE d.tipoDocumento = 'separe' AND d.factura = ?", fact);
     }
 
     public Object[][] getCongeladasMovimientos(String fact) {
         String colName[] = {
-            "idFactura", "idCliente", "nombre", "fechaFactura", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "usuario"};
-        String instruccion_sql = "select idFactura, idCliente, nombre, fechaFactura, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, "
-                + "usuario from congeladas where idFactura = '" + fact + "' ";
-        Object dtDatos[][] = getDatos(colName, " congeladas ", instruccion_sql, " where idFactura = '" + fact + "' ");
+            "factura", "idCliente", "nombre", "fechaFactura", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "usuario"};
+        String instruccion_sql = "select factura, idCliente, nombre, fechaFactura, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, "
+                + "usuario from congeladas where factura = '" + fact + "' ";
+        Object dtDatos[][] = getDatos(colName, " congeladas ", instruccion_sql, " where factura = '" + fact + "' ");
         return dtDatos;
     }
 
@@ -6550,49 +5212,12 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getProductosCongeladaImei(String imei) {
-        String colName[] = {
-            "idFactura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
-        String instruccion_sql = "select idFactura, cantidad, lista, descuento, subtotal, iva, porcIva, total from bdCongelada "
-                + "where imei LIKE '" + imei + "%' and anulada = false ";
-        Object dtDatos[][] = getDatos(colName, " bdCongelada ", instruccion_sql, " where imei LIKE '" + imei + "%' and anulada = false  ");
-        return dtDatos;
-    }
-
-    public Object[][] getProductosVentasImei(String imei) {
-        String colName[] = {
-            "factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
-        String instruccion_sql = "select factura, cantidad, lista, descuento, subtotal, iva, porcIva, total from bdFactura where imei LIKE '" + imei + "%' and anulada = false ";
-        Object dtDatos[][] = getDatos(colName, " bdFactura ", instruccion_sql, " where imei LIKE"
-                + " '" + imei + "%' and anulada = false  ");
-
-        return dtDatos;
-    }
-
     public Object[][] getProductosNotasCreditoImei(String imei) {
         String colName[] = {
             "NC", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
         String instruccion_sql = "select NC, cantidad, lista, descuento, subtotal, iva, porcIva, total from bdNotasCredito "
                 + " where imei LIKE '" + imei + "%' ";
         Object dtDatos[][] = getDatos(colName, " bdNotasCredito ", instruccion_sql, " where imei = '" + imei + "' ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosSeparesImei(String imei) {
-        String colName[] = {
-            "factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
-        String instruccion_sql = "select factura, cantidad, lista, descuento, subtotal, iva, porcIva, total from bdPlanSepare where imei LIKE '" + imei + '%' + "' and anulada = false ";
-        Object dtDatos[][] = getDatos(colName, " bdPlanSepare ", instruccion_sql, " where imei LIKE '" + imei + '%' + "' and anulada = false  ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosVentasAnuladasImei(String imei) {
-        String colName[] = {
-            "factura", "cantidad", "lista", "descuento", "subtotal", "iva", "porcIva", "total"};
-        String instruccion_sql = "select factura, cantidad, lista, descuento, subtotal, iva, porcIva, total from bdFactura where imei LIKE '" + imei + "%' and anulada = true ";
-        Object dtDatos[][] = getDatos(colName, " bdFactura ", instruccion_sql, " where imei LIKE '" + imei + "%' and anulada = true  ");
 
         return dtDatos;
     }
@@ -6624,151 +5249,10 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getProductosPrestamos(String imei) {
-        String colName[] = {
-            "traslado", "imeil"};
-        String instruccion_sql = "select traslado, imeil from bdTrasladosBodegasProd where imeil LIKE '" + imei + "%' and estado = 'PENDIENTE' ";
-        Object dtDatos[][] = getDatos(colName, " bdTrasladosBodegasProd ", instruccion_sql, " where imeil LIKE '" + imei + "%' and estado = 'PENDIENTE' ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosAjustesKardex(String prod, String tabla, String bodega) {
-        String colName[] = {
-            "Id", "fecha", "cantidad", "lista", "total", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where producto = '" + prod + "' and (bodega = '" + bodega + "' or bodega = ''); ";
-        } else {
-            condicion = " where producto = '" + prod + "' and bodega = '" + bodega + "' ; ";
-        }
-
-        String instruccion_sql = "select Id, fecha, cantidad, lista, total, usuario from " + tabla + condicion;
-        Object dtDatos[][] = getDatos(colName, tabla, instruccion_sql, condicion);
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosAjustesKardex1(String prod, String tabla) {
-        String colName[] = {
-            "Id", "fecha", "cantidad", "lista", "total", "usuario"};
-        String instruccion_sql = "select Id, fecha, cantidad, lista, total, usuario from " + tabla + " where producto = '" + prod + "' ";
-        Object dtDatos[][] = getDatos(colName, tabla, instruccion_sql, " where producto = '" + prod + "' ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosNotaCreditoKardex(String prod, String bodega) {
-        String colName[] = {
-            "factura", "idTercero", "nombre", "fecha", "lista", "cantidad", "subtotal", "descuento", "valIva", "porIva", "total", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where producto = '" + prod + "' and (bodega = '" + bodega + "' or bodega = ''); ";
-        } else {
-            condicion = " where producto = '" + prod + "' and bodega = '" + bodega + "' ; ";
-        }
-
-        String instruccion_sql = "select factura, idTercero, nombre, fecha, lista, cantidad, subtotal, descuento, valIva, porIva, total, usuario"
-                + " from notasCredito1 " + condicion;
-        Object dtDatos[][] = getDatos(colName, "notasCredito1", instruccion_sql, condicion);
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosAnuladaKardex(String prod, String tabla, String campo, String bodega) {
-        String colName[] = {
-            "factura", campo, "nombre", "fechaFactura", "lista", "cantidad", "subtotal", "descuento", "iva", "porcIva", "total", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where producto = '" + prod + "' and (bodega = '" + bodega + "' or bodega = ''); ";
-        } else {
-            condicion = " where producto = '" + prod + "' and bodega = '" + bodega + "' ; ";
-        }
-
-        String instruccion_sql = "select factura, " + campo + ", nombre, fechaFactura, lista, cantidad, subtotal, descuento, iva, porcIva, total, usuario"
-                + " from " + tabla + condicion;
-        Object dtDatos[][] = getDatos(colName, tabla, instruccion_sql, condicion);
-        return dtDatos;
-    }
-
-    public Object[][] getProductosTipoSepareKardex(String prod, String tabla, String campo, String bodega) {
-        String colName[] = {
-            "factura", campo, "nombre", "fechaFactura", "lista", "cantidad", "subtotal", "descuento", "iva", "porcIva", "total", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where producto = '" + prod + "' and anulada = false and estado2 = '' and (bodega = '" + bodega + "' or bodega = ''); ";
-        } else {
-            condicion = " where producto = '" + prod + "' and anulada = false and estado2 = '' and bodega = '" + bodega + "' ; ";
-        }
-
-        String instruccion_sql = "select factura, " + campo + ", nombre, fechaFactura, lista, cantidad, subtotal, descuento, iva, porcIva, total, usuario"
-                + " from " + tabla + condicion;
-
-        Object dtDatos[][] = getDatos(colName, tabla, instruccion_sql, condicion);
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosCongeladaKardex(String prod, String tabla, String campo, String bodega) {
-        String colName[] = {
-            "idFactura", campo, "nombre", "fechaFactura", "lista", "cantidad", "subtotal", "descuento", "iva", "porcIva", "total", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where producto = '" + prod + "' and anulada = false and (bodega = '" + bodega + "' or bodega = ''); ";
-        } else {
-            condicion = " where producto = '" + prod + "' and anulada = false and bodega = '" + bodega + "' ; ";
-        }
-
-        String instruccion_sql = "select idFactura, " + campo + ", nombre, fechaFactura, lista, cantidad, subtotal, descuento, iva, porcIva, total, usuario"
-                + " from " + tabla + condicion;
-        Object dtDatos[][] = getDatos(colName, tabla, instruccion_sql, condicion);
-
-        return dtDatos;
-    }
-
-    public Object[][] getProductosTipoFacturacionKardex(String prod, String tabla, String bodega) {
-        String colName[] = {
-            "factura", "cliente", "nombre", "fechaFactura", "lista", "cantidad", "subtotal", "descuento", "iva", "porcIva", "total", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where producto = '" + prod + "' and anulada = false and (bodega = '" + bodega + "' or bodega = '') ";
-        } else {
-            condicion = " where producto = '" + prod + "' and anulada = false and bodega = '" + bodega + "' ";
-        }
-
-        String instruccion_sql = "select factura, cliente, nombre, fechaFactura, lista, cantidad, subtotal, descuento, iva, porcIva, total, usuario"
-                + " from " + tabla + condicion;
-        Object dtDatos[][] = getDatos(colName, tabla, instruccion_sql, condicion);
-        return dtDatos;
-    }
-
-    public Object[][] getProveedorIngreso(String prod, String bodega) {
-        String colName[] = {
-            "codigo", "nombre", "fechaFactura", "usuario"};
-
-        String condicion = "";
-        if (bodega.equals("123-22")) {
-            condicion = " where ingreso = '" + prod + "' and (bodega = '" + bodega + "' or bodega = '') ";
-        } else {
-            condicion = " where ingreso = '" + prod + "' and bodega = '" + bodega + "' ";
-        }
-
-        String instruccion_sql = "select codigo, nombre, fechaFactura, usuario from ingresoGeneral " + condicion;
-
-        Object dtDatos[][] = getDatos(colName, " ingresoGeneral ", instruccion_sql, condicion);
-        return dtDatos;
-    }
-
     public Object[][] getProductosCargarCompra(String ingreso) {
         String colName[] = {
-            "producto", "cantidad", "descripcion", "plu", "cant2", "valor", "descuento", "subtotal"};
-        String instruccion_sql = "select producto, cantidad, descripcion, plu, cant2, valor, descuento, subtotal from bdCompra where ingreso='" + ingreso + "'";
+            "producto", "cantidad", "descripcion", "plu", "cant2", "valor", "descuento", "subtotal", "tipoDescuento"};
+        String instruccion_sql = "select producto, cantidad, descripcion, plu, cant2, valor, descuento, subtotal, tipoDescuento from bdCompra where ingreso='" + ingreso + "'";
         Object dtDatos[][] = getDatos(colName, " bdCompra ", instruccion_sql, " where ingreso='" + ingreso + "'");
 
         return dtDatos;
@@ -6789,11 +5273,11 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "select id, proveedor, fechaFactura, fechaVencimiento, total, descuentos, iva, subtotal, tipo, concepto, "
                 + "credito, cxp, usuario,terminal, rtIva, rtFuente, porRtFuente, observaciones, hora, impoconsumo, estado, rtIca, efectivo, "
-                + "cheque, tarjeta, descFinanciero, descProntoPago, bodega, modeloContable "
+                + "cheque, tarjeta, descFinanciero, descProntoPago, bodega, tipoComprobante "
                 + " from bdIngreso where Id = '" + Id + "'; ";
         String[] colName = {"id", "proveedor", "fechaFactura", "fechaVencimiento", "total", "descuentos", "iva", "subtotal", "tipo", "concepto",
             "credito", "cxp", "usuario", "terminal", "rtIva", "rtFuente", "porRtFuente", "observaciones", "hora", "impoconsumo", "estado",
-            "rtIca", "efectivo", "cheque", "tarjeta", "descFinanciero", "descProntoPago", "bodega", "modeloContable"};
+            "rtIca", "efectivo", "cheque", "tarjeta", "descFinanciero", "descProntoPago", "bodega", "tipoComprobante"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, true,
             true, true, true, true, true, true, true, true, true, true, true};
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
@@ -6827,14 +5311,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean modificarCompra(ndCompra nodo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCompra set ingreso=?, producto=?, cantidad=?, porIva=?,descripcion=?, plu=?, cant2=?, bodega=?, usuario=?, valor=?,"
-                + " descuento=?, total=?, iva=?, subtotal=?, valorPlu=?, impoconsumo=? where producto ='" + nodo.getProducto() + "';";
-        ok = Agregar_Registro(metodos.pasarDatosCompra(nodo), metodos.pasarValoresCompra(nodo), instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarNc(ndNc nodo) {
         boolean ok = false;
         String instruccion_sql = "insert into bdNc(Id, cliente, factura, anulada, usuario, fecha, vendedor,terminal, resolucion, "
@@ -6857,101 +5333,6 @@ public class SQL {
         return nodo;
     }
 
-    public boolean agregarTraslado(ndTraslado nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTraslados(id, origen, destino, fecha, unidades, tipo, usuario, terminal, hora, bodega, modeloContable, valor)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosTraslado(nodo), metodos.pasarValoresTraslado(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarTrasladoInterno(ndTrasladoBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTrasladosInternos(id, origen, destino, fecha, unidades, tipo, devolucion, usuario, terminal, "
-                + "diasPlazo, estado, hora, valor)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosTraslado(nodo), metodos.pasarValoresTraslado(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarTrasladoBodega(ndTrasladoBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTrasladosBodegas(id, origen, destino, fecha, unidades, tipo, devolucion, usuario, terminal, "
-                + "diasPlazo, estado, hora, valor)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?);";
-
-        ok = Agregar_Registro(metodos.pasarDatosTraslado(nodo), metodos.pasarValoresTraslado(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public ndTrasladoBodega getDatosTraslados(String cod) {
-        String instruccion_sql = "select id, origen, destino, fecha, unidades, valor, tipo, devolucion, usuario, terminal, diasPlazo,"
-                + "estado, hora from bdTrasladosBodegas where id = '" + cod + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"id", "origen", "destino", "fecha", "unidades", "valor", "tipo", "devolucion", "usuario", "terminal", "diasPlazo",
-            "estado", "hora"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        ndTrasladoBodega nodo = metodos.llenarTrasladoBodega(data);
-
-        return nodo;
-    }
-
-    public boolean agregarProductosAjustes(ndProductoAjustes nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTrasladosProd(traslado, producto, cantidad, observacion, descripcion, plu, cantidad2, idProd, "
-                + "imei, talla, color, porcIva, porcImpo, lista, total, subtotal, iva, costo, impoconsumo)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosProductosAjustes(nodo), metodos.pasarValoresProductosAjustes(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarTrasladoInterno(ndProdTraslBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTrasladosInternosProd(traslado, producto, imeil, observacion, lote, estado, facturados, "
-                + "devueltos, idProd, plu, cantidad, lista, total, cant2, iva)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosTraslado(nodo), metodos.pasarValoresTraslado(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarProductosAdicionales(ndProdTraslBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdProductosServiciosAdiciones(traslado, producto, imeil, observacion, lote, estado, facturados, "
-                + "devueltos, idProd, plu, cantidad, lista, total, cant2, iva)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosTraslado(nodo), metodos.pasarValoresTraslado(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarTrasladoBodega(ndProdTraslBodega nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdTrasladosBodegasProd(traslado, producto, imeil, observacion, lote, estado, facturados, "
-                + "devueltos, idProd, plu, cantidad, lista, total, cant2, iva)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosTraslado(nodo), metodos.pasarValoresTraslado(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarEgreso(ndEgreso nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdEgreso(Id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento,"
-                + "usuario,terminal,estado,tipo, ingresoAsociado, egreso, modeloContable, total, cheque, banco, efectivo,subtotal,iva)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosEgreso(nodo), metodos.pasarValoresEgreso(nodo), instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarEgreso(ModeloDetalleEgreso nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdEgresoCods(egreso, codigo, descripcion, factura,codigoUsuario, valor,subtotal,iva)"
-                + " values(?,?,?,?,?,?,?,?);";
-
-        ok = Agregar_Registro(metodos.pasarDatosEgreso(nodo), metodos.pasarValoresEgreso(nodo), instruccion_sql);
-        return ok;
-    }
-
 //                                     ACTUALAZACION DE REGISTROS
 /* ------------------------------------------------------------------------------------- */
     public boolean aumentarConsecutivo(String id, int num) {
@@ -6966,39 +5347,11 @@ public class SQL {
         }
         return true;
     }
-    
-    public boolean aumentarTurno(String turno) {
-        boolean ok = false;
-        String instruccion_sql = "update bdMaestra set turno1 = ? ";
-        ok = Actualizar_Registro(new Object[]{"", turno}, null, instruccion_sql);
-        return ok;
-    }
 
     public boolean modificarCampoTercero(String id, String nombre, String campo) {
         boolean ok = false;
         String instruccion_sql = "update bdTerceros set " + campo + "=? where idSistema = '" + id + "' ;";
         ok = Actualizar_Registro(new Object[]{"", nombre}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean cambiarMesa(String factura, String conse) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCongelada set conseMesa = ? where idFactura = '" + factura + "'; ";
-        ok = Actualizar_Registro(new Object[]{"", conse}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarCuadreSepare(String id, String doc, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdPlanSepare set red=?, estadoGeneral=? where idFactura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarCuadreFactura(String id, String doc, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdFactura set red=?, estadoGeneral=? where factura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
         return ok;
     }
 
@@ -7009,57 +5362,10 @@ public class SQL {
         return ok;
     }
 
-    public boolean modificarCotizaciones(String id, String doc, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCotizacion set red=?,estado=? where idFactura ='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarOServicio1(String id, String doc, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdOServicio1 set red=?, estadoGeneral=? where idFactura='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarOServicio1(String id, String doc, String estado, String prod) {
-        boolean ok = false;
-        String instruccion_sql = "update bdOServicio1 set red=?, estadoGeneral=? where idFactura='" + id + "' AND producto = '" + prod + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarPedido(String id, String doc, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdPedido set red=?, estadoGeneral=? where idFactura='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
-        return ok;
-    }
-
     public boolean modificarCuadreNotasCredito(String id, String doc, String estado) {
         boolean ok = false;
-        String instruccion_sql = "update bdPlanSepare set red=?,estadoGeneral =? where factura ='" + id + "' ;";
+        String instruccion_sql = "update bdNotasCredito set red=?, estadoGeneral =? where factura = '" + id + "' ;";
         ok = Actualizar_Registro(new Object[]{"", doc, estado}, null, instruccion_sql);
-        return ok;
-    }
-
-//    public boolean modificarInventario(String nombre, int total, String id) {
-//        boolean ok = false;
-//        String instruccion_sql = "update bdProductos set " + nombre + " =? where Codigo = '" + id + "' ;";
-//        ok = Actualizar_Registro(new Object[]{"", total}, null, instruccion_sql);
-//        return ok;
-//    }
-//    public boolean modificarInventario1(String nombre, String total, String id) {
-//        boolean ok = false;
-//        String instruccion_sql = "update bdProductos set " + nombre + " =? where Codigo = '" + id + "' ;";
-//        ok = Actualizar_Registro(new Object[]{"", total}, null, instruccion_sql);
-//        return ok;
-//    }
-    public boolean modificarInventario(String nombre, String total, String id, String base) {
-        boolean ok = false;
-        String instruccion_sql = "update " + base + " set " + nombre + " =? where idSistema = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", total}, null, instruccion_sql);
         return ok;
     }
 
@@ -7070,50 +5376,19 @@ public class SQL {
         return ok;
     }
 
-    public boolean modificarCuadreAnulacion(String id, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdFactura set cuadreAnulacion=? where id='" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public Object[][] facturasAnuladasCuadre(String concepto, String usuario) {
-        String colName[] = {"id"};
-        String origen = " bdFactura ";
-        Object dtDatos[][] = getDatos(colName, origen, "select id FROM bdFactura where" + concepto + " And (cuadreAnulacion = '' or cuadreAnulacion is Null) "
-                + "AND usuarioAnula='" + usuario + "' ;", " where" + concepto + " And (cuadreAnulacion = '' or cuadreAnulacion is Null) AND usuarioAnula='" + usuario + "';");
-
-        return dtDatos;
-    }
-
     public Object[][] getDatosCongelada() {
-        String colName[] = {"idFactura", "cliente", "totalGeneral", "conseMesa", "nombre", "telefono", "observacion", "producto"};
+        String colName[] = {"factura", "cliente", "totalGeneral", "conseMesa", "nombre", "telefono", "observacion", "producto"};
         String origen = " congeladas";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, cliente, totalGeneral, conseMesa, nombre, "
+        Object dtDatos[][] = getDatos(colName, origen, "select factura, cliente, totalGeneral, conseMesa, nombre, "
                 + "telefono, observacion, producto FROM congeladas", "");
         return dtDatos;
     }
 
-    public Object[][] getDatosCongelada1() {
-        String colName[] = {"idFactura", "totalGeneral", "conseMesa", "turno"};
-        String origen = " bdcongelada ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT bdcongelada.idFactura AS idFactura, bdcongelada.conseMesa AS conseMesa, "
-                + "bdcongelada.totalGeneral AS totalGeneral, bdcongelada.turno AS turno FROM bdcongelada GROUP BY bdcongelada.idFactura", "");
-        return dtDatos;
-    }
-
-    public boolean modificarEstadoEgreso(String fecha, String estado) {
+    public boolean modificarEstadoEgreso(String fecha, String estado, String documento) {
         boolean ok = false;
-        String instruccion_sql = "update bdEgreso set estado=? where fecha = '" + fecha + "' AND "
+        String instruccion_sql = "update bdEgreso set estado=?, cuadre=? where fecha = '" + fecha + "' AND "
                 + "terminal='" + Instancias.getInstancias().getTerminal() + "' AND usuario='" + Instancias.getInstancias().getUsuario() + "'";
-        ok = Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean modificarEstadoEgreso1(String fecha, String estado) {
-        boolean ok = false;
-        String instruccion_sql = "update bdEgreso set estado=? where fecha = '" + fecha + "' AND terminal='" + Instancias.getInstancias().getTerminal() + "' AND usuario='" + Instancias.getInstancias().getUsuario() + "'";
-        ok = Actualizar_Registro(new Object[]{"", estado}, null, instruccion_sql);
+        ok = Actualizar_Registro(new Object[]{"", estado, documento}, null, instruccion_sql);
         return ok;
     }
 
@@ -7145,16 +5420,6 @@ public class SQL {
         String origen = " conCompras3";
         Object dtDatos[][] = getDatos(colName, origen, "select producto,cant,mes,ano,valor,valorSimplificado FROM conCompras3 where producto = '" + producto + "' ORDER BY ano,mes", " where producto = '" + producto + "'");
         System.out.println("select producto,cant,mes,ano,valor,valorSimplificado FROM conCompras3 where producto = '" + producto + "' ORDER BY ano,mes");
-        return dtDatos;
-    }
-
-    public Object[][] getArticulos(String tipo) {
-
-        String colName[] = {
-            "Id", "nombreArticulo", "tipo", "estado"
-        };
-        String origen = " bdArticulos";
-        Object dtDatos[][] = getDatos(colName, origen, "select Id, nombreArticulo, tipo, estado FROM bdArticulos where tipo = '" + tipo + "' ", " where tipo = '" + tipo + "'");
         return dtDatos;
     }
 
@@ -7210,137 +5475,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getVerificadorFactura(String factura) {
-        String colName[] = {
-            "idFactura"
-        };
-        String origen = " bdVerificadorFacturas";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura FROM bdVerificadorFacturas where factura = '" + factura + "' ",
-                " where factura = '" + factura + "' ");
-        return dtDatos;
-    }
-
-    public boolean modificarMaestra(ndMaestra nodo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdMaestra set l1=?, l2=?, l4=?, c1=?, c2=?, c3=?, c4=?, c5=?, d1=?, d2=?, d3=?, d4=?, d5=?, d6=?, d7=?, pie=?, "
-                + "legal=?,c6=?,c7=?,recogida=?,lector=?,tituloFactura=?, pvpSinIva=?, costoSinIva=?, ventasPredeterminado=?, mensajeUtilidad=?,consecutivosDiferentes=?,"
-                + "resolucionIgual=?,diasAlertaResolucion=?,alertaFechaDias=?,alertaCantidadNumeracion=?,alertaPromedioDias=?, diasCobroMora=?, "
-                + "porcentajeMora=?, generaOrdenMedica=?, imprimirOrdenMedica=?, imprimirFacturaOrdenMedica=?, horaInicioAgenda=?,horaFinAgenda=?, "
-                + "intervaloAgenda=?, codPrestadorServicio=?, imprimirCuadreFiscal=?, ocultarInformacionCliente=?, visualizarTodasLasFacturas=?, "
-                + "mostrarInformacionCuadre=?, descuentoMaximoVentas=?, tipoIdPrestadorServicio=?, otros=?, domicilios=?, limite=?, combinarProductos=?,"
-                + "modificarNombre=?, impBolsa=?, valorBolsa=?, turno=?, turno1=?, anexoFacturacion=?, consecutivo=?, hora=?, pondNegativo=?, "
-                + "anexoOrdenServicio=?, modificarPrecio=?, borrarCongelada=?, copiasFactura=?, copiasOServicio=?, copiasCotizacion=?, copiasPlanSepare=?, copiasPedido=?, "
-                + "previsualizarFactura=?, previsualizarOServicio=?, previsualizarCotizacion=?, previsualizarPlanSepare=?, previsualizarPedido=?, numFactura=?, "
-                + "numOServicio=?, numCotizacion=?, numPlanSepare=?, numPedido=?, pagoTerceros=?, facturarSinInventario=?, reimpresion=?, impresoraPos=?,"
-                + "impresoraMediaCarta=?, impresoraCarta=?, verImpoconsumo=?, verRetenciones=?, imprimirCada=?, cantidadEstablecida=?, filas=?, "
-                + "columnas=?, porcPropina=?, mostrarDevuelta=?, inicioHosp=?, finHosp=?, intervalosHosp=?, diasAutomaticos=?, ciudadBuscador=?, foco=?,"
-                + "pvpImpoconsumo=?, costoImpoconsumo=?, impresionPorGrupo=?, copiasComanda=?, copiasPrefactura=?, previsualizarComanda=?, previsualizarPrefactura=?,"
-                + "impresoraComanda=?, impresoraPrefactura=?, meserosFacturarMesas=?, soloMesas=?, borrarMesas=?, idUsuario=?, password=?, numFacturaIncremento=?,"
-                + "responsabilidades=?, gmail=?, passGmail=? where Id=1;";
-        ok = Actualizar_Registro(metodos.pasarDatosMaestra(nodo), null, instruccion_sql);
-        return ok;
-    }
-
-    public Object[] getDatosMaestra() {
-        String instruccion_sql = "select l1, l2, l4, c1, c2, c3, c4, c5, "
-                + " d1, d2, d3, d4, d5, d6, d7, pie, legal,c6,c7,recogida,lector,tituloFactura, pvpSinIva, costoSinIva, ventasPredeterminado, mensajeUtilidad,"
-                + "consecutivosDiferentes,resolucionIgual,diasAlertaResolucion, alertaFechaDias,alertaCantidadNumeracion,alertaPromedioDias,diasCobroMora, porcentajeMora, "
-                + "generaOrdenMedica, imprimirOrdenMedica, imprimirFacturaOrdenMedica, horaInicioAgenda, horaFinAgenda, intervaloAgenda, codPrestadorServicio, "
-                + "previsualizarFactura, imprimirCuadreFiscal, ocultarInformacionCliente, visualizarTodasLasFacturas,mostrarInformacionCuadre, descuentoMaximoVentas,"
-                + "tipoIdPrestadorServicio, otros, domicilios, limite, combinarProductos, modificarNombre, impBolsa, valorBolsa, turno, turno1, anexoFacturacion, "
-                + "copiasCotizacion, consecutivo, hora, pondNegativo, anexoOrdenServicio, modificarPrecio, borrarCongelada, copiasFactura, copiasOServicio, copiasCotizacion, "
-                + "copiasPlanSepare, copiasPedido, previsualizarFactura, previsualizarOServicio, previsualizarCotizacion, previsualizarPlanSepare, previsualizarPedido, numFactura, "
-                + "numOServicio, numCotizacion, numPlanSepare, numPedido, pagoTerceros, facturarSinInventario, reimpresion, impresoraPos, impresoraMediaCarta, impresoraCarta, "
-                + "verImpoconsumo, verRetenciones, imprimirCada, cantidadEstablecida, filas, columnas, porcPropina, mostrarDevuelta, inicioHosp, finHosp,"
-                + "intervalosHosp, diasAutomaticos, ciudadBuscador, foco, pvpImpoconsumo, costoImpoconsumo, impresionPorGrupo, copiasComanda, copiasPrefactura,"
-                + "previsualizarComanda, previsualizarPrefactura, impresoraComanda, impresoraPrefactura, meserosFacturarMesas, soloMesas, borrarMesas,"
-                + "idUsuario, password, numFacturaIncremento, responsabilidades, gmail, passGmail from bdMaestra where Id=1; ";
-        //columnas de la tabla que se
-        String[] colName = {"l1", "l2", "l4", "c1", "c2", "c3", "c4", "c5", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "pie", "legal", "c6", "c7",
-            "recogida", "lector", "tituloFactura", "pvpSinIva", "costoSinIva", "ventasPredeterminado", "mensajeUtilidad", "consecutivosDiferentes",
-            "resolucionIgual", "diasAlertaResolucion", "alertaFechaDias", "alertaCantidadNumeracion", "alertaPromedioDias", "diasCobroMora", "porcentajeMora",
-            "generaOrdenMedica", "imprimirOrdenMedica", "imprimirFacturaOrdenMedica", "horaInicioAgenda", "horaFinAgenda", "intervaloAgenda",
-            "codPrestadorServicio", "imprimirCuadreFiscal", "ocultarInformacionCliente", "visualizarTodasLasFacturas",
-            "mostrarInformacionCuadre", "descuentoMaximoVentas", "tipoIdPrestadorServicio", "otros", "domicilios", "limite", "combinarProductos",
-            "modificarNombre", "impBolsa", "valorBolsa", "turno", "turno1", "anexoFacturacion", "consecutivo", "hora", "pondNegativo",
-            "anexoOrdenServicio", "modificarPrecio", "borrarCongelada", "copiasFactura", "copiasOServicio", "copiasCotizacion", "copiasPlanSepare", "copiasPedido",
-            "previsualizarFactura", "previsualizarOServicio", "previsualizarCotizacion", "previsualizarPlanSepare", "previsualizarPedido", "numFactura", "numOServicio",
-            "numCotizacion", "numPlanSepare", "numPedido", "pagoTerceros", "facturarSinInventario", "reimpresion", "impresoraPos", "impresoraMediaCarta", "impresoraCarta",
-            "verImpoconsumo", "verRetenciones", "imprimirCada", "cantidadEstablecida", "filas", "columnas", "porcPropina", "mostrarDevuelta",
-            "inicioHosp", "finHosp", "intervalosHosp", "diasAutomaticos", "ciudadBuscador", "foco", "pvpImpoconsumo", "costoImpoconsumo", "impresionPorGrupo",
-            "copiasComanda", "copiasPrefactura", "previsualizarComanda", "previsualizarPrefactura", "impresoraComanda", "impresoraPrefactura", "meserosFacturarMesas",
-            "soloMesas", "borrarMesas", "idUsuario", "password", "numFacturaIncremento", "responsabilidades", "gmail", "passGmail"
-        };
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
-            true, false, false, true, false, false, false, false, false, false, true, true, true, true, true, true, false, false, false, true,
-            true, true, true, false, false, false, false, true, true, true, true, true, false, false, false, true, false, true, true, false,
-            false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, true,
-            false, false, false, true, true, true, false, false, true, true, true, true, true, false, true, true, true, false, false, true, false, false, false,
-            true, true, false, false, true, true, false, false, false, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        return data;
-    }
-
-    public boolean actualizarPermisos(String id, String regimen, String impoconsumo, String dispositivoUSB,
-            String ordenesServicio, String tipoOrden, String creditos, String planSepare, String pedidos,
-            String tipoImpresion, String invBodega, String productosSerial, String embarcaciones, String congeladas,
-            String medico, String veterinaria, String parqueadero, String agenda, String restaurante,
-            String recordatorios, String laboratorio, String oftalmologia, String facturaLote, String PTM,
-            String periodoPrueba, String diasFinalizacionPrueba, String numeroFacturas, String diasDespuesPrueba,
-            String info) {
-        boolean ok = false;
-        String instruccion_sql = "update configuracion set regimen=?, impoconsumo=?, usb=?, ordenServ=?, servicioAutomotor=?, creditos=?, planSepare=?, "
-                + "pedidos=?, tipoImpresion=?, invBodega=?, productosSerial=?, embarcaciones=?, congeladas=?, medico=?, veterinaria=?, parqueadero=?, "
-                + "agenda=?, restaurante=?, recordatorios=?, laboratorio=?, oftalmologia=?, facturaLote=?, PTM=?, periodoPrueba=?, diasFinalizacionPrueba=?, "
-                + "numeroFacturas=?, diasDespuesPrueba=?, info=?, actualizarPermisos=? where Id = '" + id + "' ;";
-        ok = Actualizar_Registro(new Object[]{"", regimen, impoconsumo, dispositivoUSB, ordenesServicio, tipoOrden,
-            creditos, planSepare, pedidos, tipoImpresion, invBodega, productosSerial, embarcaciones, congeladas,
-            medico, veterinaria, parqueadero, agenda, restaurante, recordatorios, laboratorio, oftalmologia,
-            facturaLote, PTM, periodoPrueba, diasFinalizacionPrueba, numeroFacturas, diasDespuesPrueba, info,
-            true}, null, instruccion_sql);
-        return ok;
-    }
-
-    //ventasFactura
-    public boolean modificarConfiguracion(modeloConfiguracion modelo) {
-        String instruccion_sql = "update configuracion set regimen=?, informacionLegal=?, tipoImpresion=?, nit=?, nombre=?, telefono=?, fechaInicio=?, "
-                + "diasAntesAlertaBloqueo=?, diasDespuesGabelaBloqueo=?, numeroFEDisponibles=?, congeladas=?, medico=?, veterinaria=?, parqueadero=?, ordenServicio=?, creditos=?, "
-                + "separe=?, pedido=?, agenda=?, restaurante=?, recordatorios=?, laboratorio=?, servicioAutomotor=?, oftalmologia=?, inventarioBodegas=?, "
-                + "productosSerial=?, facturacionLote=?, usb=?, facturaElectronica=?, pruebasFacturacion=? where Id=1 ;";
-        return Actualizar_Registro(modelo.pasarDatosConfiguracion(modelo), null, instruccion_sql);
-    }
-
-    public modeloConfiguracion getDatosConfiguracion() {
-        modeloConfiguracion modelo = new modeloConfiguracion();
-        String instruccion_sql = "select regimen, informacionLegal, tipoImpresion, nit, nombre, telefono, fechaInicio, diasAntesAlertaBloqueo,"
-                + "diasDespuesGabelaBloqueo, numeroFEDisponibles, congeladas, medico, veterinaria, parqueadero, ordenServicio, creditos, separe, pedido, agenda, restaurante, "
-                + "recordatorios, laboratorio, servicioAutomotor, oftalmologia, inventarioBodegas, productosSerial, facturacionLote, usb, facturaElectronica, pruebasFacturacion "
-                + "from configuracion where Id=1; ";
-        String[] colName = {"regimen", "informacionLegal", "tipoImpresion", "nit", "nombre", "telefono", "fechaInicio", "diasAntesAlertaBloqueo", "diasDespuesGabelaBloqueo",
-            "numeroFEDisponibles", "congeladas", "medico", "veterinaria", "parqueadero", "ordenServicio", "creditos", "separe", "pedido", "agenda", "restaurante", "recordatorios",
-            "laboratorio", "servicioAutomotor", "oftalmologia", "inventarioBodegas", "productosSerial", "facturacionLote", "usb", "facturaElectronica", "pruebasFacturacion"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false,
-            false, false, false, false, false, false, false, false, false, false
-        };
-        return modelo.llenarConfiguracion(GetRegistro(colName, cadena, instruccion_sql));
-    }
-
-    public boolean modificarConfiguraciones(String nit, String nombre) {
-        boolean ok = false;
-        String instruccion_sql = "update configuracion set nit=?, nombre=? ;";
-        ok = Actualizar_Registro(new Object[]{"", nit, nombre}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean cambiarDiasBloqueo(String anticipacion, String plazo) {
-        boolean ok = false;
-        String instruccion_sql = "update configuracion set diasAlertaBloqueo=?, diasBloqueo=? ;";
-        ok = Actualizar_Registro(new Object[]{"", anticipacion, plazo}, null, instruccion_sql);
-        return ok;
-    }
-
     public boolean modificarProceso(ndProceso nodo) {
         boolean ok = false;
         String instruccion_sql = "update bdProceso set nombre=?, und=?, observaciones=?"
@@ -7358,14 +5492,11 @@ public class SQL {
     }
 
     public String getEstadoMesa(String id) {
-        System.out.println("ID_MESA: " + id);
         String instruccion_sql = "select estado from bdMesas where nombre = '" + id + "' ";
-        //columnas de la tabla que se
         String[] colName = {"estado"};
         boolean[] cadena = {true};
-        //se realiza la consulta
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data[0].toString();
+        return data[0] != null ? data[0].toString() : "";
     }
 
     public String getUsuarioOrden(String id) {
@@ -7407,26 +5538,6 @@ public class SQL {
         String instruccion_sql = "select Id from bdDetalleProductos where imei = '" + id + "' and (estado = 'DISPONIBLE' or estado = 'PRESTADO') ";
         //columnas de la tabla que se
         String[] colName = {"Id"};
-        boolean[] cadena = {true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data[0].toString();
-    }
-
-    public String ordenExistente(String id) {
-        String instruccion_sql = "select idFactura from bdOServicio1 where idFactura = '" + id + "' ";
-        //columnas de la tabla que se
-        String[] colName = {"idFactura"};
-        boolean[] cadena = {true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data[0].toString();
-    }
-
-    public String pedidoExistente(String id) {
-        String instruccion_sql = "select idFactura from bdPedido where idFactura = '" + id + "' ";
-        //columnas de la tabla que se
-        String[] colName = {"idFactura"};
         boolean[] cadena = {true};
         //se realiza la consulta
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
@@ -7522,13 +5633,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean modificarLista(String codigo, String lista, String num) {
-        boolean ok = false;
-        String instruccion_sql = "update bdProductos set L" + lista + "=?" + " where Codigo = '" + codigo + "' ;";
-        ok = Actualizar_Registro(null, new Object[]{num}, instruccion_sql);
-        return ok;
-    }
-
     public boolean modificarListaProducto(String codigo, String num) {
         boolean ok = false;
         String instruccion_sql = "update bdProductos set L1=? where idSistema = '" + codigo + "' ;";
@@ -7544,28 +5648,9 @@ public class SQL {
         return ok;
     }
 
-    public Object[][] getMultiempresas() {
-        String columNames[] = {
-            "id", "descripcion", "base"
-        };
-        String colName[] = {
-            "id", "descripcion", "base"
-        };
-        String origen = " bdMultiEmpresa ";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select id, descripcion, base from ").append(origen).toString());
-        return dtDatos;
-    }
-
     public Object[][] getEstadoUsuarios() {
-        String columNames[] = {
-            "usuario", "nombre", "estado", "terminal"
-        };
-        String colName[] = {
-            "usuario", "nombre", "estado", "terminal"
-        };
-        String origen = " bdUsuario ";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select usuario, nombre, estado, terminal from ").append(origen).toString());
-        return dtDatos;
+        java.util.List<String[]> usuarios = new Dao.Configuraciones.DaoUsuarios().listar();
+        return usuarios.toArray(new Object[usuarios.size()][]);
     }
 
     public Object[][] getProductos() {
@@ -7686,13 +5771,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] facturasLote(String lote) {
-        String colName[] = {"factura"};
-        String origen = " bdFactura ";
-        Object dtDatos[][] = getDatos(colName, origen, "select factura from bdFactura where cxc = '" + lote + "'", " where cxc = '" + lote + "'");
-        return dtDatos;
-    }
-
     public String getNumeroMesas() {
         String instruccion_sql = "select count(nombre) as nombre from bdMesas; ";
         //columnas de la tabla que se
@@ -7723,13 +5801,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public boolean anularLote(String lote) {
-        boolean ok = false;
-        String instruccion_sql = "update bdFactura set anulada=? where cxc = '" + lote + "' ;";
-        ok = Inactivar_Registro(instruccion_sql);
-        return ok;
-    }
-
     public boolean anularEgreso(String Id) {
         boolean ok = false;
         String instruccion_sql = "update bdEgreso set anulada=? where egreso = '" + Id + "' ;";
@@ -7749,13 +5820,6 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "update bdAbonos set anulada=? where factura = '" + Id + "' ;";
         ok = Inactivar_Registro(instruccion_sql);
-        return ok;
-    }
-
-    public boolean activarCuentaCobro(String id) {
-        boolean ok = false;
-        String instruccion_sql = "update bdCuentaCobro set anulada=? where idFactura = '" + id + "' ;";
-        ok = Activar_Registro(instruccion_sql);
         return ok;
     }
 
@@ -7847,109 +5911,61 @@ public class SQL {
 
     public boolean eliminarIngresoEx(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdIngresoEx", "id='" + id + "'");
+        ok = eliminar_registro("bdIngresoEx", "id = ?", id);
         return ok;
     }
 
     public boolean eliminarIngreso(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdIngreso", "id='" + id + "'");
+        ok = eliminar_registro("bdIngreso", "id = ?", id);
         return ok;
     }
 
     public boolean eliminarCompraEx(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdCompraEx", "ingreso='" + id + "'");
+        ok = eliminar_registro("bdCompraEx", "ingreso = ?", id);
         return ok;
     }
 
     public boolean eliminarCompra(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdCompra", "ingreso='" + id + "'");
+        ok = eliminar_registro("bdCompra", "ingreso = ?", id);
         return ok;
     }
 
     public boolean eliminarEgreso(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdEgreso", "Id='" + id + "'");
+        ok = eliminar_registro("bdEgreso", "Id = ?", id);
         return ok;
     }
 
     public boolean eliminarCodEgreso(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdEgresoCods", "egreso='" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarFactura(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdFactura", "factura = '" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarCuentaCobro(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdCuentaCobro", "idFactura = '" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarCotizacion(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdCotizacion", "idFactura = '" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarOServicio(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdOServicio1", "idFactura = '" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarMesa(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdCongelada", "idFactura = '" + id + "'");
+        ok = eliminar_registro("bdEgresoCods", "egreso = ?", id);
         return ok;
     }
 
     public boolean eliminarComanda(String id, String campo) {
         boolean ok = false;
-        ok = eliminar_registro("bdComanda", campo + " = '" + id + "'");
+        ok = eliminar_registro("bdComanda", validarIdentificador(campo) + " = ?", id);
         return ok;
     }
 
     public boolean eliminarGarantia(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdGarantia", "id = '" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarSepare(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdPlanSepare", "idFactura = '" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarPedido(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdPedido", "idFactura = '" + id + "'");
+        ok = eliminar_registro("bdGarantia", "id = ?", id);
         return ok;
     }
 
     public boolean eliminarNotasCredito(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdNotasCredito", "factura='" + id + "'");
-        return ok;
-    }
-
-    public boolean eliminarProdCosteo(String id) {
-        boolean ok = false;
-        ok = eliminar_registro("bdDisCosteo", "codigo='" + id + "'");
+        ok = eliminar_registro("bdNotasCredito", "factura = ?", id);
         return ok;
     }
 
     public boolean eliminarProdPlantilla(String id) {
         boolean ok = false;
-        ok = eliminar_registro("bdPlantilla", "producto='" + id + "'");
+        ok = eliminar_registro("bdPlantilla", "producto = ?", id);
         return ok;
     }
 
@@ -7976,39 +5992,26 @@ public class SQL {
     }
 
     public Object getCarteraPendiente(String usu) {
-        String instruccion_sql = "select valor"
-                + " from carteraPendiente where cliente = '" + usu + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"valor"};
-        boolean[] cadena = {true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        return data[0];
+        return consultarRegistro(new String[]{"valor"}, new boolean[]{true}, sentenciaCarteraPendiente(), usu)[0];
     }
 
     public Object getCarteraPendiente2(String usu) {
-        String instruccion_sql = "select valor2 from carteraPendiente where cliente = '" + usu + "'; ";
-        String[] colName = {"valor2"};
-        boolean[] cadena = {true};
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data[0];
+        return consultarRegistro(new String[]{"valor2"}, new boolean[]{true}, sentenciaCarteraPendiente(), usu)[0];
     }
 
     public Object[] getCarteraPendiente1(String usu) {
-        String instruccion_sql = "select valor2, valor"
-                + " from carteraPendiente where cliente = '" + usu + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"valor2", "valor"};
-        boolean[] cadena = {true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data;
+        return consultarRegistro(new String[]{"valor2", "valor"}, new boolean[]{true, true}, sentenciaCarteraPendiente(), usu);
+    }
+
+    private String sentenciaCarteraPendiente() {
+        return "SELECT SUM(r.valor) AS valor2, COUNT(r.plazo) AS cantidad, SUM(IFNULL(" + ConsultaCartera.abonosRegistrados("r.factura2") + ", 0)) AS valor "
+                + "FROM bdcxc r INNER JOIN bdDocumentos d ON d.factura = r.factura2 AND " + ConsultaCartera.FACTURAS + " "
+                + "WHERE r.estado = 'PEND' AND d.anulada = 0 AND d.cliente = ? GROUP BY d.cliente";
     }
 
     public boolean getProdActivo(String usu) {
         String instruccion_sql = "select activo"
-                + " from bdProductos where Codigo = '" + usu + "' OR (codigoBarras = '" + usu + "' and codigoBarras <> '') OR idSistema = '" + usu + "'; ";
+                + " from bdProductos where Codigo = '" + usu + "' OR idSistema = '" + usu + "'; ";
         //columnas de la tabla que se
         String[] colName = {"activo"};
         boolean[] cadena = {false};
@@ -8022,16 +6025,6 @@ public class SQL {
         String instruccion_sql = "select numero from bdConsecutivos where Id = '" + valor + "'; ";
         //columnas de la tabla que se
         String[] colName = {"numero"};
-        boolean[] cadena = {true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data;
-    }
-
-    public Object[] getCantFacturado(String valor) {
-        String instruccion_sql = "select cantFacturados from bdCuentaCobro where idFactura = '" + valor + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"cantFacturados"};
         boolean[] cadena = {true};
         //se realiza la consulta
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
@@ -8106,19 +6099,6 @@ public class SQL {
         boolean[] cadena = {true};
         //se realiza la consulta
         String data = GetRegistro(colName, cadena, instruccion_sql)[0].toString();
-        return data;
-    }
-
-    public Object[] getInvProducto(String cod) {
-
-        String instruccion_sql = "select Codigo, inventario"
-                + " from bdProductos where Codigo = '" + cod + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"Codigo", "inventario"};
-        boolean[] cadena = {true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
         return data;
     }
 
@@ -8284,6 +6264,12 @@ public class SQL {
         return dtDatos;
     }
 
+    public Object[][] getAbonosVigentesDocumento(String documento) {
+        String colName[] = {"recibo", "vencimiento", "valor"};
+        String condicion = " where tipo = 'ABONO' and estado <> 'ANULADA' and factura2 = '" + documento.replace("'", "''") + "'";
+        return getDatos(colName, " bdCxc ", "select recibo, vencimiento, valor FROM bdCxc" + condicion + " order by Id", condicion);
+    }
+
     public String getNombreCup(String id) {
 
         String instruccion_sql = "select descripcion from bdCups where Id='" + id + "'; ";
@@ -8293,137 +6279,13 @@ public class SQL {
 
         return data[0].toString();
     }
-    
-    public boolean agregarMutiempresas(String id, String descripcion, String base) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdMultiEmpresa(id, descripcion, base) values(?,?,?);";
-        ok = Agregar_Registro(new Object[]{id, descripcion, base}, null, instruccion_sql);
-        return ok;
-    }
 
-    public boolean agregarLogError(String id, String tipo, String resolucion, String fechaResolucion, String prefijo, String numeracionDel, String numeracionHasta,
-            String fechaInicio, String tipoF, String diseno, String modeloContable) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdLogErroresDetalle(id, tipo, resolucion, fechaResolucion, prefijo, "
-                + "numeracionDel, numeracionHasta, consecutivo, inicioResolucion, tipoF, diseno, modeloContable) values(?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{id, tipo, resolucion, fechaResolucion, prefijo, numeracionDel,
-            numeracionHasta, "1", fechaInicio, tipoF, diseno, modeloContable}, null, instruccion_sql);
-        return ok;
-    }
-
-    public Object[] getResolucionTerminales(String ter) {
-        String instruccion_sql = " select id, tipo, resolucion, fechaResolucion, prefijo, numeracionDel, numeracionHasta, consecutivo, inicioResolucion, "
-                + "tipoF, diseno, modeloContable FROM bdLogErroresDetalle where id = '" + ter + "'; ";
-        String colName[] = {"id", "tipo", "resolucion", "fechaResolucion", "prefijo", "numeracionDel", "numeracionHasta", "consecutivo",
-            "inicioResolucion", "tipoF", "diseno", "modeloContable"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true};
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data;
-    }
-
-    public boolean modificarUsuario(ndUsuario nodo) {
-        boolean ok = false;
-        String instruccion_sql = "update bdUsuario set nombre=?, contra=?, facturas=?, congeladas=?, cotizaciones=?, planSepares=?, creditos=?, pedidos=?, "
-                + "ordenesServicio=?, anulaciones=?, reimpresion=?, reportesVentas=?, reporteVentasAnuladas=?, reporteCotizaciones=?, reportePlanSepares=?, reporteCreditos=?, "
-                + "reporteOrdenesServicio=?, reporteIvasVentas=?, reporteDia=?, creacionProductos=?, ordenesCompras=?, compras=?, trasladosExternos=?, trasladosInternos=?, "
-                + "ajustesEntrada=?, ajustesSalida=?, grupos=?, disenos=?, armados=?, inventarioInicial=?, trasladoDetalle=?, kardex=?, reporteProductos=?, reportePrestamos=?, "
-                + "reporteCompras=?, reporteAjustes=?, reporteOrdenCompras=?, reporteInventario=?, reporteTrasladoInterno=?, reporteIvasCompras=?, reporteMovimientoSerial=?, "
-                + "crearClientes=?, crearProveedor=?, crearEmpleado=?, bodegasInternas=?, clientesPrestamos=?, showRoom=?, reporteClientes=?, reporteProveedor=?, "
-                + "reporteEmpleados=?, abonosCxC=?, abonosCxP=?, notasCredito=?, reporteCarteraCxC=?, reporteAbonosCxC=?, reporteCarteraCxP=?, reporteAbonosCxP=?, "
-                + "reporteNotasCredito=?, codigos=?, egresos=?, bancos=?, cuadreCaja=?, reporteEgresos=?, reporteBancos=?, reporteCuadreCaja=?, registrarAgenda=?, "
-                + "reportesAgenda=?, mascotas=?, historiaClinica=?, guarderia=?, peluqueria=?, hospitalizacion=?, alertas=?, reporteMascotas=?, reporteGuarderia=?, "
-                + "reportePeluqueria=?, reporteHospitalizacion=?, formatos=?, ordenServicioMedico=?, historiaClinicaMedico=?, formatosMedico=?, convenio=?, notaEnfermeria=?, "
-                + "medicamentos=?, reporteOrdenesMedicas=?, reporteFormulas=?, certificadoEstudiante=?, certificadoMedico=?, certificadoOyS=? "
-                + "where usuario = '" + nodo.getUsuario() + "' ;";
-        ok = Actualizar_Registro(metodos.pasarModUsuario(nodo), null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarUsuario(ndUsuario nodo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdUsuario(nombre, usuario, contra, facturas, congeladas, cotizaciones, planSepares, creditos, pedidos, ordenesServicio, anulaciones, reimpresion, reportesVentas, "
-                + "reporteVentasAnuladas, reporteCotizaciones, reportePlanSepares, reporteCreditos, reporteOrdenesServicio, reporteIvasVentas, reporteDia, creacionProductos, "
-                + "ordenesCompras, compras, trasladosExternos, trasladosInternos, ajustesEntrada, ajustesSalida, grupos, disenos, armados, inventarioInicial, trasladoDetalle, "
-                + "kardex, reporteProductos, reportePrestamos, reporteCompras, reporteAjustes, reporteOrdenCompras, reporteInventario, reporteTrasladoInterno, reporteIvasCompras, "
-                + "reporteMovimientoSerial, crearClientes, crearProveedor, crearEmpleado, bodegasInternas, clientesPrestamos, showRoom, reporteClientes, reporteProveedor, "
-                + "reporteEmpleados, abonosCxC, abonosCxP, notasCredito, reporteCarteraCxC, reporteAbonosCxC, reporteCarteraCxP, reporteAbonosCxP, reporteNotasCredito, codigos, "
-                + "egresos, bancos, cuadreCaja, reporteEgresos, reporteBancos, reporteCuadreCaja, registrarAgenda, reportesAgenda, mascotas, historiaClinica, guarderia, "
-                + "peluqueria, hospitalizacion, alertas, reporteMascotas, reporteGuarderia, reportePeluqueria, reporteHospitalizacion, formatos, ordenServicioMedico,"
-                + "historiaClinicaMedico, formatosMedico, convenio, notaEnfermeria, medicamentos, reporteOrdenesMedicas, reporteFormulas, certificadoEstudiante, "
-                + "certificadoMedico, certificadoOyS)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"
-                + "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(metodos.pasarDatosUsuario(nodo), null, instruccion_sql);
-        return ok;
-    }
-
-    public ndUsuario getDatosUsuario(String usuario) {
-
-        String instruccion_sql = "select nombre, usuario, contra, facturas, congeladas, cotizaciones, planSepares, creditos, pedidos, ordenesServicio, anulaciones, reimpresion, reportesVentas, "
-                + "reporteVentasAnuladas, reporteCotizaciones, reportePlanSepares, reporteCreditos, reporteOrdenesServicio, reporteIvasVentas, reporteDia, creacionProductos, "
-                + "ordenesCompras, compras, trasladosExternos, trasladosInternos, ajustesEntrada, ajustesSalida, grupos, disenos, armados, inventarioInicial, trasladoDetalle, "
-                + "kardex, reporteProductos, reportePrestamos, reporteCompras, reporteAjustes, reporteOrdenCompras, reporteInventario, reporteTrasladoInterno, reporteIvasCompras, "
-                + "reporteMovimientoSerial, crearClientes, crearProveedor, crearEmpleado, bodegasInternas, clientesPrestamos, showRoom, reporteClientes, reporteProveedor, "
-                + "reporteEmpleados, abonosCxC, abonosCxP, notasCredito, reporteCarteraCxC, reporteAbonosCxC, reporteCarteraCxP, reporteAbonosCxP, reporteNotasCredito, codigos, "
-                + "egresos, bancos, cuadreCaja, reporteEgresos, reporteBancos, reporteCuadreCaja, registrarAgenda, reportesAgenda, mascotas, historiaClinica, guarderia, peluqueria,"
-                + "hospitalizacion, alertas, reporteMascotas, reporteGuarderia, reportePeluqueria, reporteHospitalizacion, formatos, ordenServicioMedico, historiaClinicaMedico,"
-                + "formatosMedico, convenio, notaEnfermeria, medicamentos, reporteOrdenesMedicas, reporteFormulas, certificadoEstudiante, certificadoMedico, certificadoOyS "
-                + "from bdUsuario where usuario = '" + usuario + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"nombre", "usuario", "contra", "facturas", "congeladas", "cotizaciones", "planSepares", "creditos", "pedidos", "ordenesServicio", "anulaciones",
-            "reimpresion", "reportesVentas", "reporteVentasAnuladas", "reporteCotizaciones", "reportePlanSepares", "reporteCreditos", "reporteOrdenesServicio", "reporteIvasVentas",
-            "reporteDia", "creacionProductos", "ordenesCompras", "compras", "trasladosExternos", "trasladosInternos", "ajustesEntrada", "ajustesSalida", "grupos", "disenos", "armados",
-            "inventarioInicial", "trasladoDetalle", "kardex", "reporteProductos", "reportePrestamos", "reporteCompras", "reporteAjustes", "reporteOrdenCompras", "reporteInventario",
-            "reporteTrasladoInterno", "reporteIvasCompras", "reporteMovimientoSerial", "crearClientes", "crearProveedor", "crearEmpleado", "bodegasInternas", "clientesPrestamos",
-            "showRoom", "reporteClientes", "reporteProveedor", "reporteEmpleados", "abonosCxC", "abonosCxP", "notasCredito", "reporteCarteraCxC", "reporteAbonosCxC", "reporteCarteraCxP",
-            "reporteAbonosCxP", "reporteNotasCredito", "codigos", "egresos", "bancos", "cuadreCaja", "reporteEgresos", "reporteBancos", "reporteCuadreCaja", "registrarAgenda",
-            "reportesAgenda", "mascotas", "historiaClinica", "guarderia", "peluqueria", "hospitalizacion", "alertas", "reporteMascotas", "reporteGuarderia", "reportePeluqueria",
-            "reporteHospitalizacion", "formatos", "ordenServicioMedico", "historiaClinicaMedico", "formatosMedico", "convenio", "notaEnfermeria", "medicamentos",
-            "reporteOrdenesMedicas", "reporteFormulas", "certificadoEstudiante", "certificadoMedico", "certificadoOyS"};
-        boolean[] cadena = {true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
-            false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
-            false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
-            false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndUsuario nodo = metodos.llenarUsuario(data);
-
-        return nodo;
+    public Modelo.Usuarios.ModeloUsuarioSesion getDatosUsuario(String usuario) {
+        return Modelo.Usuarios.ModeloUsuarioSesion.desde(new Dao.Configuraciones.DaoUsuarios().consultar(usuario));
     }
 
     public Object[] obtenerDatosUsuarioIniciado(String usuario) {
-        String instruccion_sql = "select estado, terminal from bdUsuario where usuario = '" + usuario + "'; ";
-        String[] colName = {"estado", "terminal"};
-        boolean[] cadena = {true, true};
-
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        return data;
-    }
-
-    public ndBodega getDatosBodega(String id) {
-
-        String instruccion_sql = "select codigo, nombre, direccion, telefono, usuario, ciudad, abreviado, filas, columnas, tipo, base from bdBodegas where codigo = '" + id + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"codigo", "nombre", "direccion", "telefono", "usuario", "ciudad", "abreviado", "filas", "columnas", "tipo", "base"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-        ndBodega nodo = metodos.llenarBodega(data);
-
-        return nodo;
-    }
-
-    public Object[] getInvProd(String id) {
-
-        String instruccion_sql = "select fisicoInventario from bdProductos where Codigo = '" + id + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"fisicoInventario"};
-        boolean[] cadena = {true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        return data;
+        return new Dao.Configuraciones.DaoUsuarios().estadoSesion(usuario);
     }
 
     public Object[] getHistProd(String id) {
@@ -8438,27 +6300,6 @@ public class SQL {
         return data;
     }
 
-//    public Object[] getCostoProd(String id) {
-//
-//        String instruccion_sql = "select costoUnd from inventario where Codigo = '" + id + "'; ";
-//        //columnas de la tabla que se
-//        String[] colName = {"costoUnd"};
-//        boolean[] cadena = {true};
-//        //se realiza la consulta
-//        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-//
-//        return data;
-//    }
-//    public Object[] getCostoProd(String id) {
-//        String instruccion_sql = "select ponderado from bdProductos where Codigo = '" + id + "'; ";
-//        //columnas de la tabla que se
-//        String[] colName = {"ponderado"};
-//        boolean[] cadena = {true};
-//        //se realiza la consulta
-//        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-//
-//        return data;
-//    }
     public Object[][] getNotasEnfermeria(String id) {
         String colName[] = {
             "Id", "fecha"
@@ -8467,20 +6308,6 @@ public class SQL {
         Object dtDatos[][] = getDatos(colName, origen, "select Id, fecha FROM bdNotaEnfermeria where paciente = '"
                 + id + "'", " where paciente = '" + id + "'");
         return dtDatos;
-    }
-
-    public ndOServicio getDatosOServicio(String id) {
-
-        String instruccion_sql = "select id, placa, tipo, modelo, numeroChasis, fechaCompra, marca, km, numeroMotor, color, problema from bdOServicio where id = '" + id + "'; ";
-        //columnas de la tabla que se
-        String[] colName = {"id", "placa", "tipo", "modelo", "numeroChasis", "fechaCompra", "marca", "km", "numeroMotor", "color", "problema"};
-        boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true};
-        //se realiza la consulta
-        Object[] data = GetRegistro(colName, cadena, instruccion_sql);
-
-        ndOServicio nodo = metodos.llenarOServicio(data);
-
-        return nodo;
     }
 
     public ndCxc getDatosCxc(String id) {
@@ -8672,7 +6499,7 @@ public class SQL {
 
     public boolean eliminarTodo(String tabla) {
         boolean ok = false;
-        String instruccion = "delete from " + tabla + ";";
+        String instruccion = "delete from " + validarIdentificador(tabla);
         try {
             PreparedStatement pstm = mysql.getConnection().prepareStatement(instruccion);
             pstm.execute();
@@ -8684,18 +6511,32 @@ public class SQL {
         return ok;
     }
 
-    public boolean eliminar_registro(String tabla, String condicion) {
-        boolean ok = false;
-        String instruccion = "delete from " + tabla + " where " + condicion + " ;";
-        try {
-            PreparedStatement pstm = mysql.getConnection().prepareStatement(instruccion);
+    public boolean eliminar_registro(String tabla, String condicion, Object... parametros) {
+        String tablaValidada = validarIdentificador(tabla);
+        if (condicion == null || condicion.trim().isEmpty() || condicion.contains("'") || condicion.contains(";")
+                || condicion.contains("--") || condicion.contains("/*")) {
+            throw new IllegalArgumentException("La condición de eliminación debe usar parámetros (?)");
+        }
+
+        String instruccion = "delete from " + tablaValidada + " where " + condicion;
+        try (PreparedStatement pstm = mysql.getConnection().prepareStatement(instruccion)) {
+            for (int i = 0; i < parametros.length; i++) {
+                pstm.setObject(i + 1, parametros[i]);
+            }
             pstm.execute();
-            pstm.close();
-            ok = true;
+            return true;
         } catch (SQLException e) {
             System.out.println(e);
+            return false;
         }
-        return ok;
+    }
+
+    private static String validarIdentificador(String identificador) {
+        String valor = identificador == null ? "" : identificador.trim();
+        if (!valor.matches("[A-Za-z_][A-Za-z0-9_]{0,63}")) {
+            throw new IllegalArgumentException("Identificador SQL inválido: " + identificador);
+        }
+        return valor;
     }
 
     public Object[][] getDatosVitrina(String vitrina) {
@@ -8749,17 +6590,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getCodigosRelacionados(String prod, String condi) {
-        String colName[] = {
-            "idProducto", "codigo"
-        };
-        String origen = " bdCodigosRelacionados";
-        Object dtDatos[][] = getDatos(colName, origen, "select idProducto, codigo from "
-                + " bdCodigosRelacionados " + condi + " = '" + prod + "' ", condi + " = '" + prod + "' ");
-
-        return dtDatos;
-    }
-
     public DefaultTableModel getDatosFacturaPrefijoTabla(String factura) {
         String columNames[] = {
             "Terminal", "Cliente", "Nombre", "Total", "Fecha Factura"
@@ -8779,6 +6609,77 @@ public class SQL {
             }
         };
         return datos;
+    }
+
+    private String sentenciaDocumento(TipoDocumento tipo, String[] colName, String campo) {
+        return sentenciaDocumento(Collections.singletonList(tipo), colName, campo);
+    }
+
+    private String sentenciaDocumento(List<TipoDocumento> tipos, String[] colName, String campo) {
+        return "SELECT " + ConsultaDocumentos.columnas(tipos.get(0), colName) + " FROM" + ConsultaDocumentos.ORIGEN
+                + "WHERE " + ConsultaDocumentos.filtroTipos(tipos) + " AND " + campo + " = ? ORDER BY dd.idDetalle";
+    }
+
+    private Object[][] consultarTabla(String[] colName, Integer[] booleanos, String sql, Object... parametros) {
+        List<Object[]> filas = new ArrayList<>();
+        List<Integer> columnasBooleanas = java.util.Arrays.asList(booleanos);
+        try (PreparedStatement pstm = mysql.getConnection().prepareStatement(sql)) {
+            for (int i = 0; i < parametros.length; i++) {
+                pstm.setObject(i + 1, parametros[i]);
+            }
+            try (ResultSet res = pstm.executeQuery()) {
+                while (res.next()) {
+                    Object[] fila = new Object[colName.length];
+                    for (int j = 0; j < colName.length; j++) {
+                        fila[j] = columnasBooleanas.contains(j) ? res.getBoolean(colName[j]) : res.getString(colName[j]);
+                    }
+                    filas.add(fila);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return filas.toArray(new Object[filas.size()][]);
+    }
+
+    private Object[][] consultarFilas(String[] colName, String sql, Object... parametros) {
+        List<String[]> filas = new ArrayList<>();
+        try (PreparedStatement pstm = mysql.getConnection().prepareStatement(sql)) {
+            for (int i = 0; i < parametros.length; i++) {
+                pstm.setObject(i + 1, parametros[i]);
+            }
+            try (ResultSet res = pstm.executeQuery()) {
+                while (res.next()) {
+                    String[] fila = new String[colName.length];
+                    for (int j = 0; j < colName.length; j++) {
+                        fila[j] = res.getString(colName[j]);
+                    }
+                    filas.add(fila);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return filas.toArray(new String[filas.size()][]);
+    }
+
+    private Object[] consultarRegistro(String[] colName, boolean[] cadena, String sql, Object... parametros) {
+        Object[] data = new Object[colName.length];
+        try (PreparedStatement pstm = mysql.getConnection().prepareStatement(sql)) {
+            for (int i = 0; i < parametros.length; i++) {
+                pstm.setObject(i + 1, parametros[i]);
+            }
+            try (ResultSet res = pstm.executeQuery()) {
+                while (res.next()) {
+                    for (int j = 0; j < colName.length; j++) {
+                        data[j] = cadena[j] ? res.getString(colName[j]) : res.getBoolean(colName[j]);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return data;
     }
 
     private Object[] GetRegistro(String colName[], boolean cadena[], String sql) {
@@ -8955,6 +6856,23 @@ public class SQL {
         return datos;
     }
 
+    public DefaultTableModel getRegistrosGruposActivos() {
+        String columNames[] = {
+            "Codigo", "Descripción"
+        };
+        String colName[] = {
+            "codigo", "nombre"
+        };
+        String origen = " bdGrupo where activo = false ";
+        Object dtDatos[][] = GetTabla(colName, origen, "select codigo, nombre from bdGrupo where activo = false ORDER BY nombre");
+        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        return datos;
+    }
+
     public Object[][] getRegistrosGrupos3() {
         String columNames[] = {
             "Codigo", "Descripción"
@@ -8969,7 +6887,7 @@ public class SQL {
 
     public DefaultTableModel getRegistrosSubGrupos(String condicion) {
         String columNames[] = {
-            "Codigo", "Descripción"
+            "Codigo", "Nombre del subgrupo"
         };
         String colName[] = {
             "codigo", "nombre"
@@ -8981,47 +6899,6 @@ public class SQL {
         DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
             public boolean isCellEditable(int row, int column) {
                 return false;
-            }
-        };
-        return datos;
-    }
-
-    public DefaultTableModel getRegistrosProductos(boolean conIva, String consulta, String base) {
-
-        String pvp = "pvp";
-        if (conIva) {
-            pvp = "L1";
-        }
-
-        String columNames[] = {
-            "Codigo", "Descripcion", "Referencia", "PVP", "Inv", "ubicacion", "Sel", "Cant", "Grupo", "U. Costo", "idSistema", "Ver",
-            "Usuario", "manejaInventario", "PLU", "Ind", "descripcionLarga"
-        };
-        String colName[] = {
-            "Codigo", "Descripcion", "referencia", pvp, "inventario", "ubicacion1", "sel", "campoVacio", "Grupo", "ultimoCosto",
-            "idSistema", "campoVacio1", "Usuario", "manejaInventario", "plu2", "indVentas", "descripcionLarga"
-        };
-
-        String origen = base;
-
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append(consulta).toString(), new Integer[]{6});
-
-        DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 6 || column == 7) {
-                    return true;
-                }
-                return false;
-            }
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
             }
         };
         return datos;
@@ -9046,65 +6923,6 @@ public class SQL {
 
             Class[] types = new Class[]{
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-        };
-        return datos;
-    }
-
-    public DefaultTableModel getRegistrosProblemas() {
-        String columNames[] = {
-            "Id", " ", "Sel"
-        };
-        String colName[] = {
-            "Id", "problema", "sel"
-        };
-        String origen = " bdProblemas ";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select Id, problema, false as sel from " + origen).toString(), new Integer[]{2});
-        DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 2) {
-                    return true;
-                }
-                return false;
-            }
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-        };
-        return datos;
-    }
-
-    public DefaultTableModel getRegistrosCotizacionesPendientes() {
-        String columNames[] = {
-            "Cotizacion", "Id", "Nombre", "Fecha", "Total", "Fact", "Plazo"
-        };
-        String colName[] = {
-            "idFactura", "Id", "nombre", "fechaFactura", "totalGeneral", "sel", "plazo"
-        };
-        String origen = " cotizacion1 where estadoGeneral='PENDIENTE' ";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select idFactura, Id, nombre, fechaFactura, "
-                + "totalGeneral, false as sel, plazo from cotizacion1 where estadoGeneral ='PENDIENTE' ORDER BY fechaFactura ").toString(), new Integer[]{5});
-
-        DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 5 || column == 6) {
-                    return true;
-                }
-                return false;
-            }
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
-                java.lang.Object.class, java.lang.Boolean.class, java.lang.Object.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -9212,12 +7030,11 @@ public class SQL {
     }
 
     public Object[][] getUsuarios() {
-        String colName[] = {
-            "usuario"
-        };
-        String origen = " bdUsuario";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select usuario from ").append(origen).toString());
-
+        java.util.List<String[]> usuarios = new Dao.Configuraciones.DaoUsuarios().listar();
+        Object dtDatos[][] = new Object[usuarios.size()][1];
+        for (int i = 0; i < usuarios.size(); i++) {
+            dtDatos[i][0] = usuarios.get(i)[0];
+        }
         return dtDatos;
     }
 
@@ -9233,37 +7050,15 @@ public class SQL {
 
     public Object[][] getCuotasPrestamo(String contrato) {
         String colName[] = {
-            "numCuota", "fecha", "total", "fechaAbono", "id", "mora", "totalAbono", "saldoAtrasado", "saldoMora", "usuario"
+            "numCuota", "fecha", "total", "fechaAbono", "id", "mora", "totalAbono", "saldoAtrasado", "saldoMora", "estado"
         };
         String origen = " bdCuota";
-        Object dtDatos[][] = getDatos(colName, origen, "select numCuota, fecha, total, fechaAbono, id, mora,totalAbono,saldoAtrasado,"
-                + "saldoMora,usuario from bdCuota where contrato = '" + contrato + "'", " where contrato = '" + contrato + "'");
+        String condicion = " where contrato = '" + contrato + "'";
+        Object dtDatos[][] = getDatos(colName, origen, "select numCuota, fecha, total, fechaAbono, id, mora, totalAbono, saldoAtrasado, saldoMora, "
+                + "IF(totalAbono >= ROUND(total), 'OK', IF(CURDATE() > fecha, 'VENCIDA', 'PENDIENTE')) AS estado "
+                + "from bdCuota" + condicion + " ORDER BY numCuota + 0", condicion);
 
         return dtDatos;
-    }
-
-    public String getEmpresaPricipal(String id) {
-        String colName[] = {
-            "base"
-        };
-        String origen = " bdMultiEmpresa";
-        Object dtDatos[][] = getDatos(colName, origen, "select base from bdMultiEmpresa where id = '" + id + "' ", " where id = '" + id + "' ");
-
-        try {
-            return dtDatos[0][0].toString();
-        } catch (Exception e) {
-            return "";
-        }
-    }
-
-    public String estadoCuotasCreditos(String contrato, String numCuota) {
-        String colName[] = {
-            "estado"
-        };
-        String origen = " estadoCuotasCreditos";
-        Object dtDatos[][] = getDatos(colName, origen, "select estado from estadoCuotasCreditos where contrato = '" + contrato + "' and numCuota = " + numCuota + "", " where contrato = '" + contrato + "' and numCuota = " + numCuota + "");
-
-        return dtDatos[0][0].toString();
     }
 
     public String getGrupo(String producto) {
@@ -9354,23 +7149,6 @@ public class SQL {
         return datos;
     }
 
-    public DefaultTableModel getRegistrosBodegas(String consulta) {
-        String columNames[] = {
-            "Codigo", "Nombre"
-        };
-        String colName[] = {
-            "codigo", "nombre"
-        };
-        String origen = " bdBodegas " + consulta;
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select codigo, nombre from ").append(origen).toString());
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        return datos;
-    }
-
     public DefaultTableModel getRegistrosMascotas() {
         String columNames[] = {
             "Codigo", "Nombre"
@@ -9428,25 +7206,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getBancos() {
-        String colName[] = {
-            "nombre", "numero", "monto",};
-        String origen = " bdBancos";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select nombre, numero, monto "
-                + "from ").append(origen).toString());
-        return dtDatos;
-    }
-
-    public Object[][] getBancosEgreso(String egreso) {
-        String colName[] = {
-            "nombre", "numero", "monto"
-        };
-        String origen = " bdBancos";
-        Object dtDatos[][] = getDatos(colName, origen, "select nombre, numero, monto from bdBancos "
-                + "where egreso = '" + egreso + "' ", " where egreso = '" + egreso + "' ");
-        return dtDatos;
-    }
-
     public Object[][] getRegistrosGuarderia() {
         String colName[] = {
             "mascota", "producto", "fIngreso", "hIngreso", "Id"
@@ -9457,178 +7216,54 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getBancosPendientes() {
-        String colName[] = {
-            "Id", "valorMovimiento", "nota", "usuario", "fecha", "tipo"
-        };
-        String origen = " bdMovimientosBancosPendientes";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select Id, valorMovimiento, nota, usuario, fecha, tipo  from ").append(origen).toString());
-        return dtDatos;
-    }
-
-    public Object[][] getMovimientoBanco(String Id) {
-        String colName[] = {
-            "valorMovimiento", "tipo", "cuenta", "numero"
-        };
-        String origen = " bdMovimientosBancos";
-        Object dtDatos[][] = getDatos(colName, origen, "select valorMovimiento, tipo, cuenta, numero from bdMovimientosBancos where Id = '" + Id + "' ",
-                " where Id = '" + Id + "' ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getMovimientosBancos(String numero) {
-        String colName[] = {
-            "fecha", "saldoActual", "valorMovimiento", "saldoFinal", "nota", "tipo", "recibo"
-        };
-        String origen = " bdMovimientosBancos";
-        Object dtDatos[][] = getDatos(colName, origen, "select fecha, saldoActual, valorMovimiento, saldoFinal, nota, tipo, recibo from bdMovimientosBancos where numero = '" + numero + "' ", " where numero = '" + numero + "' ");
-
-        return dtDatos;
-    }
-
-    public DefaultTableModel getRegistrosVentas(String factura, String id) {
+    public static DefaultTableModel modeloRegistrosVentasPlu(Object[][] filas) {
         String columNames[] = {
-            "Codigo", "Descripcion", "Valor/Unit", "Cant", "Subtotal", "Descuento", "%", "IVA", "INC", "idProd", "preparacion", "idCosteo", "Total", "Cant2", "idSistema"
+            "Codigo", "Descripcion", "Valor/Unit", "Cantidad", "Subtotal", "Descuento", "% IVA", "IVA", "% Impo", "Impoconsumo", "Total", "Plu", "Cant2",
+            "Cant", "Descuento", "Detalle", "idProd", "Cod", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario",
+            "codigoProducto"
         };
-        String colName[] = {
-            "Codigo", "descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "impoGeneral", "idProd", "preparacion", "idCosteo", "total", "cant2", "idSistema"
-        };
-        String origen = " bdFactura";
-        Object dtDatos[][] = getDatos(colName, origen, "select bdProductos.Codigo, bdFactura.descripcion, bdFactura.lista, bdFactura.cantidad, bdFactura.subtotal, bdFactura.descuento, "
-                + "bdFactura.porcIva, bdFactura.iva, bdFactura.impoGeneral, bdFactura.idProd, bdFactura.preparacion, bdFactura.idCosteo, bdFactura.total, bdFactura.cant2, idSistema "
-                + "from bdFactura INNER JOIN bdProductos ON bdFactura.producto = bdProductos.idSistema "
-                + "where " + id + "= '" + factura + "'", " where " + id + "= '" + factura + "'");
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
+        return new DefaultTableModel(filas, columNames) {
             public boolean isCellEditable(int row, int column) {
-//                if (column == 3) {
-//                    return true;
-//                } else {  
-                return false;
-//                }
+                return column == 3;
             }
         };
-        return datos;
-    }
-
-    public DefaultTableModel getRegistrosVentasSepares(String factura, String id) {
-        String columNames[] = {
-            "Codigo", "Descripcion", "Valor/Unit", "Cant", "Subtotal", "Descuento", "%", "IVA", "Total", "Cant2", "idSistema", "idProd"
-        };
-        String colName[] = {
-            "Codigo", "descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "total", "cant2", "idSistema", "idProd"
-        };
-        String origen = " bdPlanSepare";
-        Object dtDatos[][] = getDatos(colName, origen, "select bdProductos.Codigo, bdPlanSepare.descripcion, bdPlanSepare.lista, bdPlanSepare.cantidad, bdPlanSepare.subtotal, "
-                + "bdPlanSepare.descuento, bdPlanSepare.porcIva, bdPlanSepare.iva, bdPlanSepare.total, bdPlanSepare.cant2, idSistema, idProd "
-                + "from bdPlanSepare INNER JOIN bdProductos ON bdPlanSepare.producto = bdProductos.idSistema "
-                + "where " + id + "= '" + factura + "'", " where " + id + "= '" + factura + "'");
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 3) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        };
-        return datos;
-    }
-
-    public DefaultTableModel getRegistrosPlantillas1(String factura) {
-        String columNames[] = {
-            "Codigo", "Descripcion", "Valor/Unit", "Cant", "Subtotal", "Descuento", "%", "IVA", "Total", "Cant2", "idSistema"
-        };
-        String colName[] = {
-            "Codigo", "descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "total", "cant2", "idSistema"
-        };
-        String origen = " bdCuentaCobro";
-        Object dtDatos[][] = getDatos(colName, origen, "select bdProductos.Codigo, bdCuentaCobro.descripcion, bdCuentaCobro.lista, bdCuentaCobro.cantidad, "
-                + "bdCuentaCobro.subtotal, bdCuentaCobro.descuento, bdCuentaCobro.porcIva, bdCuentaCobro.iva, bdCuentaCobro.total, bdCuentaCobro.cant2, "
-                + "idSistema from bdCuentaCobro INNER JOIN bdProductos ON bdCuentaCobro.producto = bdProductos.idSistema "
-                + "where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 3) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        };
-        return datos;
     }
 
     public DefaultTableModel getRegistrosVentasPlu(String factura) {
-        String columNames[] = {
-            "Codigo", "Descripcion", "Valor/Unit", "Cantidad", "Subtotal", "Descuento", "% IVA", "IVA", "% Impo", "Impoconsumo", "Total", "Plu", "Cant2",
-            "Cant", "Descuento", "imei", "idProd", "Cod", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"
-        };
         String colName[] = {
             "producto", "descripcion", "lista", "cantidad", "subtotal", "descuento", "porcIva", "iva", "porcImpo", "impoconsumo", "total", "plu", "cant2",
-            "cantidadInicial", "descuentoInicial", "imei", "idProd", "codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario"
+            "cantidadInicial", "descuentoInicial", "detalle", "idProd", "codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario",
+            "codigoProducto"
         };
-        String origen = " factura";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, descuento, porcIva, iva, porcImpo, impoconsumo, "
-                + "total, plu, cant2, cant2 as cantidadInicial, descuento as descuentoInicial, false as campoVacio, imei, idProd, codigo, codEstandar, "
-                + "porcDescuento, rango, unidad, manejaInventario from factura where factura = '" + factura + "'", " where factura = '" + factura + "'");
-        DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 3) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        };
-        return datos;
+        Object dtDatos[][] = consultarFilas(colName, ConsultaFactura.consulta(ConsultaFactura.columnas("producto", "descripcion", "lista", "cantidad", "subtotal",
+                "descuento", "porcIva", "iva", "porcImpo", "impoconsumo", "total", "plu", "cant2") + ", dd.cant2 AS cantidadInicial, dd.descuento AS descuentoInicial, "
+                + ConsultaFactura.columnas("detalle", "idProd", "Codigo", "codEstandar", "porcDescuento", "rango", "unidad", "manejaInventario",
+                        "codigoProducto"),
+                "d.factura = ?", "ORDER BY dd.idDetalle"), factura);
+        return modeloRegistrosVentasPlu(dtDatos);
     }
-
-    public DefaultTableModel getProductosCosteo1(String factura) {
-        String columNames[] = {
-            "Codigo", "Descripción", "Cantidad", "Plu", "Cant2", "Cambio", "Costo P", "Ultimo C.", "Subtotal", "Alto", "Ancho"
-        };
-
-        String colName[] = {
-            "producto", "Descripcion", "cantidad2", "plu", "cantidad", "opcionCambio", "nuevoPonderado", "ultimoCosto", "alto", "ancho"
-        };
-
-        String origen = " conDisCosteo where codigo = '" + factura + "'";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select producto, Descripcion, cantidad2, plu, cantidad,"
-                + " opcionCambio, nuevoPonderado, ultimoCosto, alto, ancho from conDisCosteo where codigo = '" + factura + "' ").toString(), new Integer[]{5});
-        DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 5 || column == 2 || column == 6 || column == 9 || column == 10) {
-                    return true;
-                }
-                return false;
-            }
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class,
-                java.lang.Object.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-        };
-        return datos;
-    }
-
+    
     public DefaultTableModel getProductosCosteo(String factura) {
         String columNames[] = {
-            "Codigo", "Descripción", "Cantidad", "Plu", "Cant2", "Cambio", "Costo P", "Ultimo C.", "Subtotal"
+            "Codigo", "Descripción", "Cantidad", "Plu", "Cant2", "Cambio", "Costo ponderado", "Último costo", "Subtotal"
         };
 
         String colName[] = {
             "producto", "Descripcion", "cantidad2", "plu", "cantidad", "opcionCambio", "nuevoPonderado", "ultimoCosto"
         };
 
-        String origen = " conDisCosteo where codigo = '" + factura + "'";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select producto, Descripcion, cantidad2, plu, cantidad, opcionCambio, nuevoPonderado, "
-                + "ultimoCosto from conDisCosteo where codigo = '" + factura + "' ").toString(), new Integer[]{5});
+        String consulta = "SELECT d.producto, d.descripcion AS Descripcion, d.cantidad2, d.plu, d.cantidad, "
+                + "CASE WHEN d.opcionCambio <> 0 THEN '1' ELSE '0' END AS opcionCambio, u.nuevoPonderado, u.ultimoCosto "
+                + "FROM bdDisCosteo d LEFT JOIN bdUltimoPonderado u ON u.producto = d.producto "
+                + "WHERE d.codigo = ? ORDER BY d.Id";
+
+        Object[][] filas = consultarFilas(colName, consulta, factura);
+        Object[][] dtDatos2 = new Object[filas.length][];
+        for (int i = 0; i < filas.length; i++) {
+            dtDatos2[i] = java.util.Arrays.copyOf(filas[i], filas[i].length, Object[].class);
+            dtDatos2[i][5] = "1".equals(filas[i][5]);
+        }
+
         DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
             public boolean isCellEditable(int row, int column) {
                 if (column == 5 || column == 2) {
@@ -9730,19 +7365,6 @@ public class SQL {
         return datos;
     }
 
-    public Object[][] getRegistrosCotizas(String factura) {
-        String colName[] = {
-            "producto", "descripcion", "lista", "cantidad", "subtotal", "porcDescuento", "descuento", "porcIva", "iva", "total", "plu", "cant2",
-            "cliente", "subtotalGeneral", "descuentoGeneral", "ivaGeneral", "totalGeneral", "rango", "estadoGeneral", "vendedor", "observacion", "bodega"
-        };
-        String origen = " cotizacion";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, descripcion, lista, cantidad, subtotal, porcDescuento, descuento, porcIva, iva, "
-                + "total, plu, cant2, cliente, subtotalGeneral, descuentoGeneral, ivaGeneral, totalGeneral, rango, estadoGeneral, vendedor, observacion, bodega "
-                + "from cotizacion where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
-
-        return dtDatos;
-    }
-
     public Object[][] getPlantilla(String factura) {
         String colName[] = {
             "proceso", "tiempo", "ultimo"};
@@ -9763,14 +7385,14 @@ public class SQL {
     }
 
     public Object[][] getRegistrosAbonos(String factura) {
-
         String colName[] = {
             "factura", "tipo", "SumaDevalor"
         };
-        String origen = " abonosFacturacion";
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, tipo, SumaDevalor FROM abonosFacturacion where facturaTerm = '" + factura + "'", " where facturaTerm = '" + factura + "'");
-
-        return dtDatos;
+        return consultarFilas(colName, "SELECT a.factura AS factura, a.tipo AS tipo, SUM(a.valor) AS SumaDevalor "
+                + "FROM bdcxc a LEFT JOIN bdDocumentos d ON d.factura = a.factura2 AND " + ConsultaCartera.FACTURAS + " "
+                + "WHERE a.tipo = 'ABONO' AND a.estado IN " + ConsultaCartera.ESTADOS_ABONO + " AND (a.factura = ? OR a.factura2 = ?) "
+                + "AND IF(a.factura LIKE 'SEPARE-%', a.factura, d.factura) = ? "
+                + "GROUP BY a.factura, a.tipo, d.cliente, d.factura, d.terminal, a.estado", factura, factura, factura);
     }
 
     public Object[][] getRegistrosAbonosTerminal(String factura) {
@@ -9794,20 +7416,19 @@ public class SQL {
         return dtDatos;
     }
 
-    public DefaultTableModel getRegistrosCxc(String factura, String condicion) {
+    public DefaultTableModel getRegistrosCxc(String tipo) {
         String columNames[] = {
-            "Factura", "Doc.Cliente", "Nom.Cliente", "Fecha Factura", "Fecha Venc.", "Valor", "Saldo", "Edad Cart.", "Estado", "Factura Interna",
-            "cuotas", "Conse.Manual", "Vendedor", "Placa"
+            "Factura", "Documento Cliente", "Nombre Cliente", "Fecha Factura", "Fecha Vencimiento", "Valor", "Saldo", "Edad Cartera", "Estado", "Factura Interna",
+            "cuotas", "Otro Consecutivo", "Vendedor", "Placa"
         };
         String colName[] = {
-            factura + "2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "cuotas", "turno",
+            "facturaTerm2", "cliente", "nombre", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "cuotas", "turno",
             "vendedor", "placa"
         };
-        String origen = " conCxc " + condicion;
-        String sql = "select " + factura + " AS " + factura + "2, cliente, nombre, fechaFactura, fechaVencimiento, valor,saldo,edadCartera,estadoVencimiento, "
-                + "saldo,factura,terminal,cuotas, turno, vendedor, placa from conCxc " + condicion + " ORDER BY orden, ordenId";
-        Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append(sql).toString());
-
+        String sql = "SELECT x.facturaTerm AS facturaTerm2, x.* FROM ("
+                + ConsultaCartera.cuentasPendientes(ConsultaCartera.CONSECUTIVO_NORMAL, tipo, true, ConsultaCartera.EDAD_DIAS)
+                + ") x ORDER BY x.orden, x.ordenId";
+        Object dtDatos[][] = consultarTabla(colName, new Integer[]{}, sql);
         DefaultTableModel datos = new DefaultTableModel(dtDatos, columNames) {
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -9847,118 +7468,6 @@ public class SQL {
         return datos;
     }
 
-    public DefaultTableModel getRegistrosCxcPorCliente(String factura, String cliente) {
-
-        String columNames[] = {
-            "Factura", "Factura", "Fecha Factura", "Fecha Venc.", "Valor", "Saldo", "Edad Cart.", "Estado", "Factura Interna", "Seleccionar"
-        };
-        String colName[] = {
-            "factura2", "facturaTerm", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "sel"
-        };
-        String origen = " conCxc where cliente = '" + cliente + "'";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select factura AS factura2, facturaTerm, fechaFactura, fechaVencimiento, valor, saldo, edadCartera, estadoVencimiento, factura,false as sel from conCxc where cliente = '" + cliente + "' ORDER BY fechaFactura").toString(), new Integer[]{9});
-        DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 9) {
-                    return true;
-                }
-                return false;
-            }
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-        };
-        return datos;
-    }
-
-    public DefaultTableModel getRegistrosCxcDomicilioPorCliente(String factura, String cliente) {
-
-        String columNames[] = {
-            "Factura", "Factura", "Fecha Factura", "Fecha Venc.", "Valor", "Saldo", "Edad Cart.", "Estado", "Factura Interna", "Seleccionar"
-        };
-        String colName[] = {
-            "factura2", "facturaTerm", "fechaFactura", "fechaVencimiento", "valor", "saldo", "edadCartera", "estadoVencimiento", "factura", "sel"
-        };
-        String origen = " conDomicilio where cliente = '" + cliente + "'";
-        Object dtDatos2[][] = GetTabla(colName, origen, (new StringBuilder()).append("select factura AS factura2, facturaTerm, fechaFactura, fechaVencimiento, valor, saldo, edadCartera, estadoVencimiento, factura,false as sel from conDomicilio where cliente = '" + cliente + "' ORDER BY fechaFactura").toString(), new Integer[]{9});
-        DefaultTableModel datos = new DefaultTableModel(dtDatos2, columNames) {
-            public boolean isCellEditable(int row, int column) {
-                if (column == 9) {
-                    return true;
-                }
-                return false;
-            }
-
-            Class[] types = new Class[]{
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
-            }
-        };
-        return datos;
-    }
-
-    public Object[][] getRegistrosFacturas(String condicion) {
-        String colName[] = {
-            "idFactura", "factura", "fechaFactura", "cliente", "nombre", "vendedor", "totalGeneral", "terminal", "turno", "modeloContable"
-        };
-        String origen = " facturacionTablas";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, factura, fechaFactura, cliente, nombre, vendedor, totalGeneral, terminal, turno, modeloContable "
-                + " from " + origen + " where anulada=false " + condicion + " order by ordenId Desc", " where anulada=false " + condicion);
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosPlantillas(String condicion) {
-        String colName[] = {
-            "idFactura", "idFactura", "fechaFactura", "cliente", "nombre", "vendedor", "totalGeneral", "terminal"
-        };
-
-        String origen = " plantillas ";
-        Object dtDatos[][] = getDatos(colName, origen, "SELECT idFactura, idFactura, fechaFactura, cliente, nombre, vendedor, totalGeneral, "
-                + "terminal FROM " + origen + " where anulada=false " + condicion + " GROUP BY idFactura ", " where anulada=false " + condicion);
-
-        return dtDatos;
-    }
-
-    public Object[][] getTodosRegistrosFacturas(String condicion) {
-        String colName[] = {
-            "idFactura", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivoGeneral", "ncGeneral", "chequeGeneral",
-            "targetaGeneral", "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "comprobante", "cotizacion", "anulada",
-            "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "anulada1", "anula1", "credito1", "cxc1",
-            "usuario1", "fechaAlerta", "terminal", "estadoGeneral", "estado2", "devuelta", "factura", "resolucion", "fechaAnulacion", "cuadreAnulacion",
-            "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "producto", "lista",
-            "cantidad", "descuento", "total", "iva", "subtotal", "NC", "utilidad", "concepto", "porcDescuento", "descripcion", "plu", "cant2", "estado",
-            "porcIva", "tercero", "utilidad1", "preparacion"
-        };
-        String origen = " bdFactura";
-        //Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select id, fechaFactura, cliente, vendedor from ").append(origen).toString());
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivoGeneral, ncGeneral, chequeGeneral, "
-                + "targetaGeneral, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, comprobante, cotizacion, anulada, anula, credito, cxc, "
-                + "usuario, rtIva, rtIca, rtFuente, otros, observacion, anulada1, anula1, credito1, cxc1, usuario1, fechaAlerta, terminal, estadoGeneral, "
-                + "estado2, devuelta, factura, resolucion, fechaAnulacion, cuadreAnulacion, usuarioAnula, copago, placa, garantia, diasGarantia, rango, "
-                + "terminos, notaAnulacion, conseMesa, producto, lista, cantidad, descuento, total, iva, subtotal, NC, utilidad, concepto, porcDescuento, "
-                + "descripcion, plu, cant2, estado, porcIva, tercero, utilidad1, preparacion from " + origen + " where factura = '" + condicion + "'", " where factura = '" + condicion + "'");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosSepares(String condicion) {
-        String colName[] = {
-            "factura", "idFactura", "fechaFactura", "idCliente", "nombre", "vendedor", "totalGeneral", "terminal"
-        };
-        String origen = " separacion";
-        //Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select id, fechaFactura, cliente, vendedor from ").append(origen).toString());
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, idFactura, fechaFactura, idCliente, nombre, vendedor, totalGeneral, terminal  from " + origen + " where anulada=false " + condicion, " where anulada=false " + condicion);
-        return dtDatos;
-    }
-
     public Object[][] getRegistrosFacturasTerminales(String condicion) {
         String colName[] = {
             "id", "factura", "fechaFactura", "cliente", "nombre", "vendedor", "total"
@@ -9966,92 +7475,6 @@ public class SQL {
         String origen = " cajaOrdenada";
         //Object dtDatos[][] = GetTabla(colName, origen, (new StringBuilder()).append("select id, fechaFactura, cliente, vendedor from ").append(origen).toString());
         Object dtDatos[][] = getDatos(colName, origen, "select id,factura, fechaFactura, cliente,nombre, vendedor, total  from " + origen + " where anulada=false " + condicion, " where anulada=false " + condicion);
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosFactura(String terminal, String usuario, String fechaFactura) {
-        String colName[] = {
-            "idFactura", "efectivoGeneral", "targetaGeneral", "chequeGeneral", "ncGeneral", "totalGeneral", "factura", "cuotaInicial2",
-            "terminal", "comprobante", "credito", "tarjetaCredito", "conseMesa", "totalPropina", "sisteCredito"
-        };
-        String origen = " facturacion";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, efectivoGeneral, targetaGeneral, chequeGeneral, ncGeneral, totalGeneral, factura, cuotaInicial2, terminal, "
-                + "comprobante, credito, tarjetaCredito, conseMesa, totalPropina, sisteCredito from " + origen + " where estadoGeneral ='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura, " where estadoGeneral ='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura);
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosAbono(String terminal, String usuario, String fechaFactura) {
-        String colName[] = {
-            "factura", "efectivo", "targeta", "cheque", "nc", "total", "id", "cuotaInicial2", "terminal", "comprobante"
-        };
-        String origen = " abonos";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, efectivo, targeta, cheque, nc, total, id, cuotaInicial2, terminal, comprobante from " + origen + " where estado='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura, " where estado='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura);
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosNotasCredito(String terminal, String usuario, String fechaFactura) {
-        String colName[] = {
-            "factura", "efectivo", "targeta", "cheque", "nc", "total", "id", "cuotaInicial2", "terminal", "comprobante", "reembolsar"
-        };
-        String origen = " notasCredito";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, efectivo, targeta, cheque, nc, total, id, cuotaInicial2, terminal, comprobante, reembolsar from " + origen + " where estado='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura, " where estado='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura);
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosFacturaAdmin() {
-        String colName[] = {
-            "idFactura", "efectivoGeneral", "targetaGeneral", "chequeGeneral", "ncGeneral", "totalGeneral", "ordenId", "cuotaInicial2", "terminal", "comprobante", "fechaFactura", "usuario"
-        };
-        String origen = " facturacion";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, efectivoGeneral, targetaGeneral, chequeGeneral, ncGeneral, totalGeneral, ordenId, cuotaInicial2, terminal, comprobante, fechaFactura, usuario from " + origen + " where estadoGeneral ='PENDIENTE' AND anulada = false ", " where estadoGeneral ='PENDIENTE' AND anulada = false ");
-
-        return dtDatos;
-    }
-
-    public Object[][] getItemDomicilio(String prod, String fechaFactura) {
-        String colName[] = {
-            "total", "idFactura"
-        };
-        String origen = " bdFactura ";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select total, idFactura from " + origen + " where producto = '" + prod + "' AND estadoGeneral ='PENDIENTE' AND anulada = false AND " + fechaFactura,
-                " where producto = '" + prod + "' AND estadoGeneral ='PENDIENTE' AND anulada = false AND " + fechaFactura);
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosPlanSepare(String terminal, String usuario, String fechaFactura) {
-        String colName[] = {
-            "factura", "efectivoGeneral", "targetaGeneral", "chequeGeneral", "ncGeneral", "totalGeneral", "factura", "cuotaInicial2", "terminal", "comprobante"
-        };
-        String origen = " plansepareagrupado ";
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, efectivoGeneral, targetaGeneral, chequeGeneral, ncGeneral, totalGeneral, factura, cuotaInicial2, terminal, comprobante from " + origen + " where estado='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura, " where estado='PENDIENTE' AND anulada = false AND usuario='" + usuario + "' AND " + fechaFactura);
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosSepareAdmin() {
-        String colName[] = {
-            "factura", "efectivoGeneral", "targetaGeneral", "chequeGeneral", "ncGeneral", "totalGeneral", "ordenId", "cuotaInicial2", "terminal", "comprobante"
-        };
-        String origen = " planSepare";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, efectivoGeneral, targetaGeneral, chequeGeneral, ncGeneral, totalGeneral, ordenId, cuotaInicial2, terminal, comprobante from " + origen + " where estado='PENDIENTE' ", " where estado='PENDIENTE' ");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosSepareAdmin(String terminal, String fechaFactura) {
-        String colName[] = {
-            "idFactura", "efectivoGeneral", "targetaGeneral", "chequeGeneral", "ncGeneral", "totalGeneral", "factura",
-            "cuotaInicial2", "terminal", "comprobante"
-        };
-        String origen = " PlanSepareAgrupado ";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, efectivoGeneral, targetaGeneral, chequeGeneral, ncGeneral, totalGeneral,"
-                + " factura, cuotaInicial2, terminal, comprobante from " + origen + " where estado='PENDIENTE' AND " + fechaFactura, " where estado='PENDIENTE' AND " + fechaFactura);
         return dtDatos;
     }
 
@@ -10088,78 +7511,12 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getRegistrosFacturaAdmin(String terminal, String fechaFactura) {
-
-        String colName[] = {
-            "factura", "efectivoGeneral", "targetaGeneral", "chequeGeneral", "ncGeneral", "totalGeneral", "factura", "cuotaInicial2",
-            "terminal", "comprobante", "credito", "tarjetaCredito", "conseMesa", "totalPropina", "sisteCredito"
-        };
-
-        String origen = " facturacion";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, efectivoGeneral, targetaGeneral, chequeGeneral, ncGeneral, totalGeneral, "
-                + "factura, cuotaInicial2, terminal, comprobante, credito, tarjetaCredito, conseMesa, totalPropina, sisteCredito "
-                + "from " + origen + " where estadoGeneral = 'PENDIENTE' AND " + fechaFactura + " AND anulada = false ", " where estadoGeneral ='PENDIENTE' AND " + fechaFactura + " AND anulada = false ");
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosAbonoAdmin(String terminal, String fechaFactura) {
-        String colName[] = {
-            "factura", "efectivo", "targeta", "cheque", "nc", "total", "factura", "cuotaInicial2", "terminal", "comprobante"
-        };
-        String origen = " abonos";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select factura, efectivo, targeta, cheque, nc, total, anulada, credito, descuentos,factura,terminal,comprobante, cuotaInicial2 from " + origen + " where estado='PENDIENTE' AND anulada = false AND " + fechaFactura, " where estado='PENDIENTE' AND anulada = false AND " + fechaFactura);
-
-        return dtDatos;
-    }
-
-    public Object[][] getRegistrosNotasCreditoAdmin(String terminal, String fechaFactura) {
-        String colName[] = {
-            "id", "efectivo", "targeta", "cheque", "nc", "total", "factura", "cuotaInicial2", "terminal", "comprobante", "reembolsar"
-        };
-        String origen = " notasCredito";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select id, efectivo, targeta, cheque, nc, total, factura, cuotaInicial2, terminal, comprobante, reembolsar  from " + origen + " where estado='PENDIENTE' AND anulada = false AND " + fechaFactura, " where estado='PENDIENTE' AND anulada = false AND " + fechaFactura);
-
-        return dtDatos;
-    }
-
     public String getReciboPTM(String fact) {
         String colName[] = {
             "recibo"};
         String origen = " bdRecibos";
         //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
         Object dtDatos[][] = getDatos(colName, origen, "select recibo from " + origen + " where factura = '" + fact + "'; ", " where factura = '" + fact + "' ");
-        return dtDatos[0][0].toString();
-    }
-
-    public String gastosEgresosAdmin(String ini) {
-        String colName[] = {
-            "SumaDetotal"};
-        String origen = " gastosEgresosAdmin";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select SumaDetotal from " + origen + " where " + ini + " ", " where " + ini + "");
-
-        return dtDatos[0][0].toString();
-    }
-
-    public String montoBanco(String num) {
-        String colName[] = {"monto"};
-        String origen = " bdBancos";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select monto from " + origen + " where numero = '" + num + "' ", " where numero = '" + num + "'");
-
-        return dtDatos[0][0].toString();
-    }
-
-    public String gastosEgresosContAdmin(String ini) {
-        String colName[] = {
-            "contGastos"};
-        String origen = " gastosEgresosAdmin";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select contGastos from " + origen + " where " + ini + " ", " where " + ini + "");
-
         return dtDatos[0][0].toString();
     }
 
@@ -10187,26 +7544,6 @@ public class SQL {
         return dtDatos;
     }
 
-    public String gastosEgresos(String ini, String usuario) {
-        String colName[] = {
-            "SumaDetotal"};
-        String origen = " gastosEgresos";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select SumaDetotal from " + origen + " where " + ini + " AND usuario='" + usuario + "'", " where " + ini + " AND usuario='" + usuario + "'");
-
-        return dtDatos[0][0].toString();
-    }
-
-    public String gastosEgresosCont(String ini, String usuario) {
-        String colName[] = {
-            "contGastos"};
-        String origen = " gastosEgresos";
-        //Object dtDatos[][] = getDatos(colName, origen, "select restante, Id FROM bdNc where cliente = '" + cliente + "' AND restante <> 0", " where cliente = '" + cliente + "' AND restante <> 0");
-        Object dtDatos[][] = getDatos(colName, origen, "select contGastos from " + origen + " where " + ini + " AND usuario='" + usuario + "'", " where " + ini + " AND usuario='" + usuario + "'");
-
-        return dtDatos[0][0].toString();
-    }
-
     public DefaultTableModel getPendientesCuadre(String factura) {
         String columNames[] = {
             "Documento", "Fecha", "Efectivo", "Tarjeta", "Cheque", "NC"
@@ -10232,17 +7569,7 @@ public class SQL {
         };
         return datos;
     }
-
-    public Object[][] getRegistrosTrasladosBuscador(String cliente) {
-        String colName[] = {
-            "Id", "fecha", "usuario"
-        };
-        String origen = "bdTrasladosBodegas";
-        Object dtDatos[][] = getDatos(colName, origen, "select Id, fecha, usuario from " + origen + " where destino LIKE  '" + cliente + "%'", " where destino LIKE '" + cliente + "%'");
-
-        return dtDatos;
-    }
-
+    
     public Object[][] getRegistrosOServicioBuscador(String cliente) {
         String colName[] = {
             "id", "fechaFactura", "usuario"
@@ -10263,55 +7590,7 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getRegistrosOServicioBuscadorPlaca(String cliente) {
-        String colName[] = {
-            "idFactura", "fechaFactura", "placa", "usuario"
-        };
-        String origen = "buscadorOServicios";
-        Object dtDatos[][] = getDatos(colName, origen, "select idFactura, fechaFactura, placa, usuario from " + origen + " where placa LIKE '" + cliente + "%' ", " where placa LIKE '" + cliente + "%' ");
-
-        return dtDatos;
-    }
-
     //CONGELADAS   
-    public Object[][] getProductosVenta(String factura) {
-        String colName[] = {
-            "producto", "cantidad", "descripcion", "plu", "cant2", "lista", "descuento", "preparacion", "conseMesa", "notaAnulacion", "rango",
-            "porcDescuento", "imei", "idProd", "impoconsumo", "porcImpo"};
-        String origen = " bdCongelada";
-        Object dtDatos[][] = getDatos(colName, origen, "select producto, cantidad, descripcion, plu, cant2, lista, descuento, preparacion, "
-                + "conseMesa, notaAnulacion, rango, porcDescuento, imei, idProd, impoconsumo, porcImpo from bdCongelada where idFactura = '" + factura + "'", " where idFactura = '" + factura + "'");
-
-        return dtDatos;
-    }
-
-//    public Object[][] getProductosPreventaGeneral() {
-//        String colName[] = {
-//            "producto", "cantidad", "Descripcion", "plu", "cant2", "lista", "descuento"};
-//        String origen = " conPreventa";
-//        Object dtDatos[][] = getDatos(colName, origen, "select producto,cantidad,Descripcion,plu,cant2,lista,descuento from conPreventa ", " ");
-//
-//        return dtDatos;
-//    }
-    public Object[][] getProductosPrecompraDetalle(String ingreso) {
-        String colName[] = {"codProducto", "descripcion", "cantidad", "imei", "lote", "fechaVencimiento", "temperatura", "color", "talla"};
-        String instruccion_sql = "select codProducto, descripcion, cantidad, imei, lote, fechaVencimiento, temperatura, color, talla "
-                + "from bdPreCompraDetalle  where ingreso='" + ingreso + "'";
-        Object dtDatos[][] = getDatos(colName, " bdPreCompraDetalle ", instruccion_sql, " where ingreso='" + ingreso + "'");
-
-        return dtDatos;
-    }
-
-    public Object[][] getTodasBodegas() {
-        String colName[] = {
-            "codigo", "abreviado"
-        };
-        String origen = "bdBodegas";
-        Object dtDatos[][] = getDatos(colName, origen, "select codigo, abreviado from " + origen + " where tipo = 'INTERNA' ", " where tipo = 'INTERNA' ");
-
-        return dtDatos;
-    }
-
     public Object[][] getProductosPrecompra(String ingreso, String usuario) {
 
         String sql = "";
@@ -10330,27 +7609,24 @@ public class SQL {
 
     public boolean eliminarPonderado(String id) {
         boolean ok = false;
-        ok = eliminar_registro(" bdUltimoPonderado ", " producto ='" + id + "'");
+        ok = eliminar_registro("bdUltimoPonderado", "producto = ?", id);
         return ok;
     }
 
     public boolean eliminarPrecompraDetalle(String id) {
         boolean ok = false;
-        ok = eliminar_registro(" bdPreCompraDetalle ", "ingreso='" + id + "'");
+        ok = eliminar_registro("bdPreCompraDetalle", "ingreso = ?", id);
         return ok;
     }
 
     public boolean eliminarPrecompra(String id, String usuario) {
         boolean ok = false;
 
-        String sql = "";
         if (!usuario.equals("")) {
-            sql = "ingreso = '" + id + "' and usuario = '" + usuario + "'";
+            ok = eliminar_registro("bdPreCompra", "ingreso = ? and usuario = ?", id, usuario);
         } else {
-            sql = "ingreso = '" + id + "'";
+            ok = eliminar_registro("bdPreCompra", "ingreso = ?", id);
         }
-
-        ok = eliminar_registro(" bdPreCompra ", sql);
         return ok;
     }
 
@@ -10387,14 +7663,6 @@ public class SQL {
         return ok;
     }
 
-    public boolean agregarImpresionFactura(String idFactura, String factura2, BigDecimal valor, String impresora, String titulo, String obv, String tipo) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdImpresionesSistema (idFactura, factura2, impresora, titulo, observaciones, tipo, valor)"
-                + " values(?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{idFactura, factura2, impresora, titulo, obv, tipo}, new Object[]{valor}, instruccion_sql);
-        return ok;
-    }
-
     public boolean agregarTrasladoDetalProd(String traslado, String codigo, String cant, String valor, String unidades) {
         boolean ok = false;
         String instruccion_sql = "insert into bdTrasladoDetalProd (traslado, codigo, cant, valor, unidades)"
@@ -10416,16 +7684,6 @@ public class SQL {
         String instruccion_sql = "insert into bdDetalleVitrinas(idVitrina, idProd, codigo, descripcion, estado, usuario)"
                 + " values(?,?,?,?,?,?);";
         ok = Agregar_Registro(new Object[]{idVitrina, idProd, codigo, descripcion, estado, usuario}, null, instruccion_sql);
-        return ok;
-    }
-
-    public boolean agregarPreCompraDetallada(String conse, String codProducto, String descripcion, String cantidad,
-            String imei, String lote, String fechaVence, String temp, String color, String talla) {
-        boolean ok = false;
-        String instruccion_sql = "insert into bdPreCompraDetalle(ingreso, codProducto, descripcion, cantidad, imei, lote, "
-                + "fechaVencimiento, temperatura, color, talla)"
-                + " values(?,?,?,?,?,?,?,?,?,?);";
-        ok = Agregar_Registro(new Object[]{conse, codProducto, descripcion, cantidad, imei, lote, fechaVence, temp, color, talla}, null, instruccion_sql);
         return ok;
     }
 
@@ -10486,11 +7744,12 @@ public class SQL {
         return dtDatos;
     }
 
-    public Object[][] getProductosDetalle(String cod, String bodega) {
+    public Object[][] obtenerProductosDetallePorProducto(String cod, String bodega) {
         String colName[] = {"producto", "descripcion", "cantidadDisponible", "imei", "lote", "fechaVencimiento", "temperatura", "color", "Id", "talla"};
         String instruccion_sql = "select producto, descripcion, cantidadDisponible, imei, lote, fechaVencimiento, temperatura, color, Id, talla "
                 + "from bdDetalleProductos where producto = '" + cod + "' and estado = 'DISPONIBLE' and bodega = '" + bodega + "' ";
-        Object dtDatos[][] = getDatos(colName, " bdDetalleProductos ", instruccion_sql, " where producto = '" + cod + "' and estado = 'DISPONIBLE' and bodega = '" + bodega + "' ");
+        Object dtDatos[][] = getDatos(colName, " bdDetalleProductos ", instruccion_sql, " where producto = '" + cod + "' and estado = 'DISPONIBLE' "
+                + "and bodega = '" + bodega + "'  ");
 
         return dtDatos;
     }

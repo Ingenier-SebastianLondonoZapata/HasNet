@@ -1,13 +1,19 @@
 package formularios.Ventas;
 
+import Vista.Contactos.VistaBuscadorContactos;
+import Controlador.Alertas.ControladorAlertas;
+
 import Controlador.BarraProceso.controladorBarraProceso;
 import Controlador.BarraProceso.jcThread;
+import Impresiones.ImpresionesFacturas.GeneradorReporteFactura;
 import Vista.BarraProceso.vistaBarraProceso;
 import formularios.terceros.*;
+import Utilidades.DatosMaestra;
 import clases.Instancias;
-import clases.Ventas.ndFactura;
+import Dao.Documentos.DaoDocumentos;
+import Modelo.Documentos.ModeloDocumento;
 import clases.big;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import clases.metodosGenerales;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -27,7 +33,6 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     private JComponent Barra = ((javax.swing.plaf.basic.BasicInternalFrameUI) getUI()).getNorthPane();
     private Dimension dimBarra = null;
     DefaultTableModel clientes;
-    Object[] datos;
     String simbolo = "";
 
     public infFacturarLotes() {
@@ -49,7 +54,6 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
         tblClientes.setRowSorter(modeloOrdenado);
 
         clientes = (DefaultTableModel) tblClientes.getModel();
-        datos = instancias.getSql().getDatosMaestra();
 
         txtFechaFactura.setFormat(2);
         txtFechaFactura.setText(metodosGenerales.fecha());
@@ -63,55 +67,53 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel2 = new Vista.Estilos.Componentes.PanelTarjeta();
         jPanel8 = new javax.swing.JPanel();
-        lbNit1 = new javax.swing.JLabel();
-        txtCliente = new javax.swing.JTextField();
-        lbVendedor6 = new javax.swing.JLabel();
-        cmbMes = new javax.swing.JComboBox();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCliente = new Vista.Estilos.Componentes.CampoTexto();
+        lbVendedor6 = new Vista.Estilos.Componentes.Etiqueta();
+        cmbMes = new Vista.Estilos.Componentes.CampoLista();
         jPanel11 = new javax.swing.JPanel();
-        btnAggCliente = new javax.swing.JButton();
-        btnRemCliente = new javax.swing.JButton();
+        btnAggCliente = new Vista.Estilos.Componentes.BotonAccion();
+        btnRemCliente = new Vista.Estilos.Componentes.BotonAccion();
         jPanel12 = new javax.swing.JPanel();
-        cmbClientes = new javax.swing.JComboBox();
-        jButton2 = new javax.swing.JButton();
-        lbAbono = new javax.swing.JLabel();
-        txtLote = new javax.swing.JLabel();
+        cmbClientes = new Vista.Estilos.Componentes.CampoLista();
+        jButton2 = new Vista.Estilos.Componentes.BotonAccion();
+        lbAbono = new Vista.Estilos.Componentes.Etiqueta();
+        txtLote = new Vista.Estilos.Componentes.Etiqueta();
         jPanel3 = new javax.swing.JPanel();
-        btnLimpiar = new javax.swing.JButton();
-        btnFacturar = new javax.swing.JButton();
-        btnAnular = new javax.swing.JButton();
-        btnReImprimir1 = new javax.swing.JButton();
-        btnActualizar = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        txtDiasPlazo = new javax.swing.JTextField();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        btnFacturar = new Vista.Estilos.Componentes.BotonAccion();
+        btnAnular = new Vista.Estilos.Componentes.BotonAccion();
+        btnReImprimir1 = new Vista.Estilos.Componentes.BotonAccion();
+        btnActualizar = new Vista.Estilos.Componentes.BotonAccion();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtDiasPlazo = new Vista.Estilos.Componentes.CampoTexto();
         txtFechaFactura = new datechooser.beans.DateChooserCombo();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        txtId = new javax.swing.JTextField();
+        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtId = new Vista.Estilos.Componentes.CampoTexto();
         chkPendientes = new javax.swing.JCheckBox();
-        jLabel4 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
         chkTodos = new javax.swing.JCheckBox();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblClientes = new javax.swing.JTable();
+        tblClientes = new Vista.Estilos.Componentes.TablaEstilo();
         chkNinguno = new javax.swing.JCheckBox();
-        lbAbono1 = new javax.swing.JLabel();
-        txtCantidadRegistros = new javax.swing.JTextField();
+        lbAbono1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCantidadRegistros = new Vista.Estilos.Componentes.CampoTexto();
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Cliente:");
 
-        txtCliente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCliente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 txtClienteKeyPressed(evt);
@@ -121,10 +123,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        lbVendedor6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbVendedor6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbVendedor6.setText("Mes a facturar:");
 
-        cmbMes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbMes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }));
         cmbMes.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -160,22 +162,14 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnAggCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnAggCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btnAggCliente.setForeground(new java.awt.Color(255, 255, 255));
-        btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
-        btnAggCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAggCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAggCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAggClienteActionPerformed(evt);
             }
         });
 
-        btnRemCliente.setBackground(new java.awt.Color(204, 204, 204));
-        btnRemCliente.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        btnRemCliente.setForeground(new java.awt.Color(153, 0, 0));
-        btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
-        btnRemCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnRemCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnRemCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRemClienteActionPerformed(evt);
@@ -205,23 +199,20 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
 
-        cmbClientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbClientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        jButton2.setBackground(new java.awt.Color(204, 204, 204));
-        jButton2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         jButton2.setText("GENERAR");
-        jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton2ActionPerformed(evt);
             }
         });
 
-        lbAbono.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbAbono.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbAbono.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbAbono.setText("Lote No.");
 
-        txtLote.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        txtLote.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtLote.setForeground(new java.awt.Color(255, 0, 0));
         txtLote.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtLote.setText("1");
@@ -282,28 +273,16 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
             }
         });
 
-        btnFacturar.setBackground(new java.awt.Color(46, 204, 113));
-        btnFacturar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnFacturar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
         btnFacturar.setText("FACTURAR");
-        btnFacturar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnFacturar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnFacturar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnFacturar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnFacturarActionPerformed(evt);
@@ -315,52 +294,34 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
         btnAnular.setText("ANULAR");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAnular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAnularActionPerformed(evt);
             }
         });
 
-        btnReImprimir1.setBackground(new java.awt.Color(247, 220, 111));
-        btnReImprimir1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnReImprimir1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
         btnReImprimir1.setText("REIMPRIMIR");
-        btnReImprimir1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReImprimir1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReImprimir1.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReImprimir1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReImprimir1ActionPerformed(evt);
             }
         });
 
-        btnActualizar.setBackground(new java.awt.Color(93, 173, 226));
-        btnActualizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
         btnActualizar.setText("ACTUALIZAR");
-        btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnActualizar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnActualizarActionPerformed(evt);
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel1.setText("Plazo:");
 
-        txtDiasPlazo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
-        txtFechaFactura.setFieldFont(new java.awt.Font("Century Gothic", java.awt.Font.PLAIN, 12));
+        txtFechaFactura.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFechaFactura.addCommitListener(new datechooser.events.CommitListener() {
             public void onCommit(datechooser.events.CommitEvent evt) {
                 txtFechaFacturaOnCommit(evt);
@@ -376,7 +337,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnReImprimir1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addComponent(btnAnular)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
@@ -405,13 +366,11 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                 .addGap(22, 22, 22))
         );
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel3.setText("Identificación:");
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtIdKeyReleased(evt);
@@ -420,7 +379,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         chkPendientes.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkPendientes);
-        chkPendientes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        chkPendientes.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkPendientes.setText("Solo pendientes");
         chkPendientes.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -428,10 +387,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel4.setText("Nombre:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtNombreKeyReleased(evt);
@@ -440,7 +399,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         chkTodos.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkTodos);
-        chkTodos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        chkTodos.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkTodos.setText("Todos");
         chkTodos.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -448,7 +407,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        tblClientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblClientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -507,7 +466,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
         chkNinguno.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(chkNinguno);
-        chkNinguno.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        chkNinguno.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chkNinguno.setSelected(true);
         chkNinguno.setText("Ninguno");
         chkNinguno.addItemListener(new java.awt.event.ItemListener() {
@@ -516,12 +475,12 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
         });
 
-        lbAbono1.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbAbono1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbAbono1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbAbono1.setText("Cant Registros:");
 
         txtCantidadRegistros.setEditable(false);
-        txtCantidadRegistros.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCantidadRegistros.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCantidadRegistros.setForeground(new java.awt.Color(255, 0, 0));
         txtCantidadRegistros.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidadRegistros.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -619,10 +578,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnFacturarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFacturarActionPerformed
-        metodos.msgAdvertenciaAjustado(this, "ESTE PROCESO ES IRREVERSIBLE");
+        ControladorAlertas.alert("ESTE PROCESO ES IRREVERSIBLE");
 
         if (txtDiasPlazo.getText().equals("")) {
-            metodos.msgAdvertenciaAjustado(this, "No ha ingresado los días de plazo");
+            ControladorAlertas.alert("No ha ingresado los días de plazo");
             return;
         }
 
@@ -634,7 +593,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
         }
 
         if (cantidad <= 0) {
-            metodos.msgAdvertenciaAjustado(this, "Debe seleccionar almenos 1 registro");
+            ControladorAlertas.alert("Debe seleccionar almenos 1 registro");
             return;
         }
 
@@ -651,7 +610,8 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                     aumentos[ser][1] = tblClientes.getValueAt(i, 1);
                     aumentos[ser][2] = tblClientes.getValueAt(i, 2);
                     aumentos[ser][3] = tblClientes.getValueAt(i, 6);
-                    aumentos[ser][4] = big.getBigDecimal(datos[112].toString());
+                    // Ya no hay incremento configurado en la maestra: arranca en 0
+                    aumentos[ser][4] = java.math.BigDecimal.ZERO;
                     ser++;
                 }
             }
@@ -662,14 +622,14 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             aumentosFact.setVisible(true);
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
             for (int i = 0; i < tblClientes.getRowCount(); i++) {
 
                 if (tblClientes.getValueAt(i, 7).equals(true)) {
                     String numLote = "LOTECCOB-" + (String) instancias.getSql().getNumConsecutivo("LOTECCOB")[0];
 
-                    String factura = instancias.getFacturaContenedor().getPnlFactura().facturarCuentaCobro(txtDiasPlazo.getText(),
-                            tblClientes.getValueAt(i, 0).toString(), "123-22", big.getMoneda(this.simbolo + " 0"), numLote, txtFechaFactura.getText());
+//                    String factura = instancias.getFacturaContenedor().getPnlFactura().facturarCuentaCobro(txtDiasPlazo.getText(),
+   //                         tblClientes.getValueAt(i, 0).toString(), "123-22", big.getMoneda(this.simbolo + " 0"), numLote, txtFechaFactura.getText());
 
                     int cantFacturados = Integer.parseInt(instancias.getSql().getCantFacturado(tblClientes.getValueAt(i, 0).toString())[0].toString());
                     cantFacturados = cantFacturados + 1;
@@ -677,7 +637,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                     int cantParaIncremento = Integer.parseInt(tblClientes.getValueAt(i, 10).toString());
                     if (cantFacturados >= cantParaIncremento) {
                         cantFacturados = 0;
-                        instancias.getCuentaCobroContenedor().getPnlFactura().modificarCuentaCobro(tblClientes.getValueAt(i, 0).toString().replace("CCOBRO-", ""));
+//                        instancias.getCuentaCobroContenedor().getPnlFactura().modificarCuentaCobro(tblClientes.getValueAt(i, 0).toString().replace("CCOBRO-", ""));
                     }
 
                     String mes = String.valueOf(cmbMes.getSelectedIndex());
@@ -686,18 +646,18 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
                     }
                     String fecha = metodosGenerales.anho() + "-" + mes + "-01";
 
-                    if (!instancias.getSql().modificarFechaUltimoPago(tblClientes.getValueAt(i, 0).toString(), fecha, String.valueOf(cantFacturados))) {
-                        metodos.msgError(this, "Error al agregar la fecha de pago");
+                    if (!new Dao.Documentos.DaoDocumentos().actualizarFacturacionCuentaCobro(tblClientes.getValueAt(i, 0).toString(), fecha, cantFacturados)) {
+                        ControladorAlertas.alertFail("Error al agregar la fecha de pago");
                         return;
                     }
 
-                    Object[] lote = {numLote, "", factura, metodos.fechaConsulta(metodosGenerales.fecha()), instancias.getUsuario(), tblClientes.getValueAt(i, 0).toString()};
+/*                    Object[] lote = {numLote, "", factura, metodos.fechaConsulta(metodosGenerales.fecha()), instancias.getUsuario(), tblClientes.getValueAt(i, 0).toString()};
 
                     if (!instancias.getSql().agregarLote(lote)) {
-                        metodos.msgError(this, "Error al guardar la información del lote");
+                        ControladorAlertas.alertFail("Error al guardar la información del lote");
                         return;
                     }
-
+*/
                     try {
                         Thread.sleep(2000);
                     } catch (Exception e) {
@@ -709,10 +669,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             }
 
             if (!instancias.getSql().aumentarConsecutivo("LOTECCOB", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("LOTECCOB")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo del abono");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del abono");
             }
 
-            metodos.msgExito(this, "Facturas generadas con exito");
+            ControladorAlertas.alertSuccess("Facturas generadas con exito");
             btnLimpiarActionPerformed(evt);
         }
     }//GEN-LAST:event_btnFacturarActionPerformed
@@ -761,24 +721,21 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             return;
         }
 
-        boolean anulado = instancias.getSql().getDocumentoAnulado("bdFactura", "Where cxc='" + consecutivo + "' ");
+        boolean anulado = new Dao.Documentos.DaoDocumentos().loteAnulado(consecutivo);
 
         if (anulado) {
-            metodos.msgAdvertenciaAjustado(this, "Este lote se encuentra anulado");
+            ControladorAlertas.alert("Este lote se encuentra anulado");
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Esta seguro de anular este lote?") == 0) {
+        if (ControladorAlertas.option("¿Esta seguro de anular este lote?")) {
 
-            instancias.getSql().anularLote(consecutivo);
-
-            Object[][] facturas = instancias.getSql().facturasLote(consecutivo);
-
-            for (Object[] factura : facturas) {
-                instancias.getSql().anularFacturaVerificadorFacturas(factura[0].toString());
+            if (!new Dao.Documentos.DaoDocumentos().anularPorLote(consecutivo)) {
+                ControladorAlertas.alertFail("Error al anular el lote");
+                return;
             }
 
-            metodos.msgExito(this, "Lote anulado con éxito");
+            ControladorAlertas.alertSuccess("Lote anulado con éxito");
         }
     }//GEN-LAST:event_btnAnularActionPerformed
 
@@ -793,67 +750,44 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
             return;
         }
 
-        boolean anulado = instancias.getSql().getDocumentoAnulado("bdFactura", "Where cxc ='" + consecutivo + "' ");
+        boolean anulado = new Dao.Documentos.DaoDocumentos().loteAnulado(consecutivo);
 
         if (anulado) {
-            metodos.msgAdvertenciaAjustado(this, "Este lote se encuentra anulado");
+            ControladorAlertas.alert("Este lote se encuentra anulado");
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea reimprimir este lote?") == 0) {
+        if (ControladorAlertas.option("¿Desea reimprimir este lote?")) {
 
             System.out.println("tranqiioñlo: " + consecutivo);
             Object[][] facturas = instancias.getSql().facturasLote(consecutivo);
 
             for (Object[] factura : facturas) {
 
-                String tipo = "";
-                String tipoImpr = instancias.getConfiguraciones().getTipoImpresion();
-                if (tipoImpr.equals("Con-Codigo")) {
-                } else if (tipoImpr.equals("Sin-Codigo")) {
-                    tipo = "factura" + instancias.getRegimen() + "1";
-                } else if (tipoImpr.equals("Imei")) {
-                    tipo = "factura" + instancias.getRegimen() + "Imei";
-                }
+                String tipo = "factura" + instancias.getRegimen();
 
                 String titulo;
                 if (instancias.getConfiguraciones().isRestaurante()) {
-                    if ((Boolean) datos[54]) {
+                    if (DatosMaestra.isTurnoActivo()) {
                         titulo = "Turno";
                     } else {
                         titulo = "";
                     }
-                } else if ((Boolean) datos[57]) {
-                    titulo = "Num Fact2";
+                } else if (DatosMaestra.isConsecutivoAdicional()) {
+                    titulo = "Otro consecutivo";
                 } else {
                     titulo = "";
                 }
 
-                String impresora = datos[82].toString();
-                String impoconsumo = datos[84].toString();
-                String retenciones = datos[85].toString();
-
-                String condicion;
-                if ((Boolean) datos[50] && instancias.getConfiguraciones().isRestaurante()) {
-                    condicion = sentenciaImpresionFactura("agrupada", " WHERE bdFactura.factura = '" + factura[0].toString() + "' ");
-                } else {
-                    if (instancias.getConfiguraciones().isRestaurante()) {
-                        condicion = sentenciaImpresionFactura("agrupada", " WHERE bdFactura.factura = '" + factura[0].toString() + "' ");
-                    } else {
-                        condicion = sentenciaImpresionFactura("", " WHERE bdFactura.factura = '" + factura[0].toString() + "' ");
-                    }
-                }
+                String impresora = DatosMaestra.getImpresoraMediaCarta();
 
                 String encabezado = "Reimpresion";
-                if (!(Boolean) datos[80]) {
-                    encabezado = "";
-                }
 
-                ndFactura nodo = instancias.getSql().getDatosFactura(factura[0].toString());
-                String infoEmpresa = metodosGenerales.convertToMultiline(instancias.getInformacionEmpresaReimpresion() + "\n" + nodo.getResolucion());
+                ModeloDocumento nodo = new DaoDocumentos().obtenerPorFactura(DaoDocumentos.TIPOS_FACTURA, factura[0].toString());
+                String infoEmpresa = metodosGenerales.convertToMultiline(instancias.getInformacionEmpresaReimpresion() + "\n" + (nodo == null ? "" : nodo.getResolucion()));
 
-                instancias.getReporte().ver_Factura("", infoEmpresa, instancias.getLegal(), encabezado, instancias.getPie(), tipo,
-                        factura[0].toString(), false, titulo, impresora, impoconsumo, retenciones, condicion, false);
+                new GeneradorReporteFactura(instancias).ver_Factura("", infoEmpresa, instancias.getLegal(), encabezado, instancias.getPie(), tipo,
+                        factura[0].toString(), false, titulo, impresora);
 
                 try {
                     Thread.sleep(2000);
@@ -916,10 +850,10 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
 
     private void btnAggClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAggClienteActionPerformed
         if (txtCliente.getText().equals("")) {
-            metodos.msgError(null, "Cargue primero un cliente");
+            ControladorAlertas.alertFail("Cargue primero un cliente");
         } else {
             if (yaEsta(cmbClientes, txtCliente.getText())) {
-                metodos.msgAdvertencia(null, "Ya cargo este cliente");
+                ControladorAlertas.alert("Ya cargo este cliente");
             } else {
                 cmbClientes.addItem(txtCliente.getText());
                 cmbClientes.setSelectedItem(txtCliente.getText());
@@ -946,97 +880,6 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     private void txtFechaFacturaOnCommit(datechooser.events.CommitEvent evt) {//GEN-FIRST:event_txtFechaFacturaOnCommit
 
     }//GEN-LAST:event_txtFechaFacturaOnCommit
-
-    public String sentenciaImpresionFactura(String tipo, String condicion) {
-
-        String sentencia = "";
-
-        if (tipo.equals("agrupada")) {
-            sentencia = "SELECT '' AS anexoFacturacion, bdfactura.idFactura AS idFactura, CAST(SUBSTR(bdfactura.idFactura,6,100) AS SIGNED) AS ordenId, bdterceros.id AS cliente, "
-                    + "bdfactura.vendedor AS vendedor, bdfactura.red AS red, bdfactura.fechaFactura AS fechaFactura, bdfactura.fechaVencimiento AS fechaVencimiento, "
-                    + "bdfactura.efectivoGeneral AS efectivoGeneral, bdfactura.ncGeneral AS ncGeneral, bdfactura.chequeGeneral AS chequeGeneral, "
-                    + "bdfactura.targetaGeneral AS targetaGeneral, bdfactura.totalGeneral AS totalGeneral, bdfactura.descuentoGeneral AS descuentoGeneral,"
-                    + "bdfactura.ivaGeneral AS ivaGeneral, bdfactura.subtotalGeneral AS subtotalGeneral, bdfactura.comprobante AS comprobante, "
-                    + "bdfactura.cotizacion AS cotizacion, bdfactura.anulada AS anulada, bdfactura.anula AS anula, bdfactura.credito AS credito, bdfactura.cxc AS cxc, "
-                    + "bdfactura.usuario AS usuario, bdfactura.rtIva AS rtIva, bdfactura.rtIca AS rtIca, bdfactura.rtFuente AS rtFuente, bdfactura.otros AS otros, "
-                    + "bdfactura.observacion AS observacion, bdfactura.anulada1 AS anulada1, bdfactura.anula1 AS anula1, bdfactura.credito1 AS credito1, bdfactura.cxc1 AS cxc1, "
-                    + "bdfactura.usuario1 AS usuario1, bdfactura.fechaAlerta AS fechaAlerta, bdfactura.terminal AS terminal, bdfactura.estadoGeneral AS estadoGeneral, "
-                    + "bdfactura.estado2 AS estado2, bdfactura.devuelta AS devuelta, bdfactura.factura AS factura, bdfactura.resolucion AS resolucion, "
-                    + "bdfactura.fechaAnulacion AS fechaAnulacion, bdfactura.cuadreAnulacion AS cuadreAnulacion, bdfactura.usuarioAnula AS usuarioAnula, bdfactura.copago AS copago, "
-                    + "bdfactura.garantia AS garantia, bdfactura.diasGarantia AS diasGarantia, bdfactura.rango AS rango, bdfactura.terminos AS terminos, "
-                    + "bdfactura.notaAnulacion AS notaAnulacion, bdfactura.conseMesa AS conseMesa, bdfactura.producto AS producto, bdfactura.lista AS lista, "
-                    + "bdfactura.cantidad AS cantidad, bdfactura.descuento AS descuento,  bdfactura.total AS total, bdfactura.iva AS iva, bdfactura.subtotal AS subtotal, "
-                    + "bdfactura.NC AS NC, bdfactura.utilidad AS utilidad, bdfactura.concepto AS concepto, bdfactura.porcDescuento AS porcDescuento,  "
-                    + "bdfactura.descripcion AS descripcion,  bdfactura.plu AS plu, bdfactura.cant2 AS cant2, bdfactura.estado AS estado, bdfactura.porcIva AS porcIva, "
-                    + "bdfactura.tercero AS tercero, bdfactura.utilidad1 AS utilidad1, bdterceros.nombre AS nombre, bdterceros.telefono AS telefono, "
-                    + "bdterceros.direccion AS direccion, IF(ISNULL(bdprestamo.cuotaInicial),0,bdprestamo.cuotaInicial) AS cuotaInicial2, bdfactura.factura AS id2, "
-                    + "bdproductos.ubicacion1 AS ubicacion1, bdproductos.referencia AS referencia, (bdfactura.subtotalGeneral - bdfactura.descuentoGeneral) AS valor3, "
-                    + "IF((bdfactura.producto = 'PROD-000000032'),bdfactura.impuesto,'0') AS impuesto, bdcxc.plazo AS plazo, bdterceros.nombreContacto AS nombreContacto, "
-                    + "bdterceros.cargo AS cargo, bdfactura.turno AS turno, bdproductos.grupo AS Grupo, bdterceros.eps AS eps, bdepsprecargados.nombre AS nombreEps, "
-                    + "bdfactura.Id AS Id, bdfactura.placa AS placa, bdplacas.tipo AS tipo, bdparqueaderoautos.fIngreso AS fIngreso, bdparqueaderoautos.fSalida AS fSalida,"
-                    + "bdparqueaderoautos.hIngreso AS hIngreso, bdparqueaderoautos.hSalida AS hSalida, bdparqueaderoautos.horas AS horas, bdfactura.imei AS imei, "
-                    + "bddetalleproductos.color AS color,  bdterceros.idSistema AS idSistema, bdfactura.impoconsumo AS impoconsumo, bdproductos.Codigo AS Codigo, "
-                    + "bdfactura.totalPropina AS totalPropina, bdfactura.hora AS hora, bdfactura.idProd AS idProd, bdgrupo.nombre AS nombreGrupo, "
-                    + "bdfactura.impoGeneral AS impoGeneral,  bdfactura.porcImpo AS porcImpo, bdfactura.bodega AS bodega "
-                    + "FROM ((((((((bdfactura LEFT JOIN bdprestamo ON ((bdfactura.idFactura = bdprestamo.factura))) LEFT JOIN bdcxc ON ((bdfactura.factura = bdcxc.factura2))) "
-                    + "LEFT JOIN bdplacas ON ((bdfactura.placa = bdplacas.placa))) LEFT JOIN bdparqueaderoautos ON ((bdparqueaderoautos.factura = bdfactura.factura))) "
-                    + "LEFT JOIN bddetalleproductos ON ((bdfactura.idProd = bddetalleproductos.Id))) LEFT JOIN bdproductos ON ((bdfactura.producto = bdproductos.idSistema))) "
-                    + "LEFT JOIN (bdterceros LEFT JOIN bdepsprecargados ON ((bdepsprecargados.Id = bdterceros.eps))) ON ((bdfactura.cliente = bdterceros.idSistema))) "
-                    + "LEFT JOIN bdgrupo ON ((bdproductos.grupo = bdgrupo.codigo))) "
-                    + condicion + " GROUP BY '', bdcxc.plazo,bdFactura.idFactura, CAST(SUBSTR(bdfactura.idFactura,6,100) AS SIGNED),"
-                    + "bdFactura.cliente, bdFactura.vendedor, bdFactura.red, bdFactura.fechaFactura, bdFactura.fechaVencimiento, bdFactura.efectivoGeneral, bdFactura.ncGeneral,"
-                    + "bdFactura.chequeGeneral, bdFactura.targetaGeneral, bdFactura.totalGeneral, bdFactura.descuentoGeneral, bdFactura.ivaGeneral, bdFactura.subtotalGeneral, "
-                    + "bdFactura.comprobante, bdFactura.cotizacion, bdFactura.anulada, bdFactura.anula, bdFactura.credito, bdFactura.cxc, bdFactura.usuario, bdFactura.rtIva, "
-                    + "bdFactura.rtIca, bdFactura.rtFuente, bdFactura.otros, bdFactura.anulada1, bdFactura.anula1, bdFactura.credito1, bdFactura.cxc1, bdFactura.usuario1, "
-                    + "bdFactura.fechaAlerta, bdFactura.terminal, bdFactura.estadoGeneral, bdFactura.estado2, bdFactura.devuelta, bdFactura.factura, bdFactura.resolucion,"
-                    + "bdFactura.fechaAnulacion, bdFactura.cuadreAnulacion, bdFactura.usuarioAnula, bdFactura.copago, bdFactura.diasGarantia, bdFactura.rango, "
-                    + "bdFactura.conseMesa, bdFactura.producto, bdFactura.lista, bdFactura.NC, bdFactura.porcDescuento, bdFactura.descripcion, bdFactura.plu, bdFactura.estado, "
-                    + "bdFactura.porcIva, bdFactura.tercero, bdFactura.utilidad1, bdTerceros.nombre, bdTerceros.telefono, bdTerceros.direccion,"
-                    + "IF(ISNULL(bdprestamo.cuotaInicial),0,bdprestamo.cuotaInicial), bdfactura.factura, bdproductos.ubicacion1, bdproductos.referencia,"
-                    + "(bdfactura.subtotalGeneral - bdfactura.descuentoGeneral), bdFactura.impuesto, bdcxc.plazo, bdterceros.nombreContacto, bdterceros.cargo, bdFactura.turno,"
-                    + "bdproductos.Grupo, bdterceros.eps, bdepsprecargados.nombre, bdFactura.placa, bdplacas.tipo, bdparqueaderoautos.fIngreso, bdparqueaderoautos.fSalida,"
-                    + "bdparqueaderoautos.hIngreso, bdparqueaderoautos.hSalida, bdparqueaderoautos.horas, bdFactura.imei, bddetalleproductos.color, bdterceros.idSistema, "
-                    + "bdFactura.impoconsumo, bdproductos.Codigo, bdFactura.totalPropina, bdFactura.hora, bdFactura.impoGeneral, bdFactura.porcImpo,'' ";
-        } else {
-            sentencia = "SELECT bdfactura.idFactura AS idFactura, CAST(SUBSTR(bdfactura.idFactura,6,100) AS SIGNED) AS ordenId, bdterceros.id AS cliente, bdfactura.vendedor AS vendedor,  bdfactura.red AS red, "
-                    + "bdfactura.fechaFactura AS fechaFactura, bdfactura.fechaVencimiento AS fechaVencimiento, bdfactura.efectivoGeneral AS efectivoGeneral, bdfactura.ncGeneral AS ncGeneral, "
-                    + "bdfactura.chequeGeneral AS chequeGeneral, bdfactura.targetaGeneral AS targetaGeneral, bdfactura.totalGeneral AS totalGeneral, bdfactura.descuentoGeneral AS descuentoGeneral, "
-                    + "bdfactura.ivaGeneral AS ivaGeneral, bdfactura.subtotalGeneral AS subtotalGeneral, bdfactura.comprobante AS comprobante, bdfactura.cotizacion AS cotizacion, bdfactura.anulada AS anulada, "
-                    + "bdfactura.anula AS anula, bdfactura.credito AS credito, bdfactura.cxc AS cxc, bdfactura.usuario AS usuario, bdfactura.rtIva AS rtIva, bdfactura.rtIca AS rtIca, bdfactura.rtFuente AS rtFuente, "
-                    + "bdfactura.otros AS otros, bdfactura.observacion AS observacion, bdfactura.anulada1 AS anulada1, bdfactura.anula1 AS anula1, bdfactura.credito1 AS credito1, bdfactura.cxc1 AS cxc1, "
-                    + "bdfactura.usuario1 AS usuario1, bdfactura.fechaAlerta AS fechaAlerta, bdfactura.terminal AS terminal, bdfactura.estadoGeneral AS estadoGeneral, bdfactura.estado2 AS estado2, "
-                    + "bdfactura.devuelta AS devuelta, bdfactura.factura AS factura, bdfactura.resolucion AS resolucion, bdfactura.fechaAnulacion AS fechaAnulacion, bdfactura.cuadreAnulacion AS cuadreAnulacion, "
-                    + "bdfactura.usuarioAnula AS usuarioAnula, bdfactura.copago AS copago, bdfactura.garantia AS garantia, bdfactura.diasGarantia AS diasGarantia, bdfactura.rango AS rango, "
-                    + "bdfactura.terminos AS terminos,  bdfactura.notaAnulacion AS notaAnulacion, bdfactura.conseMesa AS conseMesa, bdfactura.producto AS producto, bdfactura.lista AS lista, bdfactura.cantidad AS cantidad, "
-                    + "bdfactura.descuento AS descuento,  bdfactura.total AS total, bdfactura.iva AS iva, bdfactura.subtotal AS subtotal, bdfactura.NC AS NC, bdfactura.utilidad AS utilidad, bdfactura.concepto AS concepto, "
-                    + "bdfactura.porcDescuento AS porcDescuento,  bdfactura.descripcion AS descripcion,  bdfactura.plu AS plu, bdfactura.cant2 AS cant2, bdfactura.estado AS estado, bdfactura.porcIva AS porcIva, "
-                    + "bdfactura.tercero AS tercero, bdfactura.utilidad1 AS utilidad1, bdterceros.nombre AS nombre, bdterceros.telefono AS telefono, bdterceros.direccion AS direccion, "
-                    + "IF(ISNULL(bdprestamo.cuotaInicial),0,bdprestamo.cuotaInicial) AS cuotaInicial2, bdfactura.factura AS id2, bdproductos.ubicacion1 AS ubicacion1, bdproductos.referencia AS referencia, "
-                    + "(bdfactura.subtotalGeneral - bdfactura.descuentoGeneral) AS valor3, IF((bdfactura.producto = 'PROD-000000032'),bdfactura.impuesto,'0') AS impuesto, bdcxc.plazo AS plazo, "
-                    + "bdterceros.nombreContacto AS nombreContacto, bdterceros.cargo AS cargo, bdfactura.turno AS turno, bdproductos.grupo AS Grupo, bdterceros.eps AS eps, bdepsprecargados.nombre AS nombreEps, "
-                    + "bdfactura.Id AS Id, bdfactura.placa AS placa,  bdplacas.tipo AS tipo, bdparqueaderoautos.fIngreso AS fIngreso,  bdparqueaderoautos.fSalida AS fSalida, bdparqueaderoautos.hIngreso AS hIngreso, "
-                    + "bdparqueaderoautos.hSalida AS hSalida, bdparqueaderoautos.horas AS horas,  bdfactura.imei AS imei, bddetalleproductos.color AS color,  bdterceros.idSistema AS idSistema, "
-                    + "bdfactura.impoconsumo AS impoconsumo,  bdproductos.Codigo AS Codigo, bdfactura.totalPropina AS totalPropina,  bdfactura.hora AS hora, bdfactura.idProd AS idProd, bdgrupo.nombre AS nombreGrupo, "
-                    + "bdfactura.impoGeneral AS impoGeneral,  bdfactura.porcImpo AS porcImpo, bdfactura.bodega AS bodega "
-                    + "FROM ((((((((bdfactura LEFT JOIN bdprestamo ON ((bdfactura.idFactura = bdprestamo.factura))) LEFT JOIN bdcxc ON ((bdfactura.factura = bdcxc.factura2))) LEFT JOIN bdplacas "
-                    + "ON ((bdfactura.placa = bdplacas.placa))) LEFT JOIN bdparqueaderoautos ON ((bdparqueaderoautos.factura = bdfactura.factura))) LEFT JOIN bddetalleproductos ON ((bdfactura.idProd = bddetalleproductos.Id))) "
-                    + "LEFT JOIN bdproductos ON ((bdfactura.producto = bdproductos.idSistema))) LEFT JOIN (bdterceros LEFT JOIN bdepsprecargados ON ((bdepsprecargados.Id = bdterceros.eps))) "
-                    + "ON ((bdfactura.cliente = bdterceros.idSistema))) LEFT JOIN bdgrupo ON ((bdproductos.grupo = bdgrupo.codigo))) "
-                    + condicion + " GROUP BY bdfactura.idFactura,CAST(SUBSTR(bdfactura.idFactura,6,100)AS SIGNED),bdterceros.id,bdfactura.vendedor,bdfactura.red,bdfactura.fechaFactura,bdfactura.fechaVencimiento,bdfactura.efectivoGeneral,"
-                    + "bdfactura.ncGeneral,bdfactura.chequeGeneral,bdfactura.targetaGeneral,bdfactura.totalGeneral,bdfactura.descuentoGeneral,bdfactura.ivaGeneral,bdfactura.subtotalGeneral,bdfactura.comprobante,"
-                    + "bdfactura.cotizacion,bdfactura.anulada,bdfactura.anula,bdfactura.credito,bdfactura.cxc,bdfactura.usuario,bdfactura.rtIva,bdfactura.rtIca,bdfactura.rtFuente,bdfactura.otros,bdfactura.anulada1,"
-                    + "bdfactura.anula1,bdfactura.credito1,bdfactura.cxc1,bdfactura.usuario1,bdfactura.fechaAlerta,bdfactura.terminal,bdfactura.estadoGeneral,bdfactura.estado2,bdfactura.devuelta,bdfactura.resolucion,"
-                    + "bdfactura.fechaAnulacion,bdfactura.cuadreAnulacion,bdfactura.usuarioAnula,bdfactura.copago,bdfactura.garantia,bdfactura.diasGarantia,bdfactura.rango,bdfactura.conseMesa,bdfactura.producto,bdfactura.lista,"
-                    + "bdfactura.cantidad,bdfactura.descuento,bdfactura.total,bdfactura.iva,bdfactura.subtotal,bdfactura.NC,bdfactura.utilidad,bdfactura.porcDescuento,bdfactura.descripcion,bdfactura.plu,bdfactura.cant2,"
-                    + "bdfactura.estado,bdfactura.porcIva,bdfactura.tercero,bdfactura.utilidad1,bdterceros.nombre,bdterceros.telefono,bdterceros.direccion,IF(ISNULL(bdprestamo.cuotaInicial),0,bdprestamo.cuotaInicial),"
-                    + "bdfactura.factura,bdproductos.ubicacion1,bdproductos.referencia,(bdfactura.subtotalGeneral - bdfactura.descuentoGeneral),IF((bdfactura.producto = 'PROD-000000032'),bdfactura.impuesto,'0'),"
-                    + "bdterceros.nombreContacto,bdterceros.cargo,bdfactura.turno,bdproductos.grupo,bdterceros.eps,bdepsprecargados.nombre,bdfactura.Id,bdfactura.placa,bdplacas.tipo,bdparqueaderoautos.fIngreso,"
-                    + "bdparqueaderoautos.fSalida,bdparqueaderoautos.hIngreso,bdparqueaderoautos.hSalida,bdparqueaderoautos.horas,bdfactura.imei,bddetalleproductos.color,bdterceros.idSistema,bdfactura.impoconsumo,"
-                    + "bdproductos.Codigo,bdgrupo.nombre,bdfactura.impoGeneral,bdfactura.porcImpo,bdfactura.bodega ORDER BY bdfactura.Id";
-        }
-
-        return sentencia;
-    }
 
     jcThread barra2;
 
@@ -1208,14 +1051,14 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     }
 
     private String condicion() {
-        String sql = "where (estadoGeneral = 'PENDIENTE' AND anulada = 0) ";
+        String sql = "(estadoGeneral = 'PENDIENTE' AND anulada = 0) ";
 
         if (!sql.equals("") && cmbClientes.getItemCount() > 0) {
             sql = sql + "AND";
         }
 
         if (cmbMes.getSelectedIndex() == 0) {
-            metodos.msgAdvertenciaAjustado(this, "No ha seleccionado mes a facturar");
+            ControladorAlertas.alert("No ha seleccionado mes a facturar");
             return "";
         }
 
@@ -1243,7 +1086,7 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), true, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), true, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtCliente);
@@ -1265,43 +1108,43 @@ public class infFacturarLotes extends javax.swing.JInternalFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizar;
-    private javax.swing.JButton btnAggCliente;
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnFacturar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReImprimir1;
-    private javax.swing.JButton btnRemCliente;
+    private Vista.Estilos.Componentes.BotonAccion btnActualizar;
+    private Vista.Estilos.Componentes.BotonAccion btnAggCliente;
+    private Vista.Estilos.Componentes.BotonAccion btnAnular;
+    private Vista.Estilos.Componentes.BotonAccion btnFacturar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnReImprimir1;
+    private Vista.Estilos.Componentes.BotonAccion btnRemCliente;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JCheckBox chkNinguno;
     private javax.swing.JCheckBox chkPendientes;
     private javax.swing.JCheckBox chkTodos;
-    private javax.swing.JComboBox cmbClientes;
-    private javax.swing.JComboBox cmbMes;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private Vista.Estilos.Componentes.CampoLista cmbClientes;
+    private Vista.Estilos.Componentes.CampoLista cmbMes;
+    private Vista.Estilos.Componentes.BotonAccion jButton2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
-    private javax.swing.JPanel jPanel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbAbono;
-    private javax.swing.JLabel lbAbono1;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbVendedor6;
+    private Vista.Estilos.Componentes.Etiqueta lbAbono;
+    private Vista.Estilos.Componentes.Etiqueta lbAbono1;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbVendedor6;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JScrollPane scrFormulario;
-    private javax.swing.JTable tblClientes;
-    private javax.swing.JTextField txtCantidadRegistros;
-    private javax.swing.JTextField txtCliente;
-    private javax.swing.JTextField txtDiasPlazo;
+    private Vista.Estilos.Componentes.TablaEstilo tblClientes;
+    private Vista.Estilos.Componentes.CampoTexto txtCantidadRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtCliente;
+    private Vista.Estilos.Componentes.CampoTexto txtDiasPlazo;
     private datechooser.beans.DateChooserCombo txtFechaFactura;
-    private javax.swing.JTextField txtId;
-    private javax.swing.JLabel txtLote;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.CampoTexto txtId;
+    private Vista.Estilos.Componentes.Etiqueta txtLote;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     // End of variables declaration//GEN-END:variables
 }

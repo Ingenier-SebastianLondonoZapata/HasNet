@@ -1,25 +1,39 @@
 package clases;
 
+import Modelo.Usuarios.ModeloUsuarioSesion;
+
+import Vista.Contactos.VistaBuscadorContactos;
+import formularios.terceros.buscBodegas;
+import Vista.Reportes.VistaReportesModulo;
+
+import Vista.Cartera.VistaAbonos;
+import Vista.Productos.VistaBuscadorProductos;
+import Vista.Tesoreria.VistaCuadreCaja;
+import Vista.Productos.VistaGrupos;
+import Vista.Ventas.creditos;
+import Vista.Ventas.cotizacion;
+import Vista.Ventas.planSepare;
+import Vista.Ventas.pedido;
+import Vista.Ventas.factura;
+import Vista.Restaurante.VistaPreparacion;
+import Vista.Productos.VistaDiseno;
 import Vista.Productos.VistaAjusteInventario;
 import Vista.Productos.VistaInventarioInicial;
-import Vista.Aterrizaje.vistaMenu;
+import Vista.Aterrizaje.VistaMenu;
 import Vista.Ventas.VistaFactura;
 import Vista.Productos.ordenCompra;
 import Vista.Productos.ingreso;
 import Vista.Productos.VistaIngreso;
-import Vista.Tesoreria.vistaCodigosEgresos;
-import Vista.Tesoreria.vistaEgresos;
-import Vista.Terceros.vistaContactos;
-import Vista.Ventas.infMesas;
-import Vista.Ventas.vistaAnulacion;
-import Vista.Ventas.VistaDocumentos;
-import Vista.Cartera.VistaNotaDebito;
-import Vista.Cartera.vistaNotaCredito;
-import Vista.Configuraciones.vistaMaestra;
+import Vista.Tesoreria.VistaGastos;
+import Vista.Contactos.VistaContactos;
+import Vista.Restaurante.VistaMesas;
+import Vista.Documentos.VistaDocumentos;
+import Vista.Cartera.notaDebito;
+import Vista.Cartera.VistaNotaCredito;
+import Vista.Configuraciones.VistaConfiguraciones;
 import Modelo.Maestra.modeloConfiguracion;
-import Utilidades.BaseDatos.SQL;
-import Vista.Configuraciones.vistaSuperMaestra;
 import Controlador.BarraProceso.jcThread;
+import Utilidades.BaseDatos.SQL;
 import Utilidades.BaseDatos.SQL1;
 import Utilidades.Constantes;
 import Vista.Productos.VistaProductos;
@@ -28,7 +42,6 @@ import formularios.Parqueadero.*;
 import formularios.*;
 import configuracion.*;
 import formularios.Agenda.*;
-import formularios.Cartera.*;
 import formularios.Tesoreria.*;
 import formularios.Genericos.*;
 import formularios.Medico.*;
@@ -48,10 +61,57 @@ import javax.swing.JTextField;
 
 public class Instancias {
 
+    private VistaReportesModulo reportesVentas;
+    private VistaReportesModulo reportesProductos;
+    private VistaReportesModulo reportesTerceros;
+    private VistaReportesModulo reportesTesoreria;
+    private VistaReportesModulo reportesCartera;
+
+    public VistaReportesModulo getReportesVentas() {
+        return reportesVentas;
+    }
+
+    public void setReportesVentas(VistaReportesModulo reportesVentas) {
+        this.reportesVentas = reportesVentas;
+    }
+
+    public VistaReportesModulo getReportesProductos() {
+        return reportesProductos;
+    }
+
+    public void setReportesProductos(VistaReportesModulo reportesProductos) {
+        this.reportesProductos = reportesProductos;
+    }
+
+    public VistaReportesModulo getReportesTerceros() {
+        return reportesTerceros;
+    }
+
+    public void setReportesTerceros(VistaReportesModulo reportesTerceros) {
+        this.reportesTerceros = reportesTerceros;
+    }
+
+    public VistaReportesModulo getReportesTesoreria() {
+        return reportesTesoreria;
+    }
+
+    public void setReportesTesoreria(VistaReportesModulo reportesTesoreria) {
+        this.reportesTesoreria = reportesTesoreria;
+    }
+
+    public VistaReportesModulo getReportesCartera() {
+        return reportesCartera;
+    }
+
+    public void setReportesCartera(VistaReportesModulo reportesCartera) {
+        this.reportesCartera = reportesCartera;
+    }
+
     private static Instancias instancias;
 
-    private SQL sql;
-    private SQL1 sqlPagos;
+    private buscBodegas buscBodegas;
+    private final SQL sql;
+    private final SQL1 sqlPagos;
 
     Instancias() {
         menu = null;
@@ -65,11 +125,6 @@ public class Instancias {
         sqlPagos.obtenerConexion();
 
         reporte = new iFactura(this);
-    }
-
-    public static void cargarConfiguraciones() {
-        SQL sql = new SQL();
-        instancias.setConfigFactura(new SQL().getDatosConfiguracion());
     }
 
     public static Instancias getInstancias() {
@@ -89,27 +144,22 @@ public class Instancias {
     Boolean cancelarFactura = false;
 
     private JFrame ingreso;
-    private vistaMenu menu;
-
-    private vistaAnulacion anula;
+    private VistaMenu menu;
     private JTextField campoActual;
 
     private String valor;
     private String titulo;
     private String usuario;
 
-    private vistaMaestra maestra;
+    private VistaConfiguraciones maestra;
 
     //REPORTES SIN METODOS ESPECIALES 
-    private JInternalFrame repMascotas, repAbonos, repAbonosCxp, invBodegas, repClientes, repBodegas, repEmpleados;
+    private JInternalFrame repMascotas, invBodegas, repBodegas;
 
-    private infUsuarios usuarios;
-    private ndUsuario usuarioLog;
-    private infCosteo costeo;
+    private ModeloUsuarioSesion usuarioLog;
+    private VistaDiseno costeo;
     private String tFactura;
-    private infArmado armado;
     private infProcesos procesos;
-    private buscProcesos buscProcesos;
     private iFactura reporte;
     private jcThread progres;
     private String rutaAguardar;
@@ -117,40 +167,26 @@ public class Instancias {
     private infRecordatorios recordatorios;
     private buscServicios buscServicios;
 
-    private infRepCuadre repCuadre;
-    private infReportesProductos reportesProductos;
-    private buscGrupos buscGrupos;
-    private buscSubGrupos buscSubGrupos;
     private String regimen;
     private String terminal;
-    private String descuento;
 
-    private String segundaClave;
+
+
     private BigDecimal devuelta = BigDecimal.ZERO;
-    private String informacionEmpresa;
 
-    private String tipoImpresion;
-    private String impresion;
 
-    private formularios.Ventas.infOrdenServicio ordenServicio;
-    private String tituloFactura;
 
-    private String diasAlertaResolucion;
-    private String diasRestantesResolucion;
-    private String alertaFechaDias;
-    private String alertaCantidadDias;
-    private String alertaPromedioDias;
+
+    private Vista.Ventas.ordenServicio ordenServicio;
+
+
     public String resolucion;
-    private String informacionEmpresaCompleto;
-    private String informacionEmpresaReimpresion;
+    private String informacionResolucionEmpresa = "";
 
-    private infAlertasCumpleanos alertas;
-    private String diasCobrarMora;
-    private String porcentajeMora;
-    private buscReporteFacturaPedido reporteFacturaPedido;
-    private dlgPagosProveedores pagosProveedores;
+
+
     private buscHorasAgenda buscarHorasAgenda;
-    private String[] configAgenda;
+
     private infInfoAgenda infoAgenda;
     private infRepAgenda repAgenda;
     private infRepFormulas repFormulaMedica;
@@ -173,25 +209,20 @@ public class Instancias {
 
     private buscPlantillaDeTextos buscPlantillaDeTextos;
     private JTextArea campoActualTextArea;
-    private infRepOrdenCompra repOrdenCompra;
 
     private buscUsuarios buscarUsuarios;
-    private buscProblemas buscarProblemas;
 
     private infPlantillas plantillas;
 
     /* DEVOLUCIÓN DEL DINERO */
     private BigDecimal efectivoDevuelta = big.getBigDecimal("0"), tarjetaDevuelta = big.getBigDecimal("0"),
-            chequeDevuelta = big.getBigDecimal("0"), ncDevuelta = big.getBigDecimal("0"), valorComision = big.getBigDecimal("0"),
-            totalFacturaComision = big.getBigDecimal("0"), totalPropina = big.getBigDecimal("0"), tarjetaCredito = big.getBigDecimal("0"),
+            chequeDevuelta = big.getBigDecimal("0"), ncDevuelta = big.getBigDecimal("0"),
+            totalPropina = big.getBigDecimal("0"), tarjetaCredito = big.getBigDecimal("0"),
             propina = big.getBigDecimal("0");
 
     /* OPCIONES DE MAESTRA */
-    private BigDecimal descuentoMaximoVentas;
-    private String franquisia = "", comision = "", porcPropina = "", pie, legal;
-    private boolean imprimirCuadreFiscal, ocultarInformacionCliente, visualizarTodasLasFacturas, mostrarInformacionCuadre, generaOrdenMedica, imprimirOrdenMedica,
-            imprimirFacturaOrdenMedica, copias, lector, ventasPredeterminado, mensajeUtilidad, pvpConIva, costoConIva, pvpConImpoconsumo, costoConImpoconsumo,
-            imprimirRecogida, utilidad, ubicacion, hora;
+
+    private String porcPropina = "";
 
     /* PREFIJOS DOCUMENTOS */
     private String idAbono, idEgreso, idNC, idND;
@@ -240,74 +271,41 @@ public class Instancias {
     private infRepOrdenesMedicas repMedico;
 
     /* INICIO TERCEROS */
-    private vistaContactos clientes;
-    private vistaContactos paciente;
-    private infBodegas bodegas;
-    private infBodegasClientes bodegasClientes;
-    private buscBodegas buscBodegas;
-    private buscClientes busClientes;
+    private VistaContactos clientes;
+    private VistaContactos paciente;
+    private VistaBuscadorContactos busClientes;
     private buscEmpleados buscEmpleados;
-    private infEmpleados empleados;
 
     /* INICIO VENTAS */
-    private infPreparacion preparacion;
-    private infResumenDia resumenDia;
+    private VistaPreparacion preparacion;
     private infIndicadoresVentas indicadoresVentas;
     private infFacturarLotes facturarLotes;
-    private infCaja caja;
-    private infPedido pedido;
-    private infPlanSepare planSepare;
-    private infFacturaCreditos facturaCreditos;
-    private infFactura factura;
+    private VistaCuadreCaja caja;
+    private pedido pedido;
+    private planSepare planSepare;
+    private creditos facturaCreditos;
+    private factura factura;
     private infCuentaCobro cuentaCobro;
-    private infReportesVentas reportesVentas;
-    private infRepCreditos repCreditos;
-    private infRepSepares repSepares;
-    private infRepVentas repVentas;
-    private infRepIvas repIvas;
-    private infRepCotizas repCotizas;
-    private infRepCuentaCobro repCuentaCobro;
     private infMesa mesa;
-    private infRepAnulas repAnulas;
-    private infCotiza cotiza;
-    private infMesas mesas;
-    private infMesas1 mesas1;
-    private buscTipoVehiculo buscTipoVehiculo;
+    private cotizacion cotiza;
+    private VistaMesas mesas;
     private VistaDocumentos reimpresion;
 
     /* INICIO PRODUCTOS */
-    private infInventario inventario;
     private VistaProductos productos;
-    private infGrupos grupos;
-    private infKardexProductos kardexProductos;
-    private buscProductos buscProductos;
+    private VistaGrupos grupos;
+    private VistaBuscadorProductos buscProductos;
     private buscSeriales buscSeriales;
-    private buscColores buscColores;
-    private buscTallas buscTallas;
-    private buscMedidas buscMedidas;
-    private buscMarcas buscMarcas;
-    private buscTiposProductos buscTiposProductos;
-    private infPrestamos prestamos;
     private infTrasladosInternos trasladosInternos;
-    private infRepProductos repProductos;
-    private infRepIvasCompras repIvasCompras;
     private infMovimientosSeriales movimientosSeriales;
-    private infRepIngresos repIngresos;
-    private infRepAjustes repAjustes;
-    private infRepTraslados repTraslados;
-    private infRepTrasladosInternos repTrasladosInternos;
     private VistaAjusteInventario uInt;
     private VistaInventarioInicial inventarioInicial;
     private ingreso ingresos;
     private ordenCompra ordenCompra;
 
     /* INICIO TESORERIA */
-    private vistaEgresos egresos;
-    private vistaCodigosEgresos codigosEgresos;
-    private infRepEgresos repEgresos;
+    private VistaGastos gastos;
     private buscEgresos buscarEgresos;
-    private infBancos bancos;
-    private infRepBancos repBancos;
 
     /* INICIO LABORATORIO */
     private infAcidoUrico acidoUrico;
@@ -335,7 +333,6 @@ public class Instancias {
     private infHistoriaLaboratorio historiaLaboratorio;
 
     /* INICIO PARQUEADERO */
-    private buscPlacas buscPlacas;
     private buscPlaca1 buscPlacas1;
     private infParqueadero parqueadero;
     private infLavadero lavadero;
@@ -358,13 +355,10 @@ public class Instancias {
     private String cita;
 
     /* INICIO CARTERA */
-    private vistaNotaCredito nc;
-    private VistaNotaDebito nd;
-    private infRepNc repNC;
-    private infPagos pagos;
-    private infRepPagos repPagos;
-    private infRepCartera repCartera;
-    private infAbonos abonos;
+    private String[] vendedores = new String[0];
+    private VistaNotaCredito nc;
+    private notaDebito nd;
+    private VistaAbonos abonos;
 
     /* INICIO AGENDA */
     private infAgendaConsulta agendaConsulta;
@@ -373,7 +367,7 @@ public class Instancias {
     private String medico;
 
     /* INICIO CONFIGURACIONES */
-    private modeloConfiguracion configFactura;
+    private modeloConfiguracion configuracionCliente;
 
     /* TIPO MONEDA */
     private String simbolo;
@@ -476,20 +470,16 @@ public class Instancias {
         this.idND = idND;
     }
 
-    public VistaNotaDebito getNd() {
+    public VistaFactura getNd() {
+        return nd.getPnlFactura();
+    }
+
+    public notaDebito getNdContenedor() {
         return nd;
     }
 
-    public void setNd(VistaNotaDebito nd) {
+    public void setNd(notaDebito nd) {
         this.nd = nd;
-    }
-
-    public infRepCuentaCobro getRepCuentaCobro() {
-        return repCuentaCobro;
-    }
-
-    public void setRepCuentaCobro(infRepCuentaCobro repCuentaCobro) {
-        this.repCuentaCobro = repCuentaCobro;
     }
 
     public Boolean getProcesoCompletoCascos() {
@@ -506,22 +496,6 @@ public class Instancias {
 
     public void setPlantillas(infPlantillas plantillas) {
         this.plantillas = plantillas;
-    }
-
-    public boolean isPvpConImpoconsumo() {
-        return pvpConImpoconsumo;
-    }
-
-    public void setPvpConImpoconsumo(boolean pvpConImpoconsumo) {
-        this.pvpConImpoconsumo = pvpConImpoconsumo;
-    }
-
-    public boolean isCostoConImpoconsumo() {
-        return costoConImpoconsumo;
-    }
-
-    public void setCostoConImpoconsumo(boolean costoConImpoconsumo) {
-        this.costoConImpoconsumo = costoConImpoconsumo;
     }
 
     public infRepAlertasProximas getRepAlertasProximas() {
@@ -580,14 +554,6 @@ public class Instancias {
         this.repGuarderia = repGuarderia;
     }
 
-    public buscTallas getBuscTallas() {
-        return buscTallas;
-    }
-
-    public void setBuscTallas(buscTallas buscTallas) {
-        this.buscTallas = buscTallas;
-    }
-
     public buscHoraHospitalizacion getBuscHorasHospitalizacion() {
         return buscHorasHospitalizacion;
     }
@@ -602,14 +568,6 @@ public class Instancias {
 
     public void setGuarderia(infGuarderia guarderia) {
         this.guarderia = guarderia;
-    }
-
-    public buscTipoVehiculo getBuscTipoVehiculo() {
-        return buscTipoVehiculo;
-    }
-
-    public void setBuscTipoVehiculo(buscTipoVehiculo buscTipoVehiculo) {
-        this.buscTipoVehiculo = buscTipoVehiculo;
     }
 
     public infPeluqueriaInfo getInfoPeluqueria() {
@@ -804,100 +762,12 @@ public class Instancias {
         this.cantCambio = cantCambio;
     }
 
-    public infResumenDia getResumenDia() {
-        return resumenDia;
-    }
-
-    public void setResumenDia(infResumenDia resumenDia) {
-        this.resumenDia = resumenDia;
-    }
-
-    public infMesas1 getMesas1() {
-        return mesas1;
-    }
-
-    public void setMesas1(infMesas1 mesas1) {
-        this.mesas1 = mesas1;
-    }
-
-    public infRepIvasCompras getRepIvasCompras() {
-        return repIvasCompras;
-    }
-
-    public void setRepIvasCompras(infRepIvasCompras repIvasCompras) {
-        this.repIvasCompras = repIvasCompras;
-    }
-
     public Boolean getCancelarFactura() {
         return cancelarFactura;
     }
 
     public void setCancelarFactura(Boolean cancelarFactura) {
         this.cancelarFactura = cancelarFactura;
-    }
-
-    public infRepIvas getRepIvas() {
-        return repIvas;
-    }
-
-    public void setRepIvas(infRepIvas repIvas) {
-        this.repIvas = repIvas;
-    }
-
-    public buscTiposProductos getBuscTiposProductos() {
-        return buscTiposProductos;
-    }
-
-    public void setBuscTiposProductos(buscTiposProductos buscTiposProductos) {
-        this.buscTiposProductos = buscTiposProductos;
-    }
-
-    public infRepTrasladosInternos getRepTrasladosInternos() {
-        return repTrasladosInternos;
-    }
-
-    public void setRepTrasladosInternos(infRepTrasladosInternos repTrasladosInternos) {
-        this.repTrasladosInternos = repTrasladosInternos;
-    }
-
-    public buscMarcas getBuscMarcas() {
-        return buscMarcas;
-    }
-
-    public void setBuscMarcas(buscMarcas buscMarcas) {
-        this.buscMarcas = buscMarcas;
-    }
-
-    public buscColores getBuscColores() {
-        return buscColores;
-    }
-
-    public void setBuscColores(buscColores buscColores) {
-        this.buscColores = buscColores;
-    }
-
-    public buscMedidas getBuscMedidas() {
-        return buscMedidas;
-    }
-
-    public void setBuscMedidas(buscMedidas buscMedidas) {
-        this.buscMedidas = buscMedidas;
-    }
-
-    public infInventario getInventario() {
-        return inventario;
-    }
-
-    public void setInventario(infInventario inventario) {
-        this.inventario = inventario;
-    }
-
-    public infRepAjustes getRepAjustes() {
-        return repAjustes;
-    }
-
-    public void setRepAjustes(infRepAjustes repAjustes) {
-        this.repAjustes = repAjustes;
     }
 
     public infFacturarLotes getFacturarLotes() {
@@ -914,22 +784,6 @@ public class Instancias {
 
     public void setTrasladosInternos(infTrasladosInternos trasladosInternos) {
         this.trasladosInternos = trasladosInternos;
-    }
-
-    public infBodegasClientes getBodegasClientes() {
-        return bodegasClientes;
-    }
-
-    public void setBodegasClientes(infBodegasClientes bodegasClientes) {
-        this.bodegasClientes = bodegasClientes;
-    }
-
-    public infKardexProductos getKardexProductos() {
-        return kardexProductos;
-    }
-
-    public void setKardexProductos(infKardexProductos kardexProductos) {
-        this.kardexProductos = kardexProductos;
     }
 
     public infRepHistorial getRepHistorial() {
@@ -962,38 +816,6 @@ public class Instancias {
 
     public void setMedico(String medico) {
         this.medico = medico;
-    }
-
-    public BigDecimal getValorComision() {
-        return valorComision;
-    }
-
-    public void setValorComision(BigDecimal valorComision) {
-        this.valorComision = valorComision;
-    }
-
-    public BigDecimal getTotalFacturaComision() {
-        return totalFacturaComision;
-    }
-
-    public void setTotalFacturaComision(BigDecimal totalFacturaComision) {
-        this.totalFacturaComision = totalFacturaComision;
-    }
-
-    public String getFranquisia() {
-        return franquisia;
-    }
-
-    public void setFranquisia(String franquisia) {
-        this.franquisia = franquisia;
-    }
-
-    public String getComision() {
-        return comision;
-    }
-
-    public void setComision(String comision) {
-        this.comision = comision;
     }
 
     public String getCita() {
@@ -1058,22 +880,6 @@ public class Instancias {
 
     public void setPaquimetria(infPaquimetria paquimetria) {
         this.paquimetria = paquimetria;
-    }
-
-    public infRepBancos getRepBancos() {
-        return repBancos;
-    }
-
-    public void setRepBancos(infRepBancos repBancos) {
-        this.repBancos = repBancos;
-    }
-
-    public infBancos getBancos() {
-        return bancos;
-    }
-
-    public void setBancos(infBancos bancos) {
-        this.bancos = bancos;
     }
 
     public infHistoriaLaboratorio getHistoriaLaboratorio() {
@@ -1252,14 +1058,6 @@ public class Instancias {
         this.cocaina = cocaina;
     }
 
-    public infRepTraslados getRepTraslados() {
-        return repTraslados;
-    }
-
-    public void setRepTraslados(infRepTraslados repTraslados) {
-        this.repTraslados = repTraslados;
-    }
-
     public infCannabinoides getCannabinoides() {
         return cannabinoides;
     }
@@ -1316,19 +1114,11 @@ public class Instancias {
         this.remision = remision;
     }
 
-    public buscProductos getBusProductos() {
+    public VistaBuscadorProductos getBusProductos() {
         return buscProductos;
     }
 
-    public infReportesProductos getReportesProductos() {
-        return reportesProductos;
-    }
-
-    public void setReportesProductos(infReportesProductos reportesProductos) {
-        this.reportesProductos = reportesProductos;
-    }
-
-    public void setBusProductos(buscProductos buscProductos) {
+    public void setBusProductos(VistaBuscadorProductos buscProductos) {
         this.buscProductos = buscProductos;
     }
 
@@ -1344,14 +1134,6 @@ public class Instancias {
         return mesa;
     }
 
-    public infRepProductos getRepProductos() {
-        return repProductos;
-    }
-
-    public void setRepProductos(infRepProductos repProductos) {
-        this.repProductos = repProductos;
-    }
-
     public VistaFactura getMesa1() {
         return mesa.getPnlFactura();
     }
@@ -1360,20 +1142,12 @@ public class Instancias {
         this.mesa = mesa;
     }
 
-    public infPreparacion getPreparacion() {
+    public VistaPreparacion getPreparacion() {
         return preparacion;
     }
 
-    public void setPreparacion(infPreparacion preparacion) {
+    public void setPreparacion(VistaPreparacion preparacion) {
         this.preparacion = preparacion;
-    }
-
-    public dlgPagosProveedores getPagosProveedores() {
-        return pagosProveedores;
-    }
-
-    public void setPagosProveedores(dlgPagosProveedores pagosProveedores) {
-        this.pagosProveedores = pagosProveedores;
     }
 
     public buscPlaca1 getBuscPlacas1() {
@@ -1390,14 +1164,6 @@ public class Instancias {
 
     public void setBuscPlacas1(buscPlaca1 buscPlacas1) {
         this.buscPlacas1 = buscPlacas1;
-    }
-
-    public buscPlacas getBuscPlacas() {
-        return buscPlacas;
-    }
-
-    public void setBuscPlacas(buscPlacas buscPlacas) {
-        this.buscPlacas = buscPlacas;
     }
 
     public infParqueadero getParqueadero() {
@@ -1448,14 +1214,6 @@ public class Instancias {
         this.repLavadero1 = repLavadero1;
     }
 
-    public buscProblemas getBuscarProblemas() {
-        return buscarProblemas;
-    }
-
-    public void setBuscarProblemas(buscProblemas buscarProblemas) {
-        this.buscarProblemas = buscarProblemas;
-    }
-
     public infRepParqueadero getRepParqueadero() {
         return repParqueadero;
     }
@@ -1465,30 +1223,6 @@ public class Instancias {
     }
 
     /* FIN PARQUEADERO */
-    public BigDecimal getDescuentoMaximoVentas() {
-        return descuentoMaximoVentas;
-    }
-
-    public void setDescuentoMaximoVentas(BigDecimal descuentoMaximoVentas) {
-        this.descuentoMaximoVentas = descuentoMaximoVentas;
-    }
-
-    public boolean isVisualizarTodasLasFacturas() {
-        return visualizarTodasLasFacturas;
-    }
-
-    public boolean isMostrarInformacionCuadre() {
-        return mostrarInformacionCuadre;
-    }
-
-    public void setMostrarInformacionCuadre(boolean mostrarInformacionCuadre) {
-        this.mostrarInformacionCuadre = mostrarInformacionCuadre;
-    }
-
-    public void setVisualizarTodasLasFacturas(boolean visualizarTodasLasFacturas) {
-        this.visualizarTodasLasFacturas = visualizarTodasLasFacturas;
-    }
-
     public buscUsuarios getBuscarUsuarios() {
         return buscarUsuarios;
     }
@@ -1501,20 +1235,8 @@ public class Instancias {
         return inventarioInicial;
     }
 
-    public boolean isOcultarInformacionCliente() {
-        return ocultarInformacionCliente;
-    }
-
-    public void setOcultarInformacionCliente(boolean ocultarInformacionCliente) {
-        this.ocultarInformacionCliente = ocultarInformacionCliente;
-    }
-
     public void setInventarioInicial(VistaInventarioInicial inventarioInicial) {
         this.inventarioInicial = inventarioInicial;
-    }
-
-    public boolean isImprimirCuadreFiscal() {
-        return imprimirCuadreFiscal;
     }
 
     public infCoprograma getCoprograma() {
@@ -1525,24 +1247,12 @@ public class Instancias {
         this.coprograma = coprograma;
     }
 
-    public void setImprimirCuadreFiscal(boolean imprimirCuadreFiscal) {
-        this.imprimirCuadreFiscal = imprimirCuadreFiscal;
-    }
-
     public buscEgresos getBuscarEgresos() {
         return buscarEgresos;
     }
 
     public void setBuscarEgresos(buscEgresos buscarEgresos) {
         this.buscarEgresos = buscarEgresos;
-    }
-
-    public infRepOrdenCompra getRepOrdenCompra() {
-        return repOrdenCompra;
-    }
-
-    public void setRepOrdenCompra(infRepOrdenCompra repOrdenCompra) {
-        this.repOrdenCompra = repOrdenCompra;
     }
 
     public JTextArea getCampoActualTextArea() {
@@ -1585,19 +1295,11 @@ public class Instancias {
         this.buscarOcupaciones = buscarOcupaciones;
     }
 
-    public boolean isImprimirFacturaOrdenMedica() {
-        return imprimirFacturaOrdenMedica;
-    }
-
-    public void setImprimirFacturaOrdenMedica(boolean imprimirFacturaOrdenMedica) {
-        this.imprimirFacturaOrdenMedica = imprimirFacturaOrdenMedica;
-    }
-
-    public vistaContactos getPaciente() {
+    public VistaContactos getPaciente() {
         return paciente;
     }
 
-    public void setPaciente(vistaContactos paciente) {
+    public void setPaciente(VistaContactos paciente) {
         this.paciente = paciente;
     }
 
@@ -1671,22 +1373,6 @@ public class Instancias {
 
     public void setAutorizacionServicios(infAutorizacionServicios autorizacionServicios) {
         this.autorizacionServicios = autorizacionServicios;
-    }
-
-    public boolean isGeneraOrdenMedica() {
-        return generaOrdenMedica;
-    }
-
-    public boolean isImprimirOrdenMedica() {
-        return imprimirOrdenMedica;
-    }
-
-    public void setImprimirOrdenMedica(boolean imprimirOrdenMedica) {
-        this.imprimirOrdenMedica = imprimirOrdenMedica;
-    }
-
-    public void setGeneraOrdenMedica(boolean generaOrdenMedica) {
-        this.generaOrdenMedica = generaOrdenMedica;
     }
 
     public buscAntecedentes getBuscAntecedentes() {
@@ -1786,20 +1472,12 @@ public class Instancias {
         this.repAgenda = repAgenda;
     }
 
-    public String[] getConfigAgenda() {
-        return configAgenda;
-    }
-
     public infInfoAgenda getInfoAgenda() {
         return infoAgenda;
     }
 
     public void setInfoAgenda(infInfoAgenda infoAgenda) {
         this.infoAgenda = infoAgenda;
-    }
-
-    public void setConfigAgenda(String[] configAgenda) {
-        this.configAgenda = configAgenda;
     }
 
     public buscHorasPeluqueria getBuscarHorasPeluqueria() {
@@ -1818,67 +1496,19 @@ public class Instancias {
         this.buscarHorasAgenda = buscarHorasAgenda;
     }
 
-    public infRepAnulas getRepAnulas() {
-        return repAnulas;
-    }
-
-    public void setRepAnulas(infRepAnulas repAnulas) {
-        this.repAnulas = repAnulas;
-    }
-
-    public infRepCotizas getRepCotizas() {
-        return repCotizas;
-    }
-
-    public void setRepCotizas(infRepCotizas repCotizas) {
-        this.repCotizas = repCotizas;
-    }
-
-    public infRepVentas getRepVentas() {
-        return repVentas;
-    }
-
-    public void setRepVentas(infRepVentas repVentas) {
-        this.repVentas = repVentas;
-    }
-
-    public infRepCreditos getRepCreditos() {
-        return repCreditos;
-    }
-
-    public void setRepCreditos(infRepCreditos repCreditos) {
-        this.repCreditos = repCreditos;
-    }
-
-    public infRepSepares getRepSepares() {
-        return repSepares;
-    }
-
-    public void setRepSepares(infRepSepares repSepares) {
-        this.repSepares = repSepares;
-    }
-
-    public infReportesVentas getReportesVentas() {
-        return reportesVentas;
-    }
-
-    public void setReportesVentas(infReportesVentas reportesVentas) {
-        this.reportesVentas = reportesVentas;
-    }
-
     public VistaFactura getPlanSepare() {
         return planSepare.getPnlFactura();
     }
 
-    public infPlanSepare getPlanSepareContenedor() {
+    public planSepare getPlanSepareContenedor() {
         return planSepare;
     }
 
-    public void setPlanSepare(infPlanSepare planSepare) {
+    public void setPlanSepare(planSepare planSepare) {
         this.planSepare = planSepare;
     }
 
-    public infPedido getPedidoContenedor() {
+    public pedido getPedidoContenedor() {
         return pedido;
     }
 
@@ -1886,40 +1516,8 @@ public class Instancias {
         return pedido.getPnlFactura();
     }
 
-    public void setPedido(infPedido pedido) {
+    public void setPedido(pedido pedido) {
         this.pedido = pedido;
-    }
-
-    public buscReporteFacturaPedido getReporteFacturaPedido() {
-        return reporteFacturaPedido;
-    }
-
-    public void setReporteFacturaPedido(buscReporteFacturaPedido reporteFacturaPedido) {
-        this.reporteFacturaPedido = reporteFacturaPedido;
-    }
-
-    public String getDiasCobrarMora() {
-        return diasCobrarMora;
-    }
-
-    public void setDiasCobrarMora(String diasCobrarMora) {
-        this.diasCobrarMora = diasCobrarMora;
-    }
-
-    public String getPorcentajeMora() {
-        return porcentajeMora;
-    }
-
-    public void setPorcentajeMora(String porcentajeMora) {
-        this.porcentajeMora = porcentajeMora;
-    }
-
-    public infAlertasCumpleanos getAlertas() {
-        return alertas;
-    }
-
-    public void setAlertas(infAlertasCumpleanos alertas) {
-        this.alertas = alertas;
     }
 
     public BigDecimal getEfectivoDevuelta() {
@@ -1955,19 +1553,23 @@ public class Instancias {
     }
 
     public String getInformacionEmpresaReimpresion() {
-        return informacionEmpresaReimpresion;
-    }
-
-    public void setInformacionEmpresaReimpresion(String informacionEmpresaReimpresion) {
-        this.informacionEmpresaReimpresion = informacionEmpresaReimpresion;
+        return datosBaseEmpresa();
     }
 
     public String getInformacionEmpresaCompleto() {
-        return informacionEmpresaCompleto;
+        return metodosGenerales.convertToMultiline(datosBaseEmpresa() + informacionResolucionEmpresa);
     }
 
-    public void setInformacionEmpresaCompleto(String informacionEmpresaCompleto) {
-        this.informacionEmpresaCompleto = informacionEmpresaCompleto;
+    public void setInformacionResolucionEmpresa(String informacionResolucionEmpresa) {
+        this.informacionResolucionEmpresa = informacionResolucionEmpresa == null ? "" : informacionResolucionEmpresa;
+    }
+
+    private String datosBaseEmpresa() {
+        return Utilidades.DatosMaestra.getNitEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getNombreEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getRegimenEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getDireccionEmpresa()
+                + "\n" + Utilidades.DatosMaestra.getTelefonoEmpresa();
     }
 
     public String getResolucion() {
@@ -1978,115 +1580,51 @@ public class Instancias {
         this.resolucion = resolucion;
     }
 
-    public modeloConfiguracion getConfigFactura() {
-        return configFactura;
+    public modeloConfiguracion getConfiguracionCliente() {
+        return configuracionCliente;
     }
 
-    public void setConfigFactura(modeloConfiguracion configFactura) {
-        this.configFactura = configFactura;
+    public void setConfiguracionCliente(modeloConfiguracion configuracionCliente) {
+        this.configuracionCliente = configuracionCliente;
     }
 
-    private vistaSuperMaestra configuraciones;
+    private Modelo.Multiempresa.Empresa empresaActual;
+    private String nitEmisorPrincipal;
+    private String tipoDocumentoEmisorPrincipal;
 
-    public vistaSuperMaestra getConfiguraciones() {
+    public String getNitEmisorPrincipal() {
+        return nitEmisorPrincipal;
+    }
+
+    public String getTipoDocumentoEmisorPrincipal() {
+        return tipoDocumentoEmisorPrincipal;
+    }
+
+    public void setEmisorPrincipal(String nit, String tipoDocumento) {
+        this.nitEmisorPrincipal = nit;
+        this.tipoDocumentoEmisorPrincipal = tipoDocumento;
+    }
+
+    public Modelo.Multiempresa.Empresa getEmpresaActual() {
+        return empresaActual;
+    }
+
+    public void setEmpresaActual(Modelo.Multiempresa.Empresa empresaActual) {
+        this.empresaActual = empresaActual;
+    }
+
+    private Modelo.Maestra.ConfiguracionSistema configuraciones;
+
+    public Modelo.Maestra.ConfiguracionSistema getConfiguraciones() {
         return configuraciones;
     }
 
-    public void setConfiguraciones(vistaSuperMaestra configuraciones) {
+    public void setConfiguraciones(Modelo.Maestra.ConfiguracionSistema configuraciones) {
         this.configuraciones = configuraciones;
     }
 
-    private infRepOrden repOrden;
 
-    public infRepOrden getRepOrden() {
-        return repOrden;
-    }
-
-    public void setRepOrden(infRepOrden repOrden) {
-        this.repOrden = repOrden;
-    }
-
-    public String getAlertaFechaDias() {
-        return alertaFechaDias;
-    }
-
-    public void setAlertaFechaDias(String alertaFechaDias) {
-        this.alertaFechaDias = alertaFechaDias;
-    }
-
-    public String getAlertaCantidadDias() {
-        return alertaCantidadDias;
-    }
-
-    public void setAlertaCantidadDias(String alertaCantidadDias) {
-        this.alertaCantidadDias = alertaCantidadDias;
-    }
-
-    public String getAlertaPromedioDias() {
-        return alertaPromedioDias;
-    }
-
-    public void setAlertaPromedioDias(String alertaPromedioDias) {
-        this.alertaPromedioDias = alertaPromedioDias;
-    }
-
-    public String getDiasRestantesResolucion() {
-        return diasRestantesResolucion;
-    }
-
-    public void setDiasRestantesResolucion(String diasRestantesResolucion) {
-        this.diasRestantesResolucion = diasRestantesResolucion;
-    }
-
-    public String getDiasAlertaResolucion() {
-        return diasAlertaResolucion;
-    }
-
-    public void setDiasAlertaResolucion(String diasAlertaResolucion) {
-        this.diasAlertaResolucion = diasAlertaResolucion;
-    }
-
-    public boolean isPvpConIva() {
-        return pvpConIva;
-    }
-
-    public void setPvpConIva(boolean pvpConIva) {
-        this.pvpConIva = pvpConIva;
-    }
-
-    public boolean isCostoConIva() {
-        return costoConIva;
-    }
-
-    public void setCostoConIva(boolean costoConIva) {
-        this.costoConIva = costoConIva;
-    }
-
-    public boolean isVentasPredeterminado() {
-        return ventasPredeterminado;
-    }
-
-    public void setVentasPredeterminado(boolean ventasPredeterminado) {
-        this.ventasPredeterminado = ventasPredeterminado;
-    }
-
-    public boolean isMensajeUtilidad() {
-        return mensajeUtilidad;
-    }
-
-    public void setMensajeUtilidad(boolean mensajeUtilidad) {
-        this.mensajeUtilidad = mensajeUtilidad;
-    }
-
-    public String getTituloFactura() {
-        return tituloFactura;
-    }
-
-    public void setTituloFactura(String tituloFactura) {
-        this.tituloFactura = tituloFactura;
-    }
-
-    public formularios.Ventas.infOrdenServicio getOrdenServicioContenedor() {
+    public Vista.Ventas.ordenServicio getOrdenServicioContenedor() {
         return ordenServicio;
     }
 
@@ -2102,88 +1640,20 @@ public class Instancias {
         return ordenServicio.getPnlFactura();
     }
 
-    public void setOrdenServicio(formularios.Ventas.infOrdenServicio ordenServicio) {
+    public void setOrdenServicio(Vista.Ventas.ordenServicio ordenServicio) {
         this.ordenServicio = ordenServicio;
     }
 
-    public boolean isLector() {
-        return lector;
-    }
-
-    public void setLector(boolean lector) {
-        this.lector = lector;
-    }
-
     public String getPie() {
-        return pie;
-    }
-
-    public void setPie(String pie) {
-        this.pie = pie;
+        return Utilidades.DatosMaestra.getPiePagina();
     }
 
     public String getLegal() {
-        return legal;
-    }
-
-    public void setLegal(String legal) {
-        this.legal = legal;
-    }
-
-    public boolean isCopias() {
-        return copias;
-    }
-
-    public void setCopias(boolean copias) {
-        this.copias = copias;
-    }
-
-    public String getImpresion() {
-        return impresion;
-    }
-
-    public void setImpresion(String impresion) {
-        this.impresion = impresion;
-    }
-
-    public String getTipoImpresion() {
-        return tipoImpresion;
-    }
-
-    public void setTipoImpresion(String tipoImpresion) {
-        this.tipoImpresion = tipoImpresion;
-    }
-
-    public boolean isImprimirRecogida() {
-        return imprimirRecogida;
-    }
-
-    public void setImprimirRecogida(boolean imprimirRecogida) {
-        this.imprimirRecogida = imprimirRecogida;
+        return Utilidades.DatosMaestra.getInformacionLegal();
     }
 
     public String getInformacionEmpresa() {
-        return informacionEmpresa;
-    }
-
-    public void setInfomacionEmpresa(String infomacionEmpresa) {
-        this.informacionEmpresa = infomacionEmpresa;
-    }
-
-    public boolean isHora() {
-        return hora;
-    }
-
-    public void setHora(boolean hora) {
-        this.hora = hora;
-    }
-
-    public boolean isUbicacion() {
-        return ubicacion;
-    }
-
-    public void setUbicacion(boolean ubicacion) {
-        this.ubicacion = ubicacion;
+        return metodosGenerales.convertToMultiline(datosBaseEmpresa());
     }
 
     public BigDecimal getDevuelta() {
@@ -2192,30 +1662,6 @@ public class Instancias {
 
     public void setDevuelta(BigDecimal devuelta) {
         this.devuelta = devuelta;
-    }
-
-    public String getSegundaClave() {
-        return segundaClave;
-    }
-
-    public void setSegundaClave(String segundaClave) {
-        this.segundaClave = segundaClave;
-    }
-
-    public String getDescuento() {
-        return descuento;
-    }
-
-    public void setDescuento(String descuento) {
-        this.descuento = descuento;
-    }
-
-    public boolean isUtilidad() {
-        return utilidad;
-    }
-
-    public void setUtilidad(boolean utilidad) {
-        this.utilidad = utilidad;
     }
 
     public String getTerminal() {
@@ -2234,60 +1680,14 @@ public class Instancias {
         this.regimen = regimen;
     }
 
-    public buscGrupos getBuscGrupos() {
-        return buscGrupos;
-    }
 
-    public void setBuscGrupos(buscGrupos buscGrupos) {
-        this.buscGrupos = buscGrupos;
-    }
 
-    public infPagos getPagos() {
-        return pagos;
-    }
-
-    public void setPagos(infPagos pagos) {
-        this.pagos = pagos;
-    }
-
-    public infRepPagos getRepPagos() {
-        return repPagos;
-    }
-
-    public void setRepPagos(infRepPagos repPagos) {
-        this.repPagos = repPagos;
-    }
-
-    public void setDatosEmpresa(String dato, String legal, String pie, String datosCompletos, String datosReimpresion) {
-        this.informacionEmpresa = dato;
-        this.pie = pie;
-        this.legal = legal;
-        this.informacionEmpresaCompleto = datosCompletos;
-        this.informacionEmpresaReimpresion = datosReimpresion;
-    }
-
-    public infRepCuadre getRepCuadre() {
-        return repCuadre;
-    }
-
-    public void setRepCuadre(infRepCuadre repCuadre) {
-        this.repCuadre = repCuadre;
-    }
-
-    public infMesas getMesas() {
+    public VistaMesas getMesas() {
         return mesas;
     }
 
-    public void setMesas(infMesas mesas) {
+    public void setMesas(VistaMesas mesas) {
         this.mesas = mesas;
-    }
-
-    public infPrestamos getPrestamos() {
-        return prestamos;
-    }
-
-    public void setPrestamos(infPrestamos prestamos) {
-        this.prestamos = prestamos;
     }
 
     public buscServicios getBuscServicios() {
@@ -2306,11 +1706,11 @@ public class Instancias {
         this.empresas = empresas;
     }
 
-    public infGrupos getGrupos() {
+    public VistaGrupos getGrupos() {
         return grupos;
     }
 
-    public void setGrupos(infGrupos grupos) {
+    public void setGrupos(VistaGrupos grupos) {
         this.grupos = grupos;
     }
 
@@ -2354,35 +1754,19 @@ public class Instancias {
         return tFactura;
     }
 
-    public infArmado getArmado() {
-        return armado;
-    }
-
-    public buscProcesos getBuscProcesos() {
-        return buscProcesos;
-    }
-
-    public void setBuscProcesos(buscProcesos buscProcesos) {
-        this.buscProcesos = buscProcesos;
-    }
-
     public SQL getSql() {
         return sql;
-    }
-
-    public void setArmado(infArmado armado) {
-        this.armado = armado;
     }
 
     public void settFactura(String tFactura) {
         this.tFactura = tFactura;
     }
 
-    public infCosteo getCosteo() {
+    public VistaDiseno getCosteo() {
         return costeo;
     }
 
-    public void setCosteo(infCosteo costeo) {
+    public void setCosteo(VistaDiseno costeo) {
         this.costeo = costeo;
     }
 
@@ -2398,40 +1782,12 @@ public class Instancias {
         this.repMascotas = repMascotas;
     }
 
-    public vistaCodigosEgresos getCodigosEgresos() {
-        return codigosEgresos;
+    public String[] getVendedores() {
+        return vendedores;
     }
 
-    public infRepCartera getRepCartera() {
-        return repCartera;
-    }
-
-    public void setRepCartera(infRepCartera repCartera) {
-        this.repCartera = repCartera;
-    }
-
-    public infUsuarios getUsuarios() {
-        return usuarios;
-    }
-
-    public void setUsuarios(infUsuarios usuarios) {
-        this.usuarios = usuarios;
-    }
-
-    public JInternalFrame getRepAbonosCxp() {
-        return repAbonosCxp;
-    }
-
-    public void setRepAbonosCxp(JInternalFrame repAbonosCxp) {
-        this.repAbonosCxp = repAbonosCxp;
-    }
-
-    public JInternalFrame getRepAbonos() {
-        return repAbonos;
-    }
-
-    public void setRepAbonos(JInternalFrame repAbonos) {
-        this.repAbonos = repAbonos;
+    public void setVendedores(String[] vendedores) {
+        this.vendedores = vendedores;
     }
 
     public infProcesos getProcesos() {
@@ -2442,35 +1798,23 @@ public class Instancias {
         this.procesos = procesos;
     }
 
-    public ndUsuario getUsuarioLog() {
+    public ModeloUsuarioSesion getUsuarioLog() {
         return usuarioLog;
     }
 
-    public infRepEgresos getRepEgresos() {
-        return repEgresos;
-    }
-
-    public void setRepEgresos(infRepEgresos repEgresos) {
-        this.repEgresos = repEgresos;
-    }
-
-    public void setUsuarioLog(ndUsuario usuarioLog) {
+    public void setUsuarioLog(ModeloUsuarioSesion usuarioLog) {
         this.usuarioLog = usuarioLog;
     }
 
-    public void setCodigosEgresos(vistaCodigosEgresos codigosEgresos) {
-        this.codigosEgresos = codigosEgresos;
-    }
-
-    public vistaMaestra getMaestra() {
+    public VistaConfiguraciones getMaestra() {
         return maestra;
     }
 
-    public void setMaestra(vistaMaestra maestra) {
+    public void setMaestra(VistaConfiguraciones maestra) {
         this.maestra = maestra;
     }
 
-    public infCaja getCaja() {
+    public VistaCuadreCaja getCaja() {
         return caja;
     }
 
@@ -2482,16 +1826,8 @@ public class Instancias {
         this.reimpresion = reimpresion;
     }
 
-    public void setCaja(infCaja caja) {
+    public void setCaja(VistaCuadreCaja caja) {
         this.caja = caja;
-    }
-
-    public infRepIngresos getRepIngresos() {
-        return repIngresos;
-    }
-
-    public void setRepIngresos(infRepIngresos repIngresos) {
-        this.repIngresos = repIngresos;
     }
 
     public JInternalFrame getInvBodegas() {
@@ -2502,14 +1838,6 @@ public class Instancias {
         this.invBodegas = invBodegas;
     }
 
-    public JInternalFrame getRepClientes() {
-        return repClientes;
-    }
-
-    public void setRepClientes(JInternalFrame repClientes) {
-        this.repClientes = repClientes;
-    }
-
     public JInternalFrame getRepBodegas() {
         return repBodegas;
     }
@@ -2518,15 +1846,7 @@ public class Instancias {
         this.repBodegas = repBodegas;
     }
 
-    public JInternalFrame getRepEmpleados() {
-        return repEmpleados;
-    }
-
-    public void setRepEmpleados(JInternalFrame repEmpleados) {
-        this.repEmpleados = repEmpleados;
-    }
-
-    public VistaAjusteInventario getuInt() {
+    public VistaAjusteInventario getVistaAjusteInventario() {
         return uInt;
     }
 
@@ -2534,36 +1854,20 @@ public class Instancias {
         this.uInt = uInt;
     }
 
-    public infEmpleados getEmpleados() {
-        return empleados;
+    public VistaGastos getGastos() {
+        return gastos;
     }
 
-    public void setEmpleados(infEmpleados empleados) {
-        this.empleados = empleados;
-    }
-
-    public vistaEgresos getEgresos() {
-        return egresos;
-    }
-
-    public vistaNotaCredito getNc() {
+    public VistaNotaCredito getNc() {
         return nc;
     }
 
-    public buscBodegas getBuscBodegas() {
-        return buscBodegas;
-    }
-
-    public void setBuscBodegas(buscBodegas buscBodegas) {
-        this.buscBodegas = buscBodegas;
-    }
-
-    public void setNc(vistaNotaCredito nc) {
+    public void setNc(VistaNotaCredito nc) {
         this.nc = nc;
     }
 
-    public void setEgresos(vistaEgresos egresos) {
-        this.egresos = egresos;
+    public void setEgresos(VistaGastos gastos) {
+        this.gastos = gastos;
     }
 
     public VistaIngreso getOrdenCompra() {
@@ -2590,11 +1894,11 @@ public class Instancias {
         return ingresos;
     }
 
-    public infAbonos getAbonos() {
+    public VistaAbonos getAbonos() {
         return abonos;
     }
 
-    public void setAbonos(infAbonos abonos) {
+    public void setAbonos(VistaAbonos abonos) {
         this.abonos = abonos;
     }
 
@@ -2602,11 +1906,11 @@ public class Instancias {
         return cotiza.getPnlFactura();
     }
 
-    public infCotiza getCotizaContenedor() {
+    public cotizacion getCotizaContenedor() {
         return cotiza;
     }
 
-    public void setCotiza(infCotiza cotiza) {
+    public void setCotiza(cotizacion cotiza) {
         this.cotiza = cotiza;
     }
 
@@ -2618,27 +1922,11 @@ public class Instancias {
         this.productos = productos;
     }
 
-    public infBodegas getBodegas() {
-        return bodegas;
-    }
-
-    public void setBodegas(infBodegas bodegas) {
-        this.bodegas = bodegas;
-    }
-
-    public vistaAnulacion getAnula() {
-        return anula;
-    }
-
-    public void setAnula(vistaAnulacion anula) {
-        this.anula = anula;
-    }
-
-    public vistaContactos getClientes() {
+    public VistaContactos getClientes() {
         return clientes;
     }
 
-    public void setClientes(vistaContactos clientes) {
+    public void setClientes(VistaContactos clientes) {
         this.clientes = clientes;
     }
 
@@ -2650,19 +1938,19 @@ public class Instancias {
         this.usuario = usuario;
     }
 
-    public buscClientes getBusClientes() {
+    public VistaBuscadorContactos getBusClientes() {
         return busClientes;
     }
 
-    public void setBusClientes(buscClientes busClientes) {
+    public void setBusClientes(VistaBuscadorContactos busClientes) {
         this.busClientes = busClientes;
     }
 
-    public vistaMenu getMenu() {
+    public VistaMenu getMenu() {
         return menu;
     }
 
-    public void setMenu(vistaMenu menu) {
+    public void setMenu(VistaMenu menu) {
         this.menu = menu;
     }
 
@@ -2678,11 +1966,11 @@ public class Instancias {
         return facturaCreditos.getPnlFactura();
     }
 
-    public infFacturaCreditos getFacturaCreditosContenedor() {
+    public creditos getFacturaCreditosContenedor() {
         return facturaCreditos;
     }
 
-    public void setFacturaCreditos(infFacturaCreditos facturaCreditos) {
+    public void setFacturaCreditos(creditos facturaCreditos) {
         this.facturaCreditos = facturaCreditos;
     }
 
@@ -2690,11 +1978,11 @@ public class Instancias {
         return factura.getPnlFactura();
     }
 
-    public infFactura getFacturaContenedor() {
+    public factura getFacturaContenedor() {
         return factura;
     }
 
-    public void setFactura(infFactura factura) {
+    public void setFactura(factura factura) {
         this.factura = factura;
     }
 
@@ -2708,6 +1996,14 @@ public class Instancias {
 
     public void setCuentaCobro(infCuentaCobro cuentaCobro) {
         this.cuentaCobro = cuentaCobro;
+    }
+
+    public buscBodegas getBuscBodegas() {
+        return buscBodegas;
+    }
+
+    public void setBuscBodegas(buscBodegas buscBodegas) {
+        this.buscBodegas = buscBodegas;
     }
 
     public JTextField getCampoActual() {
@@ -2734,24 +2030,16 @@ public class Instancias {
         return valor;
     }
 
-    public infRepNc getRepNC() {
-        return repNC;
-    }
-
-    public void setRepNC(infRepNc repNC) {
-        this.repNC = repNC;
-    }
-
-    public buscSubGrupos getBuscSubGrupos() {
-        return buscSubGrupos;
-    }
-
-    public void setBuscSubGrupos(buscSubGrupos buscSubGrupos) {
-        this.buscSubGrupos = buscSubGrupos;
-    }
-
     public void actualizarGrupos(Object[] dato) {
         getProductos().actualizarGrupos();
         getCosteo().actualizarGrupos();
+
+        getFactura().inicializarPanelGruposEmbebido();
+        getMesa1().inicializarPanelGruposEmbebido();
+        getPedido().inicializarPanelGruposEmbebido();
+        getCotiza().inicializarPanelGruposEmbebido();
+        getOrdenServicio().inicializarPanelGruposEmbebido();
+        getPlanSepare().inicializarPanelGruposEmbebido();
+        getFacturaCreditos().inicializarPanelGruposEmbebido();
     }
 }

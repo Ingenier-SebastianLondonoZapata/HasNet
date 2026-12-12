@@ -1,5 +1,7 @@
 package formularios.terceros;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.metodosGenerales;
 import java.awt.event.ActionEvent;
@@ -22,6 +24,7 @@ public class buscOcupaciones extends javax.swing.JDialog {
     public buscOcupaciones(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtDescripcion, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste1);
 
         instancias = Instancias.getInstancias();
         cargarOcupaciones();
@@ -65,17 +68,17 @@ public class buscOcupaciones extends javax.swing.JDialog {
         filtro = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        txtDescripcion = new javax.swing.JTextField();
-        btnEste1 = new javax.swing.JButton();
-        btnEste = new javax.swing.JButton();
+        tblRegistros = new Vista.Estilos.Componentes.TablaEstilo();
+        txtDescripcion = new Vista.Estilos.Componentes.CampoTexto();
+        btnEste1 = new Vista.Estilos.Componentes.BotonAccion();
+        btnEste = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Buscador de ocupaciones...");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -105,7 +108,7 @@ public class buscOcupaciones extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tblRegistros);
 
-        txtDescripcion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDescripcion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDescripcion.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtDescripcionMouseClicked(evt);
@@ -117,8 +120,6 @@ public class buscOcupaciones extends javax.swing.JDialog {
             }
         });
 
-        btnEste1.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste1.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
         btnEste1.setText("REGISTRAR");
         btnEste1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -126,8 +127,6 @@ public class buscOcupaciones extends javax.swing.JDialog {
             }
         });
 
-        btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -247,12 +246,12 @@ public class buscOcupaciones extends javax.swing.JDialog {
 
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
         System.out.println("descripcion " + txtDescripcion.getText());
-        if (metodos.msgPregunta(null, "¿Agregar la ocupación?") == 0) {
+        if (ControladorAlertas.option("¿Agregar la ocupación?")) {
             if (!instancias.getSql().agregarOcupacion(txtDescripcion.getText())) {
-                metodos.msgError(null, "Error al ingresar la ocupación");
+                ControladorAlertas.alertFail("Error al ingresar la ocupación");
                 return;
             }
-            metodos.msgExito(null, "Ocupación ingresada con exito");
+            ControladorAlertas.alertSuccess("Ocupación ingresada con exito");
             cargarOcupaciones();
             noEncontrado(txtDescripcion.getText());
             btnEsteActionPerformed(evt);
@@ -323,12 +322,12 @@ public class buscOcupaciones extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEste;
-    private javax.swing.JButton btnEste1;
+    private Vista.Estilos.Componentes.BotonAccion btnEste;
+    private Vista.Estilos.Componentes.BotonAccion btnEste1;
     private javax.swing.ButtonGroup filtro;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtDescripcion;
+    private Vista.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vista.Estilos.Componentes.CampoTexto txtDescripcion;
     // End of variables declaration//GEN-END:variables
 }

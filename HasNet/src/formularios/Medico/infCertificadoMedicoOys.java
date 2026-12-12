@@ -1,11 +1,14 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesMedico.GeneradorReporteMedico;
 import clases.Instancias;
 import clases.Medico.ndCertificadoMedico;
 import clases.Medico.ndHistoriaClinica;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.terceros.buscClientes;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 
@@ -85,24 +88,24 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder(""), "INFORMACIÓN PERSONAL", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder(""), "INFORMACIÓN PERSONAL", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
 
         lblTipoId.setBackground(new java.awt.Color(255, 255, 255));
-        lblTipoId.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lblTipoId.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblTipoId.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lblTipoId.setText("Documento");
         lblTipoId.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblTipoId.setOpaque(true);
 
         jLabel5.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel5.setText("Nombre");
         jLabel5.setOpaque(true);
 
         txtNombreCompleto.setEditable(false);
         txtNombreCompleto.setBackground(new java.awt.Color(255, 255, 255));
-        txtNombreCompleto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombreCompleto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombreCompleto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtNombreCompletoActionPerformed(evt);
@@ -110,14 +113,14 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         jLabel8.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel8.setText("Estado Civil");
         jLabel8.setOpaque(true);
 
         txtEstadoCivil.setEditable(false);
         txtEstadoCivil.setBackground(new java.awt.Color(255, 255, 255));
-        txtEstadoCivil.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEstadoCivil.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEstadoCivil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtEstadoCivilActionPerformed(evt);
@@ -125,14 +128,14 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         jLabel12.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel12.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel12.setText("F. Nacimiento");
         jLabel12.setOpaque(true);
 
         txtFechaNacimiento.setEditable(false);
         txtFechaNacimiento.setBackground(new java.awt.Color(255, 255, 255));
-        txtFechaNacimiento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFechaNacimiento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFechaNacimiento.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtFechaNacimientoActionPerformed(evt);
@@ -140,21 +143,21 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         jLabel14.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel14.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel14.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("Edad");
         jLabel14.setOpaque(true);
 
         txtEdad.setEditable(false);
         txtEdad.setBackground(new java.awt.Color(255, 255, 255));
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEdad.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtEdadActionPerformed(evt);
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -168,14 +171,14 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         jLabel15.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel15.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel15.setText("Lugar");
         jLabel15.setOpaque(true);
 
         txtlugar.setEditable(false);
         txtlugar.setBackground(new java.awt.Color(255, 255, 255));
-        txtlugar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtlugar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtlugar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtlugarActionPerformed(evt);
@@ -183,14 +186,14 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         jLabel16.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel16.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel16.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel16.setText("Dirección");
         jLabel16.setOpaque(true);
 
         txtDireccion.setEditable(false);
         txtDireccion.setBackground(new java.awt.Color(255, 255, 255));
-        txtDireccion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDireccion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDireccion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtDireccionActionPerformed(evt);
@@ -198,14 +201,14 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         jLabel18.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel18.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel18.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel18.setText("Teléfono");
         jLabel18.setOpaque(true);
 
         txtTelefono.setEditable(false);
         txtTelefono.setBackground(new java.awt.Color(255, 255, 255));
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtTelefonoActionPerformed(evt);
@@ -213,9 +216,9 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -228,7 +231,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
 
         txtIdSistema.setEditable(false);
         txtIdSistema.setBackground(new java.awt.Color(255, 255, 255));
-        txtIdSistema.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdSistema.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -265,7 +268,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addComponent(txtId)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(0, 0, 0)
                                 .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(554, 554, 554))
                             .addComponent(txtDireccion)
@@ -314,8 +317,8 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar2.setBackground(new java.awt.Color(247, 220, 111));
-        btnGuardar2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnGuardar2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnGuardar2.setText("REIMPRIMIR");
         btnGuardar2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar2.setEnabled(false);
@@ -328,8 +331,8 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         btnGuardar1.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR      ");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -341,8 +344,8 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
 
         btnNuevo.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/nuevo.png"))); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO      ");
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -382,7 +385,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setName(""); // NOI18N
 
-        lbDireccion36.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion36.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion36.setText("PULSO:");
 
         txtimc.setName("TLLC"); // NOI18N
@@ -430,10 +433,10 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
             }
         });
 
-        lbDireccion43.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion43.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion43.setText("Peso (Kg):");
 
-        lbDireccion44.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion44.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion44.setText("PA (mmHg:)");
 
         txtVisual.setColumns(20);
@@ -447,11 +450,11 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
         jScrollPane19.setViewportView(txtVisual);
 
-        lbDireccion45.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion45.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion45.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDireccion45.setText("Ojos");
 
-        lbDireccion46.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion46.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion46.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDireccion46.setText("Agudeza visual");
 
@@ -476,7 +479,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
         jScrollPane29.setViewportView(txtOidos);
 
-        lbDireccion47.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion47.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion47.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDireccion47.setText("Oídos");
 
@@ -491,11 +494,11 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
         jScrollPane30.setViewportView(txtNariz);
 
-        lbDireccion48.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion48.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion48.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDireccion48.setText("Nariz");
 
-        lbDireccion49.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion49.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion49.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDireccion49.setText("Faringe");
 
@@ -521,7 +524,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
         });
         jScrollPane47.setViewportView(txtBoca);
 
-        lbDireccion63.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion63.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion63.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDireccion63.setText("Boca");
 
@@ -724,21 +727,21 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
     }//GEN-LAST:event_btnGuardar2ActionPerformed
 
     private void btnGuardar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardar1ActionPerformed
-        if (metodos.msgPregunta(null, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             String conse = "CERTIFICADOMEDOYS-" + instancias.getSql().getNumConsecutivo("CERTIFICADOMEDOYS")[0];
             ndCertificadoMedico nodo = instancias.getSql().getDatosCertificadoMedico(conse, "Oys");
 
             if (nodo.getId() != null) {
                 if (!instancias.getSql().aumentarConsecutivo("CERTIFICADOMEDOYS", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("CERTIFICADOMEDOYS")[0]) + 1)) {
-                    metodos.msgError(null, "Hubo un problema al aumentar el consecutivo del certificado");
+                    ControladorAlertas.alertFail("Hubo un problema al aumentar el consecutivo del certificado");
                 }
 
                 conse = "CERTIFICADOMEDOYS-" + instancias.getSql().getNumConsecutivo("CERTIFICADOMEDOYS")[0];
                 while (instancias.getSql().getDatosRemision(conse).getId() != null) {
 
                     if (!instancias.getSql().aumentarConsecutivo("CERTIFICADOMEDOYS", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("CERTIFICADOMEDOYS")[0]) + 1)) {
-                        metodos.msgError(null, "Hubo un problema al aumentar el consecutivo del certificado");
+                        ControladorAlertas.alertFail("Hubo un problema al aumentar el consecutivo del certificado");
                     }
                     conse = "CERTIFICADOMEDOYS-" + instancias.getSql().getNumConsecutivo("CERTIFICADOMEDOYS")[0];
                 }
@@ -764,18 +767,18 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
             nodo = metodos.llenarCertificadoMedico(vector);
 
             if (!instancias.getSql().agregarCertificadoMedico(nodo, "Oys")) {
-                metodos.msgError(null, "Error al guardar la Consulta");
+                ControladorAlertas.alertFail("Error al guardar la Consulta");
                 return;
             } else {
-                metodos.msgExito(null, "Certificado generado con exito!");
+                ControladorAlertas.alertSuccess("Certificado generado con exito!");
             }
 
             if (!instancias.getSql().aumentarConsecutivo("CERTIFICADOMEDOYS", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("CERTIFICADOMEDOYS")[0]) + 1)) {
-                metodos.msgError(null, "Hubo un problema al guardar en el consecutivo del certificado");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del certificado");
                 return;
             }
 
-            instancias.getReporte().verCertificadoMedico(instancias.getInformacionEmpresaCompleto(), conse, txtEdad.getText(), "Oys");
+            new GeneradorReporteMedico(instancias).verCertificadoMedico(instancias.getInformacionEmpresaCompleto(), conse, txtEdad.getText(), "Oys");
             Limpiar();
         }
     }//GEN-LAST:event_btnGuardar1ActionPerformed
@@ -925,7 +928,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), true, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), true, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtId);
@@ -973,7 +976,7 @@ public class infCertificadoMedicoOys extends javax.swing.JPanel {
 
     public void reimprimir(String consecutivo) {
         ndCertificadoMedico nodo = instancias.getSql().getDatosCertificadoMedico(consecutivo, "Oys");
-        instancias.getReporte().verCertificadoMedico(instancias.getInformacionEmpresa(), consecutivo, txtEdad.getText(), "Oys");
+        new GeneradorReporteMedico(instancias).verCertificadoMedico(instancias.getInformacionEmpresa(), consecutivo, txtEdad.getText(), "Oys");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

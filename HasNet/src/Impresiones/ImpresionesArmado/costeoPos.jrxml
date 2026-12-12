@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="costeoPos" pageWidth="239" pageHeight="792" columnWidth="194" leftMargin="15" rightMargin="30" topMargin="6" bottomMargin="6" uuid="99c467ea-d7c3-4f8c-984f-b6646d2967eb">
+	<property name="ireport.zoom" value="1.331"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="java.text.DecimalFormat"/>
+	<style name="base" isDefault="true" vAlign="Middle" fontName="Arial" fontSize="8" isBlankWhenNull="true"/>
+	<style name="etiqueta" style="base" isBold="true"/>
+	<style name="seccion" style="base" forecolor="#000000" isBold="true">
+		<box leftPadding="4" rightPadding="4"/>
+	</style>
+	<style name="celda" style="base">
+		<box topPadding="2" leftPadding="4" bottomPadding="2" rightPadding="4">
+			<topPen lineWidth="0.5" lineColor="#B4BDC7"/>
+		</box>
+	</style>
+	<style name="resumen" style="base" mode="Opaque" backcolor="#EEF1F4" hAlign="Center">
+		<box leftPadding="3" rightPadding="3"/>
+	</style>
+	<parameter name="documento" class="java.lang.String"/>
+	<parameter name="numFactura" class="java.lang.String"/>
+	<parameter name="info" class="java.lang.String"/>
+	<parameter name="urlImagen" class="java.io.InputStream"/>
+	<parameter name="simbolo" class="java.lang.String"/>
+	<parameter name="cadenaDecimales" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT c.fecha AS fecha,
+COALESCE(c.usuario, '') AS responsable,
+COALESCE(c.unidades, 0) AS unidades,
+COALESCE(c.total, 0) AS totalCosteo,
+CASE WHEN c.unidades > 0 THEN COALESCE(c.total, 0) / c.unidades ELSE 0 END AS costoUnidad,
+CASE WHEN c.anulada = 1 THEN 'ANULADO' ELSE 'VIGENTE' END AS estado,
+CASE c.tipo WHEN 'COSTEO' THEN 'Armado' WHEN 'FACTURA' THEN 'Diseño de factura' ELSE COALESCE(c.tipo, '') END AS tipoArmado,
+COALESCE(b.nombre, c.bodega, '') AS bodega,
+COALESCE(pp.Codigo, c.producto) AS codigoProducto,
+COALESCE(pp.Descripcion, '') AS descripcionProducto,
+COALESCE(pp.referencia, '') AS referencia,
+COALESCE(pp.unidad, '') AS unidadProducto,
+COALESCE(g.nombre, '') AS grupo,
+d.producto AS idInsumo,
+COALESCE(ps.Codigo, d.producto) AS codigo,
+COALESCE(ps.Descripcion, '') AS descripcion,
+COALESCE(ps.unidad, '') AS unidad,
+d.cantidad AS cantidadUnidad,
+d.total AS cantidadTotal,
+d.costoTotal AS costoInsumo,
+d.costoTotal / NULLIF(d.total, 0) AS costoUnitarioInsumo
+FROM bdCosteo c
+LEFT JOIN bdProductos pp ON pp.idSistema = c.producto
+LEFT JOIN bdGrupo g ON g.codigo = pp.grupo
+LEFT JOIN bdBodegas b ON b.codigo = c.bodega
+LEFT JOIN bdCosteoProd d ON d.documento = c.Id
+LEFT JOIN bdProductos ps ON ps.idSistema = d.producto
+WHERE c.Id = $P{numFactura}
+ORDER BY d.Id]]>
+	</queryString>
+	<field name="fecha" class="java.sql.Timestamp"/>
+	<field name="responsable" class="java.lang.String"/>
+	<field name="unidades" class="java.math.BigDecimal"/>
+	<field name="totalCosteo" class="java.math.BigDecimal"/>
+	<field name="costoUnidad" class="java.math.BigDecimal"/>
+	<field name="estado" class="java.lang.String"/>
+	<field name="tipoArmado" class="java.lang.String"/>
+	<field name="bodega" class="java.lang.String"/>
+	<field name="codigoProducto" class="java.lang.String"/>
+	<field name="descripcionProducto" class="java.lang.String"/>
+	<field name="referencia" class="java.lang.String"/>
+	<field name="unidadProducto" class="java.lang.String"/>
+	<field name="grupo" class="java.lang.String"/>
+	<field name="idInsumo" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="unidad" class="java.lang.String"/>
+	<field name="cantidadUnidad" class="java.math.BigDecimal"/>
+	<field name="cantidadTotal" class="java.math.BigDecimal"/>
+	<field name="costoInsumo" class="java.math.BigDecimal"/>
+	<field name="costoUnitarioInsumo" class="java.math.BigDecimal"/>
+	<variable name="numeroInsumos" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{idInsumo}]]></variableExpression>
+		<initialValueExpression><![CDATA[Integer.valueOf(0)]]></initialValueExpression>
+	</variable>
+	<variable name="insumosSinCosto" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[Integer.valueOf($F{idInsumo} != null && $F{costoInsumo} == null ? 1 : 0)]]></variableExpression>
+		<initialValueExpression><![CDATA[Integer.valueOf(0)]]></initialValueExpression>
+	</variable>
+	<variable name="sumaCantidades" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{cantidadTotal}]]></variableExpression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<title>
+		<band height="276">
+			<image hAlign="Center" isUsingCache="false">
+				<reportElement x="38" y="0" width="118" height="54"/>
+				<imageExpression><![CDATA[$P{urlImagen}]]></imageExpression>
+			</image>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="56" width="194" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="html"><font isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{info}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="0" y="80" width="194" height="16"/>
+				<textElement textAlignment="Center"><font size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["ARMADO No. " + $P{documento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="0" y="96" width="194" height="14"/>
+				<textElement textAlignment="Center"><font isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement positionType="Float" x="0" y="114" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Fecha:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{fecha})]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="127" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Responsable:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{responsable}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="140" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Bodega:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{bodega}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="153" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Tipo:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{tipoArmado}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="166" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Código:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{codigoProducto}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="179" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Producto:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{descripcionProducto}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="192" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Referencia:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{referencia}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="205" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Grupo:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{grupo}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="218" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[U. medida:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[$F{unidadProducto}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="231" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Unidades:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[new DecimalFormat("#,##0.##").format($F{unidades})]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="244" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Costo/unidad:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{costoUnidad})]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" x="0" y="257" width="194" height="13"/>
+				<staticText>
+					<reportElement style="etiqueta" x="0" y="0" width="64" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<text><![CDATA[Costo total:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="65" y="0" width="129" height="13"/>
+					<textElement verticalAlignment="Top"/>
+					<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{totalCosteo})]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="28">
+			<line>
+				<reportElement x="0" y="1" width="194" height="1"/>
+			</line>
+			<staticText>
+				<reportElement style="seccion" x="0" y="3" width="98" height="22"/>
+				<textElement/>
+				<text><![CDATA[Insumo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="seccion" x="98" y="3" width="46" height="22"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Cant. x und]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="seccion" x="144" y="3" width="50" height="22"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Cant. total]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="26" width="194" height="1"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="28" splitType="Prevent">
+			<printWhenExpression><![CDATA[Boolean.valueOf($F{idInsumo} != null)]]></printWhenExpression>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="celda" x="0" y="0" width="98" height="16"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{codigo} + " - " + $F{descripcion} + ($F{unidad}.length() == 0 ? "" : " (" + $F{unidad} + ")")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.##">
+				<reportElement style="celda" x="98" y="0" width="46" height="16"/>
+				<textElement textAlignment="Right" verticalAlignment="Top"/>
+				<textFieldExpression><![CDATA[$F{cantidadUnidad}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.##">
+				<reportElement style="celda" x="144" y="0" width="50" height="16"/>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidadTotal}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="16" width="190" height="12" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{costoInsumo} != null && $F{costoUnitarioInsumo} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Costo: " + new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{costoUnitarioInsumo}) + " c/u = " + new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{costoInsumo})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="148" splitType="Prevent">
+			<staticText>
+				<reportElement style="etiqueta" x="0" y="4" width="134" height="13"/>
+				<textElement/>
+				<text><![CDATA[Insumos diferentes:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="etiqueta" x="134" y="4" width="56" height="13"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{numeroInsumos}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="etiqueta" x="0" y="17" width="134" height="13"/>
+				<textElement/>
+				<text><![CDATA[Suma de cantidades:]]></text>
+			</staticText>
+			<textField pattern="#,##0.##">
+				<reportElement style="etiqueta" x="134" y="17" width="56" height="13"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{sumaCantidades}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="22" y="70" width="150" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="22" y="72" width="150" height="13"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Entregó insumos]]></text>
+			</staticText>
+			<line>
+				<reportElement x="22" y="114" width="150" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="22" y="116" width="150" height="13"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Recibió producto]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="132" width="194" height="13"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["Impreso: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

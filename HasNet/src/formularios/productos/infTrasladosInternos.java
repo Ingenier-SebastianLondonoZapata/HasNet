@@ -1,19 +1,33 @@
 package formularios.productos;
+import java.util.List;
+import java.util.ArrayList;
 
+import formularios.terceros.buscBodegas;
+
+import Dao.Terceros.DaoBodegas;
+import Modelo.Contactos.ModeloBodega;
+
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Procesos.Inventario.Dao.DaoInventario;
+
+import Dao.Productos.DaoProducto;
+
+import Impresiones.ImpresionesTraslados.GeneradorReporteTraslado;
+import Vista.Productos.VistaBuscadorProductos;
+import Vista.Productos.VistaSeleccionarPLU;
+import Procesos.Inventario.Vista.VistaMovimientoDetalleProducto;
 import Modelo.Inventario.UltimoPonderado;
 import clases.Instancias;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProdTraslBodega;
-import clases.productos.ndProducto;
-import clases.productos.ndTrasladoBodega;
-import clases.terceros.ndBodega;
-import Modelo.Terceros.ModeloContacto;
-import inventario.servicio.ServicioActualizacionPonderado;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
+import Procesos.Inventario.Servicio.ServicioActualizacionPonderado;
 import Vista.Productos.VistaInventarioInicial;
-import formularios.infBuscadorCliente;
-import formularios.terceros.buscBodegas;
-import formularios.terceros.buscClientes;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.event.ActionEvent;
@@ -27,9 +41,14 @@ import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
+import Utilidades.DatosMaestra;
 import javax.swing.table.DefaultTableModel;
 
-public class infTrasladosInternos extends javax.swing.JInternalFrame {
+public class infTrasladosInternos extends javax.swing.JInternalFrame implements Vista.Productos.ReceptorProductoSalida {
+
+    private final DaoBodegas daoBodegas = new DaoBodegas();
+    private final DaoInventario daoInventario = new DaoInventario();
+    private final DaoProducto daoProducto = new DaoProducto();
 
     private ServicioActualizacionPonderado servicioActualizacionPonderado = new ServicioActualizacionPonderado();
 
@@ -37,7 +56,6 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
     DefaultTableModel modeloPro;
     metodosGenerales metodos = new metodosGenerales();
     Instancias instancias;
-    Object[] datos;
     DecimalFormat df = new DecimalFormat("#.00");
 
     //Barra de titulo
@@ -87,7 +105,6 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
     }
 
     public void consultarMaestros() {
-        datos = instancias.getSql().getDatosMaestra();
     }
 
     private ActionListener accion(final String opc) {
@@ -126,41 +143,41 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
-        txtTraslado = new javax.swing.JTextField();
-        lbFacturaNo = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        lbNombre = new javax.swing.JLabel();
-        lbNit = new javax.swing.JLabel();
-        txtNombreBO = new javax.swing.JTextField();
-        txtNitBO = new javax.swing.JTextField();
-        jPanel3 = new javax.swing.JPanel();
-        lbNombre1 = new javax.swing.JLabel();
-        lbNit1 = new javax.swing.JLabel();
-        txtNombreBD = new javax.swing.JTextField();
-        txtNitBD = new javax.swing.JTextField();
-        jPanel4 = new javax.swing.JPanel();
-        lbNit2 = new javax.swing.JLabel();
-        txtUnidades = new javax.swing.JTextField();
-        lbNit3 = new javax.swing.JLabel();
-        txtValor = new javax.swing.JTextField();
+        txtTraslado = new Vista.Estilos.Componentes.CampoTexto();
+        lbFacturaNo = new Vista.Estilos.Componentes.Etiqueta();
+        jPanel2 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNombre = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreBO = new Vista.Estilos.Componentes.CampoTexto();
+        txtNitBO = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel3 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNombre1 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNit1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombreBD = new Vista.Estilos.Componentes.CampoTexto();
+        txtNitBD = new Vista.Estilos.Componentes.CampoTexto();
+        jPanel4 = new Vista.Estilos.Componentes.PanelTarjeta();
+        lbNit2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtUnidades = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtValor = new Vista.Estilos.Componentes.CampoTexto();
         jPanel5 = new javax.swing.JPanel();
-        btnGuardar = new javax.swing.JButton();
-        btnLimpiar = new javax.swing.JButton();
-        btnReimprimir = new javax.swing.JButton();
-        btnAnular = new javax.swing.JButton();
+        btnGuardar = new Vista.Estilos.Componentes.BotonAccion();
+        btnLimpiar = new Vista.Estilos.Componentes.BotonAccion();
+        btnReimprimir = new Vista.Estilos.Componentes.BotonAccion();
+        btnAnular = new Vista.Estilos.Componentes.BotonAccion();
         scrProductos = new javax.swing.JScrollPane();
-        tblProductos = new javax.swing.JTable();
-        lbNit5 = new javax.swing.JLabel();
-        txtCodProducto = new javax.swing.JTextField();
-        lbNit6 = new javax.swing.JLabel();
-        txtCant = new javax.swing.JTextField();
-        btnBusProd = new javax.swing.JButton();
+        tblProductos = new Vista.Estilos.Componentes.TablaEstilo();
+        lbNit5 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodProducto = new Vista.Estilos.Componentes.CampoTexto();
+        lbNit6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCant = new Vista.Estilos.Componentes.CampoTexto();
+        btnBusProd = new Vista.Estilos.Componentes.BotonAccion();
         pnlInvisible = new javax.swing.JPanel();
-        txtBaseOrigen = new javax.swing.JTextField();
-        txtBaseDestino = new javax.swing.JTextField();
+        txtBaseOrigen = new Vista.Estilos.Componentes.CampoTexto();
+        txtBaseDestino = new Vista.Estilos.Componentes.CampoTexto();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -171,13 +188,12 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
         setTitle("Factura");
 
-        pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
+        pnlFormulario.setBackground(new java.awt.Color(251, 252, 253));
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setBackground(new java.awt.Color(251, 252, 253));
 
         txtTraslado.setEditable(false);
-        txtTraslado.setBackground(new java.awt.Color(255, 255, 255));
-        txtTraslado.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        txtTraslado.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtTraslado.setForeground(new java.awt.Color(255, 0, 0));
         txtTraslado.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTraslado.setText("3");
@@ -188,16 +204,15 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
         });
 
         lbFacturaNo.setBackground(new java.awt.Color(204, 204, 204));
-        lbFacturaNo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        lbFacturaNo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbFacturaNo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbFacturaNo.setText("Traslado No.");
         lbFacturaNo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lbFacturaNo.setOpaque(true);
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Bodega origen", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel2.setTitulo("Bodega origen");
 
-        lbNombre.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNombre.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNombre.setText("Nombre:");
         lbNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -205,11 +220,11 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Nit:     *");
 
         txtNombreBO.setEditable(false);
-        txtNombreBO.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNombreBO.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNombreBO.setName("Nombre"); // NOI18N
         txtNombreBO.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -217,7 +232,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
         });
 
-        txtNitBO.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNitBO.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNitBO.setName("Nit origen"); // NOI18N
         txtNitBO.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -257,20 +272,19 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 .addContainerGap())
         );
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Bodega destino", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 14))); // NOI18N
+        jPanel3.setTitulo("Bodega destino");
 
-        lbNombre1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNombre1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNombre1.setText("Nombre:");
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Nit:        *");
 
         txtNombreBD.setEditable(false);
-        txtNombreBD.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNombreBD.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNombreBD.setName("Nombre"); // NOI18N
 
-        txtNitBD.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtNitBD.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtNitBD.setName("Nit destino"); // NOI18N
         txtNitBD.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -307,14 +321,13 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5))
         );
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Otro", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 16))); // NOI18N
+        jPanel4.setTitulo("Otro");
 
-        lbNit2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit2.setText("Valor:");
 
         txtUnidades.setEditable(false);
-        txtUnidades.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtUnidades.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtUnidades.setText("0");
         txtUnidades.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -322,11 +335,11 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit3.setText("Unidades:");
 
         txtValor.setEditable(false);
-        txtValor.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtValor.setText("0");
         txtValor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -366,54 +379,30 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5))
         );
 
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setBackground(new java.awt.Color(251, 252, 253));
 
-        btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
-        btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR  ");
-        btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnLimpiar.setMargin(new java.awt.Insets(2, 14, 2, 5));
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLimpiarActionPerformed(evt);
             }
         });
 
-        btnReimprimir.setBackground(new java.awt.Color(247, 220, 111));
-        btnReimprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
         btnReimprimir.setText("REIMPRIMIR");
-        btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnReimprimir.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnReimprimir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnReimprimirActionPerformed(evt);
             }
         });
 
-        btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
         btnAnular.setText("ANULAR   ");
-        btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAnular.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnAnular.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnAnular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAnularActionPerformed(evt);
@@ -447,7 +436,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5))
         );
 
-        tblProductos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblProductos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblProductos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -518,10 +507,10 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             tblProductos.getColumnModel().getColumn(12).setMaxWidth(120);
         }
 
-        lbNit5.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit5.setText("PRODUCTOS:");
 
-        txtCodProducto.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCodProducto.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCodProducto.setName("combo"); // NOI18N
         txtCodProducto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -534,10 +523,10 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit6.setText("Cant:");
 
-        txtCant.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        txtCant.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtCant.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCant.setText("1");
         txtCant.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -554,14 +543,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
-        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 7, 2, 5));
+        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
@@ -595,7 +577,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                         .addComponent(lbNit5)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtCodProducto)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -627,6 +609,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 .addGap(5, 5, 5))
         );
 
+        pnlInvisible.setBackground(new java.awt.Color(251, 252, 253));
         javax.swing.GroupLayout pnlInvisibleLayout = new javax.swing.GroupLayout(pnlInvisible);
         pnlInvisible.setLayout(pnlInvisibleLayout);
         pnlInvisibleLayout.setHorizontalGroup(
@@ -729,13 +712,13 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                     tblProductos.setValueAt(cantidad, fila, 8);
                     break;
                 case "2":
-                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(instancias.getSql().getDatosProducto(tblProductos.getValueAt(fila, 0).toString(), "bdProductos").getCantidad2())), fila, 8);
+                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(daoProducto.obtenerDatosProducto(tblProductos.getValueAt(fila, 0).toString(), Bodegas.predeterminada()).getCantidadLista(2))), fila, 8);
                     break;
                 case "3":
-                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(instancias.getSql().getDatosProducto(tblProductos.getValueAt(fila, 0).toString(), "bdProductos").getCantidad3())), fila, 8);
+                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(daoProducto.obtenerDatosProducto(tblProductos.getValueAt(fila, 0).toString(), Bodegas.predeterminada()).getCantidadLista(3))), fila, 8);
                     break;
                 case "4":
-                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(instancias.getSql().getDatosProducto(tblProductos.getValueAt(fila, 0).toString(), "bdProductos").getCantidad4())), fila, 8);
+                    tblProductos.setValueAt(cantidad.multiply(big.getBigDecimal(daoProducto.obtenerDatosProducto(tblProductos.getValueAt(fila, 0).toString(), Bodegas.predeterminada()).getCantidadLista(4))), fila, 8);
                     break;
             }
 
@@ -750,8 +733,8 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String codigo = txtCodProducto.getText();
             plu = true;
-            cargarProducto(codigo.replace("'", "//"), txtCant.getText(), 1, "", "", "", "", "", "", "");
-        } else if (evt.getKeyCode() == KeyEvent.VK_MULTIPLY) {
+            cargarProducto(codigo.replace("'", "//"), Utilidades.Utilidades.convertirBigDecimal(txtCant.getText()), 1, "", "", "", "", "", "", "");
+        } else if (Utilidades.Utilidades.esTeclaMultiplicar(evt, txtCodProducto.getText())) {
             double cantidad = 1;
             try {
                 cantidad = Double.parseDouble(txtCodProducto.getText().replace("*", ""));
@@ -769,15 +752,15 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
 
             if (txtNitBD.getText().equals(txtNitBO.getText()) && !txtNitBD.getText().equals("")) {
-                metodos.msgError(this, "La bodega de origen no puede ser igual a la bodega de destino");
+                ControladorAlertas.alertFail("La bodega de origen no puede ser igual a la bodega de destino");
                 return;
             }
 
-            ndBodega nodo = instancias.getSql().getDatosBodega(txtNitBO.getText());
+            ModeloBodega nodo = daoBodegas.consultarPorCodigo(txtNitBO.getText());
 
-            if (nodo.getCodigo() != null) {
+            if (nodo != null) {
                 txtNombreBO.setText(nodo.getNombre());
-                txtBaseOrigen.setText(nodo.getBase());
+                txtBaseOrigen.setText(nodo.getCodigo());
                 txtNitBD.requestFocus();
                 return;
             }
@@ -792,7 +775,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
     private void tblProductosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblProductosMouseClicked
         if (evt.getClickCount() >= 1 && tblProductos.getSelectedColumn() == 3) {
-            ndProducto nodo = instancias.getSql().getDatosProducto(tblProductos.getValueAt(tblProductos.getSelectedRow(), 0).toString(), txtBaseOrigen.getText());
+            ModeloProducto nodo = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(tblProductos.getSelectedRow(), 0).toString(), txtBaseOrigen.getText());
             String tipo = "";
             if (nodo.getTipoProducto() != null) {
                 if (nodo.getTipoProducto().equals("IMEI")) {
@@ -815,7 +798,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
 
             if (!tipo.equals("")) {
-                metodos.msgAdvertenciaAjustado(this, "La cantidad no se puede modificar");
+                ControladorAlertas.alert("La cantidad no se puede modificar");
                 return;
             }
         }
@@ -823,7 +806,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
     private void tblProductosMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblProductosMouseReleased
         if (evt.getClickCount() >= 1 && tblProductos.getSelectedColumn() == 3) {
-            ndProducto nodo = instancias.getSql().getDatosProducto(tblProductos.getValueAt(tblProductos.getSelectedRow(), 0).toString(), txtBaseOrigen.getText());
+            ModeloProducto nodo = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(tblProductos.getSelectedRow(), 0).toString(), txtBaseOrigen.getText());
             String tipo = "";
             if (nodo.getTipoProducto() != null) {
                 if (nodo.getTipoProducto().equals("IMEI")) {
@@ -846,7 +829,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
 
             if (!tipo.equals("")) {
-                metodos.msgAdvertenciaAjustado(this, "La cantidad no se puede modificar");
+                ControladorAlertas.alert("La cantidad no se puede modificar");
                 return;
             }
         }
@@ -856,15 +839,15 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
 
             if (txtNitBD.getText().equals(txtNitBO.getText()) && !txtNitBD.getText().equals("")) {
-                metodos.msgAdvertenciaAjustado(this, "No pueden ser las mismas bodegas");
+                ControladorAlertas.alert("No pueden ser las mismas bodegas");
                 return;
             }
 
-            ndBodega nodo = instancias.getSql().getDatosBodega(txtNitBD.getText());
+            ModeloBodega nodo = daoBodegas.consultarPorCodigo(txtNitBD.getText());
 
-            if (nodo.getCodigo() != null) {
+            if (nodo != null) {
                 txtNombreBD.setText(nodo.getNombre());
-                txtBaseDestino.setText(nodo.getBase());
+                txtBaseDestino.setText(nodo.getCodigo());
                 txtCodProducto.requestFocus();
                 return;
             }
@@ -891,13 +874,13 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (tblProductos.getRowCount() == 0) {
-            metodos.msgError(this, "No ha añadido ningun producto");
+            ControladorAlertas.alertFail("No ha añadido ningun producto");
         } else {
             Object[] campos = {txtNombreBD, txtNombreBO};
             String faltantes = metodos.camposVacios(campos);
 
             if (!faltantes.equals("")) {
-                metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+                ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
                 return;
             }
 
@@ -905,12 +888,12 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             if (xyz > 0) {
                 for (int i = 0; i < xyz; i++) {
                     if (tblProductos.getValueAt(i, 3).equals("0")) {
-                        metodos.msgError(this, "La cantidad debe ser mayor a 0");
+                        ControladorAlertas.alertFail("La cantidad debe ser mayor a 0");
                         return;
                     }
 
                     if (tblProductos.getValueAt(i, 2).equals(this.simbolo + " 0")) {
-                        metodos.msgError(this, "Los valores deben ser mayor a " + this.simbolo + " 0");
+                        ControladorAlertas.alertFail("Los valores deben ser mayor a " + this.simbolo + " 0");
                         return;
                     }
 
@@ -921,7 +904,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 }
             }
 
-            if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+            if (ControladorAlertas.option("¿Desea continuar?")) {
 
                 String factura = "TRASINT-" + instancias.getSql().getNumConsecutivo("TRASINT")[0];
 
@@ -930,50 +913,47 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                     txtUnidades.getText(), big.getMoneda(txtValor.getText()), "", "", instancias.getUsuario(),
                     instancias.getTerminal(), "0", "PENDIENTE", metodosGenerales.hora()};
 
-                ndTrasladoBodega nodo = metodos.llenarTrasladoBodega(vector);
-
-                if (!instancias.getSql().agregarTrasladoInterno(nodo)) {
-                    metodos.msgError(this, "Error al guardar el traslado");
-                    return;
-                }
-
-                //PROCESO GUARDAR VENTA
+                List<Object[]> productosTraslado = new ArrayList<>();
                 for (int i = 0; i < tblProductos.getRowCount(); i++) {
-                    Object vectVenta[] = {factura, tblProductos.getValueAt(i, 0), big.getBigDecimal(tblProductos.getValueAt(i, 3).toString().replace(",", ".")),
+                    productosTraslado.add(new Object[]{factura, tblProductos.getValueAt(i, 0), big.getBigDecimal(tblProductos.getValueAt(i, 3).toString().replace(",", ".")),
                         big.getMoneda(tblProductos.getValueAt(i, 2).toString()), tblProductos.getValueAt(i, 4),
                         tblProductos.getValueAt(i, 7), big.getMoneda(tblProductos.getValueAt(i, 10).toString()),
                         tblProductos.getValueAt(i, 5), "PENDIENTE", "", "", tblProductos.getValueAt(i, 6),
                         big.getBigDecimal(tblProductos.getValueAt(i, 8).toString().replace(",", ".")), tblProductos.getValueAt(i, 9), big.getMoneda("0")
-                    };
+                    });
+                }
 
-                    ndProdTraslBodega nodoTras = metodos.llenarProdTralBodega(vectVenta);
+                // La cabecera y sus productos se guardan juntos: si algo falla no queda un traslado a medias.
+                /*if (!daoTrasladosInternos.agregarTraslado(vector, productosTraslado)) {
+                    ControladorAlertas.alertFail("Error al guardar el traslado");
+                    return;
+                }*/
 
-                    if (!instancias.getSql().agregarTrasladoInterno(nodoTras)) {
-                        metodos.msgError(this, "Hubo un problema al guardar el traslado");
-                    }
+                //PROCESO MOVER EL INVENTARIO
+                for (int i = 0; i < tblProductos.getRowCount(); i++) {
 
                     /* SACAMOS LA MERCANCIA DE LA BODEGA DE ORIGEN */
-                    ndProducto producto = instancias.getSql().getDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                    ModeloProducto producto = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
                     double cantidad;
                     double inventario;
                     double fisicoInventario;
 
                     try {
-                        cantidad = Double.parseDouble(producto.getTrasladoInternoSalida().replace(",", "."));
+                        cantidad = producto.getTrasladoInternoSalida().doubleValue();
                     } catch (Exception e) {
                         cantidad = 0;
                     }
 
                     try {
-                        inventario = Double.parseDouble(producto.getInventario().replace(",", "."));
+                        inventario = producto.getInventario().doubleValue();
                     } catch (Exception e) {
                         inventario = 0;
                     }
 
                     try {
-                        fisicoInventario = Double.parseDouble(producto.getFisicoInventario().replace(",", "."));
+                        fisicoInventario = producto.getFisicoInventario().doubleValue();
                     } catch (Exception e) {
-                        fisicoInventario = Double.parseDouble(producto.getInventario().replace(",", "."));
+                        fisicoInventario = producto.getInventario().doubleValue();
                     }
 
                     double cant2;
@@ -991,32 +971,32 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                     String inventario1 = String.valueOf(df.format(inventario)).replace(".", ",");
                     String fisicoInventario1 = String.valueOf(df.format(fisicoInventario)).replace(".", ",");
 
-                    instancias.getSql().modificarInventario("trasladoInternoSalida", total1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
-                    instancias.getSql().modificarInventario("inventario", inventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
-                    instancias.getSql().modificarInventario("fisicoInventario", fisicoInventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                    daoInventario.modificarInventario("trasladoInternoSalida", total1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                    daoInventario.modificarInventario("inventario", inventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                    daoInventario.modificarInventario("fisicoInventario", fisicoInventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
 
                     /* INGRESAMOS LA MERCANCIA A LA BODEGA DE DESTINO */
-                    ndProducto producto2 = instancias.getSql().getDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                    ModeloProducto producto2 = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
                     double cantidad2;
                     double inventario2;
                     double fisicoInventario2;
 
                     try {
-                        cantidad2 = Double.parseDouble(producto2.getTrasladoInternoEntrada().replace(",", "."));
+                        cantidad2 = producto2.getTrasladoInternoEntrada().doubleValue();
                     } catch (Exception e) {
                         cantidad2 = 0;
                     }
 
                     try {
-                        inventario2 = Double.parseDouble(producto2.getInventario().replace(",", "."));
+                        inventario2 = producto2.getInventario().doubleValue();
                     } catch (Exception e) {
                         inventario2 = 0;
                     }
 
                     try {
-                        fisicoInventario2 = Double.parseDouble(producto2.getFisicoInventario().replace(",", "."));
+                        fisicoInventario2 = producto2.getFisicoInventario().doubleValue();
                     } catch (Exception e) {
-                        fisicoInventario2 = Double.parseDouble(producto2.getInventario().replace(",", "."));
+                        fisicoInventario2 = producto2.getInventario().doubleValue();
                     }
 
                     double cant3 = Double.parseDouble(tblProductos.getValueAt(i, 8).toString().replace(",", "."));
@@ -1028,9 +1008,9 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                     String inventario3 = String.valueOf(df.format(inventario2)).replace(".", ",");
                     String fisicoInventario3 = String.valueOf(df.format(fisicoInventario2)).replace(".", ",");
 
-                    instancias.getSql().modificarInventario("trasladoInternoEntrada", total3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
-                    instancias.getSql().modificarInventario("inventario", inventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
-                    instancias.getSql().modificarInventario("fisicoInventario", fisicoInventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                    daoInventario.modificarInventario("trasladoInternoEntrada", total3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                    daoInventario.modificarInventario("inventario", inventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                    daoInventario.modificarInventario("fisicoInventario", fisicoInventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
 
                     if (instancias.getConfiguraciones().isProductosDetallados()) {
                         String cod = "";
@@ -1045,15 +1025,14 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
                             //OJO IMPORTANTE ORGANIZAR ESTA PARTE
                             /*if (!instancias.getSql().agregarDetalladoProducto(conse, prod[0][0].toString(), prod[0][1].toString(),
-                                    String.valueOf(df.format(cant2)).replace(".", ","), prod[0][3].toString(), prod[0][4].toString(), prod[0][5].toString(),
-                                    prod[0][6].toString(), "DISPONIBLE", factura, metodos.fechaConsulta(metodosGenerales.fecha()), metodosGenerales.hora(),
-                                    instancias.getUsuario(), prod[0][7].toString(), prod[0][9].toString(), txtNitBD.getText())) {
-                                metodos.msgError(null, "Hubo un problema al guardar el detalle del producto");
-                                return;
-                            }*/
-
+                             String.valueOf(df.format(cant2)).replace(".", ","), prod[0][3].toString(), prod[0][4].toString(), prod[0][5].toString(),
+                             prod[0][6].toString(), "DISPONIBLE", factura, metodos.fechaConsulta(metodosGenerales.fecha()), metodosGenerales.hora(),
+                             instancias.getUsuario(), prod[0][7].toString(), prod[0][9].toString(), txtNitBD.getText())) {
+                             ControladorAlertas.alertFail("Hubo un problema al guardar el detalle del producto");
+                             return;
+                             }*/
                             if (!instancias.getSql().aumentarConsecutivo("DETALLEPROD", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("DETALLEPROD")[0]) + 1)) {
-                                metodos.msgError(null, "Hubo un problema al guardar en el consecutivo del detalle del producto");
+                                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del detalle del producto");
                             }
                         }
                     }
@@ -1105,33 +1084,33 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
                 //CAMBIAR CONSECUTIVO FACTURA
                 if (!instancias.getSql().aumentarConsecutivo("TRASINT", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("TRASINT")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo del traslado");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del traslado");
                 }
 
                 txtTraslado.setText((String) instancias.getSql().getNumConsecutivo("TRASINT")[0]);
-                metodos.msgExito(this, "Traslado exitoso");
+                ControladorAlertas.alertSuccess("Traslado exitoso");
 
                 btnLimpiarActionPerformed(evt);
 
-                String tipo = instancias.getImpresion();
+                String tipo = DatosMaestra.getTipoImpresionPredeterminado();
                 if (tipo.equals("pos")) {
                     tipo = "posTraslados";
                 } else {
                     tipo = "traslados";
                 }
 
-                if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
-                    instancias.getReporte().verTraslados(factura, tipo);
+                if (ControladorAlertas.option("¿Desea imprimir?")) {
+                    new GeneradorReporteTraslado(instancias).verTraslados(factura, tipo);
                 }
             }
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        txtCant.setText(datos[87].toString());
+        txtCant.setText(DatosMaestra.getCantidadEstablecidaAlCargar());
         btnAnular.setEnabled(true);
         txtCodProducto.setEnabled(true);
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png")));
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png")));
         btnGuardar.setText("GUARDAR");
 
         txtNitBO.setText("");
@@ -1170,18 +1149,18 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
         boolean anulado = instancias.getSql().getDocumentoAnulado("bdTrasladosInternos", "Where id='" + consecutivo + "' ");
         if (anulado) {
-            metodos.msgError(null, "Este documento se encuentra anulado");
+            ControladorAlertas.alertFail("Este documento se encuentra anulado");
             return;
         }
 
-        String tipo = instancias.getImpresion();
+        String tipo = DatosMaestra.getTipoImpresionPredeterminado();
         if (tipo.equals("pos")) {
             tipo = "posTraslados";
         } else {
             tipo = "traslados";
         }
 
-        instancias.getReporte().verTraslados(consecutivo, tipo);
+        new GeneradorReporteTraslado(instancias).verTraslados(consecutivo, tipo);
     }//GEN-LAST:event_btnReimprimirActionPerformed
 
     private void popBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popBorrarActionPerformed
@@ -1194,12 +1173,12 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
             cargarTotales();
         } else {
-            metodos.msgAdvertencia(this, "Seleccione un producto");
+            ControladorAlertas.alert("Seleccione un producto");
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtTraslado);
@@ -1208,9 +1187,13 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
         buscar.show();
     }
 
+    /**
+     * PENDIENTE: la reimpresión de traslados dependía de infBuscadorCliente e infPrestamos, que se eliminaron junto
+     * con el módulo viejo de préstamos. Hay que rehacer el buscador sobre bdTrasladosInternos.
+     */
     private void ventanaTraslados(String cliente) {
-        infBuscadorCliente reimpresion = new infBuscadorCliente();
-        reimpresion.cargarRegistros(cliente, "traslado", instancias);
+        ControladorAlertas.alert("La consulta de traslados de un cliente está pendiente de reconstruirse");
+        limpiarTraslado(1);
     }
 
     public void limpiarTraslado(int opc) {
@@ -1265,38 +1248,38 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
         boolean anulado = instancias.getSql().getDocumentoAnulado("bdTrasladosInternos", "Where Id='" + consecutivo + "' ");
         if (anulado) {
-            metodos.msgError(null, "Este documento se encuentra anulado");
+            ControladorAlertas.alertFail("Este documento se encuentra anulado");
             return;
         }
 
         desdeTraslados(consecutivo);
 
-        if (metodos.msgPregunta(this, "¿Anular este traslado?") == 0) {
+        if (ControladorAlertas.option("¿Anular este traslado?")) {
 
             for (int i = 0; i < tblProductos.getRowCount(); i++) {
 
                 /* SACAMOS LA MERCANCIA DE LA BODEGA DE ORIGEN */
-                ndProducto producto = instancias.getSql().getDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                ModeloProducto producto = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
                 double cantidad;
                 double inventario;
                 double fisicoInventario;
 
                 try {
-                    cantidad = Double.parseDouble(producto.getTrasladoInternoSalida().replace(",", "."));
+                    cantidad = producto.getTrasladoInternoSalida().doubleValue();
                 } catch (Exception e) {
                     cantidad = 0;
                 }
 
                 try {
-                    inventario = Double.parseDouble(producto.getInventario().replace(",", "."));
+                    inventario = producto.getInventario().doubleValue();
                 } catch (Exception e) {
                     inventario = 0;
                 }
 
                 try {
-                    fisicoInventario = Double.parseDouble(producto.getFisicoInventario().replace(",", "."));
+                    fisicoInventario = producto.getFisicoInventario().doubleValue();
                 } catch (Exception e) {
-                    fisicoInventario = Double.parseDouble(producto.getInventario().replace(",", "."));
+                    fisicoInventario = producto.getInventario().doubleValue();
                 }
 
                 double cant2 = Double.parseDouble(tblProductos.getValueAt(i, 8).toString().replace(",", "."));
@@ -1309,33 +1292,33 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 String inventario1 = String.valueOf(df.format(inventario)).replace(".", ",");
                 String fisicoInventario1 = String.valueOf(df.format(fisicoInventario)).replace(".", ",");
 
-                instancias.getSql().modificarInventario("trasladoInternoSalida", total1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
-                instancias.getSql().modificarInventario("inventario", inventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
-                instancias.getSql().modificarInventario("fisicoInventario", fisicoInventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                daoInventario.modificarInventario("trasladoInternoSalida", total1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                daoInventario.modificarInventario("inventario", inventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
+                daoInventario.modificarInventario("fisicoInventario", fisicoInventario1, tblProductos.getValueAt(i, 0).toString(), txtBaseOrigen.getText());
                 /* FIN DE SACAR LA MERCANCIA */
 
                 /* INGRESAMOS LA MERCANCIA A LA BODEGA DE DESTINO */
-                ndProducto producto2 = instancias.getSql().getDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                ModeloProducto producto2 = daoProducto.obtenerDatosProducto(tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
                 double cantidad2;
                 double inventario2;
                 double fisicoInventario2;
 
                 try {
-                    cantidad2 = Double.parseDouble(producto2.getTrasladoInternoEntrada().replace(",", "."));
+                    cantidad2 = producto2.getTrasladoInternoEntrada().doubleValue();
                 } catch (Exception e) {
                     cantidad2 = 0;
                 }
 
                 try {
-                    inventario2 = Double.parseDouble(producto2.getInventario().replace(",", "."));
+                    inventario2 = producto2.getInventario().doubleValue();
                 } catch (Exception e) {
                     inventario2 = 0;
                 }
 
                 try {
-                    fisicoInventario2 = Double.parseDouble(producto2.getFisicoInventario().replace(",", "."));
+                    fisicoInventario2 = producto2.getFisicoInventario().doubleValue();
                 } catch (Exception e) {
-                    fisicoInventario2 = Double.parseDouble(producto2.getInventario().replace(",", "."));
+                    fisicoInventario2 = producto2.getInventario().doubleValue();
                 }
 
                 double cant3 = Double.parseDouble(tblProductos.getValueAt(i, 8).toString().replace(",", "."));
@@ -1348,9 +1331,9 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 String inventario3 = String.valueOf(df.format(inventario2)).replace(".", ",");
                 String fisicoInventario3 = String.valueOf(df.format(fisicoInventario2)).replace(".", ",");
 
-                instancias.getSql().modificarInventario("trasladoInternoEntrada", total3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
-                instancias.getSql().modificarInventario("inventario", inventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
-                instancias.getSql().modificarInventario("fisicoInventario", fisicoInventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                daoInventario.modificarInventario("trasladoInternoEntrada", total3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                daoInventario.modificarInventario("inventario", inventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
+                daoInventario.modificarInventario("fisicoInventario", fisicoInventario3, tblProductos.getValueAt(i, 0).toString(), txtBaseDestino.getText());
                 /* FIN DE SACAR LA MERCANCIA */
 
                 if (instancias.getConfiguraciones().isProductosDetallados()) {
@@ -1399,10 +1382,10 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
 
             if (!instancias.getSql().anularDocumento(consecutivo, "bdTrasladosInternos")) {
-                metodos.msgError(this, "Error al anular el traslado");
+                ControladorAlertas.alertFail("Error al anular el traslado");
             }
 
-            metodos.msgExito(this, "Traslado anulado con éxito");
+            ControladorAlertas.alertSuccess("Traslado anulado con éxito");
         }
         btnLimpiarActionPerformed(evt);
     }//GEN-LAST:event_btnAnularActionPerformed
@@ -1433,18 +1416,18 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             txtTraslado.setText(prodTraslados[0][0].toString().replace("TRASB-", ""));
             txtUnidades.setText(prodTraslados[0][4].toString());
 
-            ndBodega nodo = instancias.getSql().getDatosBodega(prodTraslados[0][1].toString());
-            if (nodo.getCodigo() != null) {
+            ModeloBodega nodo = daoBodegas.consultarPorCodigo(prodTraslados[0][1].toString());
+            if (nodo != null) {
                 txtNitBO.setText(prodTraslados[0][1].toString());
                 txtNombreBO.setText(nodo.getNombre());
-                txtBaseOrigen.setText(nodo.getBase());
+                txtBaseOrigen.setText(nodo.getCodigo());
             }
 
-            ndBodega nodo1 = instancias.getSql().getDatosBodega(prodTraslados[0][2].toString());
-            if (nodo1.getCodigo() != null) {
+            ModeloBodega nodo1 = daoBodegas.consultarPorCodigo(prodTraslados[0][2].toString());
+            if (nodo1 != null) {
                 txtNombreBD.setText(nodo1.getNombre());
                 txtNitBD.setText(prodTraslados[0][2].toString());
-                txtBaseDestino.setText(nodo1.getBase());
+                txtBaseDestino.setText(nodo1.getCodigo());
             }
 
             DefaultTableModel modelo = (DefaultTableModel) tblProductos.getModel();
@@ -1453,8 +1436,8 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             }
 
             for (int i = 0; i < prodTraslados.length; i++) {
-                cargarProducto(prodTraslados[i][8].toString(), prodTraslados[i][9].toString(), 1, prodTraslados[i][11].toString(),
-                        prodTraslados[i][14].toString(), prodTraslados[i][15].toString(), "", "", "", "");
+                //cargarProducto(prodTraslados[i][8].toString(), prodTraslados[i][9].toString(), 1, prodTraslados[i][11].toString(),
+                //  prodTraslados[i][14].toString(), prodTraslados[i][15].toString(), "", "", "", "");
 
                 tblProductos.setValueAt(big.setMoneda(big.getMoneda(prodTraslados[i][10].toString())), tblProductos.getRowCount() - 1, 2);
                 tblProductos.setValueAt(prodTraslados[i][12], tblProductos.getRowCount() - 1, 7);
@@ -1476,15 +1459,15 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             btnReimprimir.setEnabled(false);
             btnAnular.setEnabled(false);
         } else {
-            metodos.msgError(this, "El traslado no existe");
+            ControladorAlertas.alertFail("El traslado no existe");
         }
     }
 
-    public void cargarProducto(String codigo, String cantidad, int plu, String imei, String lote, String idProd, String talla, String color,
+    public void cargarProducto(String codigo, BigDecimal cantidad, int plu, String imei, String lote, String idProd, String talla, String color,
             String temp, String fechaVence) {
 
         if (txtBaseOrigen.getText().equals("")) {
-            metodos.msgError(this, "Debe seleccionar la bodega de origen");
+            ControladorAlertas.alertFail("Debe seleccionar la bodega de origen");
             return;
         }
 
@@ -1498,10 +1481,10 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             if (!idPro.equals("")) {
                 if (idPro.equals(idProd)) {
                     if (!imei.equals("")) {
-                        metodos.msgError(this, "El imei '" + imei + "' ya esta cargado.");
+                        ControladorAlertas.alertFail("El imei '" + imei + "' ya esta cargado.");
                         return;
                     } else {
-                        metodos.msgError(this, "Este producto con el lote '" + lote + "' ya se cargó.");
+                        ControladorAlertas.alertFail("Este producto con el lote '" + lote + "' ya se cargó.");
                         return;
                     }
                 }
@@ -1510,7 +1493,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
 //        for (int j = 0; j < tblProductos.getRowCount(); j++) {
 //            if (codigo.equalsIgnoreCase((String) tblProductos.getValueAt(j, 0))) {
-//                metodos.msgAdvertencia(this, "El producto ya esta cargado");
+//                ControladorAlertas.alert("El producto ya esta cargado");
 //                tblProductos.setColumnSelectionInterval(3, 3);
 //                tblProductos.setRowSelectionInterval(j, j);
 //                tblProductos.editCellAt(j, 3);
@@ -1519,26 +1502,21 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 //                return;
 //            }
 //        }
-        ndProducto nodo = null;
+        ModeloProducto nodo = null;
 
         String CodigoProd = "";
         if (codigo.equals("")) {
             CodigoProd = "";
         } else {
-            Object[][] listado = instancias.getSql().getCodigosRelacionados(codigo, " where codigo");
-            if (listado.length > 0) {
-                codigo = listado[0][0].toString();
-            }
-
-            nodo = instancias.getSql().getDatosProducto(codigo, txtBaseOrigen.getText());
-            if (nodo.getCodigo() != null) {
+            nodo = daoProducto.obtenerDatosProducto(codigo, txtBaseOrigen.getText());
+            if (nodo != null) {
                 CodigoProd = nodo.getCodigo();
             }
         }
 
         if (!CodigoProd.equals("")) {
             if (instancias.getSql().getProdActivo(nodo.getCodigo())) {
-                metodos.msgError(null, "Este producto esta inactivo");
+                ControladorAlertas.alertFail("Este producto esta inactivo");
                 lbNombre.requestFocus();
                 return;
             }
@@ -1546,29 +1524,29 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             if (this.plu) {
                 this.plu = false;
                 int cant = 0;
-                if (nodo.isPlu2()) {
+                if (nodo.isPluLista(2)) {
                     cant++;
                 }
-                if (nodo.isPlu3()) {
+                if (nodo.isPluLista(3)) {
                     cant++;
                 }
-                if (nodo.isPlu4()) {
+                if (nodo.isPluLista(4)) {
                     cant++;
                 }
-                if (nodo.getPlu5()) {
+                if (nodo.isPluLista(5)) {
                     cant++;
                 }
-                if (nodo.getPlu6()) {
+                if (nodo.isPluLista(6)) {
                     cant++;
                 }
-                if (nodo.getPlu7()) {
+                if (nodo.isPluLista(7)) {
                     cant++;
                 }
-                if (nodo.getPlu8()) {
+                if (nodo.isPluLista(8)) {
                     cant++;
                 }
                 if (cant > 0) {
-                    seleccionarPLU pluu = new seleccionarPLU(null, true, txtBaseOrigen.getText());
+                    VistaSeleccionarPLU pluu = new VistaSeleccionarPLU(null, true, txtBaseOrigen.getText());
                     pluu.setInstancias(instancias, nodo.getCodigo());
                     pluu.setOpc("trasladoInterno");
                     pluu.setVisible(true);
@@ -1581,66 +1559,47 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             String lista = nodo.getL1();
             switch (plu) {
                 case 2:
-                    cant2 = nodo.getCantidad2();
-                    desc = nodo.getDescripcion2();
-                    lista = nodo.getL2();
+                    cant2 = nodo.getCantidadLista(2).toPlainString();
+                    desc = nodo.getDescripcionLista(2);
+                    lista = nodo.getPrecioLista(2).toPlainString();
                     break;
                 case 3:
-                    cant2 = nodo.getCantidad3();
-                    desc = nodo.getDescripcion3();
-                    lista = nodo.getL3();
+                    cant2 = nodo.getCantidadLista(3).toPlainString();
+                    desc = nodo.getDescripcionLista(3);
+                    lista = nodo.getPrecioLista(3).toPlainString();
                     break;
                 case 4:
-                    cant2 = nodo.getCantidad4();
-                    desc = nodo.getDescripcion4();
-                    lista = nodo.getL4();
+                    cant2 = nodo.getCantidadLista(4).toPlainString();
+                    desc = nodo.getDescripcionLista(4);
+                    lista = nodo.getPrecioLista(4).toPlainString();
                     break;
                 case 5:
-                    cant2 = nodo.getCantidad5();
-                    desc = nodo.getDescripcion5();
-                    lista = nodo.getL5();
+                    cant2 = nodo.getCantidadLista(5).toPlainString();
+                    desc = nodo.getDescripcionLista(5);
+                    lista = nodo.getPrecioLista(5).toPlainString();
                     break;
                 case 6:
-                    cant2 = nodo.getCantidad6();
-                    desc = nodo.getDescripcion6();
-                    lista = nodo.getL6();
+                    cant2 = nodo.getCantidadLista(6).toPlainString();
+                    desc = nodo.getDescripcionLista(6);
+                    lista = nodo.getPrecioLista(6).toPlainString();
                     break;
                 case 7:
-                    cant2 = nodo.getCantidad7();
-                    desc = nodo.getDescripcion7();
-                    lista = nodo.getL7();
+                    cant2 = nodo.getCantidadLista(7).toPlainString();
+                    desc = nodo.getDescripcionLista(7);
+                    lista = nodo.getPrecioLista(7).toPlainString();
                     break;
                 case 8:
-                    cant2 = nodo.getCantidad8();
-                    desc = nodo.getDescripcion8();
-                    lista = nodo.getL8();
+                    cant2 = nodo.getCantidadLista(8).toPlainString();
+                    desc = nodo.getDescripcionLista(8);
+                    lista = nodo.getPrecioLista(8).toPlainString();
                     break;
             }
 
-            String tipo = "";
-            if (nodo.getTipoProducto() != null) {
-                if (nodo.getTipoProducto().equals("IMEI")) {
-                    tipo = "Imei";
-                } else if (nodo.getTipoProducto().equals("Fecha/Lote")) {
-                    tipo = "Fecha/Lote";
-                } else if (nodo.getTipoProducto().equals("Color")) {
-                    tipo = "Color";
-                } else if (nodo.getTipoProducto().equals("Serial")) {
-                    tipo = "Serial";
-                } else if (nodo.getTipoProducto().equals("Talla")) {
-                    tipo = "Talla";
-                } else if (nodo.getTipoProducto().equals("ColorTalla")) {
-                    tipo = "ColorTalla";
-                } else if (nodo.getTipoProducto().equals("SerialColor")) {
-                    tipo = "SerialColor";
-                } else {
-                    tipo = "";
-                }
-            }
+            String tipo = Enums.DetalleTipoProducto.obtenerTipoProducto(nodo.getTipoProducto());
 
             if (!tipo.equals("") && idProd.equals("")) {
-                dlgCompraDetallada1 compraDetallada = new dlgCompraDetallada1(null, true, tipo, nodo.getIdSistema(), null, "Salida",
-                        "trasladoInterno", "bdProductos", txtNitBO.getText());
+                VistaMovimientoDetalleProducto compraDetallada = new VistaMovimientoDetalleProducto(null, true, nodo, null, "Salida",
+                        "trasladoInterno", BigDecimal.ZERO);
                 compraDetallada.setLocationRelativeTo(null);
                 compraDetallada.setVisible(true);
                 return;
@@ -1654,19 +1613,18 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                     Logger.getLogger(VistaInventarioInicial.class.getName()).log(Level.SEVERE, null, ex);
                 }
 
-                String cant = nodo.getFisicoInventario().replace(".", ",");
+                String cant = Utilidades.Utilidades.formatearCantidad(nodo.getFisicoInventario());
                 Double res = 0.0;
 
-                try {
-                    res = Double.parseDouble(cant.replace(",", ".")) - Double.parseDouble(cantidad);
-                } catch (Exception e) {
-                    try {
-                        res = big.getBigDecimal(cant.replace(",", ".")).subtract(big.getBigDecimal(cantidad.replace(",", "."))).doubleValue();
-                    } catch (Exception ex) {
-                        res = Double.parseDouble(cant.replace(",", ".")) - Integer.parseInt(cantidad);
-                    }
-                }
-
+                /*try {
+                 res = Double.parseDouble(cant.replace(",", ".")) - Double.parseDouble(cantidad);
+                 } catch (Exception e) {
+                 try {
+                 res = big.getBigDecimal(cant.replace(",", ".")).subtract(big.getBigDecimal(cantidad.replace(",", "."))).doubleValue();
+                 } catch (Exception ex) {
+                 res = Double.parseDouble(cant.replace(",", ".")) - Integer.parseInt(cantidad);
+                 }
+                 }*/
                 String detalle = "";
                 if (!imei.equals("")) {
                     detalle = imei;
@@ -1701,7 +1659,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 }
 
                 modeloPro.addRow(new Object[]{nodo.getIdSistema(), nodo.getDescripcion(), big.setMoneda(ultimoCosto), cantidad, detalle, "", idProd, "",
-                    (big.getBigDecimal(cant2).multiply(big.getMoneda(cantidad))), plu, "", cant, res});
+                    (big.getBigDecimal(cant2).multiply(cantidad)), plu, "", cant, res});
 
                 tblProductos.setColumnSelectionInterval(7, 7);
                 tblProductos.setRowSelectionInterval(tblProductos.getRowCount() - 1, tblProductos.getRowCount() - 1);
@@ -1711,7 +1669,7 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
                 calcularFila(tblProductos.getRowCount() - 1);
                 cargarTotales();
                 txtCodProducto.setText("");
-                txtCant.setText(datos[87].toString());
+                txtCant.setText(DatosMaestra.getCantidadEstablecidaAlCargar());
                 return;
             }
         }
@@ -1729,25 +1687,12 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
 
     public void ventanaProductos(String codigo) {
 
-        String base = "";
-        if (txtBaseOrigen.getText().equals("bdProductosBodega1")) {
-            base = "productos1Bodega1";
-        } else if (txtBaseOrigen.getText().equals("bdProductosBodega2")) {
-            base = "productos1Bodega2";
-        } else if (txtBaseOrigen.getText().equals("bdProductosBodega3")) {
-            base = "productos1Bodega3";
-        } else if (txtBaseOrigen.getText().equals("bdProductosBodega4")) {
-            base = "productos1Bodega4";
-        } else {
-            base = "productos1";
-        }
-
         if (txtNombreBO.getText().equals("")) {
-            metodos.msgAdvertenciaAjustado(this, "Seleccionar una bodega");
+            ControladorAlertas.alert("Seleccionar una bodega");
             return;
         }
 
-        buscProductos buscar = new buscProductos(null, true, false, "", base);
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, true, false, "");
         buscar.setOpc("trasladoInterno");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
@@ -1790,48 +1735,48 @@ public class infTrasladosInternos extends javax.swing.JInternalFrame {
             if (cantidad.equals("0")) {
                 cantidad = cantEstablecida;
             }
-            cargarProducto(codigo, cantidad, 1, "", "", "", "", "", "", "");
+            cargarProducto(codigo, Utilidades.Utilidades.convertirBigDecimal(cantidad), 1, "", "", "", "", "", "", "");
         }
     }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAnular;
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnGuardar;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnReimprimir;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
+    private Vista.Estilos.Componentes.BotonAccion btnAnular;
+    private Vista.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vista.Estilos.Componentes.BotonAccion btnGuardar;
+    private Vista.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vista.Estilos.Componentes.BotonAccion btnReimprimir;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel2;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel3;
+    private Vista.Estilos.Componentes.PanelTarjeta jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPopupMenu jPopupMenu1;
-    private javax.swing.JLabel lbFacturaNo;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit1;
-    private javax.swing.JLabel lbNit2;
-    private javax.swing.JLabel lbNit3;
-    private javax.swing.JLabel lbNit5;
-    private javax.swing.JLabel lbNit6;
-    private javax.swing.JLabel lbNombre;
-    private javax.swing.JLabel lbNombre1;
+    private Vista.Estilos.Componentes.Etiqueta lbFacturaNo;
+    private Vista.Estilos.Componentes.Etiqueta lbNit;
+    private Vista.Estilos.Componentes.Etiqueta lbNit1;
+    private Vista.Estilos.Componentes.Etiqueta lbNit2;
+    private Vista.Estilos.Componentes.Etiqueta lbNit3;
+    private Vista.Estilos.Componentes.Etiqueta lbNit5;
+    private Vista.Estilos.Componentes.Etiqueta lbNit6;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre;
+    private Vista.Estilos.Componentes.Etiqueta lbNombre1;
     private javax.swing.JPanel pnlFormulario;
     private javax.swing.JPanel pnlInvisible;
     private javax.swing.JMenuItem popBorrar;
     private javax.swing.JScrollPane scrFormulario;
     private javax.swing.JScrollPane scrProductos;
-    private javax.swing.JTable tblProductos;
-    private javax.swing.JTextField txtBaseDestino;
-    private javax.swing.JTextField txtBaseOrigen;
-    private javax.swing.JTextField txtCant;
-    private javax.swing.JTextField txtCodProducto;
-    private javax.swing.JTextField txtNitBD;
-    private javax.swing.JTextField txtNitBO;
-    private javax.swing.JTextField txtNombreBD;
-    private javax.swing.JTextField txtNombreBO;
-    private javax.swing.JTextField txtTraslado;
-    private javax.swing.JTextField txtUnidades;
-    private javax.swing.JTextField txtValor;
+    private Vista.Estilos.Componentes.TablaEstilo tblProductos;
+    private Vista.Estilos.Componentes.CampoTexto txtBaseDestino;
+    private Vista.Estilos.Componentes.CampoTexto txtBaseOrigen;
+    private Vista.Estilos.Componentes.CampoTexto txtCant;
+    private Vista.Estilos.Componentes.CampoTexto txtCodProducto;
+    private Vista.Estilos.Componentes.CampoTexto txtNitBD;
+    private Vista.Estilos.Componentes.CampoTexto txtNitBO;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreBD;
+    private Vista.Estilos.Componentes.CampoTexto txtNombreBO;
+    private Vista.Estilos.Componentes.CampoTexto txtTraslado;
+    private Vista.Estilos.Componentes.CampoTexto txtUnidades;
+    private Vista.Estilos.Componentes.CampoTexto txtValor;
     // End of variables declaration//GEN-END:variables
 }

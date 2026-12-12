@@ -1,10 +1,12 @@
 package formularios.Parqueadero;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.big;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
-import formularios.productos.buscProductos;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Productos.VistaBuscadorProductos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.math.BigDecimal;
@@ -29,6 +31,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
 
     public infMensualidad() {
         initComponents();
+        Vista.Estilos.TotalEnLetras.aplicar(txtValor);
         this.instancias = Instancias.getInstancias();
 
         moduloDias();
@@ -54,7 +57,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
     private void initComponents() {
 
         jTextField1 = new javax.swing.JTextField();
-        jDateChooser2 = new com.toedter.calendar.JDateChooser();
+        jDateChooser2 = new Utilidades.SelectorFechaAdaptable();
         buttonGroup1 = new javax.swing.ButtonGroup();
         scrFormulario = new javax.swing.JScrollPane();
         pnlFormulario = new javax.swing.JPanel();
@@ -102,7 +105,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTable1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jTable1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -140,12 +143,12 @@ public class infMensualidad extends javax.swing.JInternalFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit11.setFont(new java.awt.Font("Century Gothic", 0, 36)); // NOI18N
+        lbNit11.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         lbNit11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit11.setText("PLACA");
 
         txtPlaca.setBackground(new java.awt.Color(204, 204, 204));
-        txtPlaca.setFont(new java.awt.Font("Century Gothic", 1, 70)); // NOI18N
+        txtPlaca.setFont(new java.awt.Font("Arial", 1, 70)); // NOI18N
         txtPlaca.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtPlaca.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -154,8 +157,8 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBuscTerceros.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -167,7 +170,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         });
 
         txtNombre.setEditable(false);
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNombre.setName("Cliente"); // NOI18N
         txtNombre.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -177,12 +180,12 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         });
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12))); // NOI18N
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
 
-        lbCupo2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCupo2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCupo2.setText("Servicio:");
 
-        txtServicio.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtServicio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtServicio.setName("Días a pagar"); // NOI18N
         txtServicio.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -193,15 +196,15 @@ public class infMensualidad extends javax.swing.JInternalFrame {
             }
         });
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon3.setText("   Inicio:");
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
-        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
+        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar1.png"))); // NOI18N
         btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -214,7 +217,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        txtTotalDias.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        txtTotalDias.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtTotalDias.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTotalDias.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTotalDias.setEnabled(false);
@@ -228,19 +231,19 @@ public class infMensualidad extends javax.swing.JInternalFrame {
             }
         });
 
-        lbCupo1.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        lbCupo1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lbCupo1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbCupo1.setText("VIGENCIA TOTAL EN DÍAS:");
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Fin:");
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("# días:");
 
-        txtDias.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDias.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDias.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDias.setName("Días a pagar"); // NOI18N
         txtDias.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -252,7 +255,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
             }
         });
 
-        txtValorMes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtValorMes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtValorMes.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorMes.setText("0");
         txtValorMes.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -271,13 +274,13 @@ public class infMensualidad extends javax.swing.JInternalFrame {
             }
         });
 
-        lbCupo3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbCupo3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCupo3.setText("Valor mes:");
 
-        lbRazon5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon5.setText("# meses:");
 
-        txtMeses.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtMeses.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtMeses.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMeses.setName("Días a pagar"); // NOI18N
         txtMeses.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -341,9 +344,9 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         );
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Días de plazo", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12))); // NOI18N
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Días de plazo", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
 
-        txtDiasPlazo.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        txtDiasPlazo.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         txtDiasPlazo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDiasPlazo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDiasPlazo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -353,7 +356,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         });
 
         lbServicio8.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio8.setFont(new java.awt.Font("Century Gothic", 1, 10)); // NOI18N
+        lbServicio8.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         lbServicio8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbServicio8.setText("A credito");
         lbServicio8.setOpaque(true);
@@ -381,15 +384,15 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         );
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "A Pagar", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12))); // NOI18N
+        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "A Pagar", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
 
         lbServicio7.setBackground(new java.awt.Color(255, 255, 255));
-        lbServicio7.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbServicio7.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbServicio7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbServicio7.setText("TOTAL:");
         lbServicio7.setOpaque(true);
 
-        txtValor.setFont(new java.awt.Font("Century Gothic", 0, 30)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 0, 30)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValor.setText("0");
         txtValor.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -444,7 +447,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
                                         .addComponent(lbCupo2, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(18, 18, 18)
                                         .addComponent(txtServicio)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(0, 0, 0)
                                 .addComponent(btnBusProd, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -477,8 +480,8 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
 
         btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR ");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -490,8 +493,8 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -508,9 +511,9 @@ public class infMensualidad extends javax.swing.JInternalFrame {
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel7Layout.setVerticalGroup(
@@ -524,8 +527,8 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         );
 
         btnBuscTerceros1.setBackground(new java.awt.Color(204, 204, 204));
-        btnBuscTerceros1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar pequeño.png"))); // NOI18N
+        btnBuscTerceros1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar pequeño.png"))); // NOI18N
         btnBuscTerceros1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
         btnBuscTerceros1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros1.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -553,7 +556,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(txtPlaca, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(0, 0, 0)
                         .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
@@ -666,7 +669,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         for (int i = 0; i < jTable1.getRowCount(); i++) {
             if (jTable1.getValueAt(i, 1).equals(txtPlaca.getText())) {
-                metodos.msgAdvertencia(this, "No puede continuar, esta placa ya tiene una mensualidad vigente");
+                ControladorAlertas.alert("No puede continuar, esta placa ya tiene una mensualidad vigente");
                 return;
             }
         }
@@ -675,7 +678,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
@@ -697,8 +700,12 @@ public class infMensualidad extends javax.swing.JInternalFrame {
             metodos.fechaConsulta(finMensualidad), metodos.fechaConsulta(metodos.sumarFecha(finMensualidad, -5)),
             txtMeses.getText(), txtCod.getText(), txtServicio.getText(), factura};
 
+        if (!instancias.getFactura().validarVigenciaComprobante()) {
+            return;
+        }
+
         if (!instancias.getSql().agregarMensualidad(info)) {
-            metodos.msgError(this, "Hubo un error al guardar el registro");
+            ControladorAlertas.alertFail("Hubo un error al guardar el registro");
             return;
         }
 
@@ -745,7 +752,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
 
         instancias.getFactura().desdeMensualidad(productos, txtCliente.getText(), diasPlazo, txtPlaca.getText());
 
-        metodos.msgExito(this, "Mensualidad registrada con exito");
+        ControladorAlertas.alertSuccess("Mensualidad registrada con exito");
         btnLimpiarActionPerformed(evt);
         cargarTabla();
     }//GEN-LAST:event_btnGuardarActionPerformed
@@ -831,7 +838,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
                 txtValorMes.setText(big.setMoneda(big.getMoneda(maestra[0][11].toString())));
                 txtMeses.requestFocus();
             } else {
-                metodos.msgError(this, "El servicio no existe");
+                ControladorAlertas.alertFail("El servicio no existe");
                 txtServicio.setText("");
                 txtValorMes.setText(big.setMoneda(big.getBigDecimal(0)));
                 txtCod.setText("");
@@ -887,7 +894,7 @@ public class infMensualidad extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnBuscTerceros1ActionPerformed
 
     public void ventanaProductos(String codigo) {
-        buscProductos buscar = new buscProductos(null, true, false, "parqueadero", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, true, false, "parqueadero");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtServicio);

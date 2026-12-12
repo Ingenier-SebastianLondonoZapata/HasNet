@@ -1,12 +1,19 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
 import formularios.Medico.*;
+import Utilidades.DatosMaestra;
 import clases.Instancias;
 import clases.Medico.ndEpsPrecargados;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
-import formularios.productos.buscProductos;
+import Modelo.Productos.ModeloProducto;
+import Vista.Productos.VistaBuscadorProductos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.math.BigDecimal;
@@ -14,6 +21,7 @@ import javax.swing.JComponent;
 import javax.swing.table.DefaultTableModel;
 
 public class infRips extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -80,8 +88,8 @@ public class infRips extends javax.swing.JInternalFrame {
         jButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
 
-        popBorrar.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
+        popBorrar.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        popBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/eliminar-cancelar-icono-4935-16.png"))); // NOI18N
         popBorrar.setText("Borrar");
         popBorrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -95,7 +103,7 @@ public class infRips extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
         jPanel11.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filtros", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 18))); // NOI18N
+        jPanel11.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filtros", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 18))); // NOI18N
 
         txtId.setName("Codigo"); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -107,10 +115,10 @@ public class infRips extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("EPS:");
 
-        lbRazon2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Nombre:");
 
         txtRazon.setEditable(false);
@@ -124,20 +132,20 @@ public class infRips extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit8.setText("Fecha inicial:");
 
-        dtInicio.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtInicio.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbNit9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit9.setText("Fecha final:");
 
-        dtFinal.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFinal.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
-        lbCiudad6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCiudad6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCiudad6.setText("Regimen:");
 
-        cmbRegimen.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        cmbRegimen.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbRegimen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Seleccione ...", "Contributivo", "Subsidiado parcial", "Subsidiado total", "Población Pobre No Asegurada Con SISBEN", "Población Pobre No Asegurada Sin SISBEN", "Desplazado", "Plan adicional de salud", "Vinculado", "Particular", "Otro" }));
         cmbRegimen.setName("Regimen"); // NOI18N
         cmbRegimen.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -146,16 +154,16 @@ public class infRips extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit11.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit11.setText("Factura #:");
 
-        lbNit14.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit14.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit14.setText("Fecha Elab, y/o Factura:");
 
-        dtFechaFactura.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFechaFactura.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         jRadioButton1.setBackground(new java.awt.Color(255, 255, 255));
-        jRadioButton1.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jRadioButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jRadioButton1.setText("Generales");
         jRadioButton1.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -164,7 +172,7 @@ public class infRips extends javax.swing.JInternalFrame {
         });
 
         jRadioButton2.setBackground(new java.awt.Color(255, 255, 255));
-        jRadioButton2.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        jRadioButton2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jRadioButton2.setSelected(true);
         jRadioButton2.setText("Otros");
         jRadioButton2.addItemListener(new java.awt.event.ItemListener() {
@@ -174,7 +182,7 @@ public class infRips extends javax.swing.JInternalFrame {
         });
 
         jButton4.setBackground(new java.awt.Color(204, 204, 204));
-        jButton4.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        jButton4.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         jButton4.setText("Limpiar");
         jButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton4.addActionListener(new java.awt.event.ActionListener() {
@@ -266,9 +274,9 @@ public class infRips extends javax.swing.JInternalFrame {
         );
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Procedimientos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 18))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Procedimientos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 18))); // NOI18N
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon3.setText("Codigo:");
 
         txtId1.setName("Codigo"); // NOI18N
@@ -278,7 +286,7 @@ public class infRips extends javax.swing.JInternalFrame {
             }
         });
 
-        jTable1.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jTable1.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -300,7 +308,7 @@ public class infRips extends javax.swing.JInternalFrame {
         jScrollPane1.setViewportView(jTable1);
 
         jButton2.setBackground(new java.awt.Color(204, 204, 204));
-        jButton2.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         jButton2.setText("Todos");
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -341,9 +349,9 @@ public class infRips extends javax.swing.JInternalFrame {
         );
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ordenes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 18))); // NOI18N
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ordenes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 18))); // NOI18N
 
-        jTable2.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        jTable2.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -376,37 +384,37 @@ public class infRips extends javax.swing.JInternalFrame {
         jScrollPane2.setViewportView(jTable2);
 
         chUs.setBackground(new java.awt.Color(255, 255, 255));
-        chUs.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        chUs.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chUs.setSelected(true);
         chUs.setText("US");
 
         chAf.setBackground(new java.awt.Color(255, 255, 255));
-        chAf.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        chAf.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chAf.setSelected(true);
         chAf.setText("AF");
 
         chAd.setBackground(new java.awt.Color(255, 255, 255));
-        chAd.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        chAd.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chAd.setSelected(true);
         chAd.setText("AD");
 
         chAc.setBackground(new java.awt.Color(255, 255, 255));
-        chAc.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        chAc.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chAc.setSelected(true);
         chAc.setText("AC");
 
         chAp.setBackground(new java.awt.Color(255, 255, 255));
-        chAp.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        chAp.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chAp.setSelected(true);
         chAp.setText("AP");
 
         chCt.setBackground(new java.awt.Color(255, 255, 255));
-        chCt.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        chCt.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chCt.setSelected(true);
         chCt.setText("CT");
 
         jButton1.setBackground(new java.awt.Color(204, 204, 204));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         jButton1.setText("Generar");
         jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -416,7 +424,7 @@ public class infRips extends javax.swing.JInternalFrame {
         });
 
         jButton3.setBackground(new java.awt.Color(204, 204, 204));
-        jButton3.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        jButton3.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         jButton3.setText("Detalle Cargo Y Plano Excel");
         jButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton3.addActionListener(new java.awt.event.ActionListener() {
@@ -635,21 +643,21 @@ public class infRips extends javax.swing.JInternalFrame {
         String idPrestardorServicio = datosPrestador[0][3].toString();
 
         if (razonSocialPrestadorServicios.length() > 60) {
-            metodos.msgError(this, "Por favor verifique el nombre del prestador de servicio para poder continuar.");
+            ControladorAlertas.alertFail("Por favor verifique el nombre del prestador de servicio para poder continuar.");
             return;
         }
 
         if (codPrestadorServicios.length() < 10 || codPrestadorServicios.length() > 10) {
-            metodos.msgError(this, "Por favor verifique el codigo del prestador de servicio para poder continuar.");
+            ControladorAlertas.alertFail("Por favor verifique el codigo del prestador de servicio para poder continuar.");
             return;
         }
 
         if (tipoPrestadorServicio.equals("") || tipoPrestadorServicio.length() != 2) {
-            metodos.msgError(this, "Por favor verifique el tipo del prestador de servicio para poder continuar.");
+            ControladorAlertas.alertFail("Por favor verifique el tipo del prestador de servicio para poder continuar.");
             return;
         }
         if (idPrestardorServicio.equals("")) {
-            metodos.msgError(this, "Por favor id del prestador de servicio para poder continuar.");
+            ControladorAlertas.alertFail("Por favor id del prestador de servicio para poder continuar.");
             return;
         }
 
@@ -690,7 +698,7 @@ public class infRips extends javax.swing.JInternalFrame {
                 //Si el nombre de la entidad administradora (eps) es mayor a 30 caracteres.
                 int idEntidadAdministradora = datos[i][8].toString().length();
                 if (idEntidadAdministradora > 6 && mensajeId == 0) {
-                    metodos.msgError(this, "Tiene un ERROR en el id " + datos[i][8] + " nombre: " + datos[i][9] + ", debe tener 6 caracteres, ARCHIVO AF");
+                    ControladorAlertas.alertFail("Tiene un ERROR en el id " + datos[i][8] + " nombre: " + datos[i][9] + ", debe tener 6 caracteres, ARCHIVO AF");
                     mensajeId++;
                 }
                 int longNombreEntidadAdministradora = datos[i][9].toString().length();
@@ -738,13 +746,13 @@ public class infRips extends javax.swing.JInternalFrame {
                 int mensajeIdEntidad = 0;
                 for (int i = 0; i < cantUs; i++) {
                     if (datos3[i][0].toString().length() != 2 && mensajeId == 0) {
-                        metodos.msgError(this, "Tiene un ERROR en el TIPO ID, del id: " + datos[i][1] + ", debe tener 2 caracteres, ARCHIVO US");
+                        ControladorAlertas.alertFail("Tiene un ERROR en el TIPO ID, del id: " + datos[i][1] + ", debe tener 2 caracteres, ARCHIVO US");
                         mensajeId++;
                     }
 
                     int idEntidadAdministradora = datos3[i][2].toString().length();
                     if (idEntidadAdministradora > 6 && mensajeIdEntidad == 0) {
-                        metodos.msgError(this, "Tiene un ERROR en el codigo entidad " + datos3[i][2] + ", debe tener 6 caracteres, ARCHIVO US");
+                        ControladorAlertas.alertFail("Tiene un ERROR en el codigo entidad " + datos3[i][2] + ", debe tener 6 caracteres, ARCHIVO US");
                         mensajeIdEntidad++;
                     }
 
@@ -786,7 +794,7 @@ public class infRips extends javax.swing.JInternalFrame {
             int mensajeId = 0;
             for (int i = 0; i < cantAd; i++) {
                 if ((datos[i][2].toString().length() != 2 || datos[i][2].toString().equals("")) && mensajeId == 0) {
-                    metodos.msgError(this, "Tiene un ERROR en el concepto " + datos[i][2] + ", ES DE OBLIGACIÓN REVISARLO, ARCHIVO AD");
+                    ControladorAlertas.alertFail("Tiene un ERROR en el concepto " + datos[i][2] + ", ES DE OBLIGACIÓN REVISARLO, ARCHIVO AD");
                     mensajeId++;
 
                 }
@@ -827,7 +835,7 @@ public class infRips extends javax.swing.JInternalFrame {
             for (int i = 0; i < datos.length; i++) {
                 datos[i][4] = metodos.fecha(datos[i][4].toString());
                 if (datos[i][2].toString().length() != 2 && mensajeId == 0) {
-                    metodos.msgError(this, "Tiene un ERROR en el tipo id, del id: " + datos[i][3] + ", debe tener 2 caracteres, ARCHIVO AC");
+                    ControladorAlertas.alertFail("Tiene un ERROR en el tipo id, del id: " + datos[i][3] + ", debe tener 2 caracteres, ARCHIVO AC");
                     mensajeId++;
                 }
             }
@@ -860,8 +868,7 @@ public class infRips extends javax.swing.JInternalFrame {
             metodosGenerales.generarArchivoPlano("rips/CT" + mes + "" + anho + ".txt", datos.replace("null", ""));
         }
 
-        metodos.msgExito(this,
-                "Rips Generados con exito");
+        ControladorAlertas.alertSuccess("Rips Generados con exito");
 
     }//GEN-LAST:event_jButton1ActionPerformed
     private String condicion() {
@@ -965,12 +972,12 @@ public class infRips extends javax.swing.JInternalFrame {
 
     private void txtId1KeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtId1KeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            ndProducto nodo = instancias.getSql().getDatosProducto(txtId1.getText(), "bdProductos");
+            ModeloProducto nodo = daoProducto.obtenerDatosProducto(txtId1.getText(), Bodegas.predeterminada());
             if (nodo.getCodigo() != null) {
                 for (int i = 0; i < jTable1.getRowCount(); i++) {
                     if (jTable1.getValueAt(i, 0).equals(nodo.getCodigo())) {
                         txtId1.setText("");
-                        metodos.msgError(this, "Este procedimiento ya esta cargado");
+                        ControladorAlertas.alertFail("Este procedimiento ya esta cargado");
                         return;
                     }
                 }
@@ -1014,7 +1021,7 @@ public class infRips extends javax.swing.JInternalFrame {
                     subtotal = big.getBigDecimal(nodo.getL1()).multiply(big.getBigDecimal(cantidad));
                     ((DefaultTableModel) jTable1.getModel()).addRow(new Object[]{nodo.getCodigo(), nodo.getDescripcion(), cantidad, big.setMoneda(subtotal), big.setMoneda(copago), big.setMoneda(subtotal.subtract(copago))});
                 } else {
-                    metodos.msgError(this, "No se a encontrado ninguna orden en este rango de fecha asociado al procedimiento " + nodo.getCodigo());
+                    ControladorAlertas.alertFail("No se a encontrado ninguna orden en este rango de fecha asociado al procedimiento " + nodo.getCodigo());
                 }
                 txtId1.setText("");
             } else {
@@ -1037,7 +1044,7 @@ public class infRips extends javax.swing.JInternalFrame {
                     int f = jTable2.getSelectedRow();
                     String codigo = jTable2.getValueAt(f, 4).toString();
                     int fPro = codigoTabla(codigo);
-                    ndProducto nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+                    ModeloProducto nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
                     BigDecimal copago = big.getBigDecimal(jTable2.getValueAt(f, 11).toString());
                     BigDecimal valorUnidad = big.getBigDecimal(nodo.getL1());
 
@@ -1053,7 +1060,7 @@ public class infRips extends javax.swing.JInternalFrame {
                     int f = jTable2.getSelectedRow();
                     String codigo = jTable2.getValueAt(f, 4).toString();
                     int fPro = codigoTabla(codigo);
-                    ndProducto nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+                    ModeloProducto nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
                     BigDecimal copago = big.getBigDecimal(jTable2.getValueAt(f, 11).toString());
                     BigDecimal valorUnidad = big.getBigDecimal(nodo.getL1());
 
@@ -1118,9 +1125,8 @@ public class infRips extends javax.swing.JInternalFrame {
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         instancias.setRutaAguardar(metodos.obtenerRuta(this, "Detalle de cargo FACT-" + txtNumFacturas.getText()));
-        Object[] datosEmpresa = instancias.getSql().getDatosMaestra();
         System.out.println("llenar datos maestra desde INF RIPS");
-        instancias.getReporte().detalleCargo(condicionOrden(), datosEmpresa[8].toString(), datosEmpresa[9].toString(), datosEmpresa[13].toString(), txtNumFacturas.getText());
+        instancias.getReporte().detalleCargo(condicionOrden(), DatosMaestra.getNitEmpresa(), DatosMaestra.getNombreEmpresa(), DatosMaestra.getDireccionEmpresa(), txtNumFacturas.getText());
         System.out.println("select * from detalleCargo " + condicionOrden());
 
         instancias.setRutaAguardar(metodos.obtenerRuta(this, "Plano FACT-" + txtNumFacturas.getText()));
@@ -1153,7 +1159,7 @@ public class infRips extends javax.swing.JInternalFrame {
             }
 
         } else {
-            metodos.msgAdvertencia(this, "Seleccione un producto");
+            ControladorAlertas.alert("Seleccione un producto");
         }
     }//GEN-LAST:event_popBorrarActionPerformed
 
@@ -1172,7 +1178,7 @@ public class infRips extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     public void ventanaProductos(String codigo) {
-        buscProductos buscar = new buscProductos(null, rootPaneCheckingEnabled, false, "", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, rootPaneCheckingEnabled, false, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtId1);

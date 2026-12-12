@@ -64,7 +64,7 @@ public class infCuentaCobro extends javax.swing.JInternalFrame {
 
         scrFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        pnlContenedor.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenedor.setBackground(new java.awt.Color(251, 252, 253));
         pnlContenedor.addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 pnlContenedorComponentResized(evt);

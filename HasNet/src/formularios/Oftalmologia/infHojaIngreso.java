@@ -1,5 +1,13 @@
 package formularios.Oftalmologia;
 
+import Utilidades.DatosMaestra;
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
+import Impresiones.ImpresionesOftalmologia.GeneradorReporteOftalmologia;
 import clases.ImagePreviewPanel;
 import clases.Instancias;
 import clases.Medico.ndCamposOrdenPredeterminada;
@@ -12,14 +20,14 @@ import clases.Oftalmologia.ndSeguimientoClinicaOf;
 import Utilidades.BaseDatos.SQL;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
 import formularios.Agenda.infInfoAgenda;
 import formularios.Medico.buscAntecedentes;
 import formularios.Medico.buscCies;
 import formularios.Medico.buscCups;
-import formularios.productos.buscProductos;
-import formularios.terceros.buscClientes;
+import Vista.Productos.VistaBuscadorProductos;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.event.KeyEvent;
@@ -42,6 +50,7 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class infHojaIngreso extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -348,14 +357,14 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
         pnlFormulario.setToolTipText("");
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("HOJA DE INGRESO");
 
-        lbEmail5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail5.setText("Seleccione");
 
-        lista.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        lista.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lista.setModel(new javax.swing.AbstractListModel() {
             String[] strings = { "HOY - NUEVO" };
             public int getSize() { return strings.length; }
@@ -377,10 +386,10 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon22.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon22.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon22.setText("A.P.");
 
-        btnHipertension.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnHipertension.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnHipertension.setText("Hipertensión");
         btnHipertension.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -393,7 +402,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnDiabetes.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnDiabetes.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnDiabetes.setText("Diabetes");
         btnDiabetes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -401,7 +410,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnArtritis.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnArtritis.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnArtritis.setText("Artritis");
         btnArtritis.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -409,7 +418,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnUlceraGastrica.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnUlceraGastrica.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnUlceraGastrica.setText("Ulcera Gástrica");
         btnUlceraGastrica.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -417,7 +426,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnAlergias.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnAlergias.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnAlergias.setText("Alergias");
         btnAlergias.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -427,18 +436,18 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
         txtAP.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon32.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon32.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon32.setText("Otras enfermedades generales:");
 
-        lbRazon33.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon33.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon33.setText("Lentes");
 
         txtLentes.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon34.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon34.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon34.setText("A.F.");
 
-        btnHipertension1.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnHipertension1.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnHipertension1.setText("Hipertensión");
         btnHipertension1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -446,7 +455,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnDiabetes1.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnDiabetes1.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnDiabetes1.setText("Diabetes");
         btnDiabetes1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -454,7 +463,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnArtritis1.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnArtritis1.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnArtritis1.setText("Artritis");
         btnArtritis1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -462,7 +471,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnEstrabismo.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnEstrabismo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnEstrabismo.setText("Estrabismo");
         btnEstrabismo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -470,7 +479,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnCataratas.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnCataratas.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnCataratas.setText("Cataratas");
         btnCataratas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -478,7 +487,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnGlaucoma.setFont(new java.awt.Font("Century Gothic", 1, 11)); // NOI18N
+        btnGlaucoma.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         btnGlaucoma.setText("Glaucoma");
         btnGlaucoma.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -488,10 +497,10 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
         txtAP1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon35.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon35.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon35.setText("Lentes:");
 
-        lbRazon41.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon41.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon41.setText("Alergias:");
 
         txtAlergias1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -503,32 +512,32 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
         txtLentes1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon37.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon37.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon37.setText("Otras enfermedades oculares:");
 
-        lbRazon38.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon38.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon38.setText("Otras enfermedades generales:");
 
-        lbRazon48.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon48.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon48.setText("O.I.");
 
-        lbRazon43.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon43.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon43.setText("C.L.");
 
-        lbRazon45.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon45.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon45.setText("O.I.");
 
-        lbRazon49.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon49.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon49.setText("O.D.");
 
-        lbRazon39.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon39.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon39.setText("A.V.");
 
         txtAvOI.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
         txtAvOD.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon44.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon44.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon44.setText("O.D.");
 
         txtClOD.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -723,10 +732,10 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbDireccion40.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion40.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion40.setText("PRIMER NOMBRE:");
 
-        lbDireccion23.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion23.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion23.setText("PRIMER APELLIDO:");
 
         txtPrimeroApellido.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -739,15 +748,15 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         txtPrimerNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtPrimerNombre.setEnabled(false);
 
-        lbDireccion20.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbDireccion20.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion20.setText("FECHA DE INGRESO:");
 
-        lbDireccion41.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbDireccion41.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion41.setText("N° DE IDENTIFICACIÓN:");
 
         btnBuscTerceros.setBackground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/LupaPequeña.png"))); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/LupaPequeña.png"))); // NOI18N
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         btnBuscTerceros.setMargin(new java.awt.Insets(2, 14, 2, 5));
@@ -768,7 +777,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion42.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion42.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion42.setText("SEGUNDO APELLIDO:");
 
         txtSegundoApellido.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -777,13 +786,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         txtSegundoNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtSegundoNombre.setEnabled(false);
 
-        lbDireccion43.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion43.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion43.setText("SEGUNDO NOMBRE:");
 
-        lbDireccion44.setFont(new java.awt.Font("Bell MT", 1, 14)); // NOI18N
+        lbDireccion44.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbDireccion44.setText("FECHA DE NACIMIENTO:");
 
-        lbDireccion47.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion47.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion47.setText("OCUPACIÓN(OFICIO):");
 
         txtOcupacion.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -792,16 +801,16 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         txtFechaNacimiento.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtFechaNacimiento.setEnabled(false);
 
-        lbDireccion45.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion45.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion45.setText("EDAD:");
 
         txtEdad.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtEdad.setEnabled(false);
 
-        lbDireccion48.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion48.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion48.setText("ESTADO CIVIL:");
 
-        lbDireccion46.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion46.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion46.setText("SEXO:");
 
         txtSexo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -810,19 +819,19 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         txtEstadoCivil.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtEstadoCivil.setEnabled(false);
 
-        lbDireccion49.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbDireccion49.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion49.setText("RESIDENCIA HABITAL");
 
-        lbDireccion25.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion25.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion25.setText("DEPARTAMENTO:");
 
         txtDepartamento.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtDepartamento.setEnabled(false);
 
-        lbDireccion26.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion26.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion26.setText("MUNICIPIO:");
 
-        lbDireccion50.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion50.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion50.setText("DIRECCIÓN:");
 
         txtDireccion.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -831,13 +840,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         txtMunicipio.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtMunicipio.setEnabled(false);
 
-        lbDireccion27.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion27.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion27.setText("ZONA:");
 
         txtZona.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtZona.setEnabled(false);
 
-        lbDireccion51.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion51.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion51.setText("TELEFONO:");
 
         txtTelefono.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -938,7 +947,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                                     .addComponent(txtSegundoApellido, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                                         .addComponent(txtIdentificacion)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGap(0, 0, 0)
                                         .addComponent(btnBuscTerceros))))
                             .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addComponent(btnCargar, javax.swing.GroupLayout.PREFERRED_SIZE, 0, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1018,12 +1027,12 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon36.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon36.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon36.setText("FORIAS:");
 
         txtForias.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon40.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon40.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon40.setText("PUPILAS:");
 
         txtPupilas.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -1033,18 +1042,18 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon50.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon50.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon50.setText("M.C.");
 
-        lbRazon54.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon54.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon54.setText("TONOMETRIA");
 
         txtTonometriaOD.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon55.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon55.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon55.setText("O.D.");
 
-        lbRazon56.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon56.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon56.setText("O.I.");
 
         txtTonometriaOI.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -1054,36 +1063,36 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon57.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon57.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon57.setText("m.m.h.g");
 
-        lbRazon58.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon58.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon58.setText("m.m.h.g");
 
         txtRefraccionOI.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon46.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon46.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon46.setText("O.I.");
 
-        lbRazon47.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon47.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon47.setText("O.D.");
 
-        lbRazon42.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon42.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon42.setText("REFRACCIÓN:");
 
         txtRefraccionOD.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
         txtRefSubjetivoOI.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon53.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon53.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon53.setText("O.I.");
 
-        lbRazon52.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon52.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon52.setText("O.D.");
 
         txtRefSubjetivoOD.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon51.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon51.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon51.setText("SUBJETIVO");
 
         txtMc.setColumns(20);
@@ -1209,7 +1218,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         jButton3.setBackground(new java.awt.Color(255, 255, 255));
-        jButton3.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jButton3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton3.setText("Formula medica");
         jButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton3.addActionListener(new java.awt.event.ActionListener() {
@@ -1219,7 +1228,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         jButton4.setBackground(new java.awt.Color(255, 255, 255));
-        jButton4.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jButton4.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton4.setText("Incapacidad");
         jButton4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton4.addActionListener(new java.awt.event.ActionListener() {
@@ -1229,7 +1238,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         jButton2.setBackground(new java.awt.Color(255, 255, 255));
-        jButton2.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton2.setText("Ayuda diagnostica");
         jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -1239,7 +1248,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         jButton6.setBackground(new java.awt.Color(255, 255, 255));
-        jButton6.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
+        jButton6.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jButton6.setText("Formula lentes");
         jButton6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton6.addActionListener(new java.awt.event.ActionListener() {
@@ -1249,9 +1258,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         btnPaquimetria.setBackground(new java.awt.Color(204, 204, 204));
-        btnPaquimetria.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnPaquimetria.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnPaquimetria.setForeground(new java.awt.Color(255, 255, 255));
-        btnPaquimetria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/paquimetria.jpg"))); // NOI18N
+        btnPaquimetria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/oftalmologia/paquimetria.jpg"))); // NOI18N
         btnPaquimetria.setText("PAQUIMETRIA");
         btnPaquimetria.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnPaquimetria.setEnabled(false);
@@ -1264,9 +1273,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         btnBiometria.setBackground(new java.awt.Color(204, 204, 204));
-        btnBiometria.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBiometria.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBiometria.setForeground(new java.awt.Color(255, 255, 255));
-        btnBiometria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/biometria.png"))); // NOI18N
+        btnBiometria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/oftalmologia/biometria.png"))); // NOI18N
         btnBiometria.setText("BIOMETRIA");
         btnBiometria.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBiometria.setEnabled(false);
@@ -1316,9 +1325,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         btnReimprimir.setBackground(new java.awt.Color(0, 153, 153));
-        btnReimprimir.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnReimprimir.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnReimprimir.setForeground(new java.awt.Color(255, 255, 255));
-        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnReimprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnReimprimir.setText("REIMPRIMIR");
         btnReimprimir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnReimprimir.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1330,9 +1339,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(102, 102, 255));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR  ");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1372,10 +1381,10 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
         jPanel6.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbDireccion52.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion52.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion52.setText("NOMBRE RESPONSABLE:");
 
-        lbDireccion55.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion55.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion55.setText("PARENTESCO:");
 
         txtResponsable.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -1386,7 +1395,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion56.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion56.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion56.setText("TELEFONO:");
 
         txtTelefono1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -1445,9 +1454,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         );
 
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 10))); // NOI18N
+        jPanel7.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 10))); // NOI18N
 
-        lbNit4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbNit4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit4.setText("Profesional:");
 
         txtProfesional.setEditable(false);
@@ -1461,7 +1470,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Fecha:");
 
         cmbFecha.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Hoy" }));
@@ -1476,7 +1485,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit5.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbNit5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit5.setText("Examenes:");
 
         txtExamenes.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1485,14 +1494,14 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbFoto4.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        lbFoto4.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbFoto4.setToolTipText("");
         lbFoto4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, null, new java.awt.Color(153, 153, 0)));
 
         btnNuevo5.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo5.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo5.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo5.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pantallaCompleta.png"))); // NOI18N
+        btnNuevo5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/oftalmologia/pantallaCompleta.png"))); // NOI18N
         btnNuevo5.setToolTipText("Subir");
         btnNuevo5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo5.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1504,9 +1513,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         btnNuevo9.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo9.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo9.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_1.png"))); // NOI18N
+        btnNuevo9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_1.png"))); // NOI18N
         btnNuevo9.setToolTipText("Subir");
         btnNuevo9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo9.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1518,9 +1527,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         btnNuevo8.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo8.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo8.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/siguiente.png"))); // NOI18N
+        btnNuevo8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/siguiente.png"))); // NOI18N
         btnNuevo8.setToolTipText("Subir");
         btnNuevo8.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo8.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1559,8 +1568,8 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             tblExamens.getColumnModel().getColumn(1).setMaxWidth(0);
         }
 
-        btnSubir.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
-        btnSubir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/subir imagen.png"))); // NOI18N
+        btnSubir.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+        btnSubir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/subir imagen.png"))); // NOI18N
         btnSubir.setText("Subir Imagen");
         btnSubir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1568,8 +1577,8 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        btnAgregar.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
-        btnAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
+        btnAgregar.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+        btnAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/agregar.png"))); // NOI18N
         btnAgregar.setText("Agregar");
         btnAgregar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1577,7 +1586,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbEmail22.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail22.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail22.setText("Evolución:");
 
         txtEvolucionSeg.setColumns(20);
@@ -1591,13 +1600,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
         jScrollPane21.setViewportView(txtEvolucionSeg);
 
-        lbEmail23.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbEmail23.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEmail23.setText("*");
 
         btnGuardar1.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1694,9 +1703,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel9.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
         btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBusProd.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
-        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/LupaPequeña.png"))); // NOI18N
+        btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/LupaPequeña.png"))); // NOI18N
         btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         btnBusProd.setMargin(new java.awt.Insets(2, 14, 2, 5));
@@ -1727,7 +1736,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion59.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion59.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion59.setText("SERVICIO:");
 
         txtCodServicioo.setEditable(false);
@@ -1749,7 +1758,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                 .addComponent(txtCodServicioo, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(txtCodProducto)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(btnBusProd)
                 .addContainerGap())
         );
@@ -1769,13 +1778,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon59.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon59.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon59.setText("BIOMICROSCOPIA:");
 
-        lbRazon60.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon60.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon60.setText("FONDO DE OJO:");
 
-        lbDireccion57.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion57.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion57.setText("1.");
 
         txtCie.setEditable(false);
@@ -1810,7 +1819,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion58.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion58.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion58.setText("CONDUCTA:");
 
         txtBiomicroscopia.setColumns(20);
@@ -1838,9 +1847,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         jScrollPane27.setViewportView(txtFondoDeOjo);
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1920,34 +1929,34 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion60.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion60.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion60.setText("DIAGNOSTICO:");
 
-        lbDireccion61.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion61.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion61.setText("2.");
 
-        lbDireccion62.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion62.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion62.setText("3.");
 
-        lbDireccion63.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion63.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion63.setText("4.");
 
-        lbDireccion64.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion64.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion64.setText("5.");
 
-        lbDireccion65.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion65.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion65.setText("5.");
 
-        lbDireccion66.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion66.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion66.setText("4.");
 
-        lbDireccion67.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion67.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion67.setText("3.");
 
-        lbDireccion68.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion68.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion68.setText("2.");
 
-        lbDireccion69.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion69.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion69.setText("1.");
 
         txtCup1.setEditable(false);
@@ -2015,9 +2024,9 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
 
         btnProximaCita.setBackground(new java.awt.Color(0, 153, 153));
-        btnProximaCita.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnProximaCita.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnProximaCita.setForeground(new java.awt.Color(255, 255, 255));
-        btnProximaCita.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnProximaCita.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnProximaCita.setText("PROXIMA CITA");
         btnProximaCita.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnProximaCita.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -2040,7 +2049,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
         jScrollPane28.setViewportView(txtConducta);
 
-        lbDireccion70.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion70.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion70.setText("PROCEDIMIENTO:");
 
         txtAnexos.setColumns(20);
@@ -2055,7 +2064,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         });
         jScrollPane29.setViewportView(txtAnexos);
 
-        lbRazon61.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon61.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon61.setText("ANEXOS:");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
@@ -2222,7 +2231,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         );
 
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_1.png"))); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_1.png"))); // NOI18N
         jLabel10.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel10.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -2230,7 +2239,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel13.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel13.setText("Volver");
         jLabel13.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -2486,7 +2495,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                         btnPaquimetria.setEnabled(true);
                         txtProcedimiento4.setEnabled(false);
 
-                        ndProducto producto = instancias.getSql().getDatosProducto(txtCodServicioo.getText(), "bdProductos");
+                        ModeloProducto producto = daoProducto.obtenerDatosProducto(txtCodServicioo.getText(), Bodegas.predeterminada());
                         txtCodProducto.setText(producto.getDescripcion());
 
                         if (txtRefraccionOD.getText().equals("")) {
@@ -2576,7 +2585,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                         txtCup2.setText(nodo.getCup2());
                         txtCup3.setText(nodo.getCup3());
                         txtCup4.setText(nodo.getCup4());
-                        ndProducto producto = instancias.getSql().getDatosProducto(txtCodServicioo.getText(), "bdProductos");
+                        ModeloProducto producto = daoProducto.obtenerDatosProducto(txtCodServicioo.getText(), Bodegas.predeterminada());
                         txtCodProducto.setText(producto.getDescripcion());
 
                         int i = 0;
@@ -2763,13 +2772,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
     private void btnReimprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReimprimirActionPerformed
         if (lista.getSelectedIndex() == 0) {
-            metodos.msgError(this, "Seleccione una consulta");
+            ControladorAlertas.alertFail("Seleccione una consulta");
             return;
         }
 
         ModeloContacto Paciente = instancias.getSql().getDatosTercero(txtIdentificacion.getText());
         System.out.println(lista.getSelectedValue().toString().split(" - ")[0]);
-        instancias.getReporte().ver_HojaIngreso(lista.getSelectedValue().toString().split(" - ")[0], false);
+        new GeneradorReporteOftalmologia(instancias).ver_HojaIngreso(lista.getSelectedValue().toString().split(" - ")[0], false);
     }//GEN-LAST:event_btnReimprimirActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
@@ -2788,10 +2797,10 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
 //                ndHojaIngreso nodo = metodos.llenarHojaIngreso(vector);
             if (!instancias.getSql().modificarHojaIngreso(nodoConsultaPublic)) {
-                metodos.msgError(this, "Hubo un problema al guardar la consulta");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la consulta");
                 return;
             } else {
-                metodos.msgExito(this, "Cambios guardados con exito");
+                ControladorAlertas.alertSuccess("Cambios guardados con exito");
             }
         } else if (lista.getSelectedIndex() != 0) {
 
@@ -2825,13 +2834,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             txtEvolucionSeg.setEnabled(true);
 
             if (!faltantes.equals("")) {
-                metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+                ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
                 return;
             }
 
-            if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+            if (ControladorAlertas.option("¿Desea continuar?")) {
 
-                if (!instancias.isGeneraOrdenMedica()) {
+                if (!DatosMaestra.isGeneraOrdenMedica()) {
                     guardarOrden();
                 }
 
@@ -2857,11 +2866,11 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
 //                ndHojaIngreso nodo = metodos.llenarHojaIngreso(vector);
                 if (!instancias.getSql().modificarHojaIngreso(nodoConsultaPublic)) {
-                    metodos.msgError(this, "Hubo un problema al guardar la consulta");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar la consulta");
                     return;
                 }
 
-                metodos.msgExito(this, "Historia guardada con exito");
+                ControladorAlertas.alertSuccess("Historia guardada con exito");
 
                 if (facturarOrden) {
                     facturar(txtCodServicioo.getText());
@@ -2880,7 +2889,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
                 if (!cita.equalsIgnoreCase("")) {
                     if (!instancias.getSql().modificarCita(cita, "Atendido")) {
-                        metodos.msgError(null, "No fue posible modificar el estado de la Cita");
+                        ControladorAlertas.alertFail("No fue posible modificar el estado de la Cita");
                     }
                 }
 
@@ -2896,19 +2905,19 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             String faltantes2 = metodos.camposVacios(campos2);
 
             if (!faltantes.equals("")) {
-                metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+                ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
                 return;
             }
 
             if (!faltantes2.equals("")) {
-                metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+                ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
             }
 
-            if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+            if (ControladorAlertas.option("¿Desea continuar?")) {
                 int i = 0;
 //                String consecutivo = "";
 //                if (lista.getSelectedIndex() == 0) {
-//                    if (!instancias.isGeneraOrdenMedica()) {
+//                    if (!DatosMaestra.isGeneraOrdenMedica()) {
 //                        guardarOrden();
 //                    }
 //                }
@@ -2950,7 +2959,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                 ndHojaIngreso nodo = metodos.llenarHojaIngreso(vector);
 
                 if (!instancias.getSql().agregarHojaIngreso(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al guardar la consulta");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar la consulta");
                     return;
                 }
 
@@ -2962,13 +2971,13 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
                 try {
                     cita = instancias.getSql().getAgendasDelDia(cliente, metodos.fechaConsulta(metodosGenerales.fecha()));
                     if (!instancias.getSql().modificarCita(cita, "Confirmada")) {
-                        metodos.msgError(null, "No fue posible modificar el estado de la Cita");
+                        ControladorAlertas.alertFail("No fue posible modificar el estado de la Cita");
                     }
                 } catch (Exception e) {
                 }
 
                 if (i > 0) {
-                    metodos.msgExito(this, "Historia guardada con exito");
+                    ControladorAlertas.alertSuccess("Historia guardada con exito");
                 }
 
 //                System.out.println("jaja " + productoFacturarOrden);
@@ -2981,7 +2990,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
 //                instancias.getReporte().ver_HojaIngreso(consecutivo, false);
                 if (!instancias.getSql().aumentarConsecutivo("CONSULTAOF", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("CONSULTAOF")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la consulta");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la consulta");
                     return;
                 }
                 btnLimpiarActionPerformed(evt);
@@ -3151,7 +3160,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         if (lista.getSelectedIndex() == 0) {
-            metodos.msgAdvertencia(this, "Debe de generar una consulta asociada");
+            ControladorAlertas.alert("Debe de generar una consulta asociada");
             return;
         }
 
@@ -3165,7 +3174,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         if (lista.getSelectedIndex() == 0) {
-            metodos.msgAdvertencia(this, "Debe de generar una consulta asociada");
+            ControladorAlertas.alert("Debe de generar una consulta asociada");
             return;
         }
 
@@ -3177,7 +3186,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         if (lista.getSelectedIndex() == 0) {
-            metodos.msgAdvertencia(this, "Debe de generar una consulta asociada");
+            ControladorAlertas.alert("Debe de generar una consulta asociada");
             return;
         }
 
@@ -3310,17 +3319,15 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_tblExamensMouseClicked
 
     private void btnSubirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubirActionPerformed
-        JFileChooser chooser = new JFileChooser();
-        ImagePreviewPanel preview = new ImagePreviewPanel();
-        chooser.setAccessory(preview);
-        chooser.addPropertyChangeListener(preview);
-
-        int respuesta = chooser.showSaveDialog(this);
-
-        if (respuesta == JFileChooser.APPROVE_OPTION) {
-            FROM2 = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+        java.io.File elegido = Utilidades.SelectorArchivos.abrir(this, "Seleccione la imagen", "Imágenes", "jpg", "jpeg", "png", "gif", "bmp");
+        if (elegido == null) {
+            return;
         }
-        ImageIcon fot = new ImageIcon(chooser.getSelectedFile().getAbsolutePath());
+
+        if (elegido != null) {
+            FROM2 = Paths.get(elegido.getAbsolutePath());
+        }
+        ImageIcon fot = new ImageIcon(elegido.getAbsolutePath());
         Icon icono = new ImageIcon(fot.getImage().getScaledInstance(lbFoto4.getWidth(), lbFoto4.getHeight(), Image.SCALE_DEFAULT));
         lbFoto4.setIcon(icono);
         this.repaint();
@@ -3343,12 +3350,12 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         try {
             Files.copy(FROM2, TO, options);
         } catch (Exception ex) {
-            metodos.msgError(this, "Hubo un error al cargar el archivo");
+            ControladorAlertas.alertFail("Hubo un error al cargar el archivo");
             return;
         }
 
         if (!instancias.getSql().aumentarConsecutivo("IMG", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("IMG")[0]) + 1)) {
-            metodos.msgError(this, "Hubo un problema al guardar el codigo de la imagen");
+            ControladorAlertas.alertFail("Hubo un problema al guardar el codigo de la imagen");
         }
         if (lbCodFoto.getText().equals("")) {
             lbCodFoto.setText(id);
@@ -3374,11 +3381,11 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             int i = 0;
 
@@ -3399,14 +3406,14 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
             ndSeguimientoClinicaOf nodoSeguimiento = metodos.llenarSeguimientoClinicaOf(vector2);
 
             if (!instancias.getSql().agregarSeguimientoClinicaOf(nodoSeguimiento)) {
-                metodos.msgError(this, "Hubo un problema al guardar el seguimiento");
+                ControladorAlertas.alertFail("Hubo un problema al guardar el seguimiento");
                 return;
             }
 
             i++;
 
             if (i > 0) {
-                metodos.msgExito(this, "Evoluciòn guardada con exito");
+                ControladorAlertas.alertSuccess("Evoluciòn guardada con exito");
             }
             txtEvolucionSeg.setText("");
             lbCodFoto.setText("");
@@ -3457,7 +3464,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
     private void txtCodProductoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCodProductoKeyReleased
 //        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-//            ndProducto producto = sql.getDatosProducto(txtCodServicioo.getText());
+//            ModeloProducto producto = sql.obtenerDatosProducto(txtCodServicioo.getText());
 ////            if (producto.getCodigo() == null) {
 ////                txtCodProducto.setText(producto.getDescripcion());
 ////            } else {
@@ -3469,7 +3476,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_txtCodProductoKeyReleased
 
     private void txtCodServiciooKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCodServiciooKeyReleased
-        ndProducto producto = instancias.getSql().getDatosProducto(txtCodServicioo.getText(), "bdProductos");
+        ModeloProducto producto = daoProducto.obtenerDatosProducto(txtCodServicioo.getText(), Bodegas.predeterminada());
         txtCodProducto.setText(producto.getDescripcion());
     }//GEN-LAST:event_txtCodServiciooKeyReleased
 
@@ -3594,7 +3601,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         if (lista.getSelectedIndex() == 0) {
-            metodos.msgAdvertencia(this, "Debe de generar una consulta asociada");
+            ControladorAlertas.alert("Debe de generar una consulta asociada");
             return;
         }
 
@@ -3697,7 +3704,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 
         if (nodo.getId() != null) {
             if (nodo.isActivo()) {
-                metodos.msgError(null, "Este cliente esta inactivado");
+                ControladorAlertas.alertFail("Este cliente esta inactivado");
                 return;
             }
 
@@ -3819,7 +3826,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
     }
 
     public void ventanaProductos(String nit) {
-        buscProductos buscar = new buscProductos(instancias.getMenu(), true, false, "", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(instancias.getMenu(), true, false, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
 //        buscar.setInstancia(instancias);
@@ -4095,7 +4102,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), true, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), true, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtIdentificacion);
@@ -4152,7 +4159,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         ndCamposOrdenPredeterminada nodo = instancias.getSql().getDatosCamposOrdenPredeterminada("1");
 
         try {
-            ndProducto prod = instancias.getSql().getDatosProducto(nodo.getServicio(), "bdProductos");
+            ModeloProducto prod = daoProducto.obtenerDatosProducto(nodo.getServicio(), Bodegas.predeterminada());
             System.out.println(valor);
             valor = prod.getL1();
         } catch (Exception e) {
@@ -4195,25 +4202,25 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         ndOrdenServicio nodoOrden = metodos.llenarOrdenServicio(vector);
 
         if (!instancias.getSql().agregarOrdenServicioOftalmologia(nodoOrden)) {
-            metodos.msgError(this, "Hubo un problema al guardar la orden de servicio");
+            ControladorAlertas.alertFail("Hubo un problema al guardar la orden de servicio");
             return;
         }
 
         if (!instancias.getSql().aumentarConsecutivo("ORDENOF", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ORDENOF")[0]) + 1)) {
-            metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la orden");
+            ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la orden");
             return;
         }
 
         try {
             if (!instancias.getSql().aumentarConsecutivoEps(consecutivo.substring(0, 5), Integer.parseInt((String) instancias.getSql().getNumConsecutivoEps(consecutivo.substring(0, 5))[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la EPS");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la EPS");
                 return;
             }
         } catch (Exception e) {
         }
 
 //        if (!instancias.getSql().aumentarConsecutivo("HSTC", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("HSTC")[0]) + 1)) {
-//            metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la historia");
+//            ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la historia");
 //            return;
 //        }
 //        System.out.println(instancias.getValor() + "valor");
@@ -4231,7 +4238,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
 //        e[0][3] = "0";
 //        e[0][4] = "0";
 
-        instancias.getFactura().desdeOrden(txtIdentificacion.getText(), producto);
+//        instancias.getFactura().desdeOrden(txtIdentificacion.getText(), producto);
     }
 
     public void setPaciente(String paciente, String producto) {
@@ -4258,7 +4265,7 @@ public class infHojaIngreso extends javax.swing.JInternalFrame {
         }
 
         txtCodServicioo.setText(producto);
-        ndProducto producto1 = instancias.getSql().getDatosProducto(producto, "bdProductos");
+        ModeloProducto producto1 = daoProducto.obtenerDatosProducto(producto, Bodegas.predeterminada());
         txtCodProducto.setText(producto1.getDescripcion());
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables

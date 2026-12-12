@@ -6,6 +6,7 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
 
     public vistaCuotaPendiente(String mensaje) {
         initComponents();
+        Utilidades.IconoAplicacion.aplicar(this);
         this.setLocationRelativeTo(null);
         txtMensaje.setText(mensaje);
     }
@@ -25,7 +26,6 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
         setTitle("TanFacil.Click");
         setAlwaysOnTop(true);
         setBackground(new java.awt.Color(51, 51, 51));
-        setIconImage(new ImageIcon(getClass().getResource("/imagenes/icono.png")).getImage());
         setUndecorated(true);
         setResizable(false);
 
@@ -34,7 +34,7 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/InicioSesion/PagoPendiente.png"))); // NOI18N
 
-        jLabel2.setFont(new java.awt.Font("Arial Black", 1, 32)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 32)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("¡ PRÓXIMO A VENCERSE !");
 
@@ -50,7 +50,7 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
         jScrollPane1.setViewportView(txtMensaje);
 
         btnGuardarPermisos.setBackground(new java.awt.Color(0, 162, 146));
-        btnGuardarPermisos.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnGuardarPermisos.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnGuardarPermisos.setText("ENTENDIDO");
         btnGuardarPermisos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -108,9 +108,7 @@ public class vistaCuotaPendiente extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarPermisosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarPermisosActionPerformed
-        vistaInicioSesionMultiempresa vistaInicio = new vistaInicioSesionMultiempresa();
-        vistaInicio.setLocationRelativeTo(null);
-        vistaInicio.setVisible(true);
+        vistaInicioSesion.mostrar();
         this.dispose();
     }//GEN-LAST:event_btnGuardarPermisosActionPerformed
 

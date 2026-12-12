@@ -5,15 +5,15 @@ public class ndGarantia {
     private boolean anulada, credito;
     private String efectivo, nc, cheque, targeta, total, descuentos, iva, subtotal, rtIva, rtIca, rtFuente, otros, devuelta; // NUMEROS 
     private String id, cliente, vendedor, red, fechaFactura, fechaVencimiento, comprobante, cotizacion, anula, cxc, usuario,
-            observaciones, fechaAlerta, terminal, estado, factura, resolucion, modeloContable;
+            observaciones, fechaAlerta, terminal, estado, factura, resolucion, tipoComprobante;
     private String copago, placa, garantia, diasGarantia, rango, terminos, conseMesa, notaAnulacion;
 
-    public String getModeloContable() {
-        return modeloContable;
+    public String getTipoComprobante() {
+        return tipoComprobante;
     }
 
-    public void setModeloContable(String modeloContable) {
-        this.modeloContable = modeloContable;
+    public void setTipoComprobante(String tipoComprobante) {
+        this.tipoComprobante = tipoComprobante;
     }
 
     public String getNotaAnulacion() {

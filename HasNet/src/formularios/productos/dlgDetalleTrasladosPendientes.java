@@ -1,12 +1,14 @@
 package formularios.productos;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import formularios.productos.*;
 import formularios.Parqueadero.*;
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.big;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -66,57 +68,50 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        txtFinalizar = new javax.swing.JButton();
+        jLabel2 = new Vista.Estilos.Componentes.Etiqueta();
+        txtFinalizar = new Vista.Estilos.Componentes.BotonAccion();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblTraslados = new javax.swing.JTable();
-        jLabel1 = new javax.swing.JLabel();
-        txtCodigo = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        txtOrden = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        txtAviso = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        txtDescripcion = new javax.swing.JTextField();
-        txtEntrega = new javax.swing.JTextField();
+        tblTraslados = new Vista.Estilos.Componentes.TablaEstilo();
+        jLabel1 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCodigo = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel4 = new Vista.Estilos.Componentes.Etiqueta();
+        txtOrden = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel6 = new Vista.Estilos.Componentes.Etiqueta();
+        txtAviso = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel5 = new Vista.Estilos.Componentes.Etiqueta();
+        jLabel3 = new Vista.Estilos.Componentes.Etiqueta();
+        txtDescripcion = new Vista.Estilos.Componentes.CampoTexto();
+        txtEntrega = new Vista.Estilos.Componentes.CampoTexto();
         jPanel2 = new javax.swing.JPanel();
-        jLabel8 = new javax.swing.JLabel();
-        txtCliente = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
-        txtDias = new javax.swing.JTextField();
-        jLabel9 = new javax.swing.JLabel();
-        txtNit = new javax.swing.JTextField();
-        jLabel10 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
+        jLabel8 = new Vista.Estilos.Componentes.Etiqueta();
+        txtCliente = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel7 = new Vista.Estilos.Componentes.Etiqueta();
+        txtDias = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel9 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNit = new Vista.Estilos.Componentes.CampoTexto();
+        jLabel10 = new Vista.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator1 = new javax.swing.JSeparator();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtObservaciones = new javax.swing.JTextArea();
-        jLabel11 = new javax.swing.JLabel();
+        jLabel11 = new Vista.Estilos.Componentes.Etiqueta();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 30)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("TRASLADOS ENTRE BODEGAS N°");
 
-        txtFinalizar.setBackground(new java.awt.Color(204, 204, 204));
-        txtFinalizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        txtFinalizar.setForeground(new java.awt.Color(255, 255, 255));
-        txtFinalizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/agregar.png"))); // NOI18N
         txtFinalizar.setText("FACTURAR");
-        txtFinalizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        txtFinalizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        txtFinalizar.setMargin(new java.awt.Insets(2, 7, 2, 5));
         txtFinalizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtFinalizarActionPerformed(evt);
             }
         });
 
-        tblTraslados.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblTraslados.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblTraslados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -169,7 +164,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             tblTraslados.getColumnModel().getColumn(7).setMaxWidth(50);
         }
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel1.setText("COD:");
 
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -178,7 +173,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText("ORDEN:");
 
         txtOrden.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -187,7 +182,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel6.setText("F.ENTREGA:");
 
         txtAviso.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -196,10 +191,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel5.setText("AVISO:");
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel3.setText("DESCRIPCIÓN:");
 
         txtDescripcion.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -214,12 +209,12 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new java.awt.Color(251, 252, 253));
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel8.setText("CLIENTE:");
 
-        txtCliente.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtCliente.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtCliente.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCliente.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCliente.setEnabled(false);
@@ -229,10 +224,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel7.setText("DÍAS DE PLAZO:");
 
-        txtDias.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtDias.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtDias.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDias.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -240,10 +235,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel9.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel9.setText("NIT:");
 
-        txtNit.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNit.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNit.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtNit.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNit.setEnabled(false);
@@ -253,10 +248,10 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         });
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel10.setText("BODEGA:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtNombre.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.setEnabled(false);
@@ -312,14 +307,14 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
                 .addGap(5, 5, 5))
         );
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
         txtObservaciones.setColumns(20);
-        txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtObservaciones.setRows(3);
         jScrollPane2.setViewportView(txtObservaciones);
 
-        jLabel11.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("OBSERVACIONES");
 
@@ -427,7 +422,7 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
         }
 
         if (contador <= 0) {
-            metodos.msgError(null, "Debe seleccionar almenos un producto para facturar");
+            ControladorAlertas.alertFail("Debe seleccionar almenos un producto para facturar");
             return;
         }
 
@@ -443,13 +438,15 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
             }
         }
 
-        instancias.getFactura().setDescontarFisicoInventario("NO");
-        instancias.getFactura().facturarOrdenesServiciosDetalladas(productos, txtCliente.getText(), txtNit.getText(), txtDias.getText());
+        //instancias.getFactura().setDescontarFisicoInventario("NO");
+//        instancias.getFactura().facturarOrdenesServiciosDetalladas(productos, txtCliente.getText(), txtNit.getText(), txtDias.getText());
 
+        Dao.Documentos.DaoDocumentos daoDocumentos = new Dao.Documentos.DaoDocumentos();
         for (int i = 0; i < tblTraslados.getRowCount(); i++) {
             if ((Boolean) tblTraslados.getValueAt(i, 7)) {
-                instancias.getSql().modificarOServicio1(id, "", "REALIZADO", tblTraslados.getValueAt(i, 0).toString());
-                instancias.getSql().cambiarEstadoOrden1(id, "FACTURADO", tblTraslados.getValueAt(i, 0).toString());
+                String producto = tblTraslados.getValueAt(i, 0).toString();
+                daoDocumentos.actualizarLineaOrden(id, producto, "", "REALIZADO");
+                daoDocumentos.actualizarEstado2LineaOrden(id, producto, "FACTURADO");
             }
         }
 
@@ -622,33 +619,33 @@ public class dlgDetalleTrasladosPendientes extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
+    private Vista.Estilos.Componentes.Etiqueta jLabel1;
+    private Vista.Estilos.Componentes.Etiqueta jLabel10;
+    private Vista.Estilos.Componentes.Etiqueta jLabel11;
+    private Vista.Estilos.Componentes.Etiqueta jLabel2;
+    private Vista.Estilos.Componentes.Etiqueta jLabel3;
+    private Vista.Estilos.Componentes.Etiqueta jLabel4;
+    private Vista.Estilos.Componentes.Etiqueta jLabel5;
+    private Vista.Estilos.Componentes.Etiqueta jLabel6;
+    private Vista.Estilos.Componentes.Etiqueta jLabel7;
+    private Vista.Estilos.Componentes.Etiqueta jLabel8;
+    private Vista.Estilos.Componentes.Etiqueta jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTable tblTraslados;
-    private javax.swing.JTextField txtAviso;
-    private javax.swing.JTextField txtCliente;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtDescripcion;
-    private javax.swing.JTextField txtDias;
-    private javax.swing.JTextField txtEntrega;
-    private javax.swing.JButton txtFinalizar;
-    private javax.swing.JTextField txtNit;
-    private javax.swing.JTextField txtNombre;
+    private Vista.Estilos.Componentes.TablaEstilo tblTraslados;
+    private Vista.Estilos.Componentes.CampoTexto txtAviso;
+    private Vista.Estilos.Componentes.CampoTexto txtCliente;
+    private Vista.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vista.Estilos.Componentes.CampoTexto txtDescripcion;
+    private Vista.Estilos.Componentes.CampoTexto txtDias;
+    private Vista.Estilos.Componentes.CampoTexto txtEntrega;
+    private Vista.Estilos.Componentes.BotonAccion txtFinalizar;
+    private Vista.Estilos.Componentes.CampoTexto txtNit;
+    private Vista.Estilos.Componentes.CampoTexto txtNombre;
     private javax.swing.JTextArea txtObservaciones;
-    private javax.swing.JTextField txtOrden;
+    private Vista.Estilos.Componentes.CampoTexto txtOrden;
     // End of variables declaration//GEN-END:variables
 }

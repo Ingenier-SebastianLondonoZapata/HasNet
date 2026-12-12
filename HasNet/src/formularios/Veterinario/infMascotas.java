@@ -1,14 +1,18 @@
 package formularios.Veterinario;
 
+import Vista.Buscadores.BuscadoresCatalogo;
+import Vista.Buscadores.VistaBuscadorCatalogo;
+
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.ImagePreviewPanel;
 import clases.Instancias;
 import clases.Veterinario.ndHistoria;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import clases.metodosGenerales;
 import clases.Veterinario.ndMascota;
 import datechooser.beans.DateChooserCombo;
-import formularios.productos.buscColores;
-import formularios.terceros.buscClientes;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.event.KeyEvent;
@@ -134,8 +138,8 @@ public class infMascotas extends javax.swing.JInternalFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         btnNuevo.setBackground(new java.awt.Color(204, 204, 204));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/nuevo.png"))); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO    ");
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -147,8 +151,8 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR    ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -160,8 +164,8 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         btnActualizar.setBackground(new java.awt.Color(93, 173, 226));
-        btnActualizar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnActualizar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnActualizar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar.setText("MODIFICAR");
         btnActualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -173,8 +177,8 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(230, 126, 34));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/terceroIco.png"))); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/terceroIco.png"))); // NOI18N
         btnBuscTerceros.setText("CLIENTES   ");
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -186,8 +190,8 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros1.setBackground(new java.awt.Color(153, 153, 255));
-        btnBuscTerceros1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/mascotas.png"))); // NOI18N
+        btnBuscTerceros1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/mascotas.png"))); // NOI18N
         btnBuscTerceros1.setText("MASCOTAS");
         btnBuscTerceros1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -199,8 +203,8 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         btnHistoria.setBackground(new java.awt.Color(255, 255, 255));
-        btnHistoria.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnHistoria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/historia.png"))); // NOI18N
+        btnHistoria.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnHistoria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/historia.png"))); // NOI18N
         btnHistoria.setText("HISTORIA    ");
         btnHistoria.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnHistoria.setEnabled(false);
@@ -250,16 +254,16 @@ public class infMascotas extends javax.swing.JInternalFrame {
         );
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Cliente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 18))); // NOI18N
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Cliente", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 18))); // NOI18N
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon1.setText("Nombre:");
 
-        lbNit1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit1.setText("Identificación: *");
 
         txtRazon1.setEditable(false);
-        txtRazon1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRazon1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRazon1.setName("El cliente no existe"); // NOI18N
         txtRazon1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -267,7 +271,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        txtNit1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNit1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit1.setName("Nit"); // NOI18N
         txtNit1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -278,14 +282,14 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbTelefono2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbTelefono2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono2.setText("Teléfono:");
 
-        lbCelular1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbCelular1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCelular1.setText("Celular:");
 
         txtCelular1.setEditable(false);
-        txtCelular1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCelular1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCelular1.setName("Celular"); // NOI18N
         txtCelular1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -297,7 +301,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         txtTelefono1.setEditable(false);
-        txtTelefono1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono1.setName("Teléfono"); // NOI18N
         txtTelefono1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -308,11 +312,11 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion1.setText("Dirección:");
 
         txtDireccion1.setEditable(false);
-        txtDireccion1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDireccion1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDireccion1.setName("Dirección"); // NOI18N
         txtDireccion1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -390,15 +394,15 @@ public class infMascotas extends javax.swing.JInternalFrame {
         lbInfoObligatorios1.setText("Los campos marcados (*) son obligatorios.");
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Calibri", 1, 18))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Mascota", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 18))); // NOI18N
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Nombre: *");
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbNit.setText("Identificación:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setText("ZEUS");
         txtNombre.setName("Nombre"); // NOI18N
         txtNombre.addActionListener(new java.awt.event.ActionListener() {
@@ -412,7 +416,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setText("123-BRU");
         txtCodigo.setName("Codigo"); // NOI18N
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -427,14 +431,14 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbPerro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/perro.png"))); // NOI18N
+        lbPerro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/perro.png"))); // NOI18N
 
-        lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/gato.png"))); // NOI18N
+        lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/gato.png"))); // NOI18N
 
-        lbAve.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ave.png"))); // NOI18N
+        lbAve.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/ave.png"))); // NOI18N
 
         rdGato.setBackground(new java.awt.Color(255, 255, 255));
-        rdGato.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        rdGato.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         rdGato.setText("Gato");
         rdGato.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -443,7 +447,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         rdAve.setBackground(new java.awt.Color(255, 255, 255));
-        rdAve.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        rdAve.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         rdAve.setText("Ave");
         rdAve.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -452,7 +456,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         rdPerro.setBackground(new java.awt.Color(255, 255, 255));
-        rdPerro.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        rdPerro.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         rdPerro.setText("Perro");
         rdPerro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -460,13 +464,13 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbTelefono.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbTelefono.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbTelefono.setText("Raza:");
 
-        lbCelular.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbCelular.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbCelular.setText("Sexo:");
 
-        cmbSexo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        cmbSexo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         cmbSexo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Macho", "Hembra" }));
         cmbSexo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -474,17 +478,17 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbCelular2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbCelular2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbCelular2.setText("Color:");
 
-        lbDireccion2.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbDireccion2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion2.setText("F. de nacimiento: *");
 
-        lbDireccion.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbDireccion.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbDireccion.setText("Edad: *");
 
         txtEdad.setEditable(false);
-        txtEdad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEdad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEdad.setText("2 AÑOS");
         txtEdad.setName("Edad"); // NOI18N
         txtEdad.addActionListener(new java.awt.event.ActionListener() {
@@ -501,13 +505,13 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion3.setText("Alimentación:");
 
-        lbEmail.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbEmail.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail.setText("Frecuencia:");
 
-        txtChip.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtChip.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtChip.setName("Chip"); // NOI18N
         txtChip.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -528,7 +532,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         } catch (datechooser.model.exeptions.IncompatibleDataExeption e1) {
             e1.printStackTrace();
         }
-        txtFecha.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        txtFecha.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
         txtFecha.addCommitListener(new datechooser.events.CommitListener() {
             public void onCommit(datechooser.events.CommitEvent evt) {
                 txtFechaOnCommit(evt);
@@ -540,7 +544,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        txtAlimentacion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtAlimentacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtAlimentacion.setName("Chip"); // NOI18N
         txtAlimentacion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -557,7 +561,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         txtRaza.setBackground(new java.awt.Color(255, 204, 204));
-        txtRaza.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRaza.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRaza.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtRaza.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -566,7 +570,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         txtColor.setBackground(new java.awt.Color(255, 204, 204));
-        txtColor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtColor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtColor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtColor.setName("Chip"); // NOI18N
         txtColor.addActionListener(new java.awt.event.ActionListener() {
@@ -584,7 +588,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         });
 
         txtTemperamento.setBackground(new java.awt.Color(255, 204, 204));
-        txtTemperamento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTemperamento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTemperamento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTemperamento.setName("Chip"); // NOI18N
         txtTemperamento.addActionListener(new java.awt.event.ActionListener() {
@@ -601,25 +605,25 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion4.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion4.setText("Temperamento:");
 
-        lbDireccion5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbDireccion5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion5.setText("Observaciones:");
 
         txtObservaciones1.setColumns(20);
         txtObservaciones1.setRows(2);
         jScrollPane1.setViewportView(txtObservaciones1);
 
-        lbEmail1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbEmail1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbEmail1.setText("E.Reproductivo:");
 
-        txtObservaciones.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtObservaciones.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         btnNuevo1.setBackground(new java.awt.Color(255, 255, 255));
-        btnNuevo1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo1.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/cargarImagen.png"))); // NOI18N
+        btnNuevo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/cargarImagen.png"))); // NOI18N
         btnNuevo1.setToolTipText("Subir");
         btnNuevo1.setBorder(null);
         btnNuevo1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -631,9 +635,9 @@ public class infMascotas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbFoto.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+        lbFoto.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lbFoto.setToolTipText("");
-        lbFoto.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(153, 153, 0))); // NOI18N
+        lbFoto.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 11), new java.awt.Color(153, 153, 0))); // NOI18N
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
 
@@ -784,7 +788,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         );
 
         txtIdTercero.setEditable(false);
-        txtIdTercero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdTercero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdTercero.setName("El cliente no existe"); // NOI18N
         txtIdTercero.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -879,15 +883,13 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
     private void btnNuevo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevo1ActionPerformed
 
-        JFileChooser chooser = new JFileChooser();
-        ImagePreviewPanel preview = new ImagePreviewPanel();
-        chooser.setAccessory(preview);
-        chooser.addPropertyChangeListener(preview);
+        java.io.File elegido = Utilidades.SelectorArchivos.abrir(this, "Seleccione la imagen", "Imágenes", "jpg", "jpeg", "png", "gif", "bmp");
+        if (elegido == null) {
+            return;
+        }
 
-        int respuesta = chooser.showSaveDialog(this);
-
-        if (respuesta == JFileChooser.APPROVE_OPTION) {
-            Path FROM = Paths.get(chooser.getSelectedFile().getAbsolutePath());
+        if (elegido != null) {
+            Path FROM = Paths.get(elegido.getAbsolutePath());
             String id = "";
 
             if (lbFoto.getToolTipText().equalsIgnoreCase("")) {
@@ -895,7 +897,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
                 lbFoto.setToolTipText(id);
 
                 if (!instancias.getSql().aumentarConsecutivo("IMG", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("IMG")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar el codigo de la imagen");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar el codigo de la imagen");
                 }
             } else {
                 id = lbFoto.getToolTipText();
@@ -914,7 +916,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
             try {
                 Files.copy(FROM, TO, options);
 
-                ImageIcon fot = new ImageIcon(chooser.getSelectedFile().getAbsolutePath());
+                ImageIcon fot = new ImageIcon(elegido.getAbsolutePath());
                 Icon icono = new ImageIcon(fot.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(), Image.SCALE_DEFAULT));
                 lbFoto.setIcon(icono);
                 this.repaint();
@@ -1022,7 +1024,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
         if (!rdGato.isSelected() && !rdAve.isSelected() && !rdPerro.isSelected()) {
-            metodos.msgAdvertenciaAjustado(this, "Debe seleccionar la especie");
+            ControladorAlertas.alert("Debe seleccionar la especie");
             return;
         }
 
@@ -1030,11 +1032,11 @@ public class infMascotas extends javax.swing.JInternalFrame {
         String faltantes = metodos.camposVacios(campos);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             String especie = "";
 
@@ -1056,7 +1058,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
             instancias.getSql().modificarMascota(nodo);
 
-            metodos.msgExito(this, "Mascota modificada con éxito");
+            ControladorAlertas.alertSuccess("Mascota modificada con éxito");
 
             btnNuevoActionPerformed(evt);
             txtTemperamento.setText("");
@@ -1068,7 +1070,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         if (!rdGato.isSelected() && !rdAve.isSelected() && !rdPerro.isSelected()) {
-            metodos.msgAdvertenciaAjustado(this, "Debe seleccionar la especie");
+            ControladorAlertas.alert("Debe seleccionar la especie");
             return;
         }
 
@@ -1079,24 +1081,24 @@ public class infMascotas extends javax.swing.JInternalFrame {
         String faltantes2 = metodos.camposVacios(campos2);
 
         if (txtRazon1.getText().equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, no ha ingresado el cliente ");
+            ControladorAlertas.alert("No puede continuar, no ha ingresado el cliente ");
             return;
         }
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             try {
                 ndMascota nodo = instancias.getSql().getDatosMascota(txtCodigo.getText());
 
                 if (nodo.getCliente() != null) {
-                    metodos.msgError(this, "La mascota ya existe");
+                    ControladorAlertas.alertFail("La mascota ya existe");
                     txtCodigo.requestFocus();
                     return;
                 }
@@ -1118,7 +1120,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
                 nodo = metodos.llenarMascota(vector);
 
                 if (!instancias.getSql().agregarMascota(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al guardar la mascota");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar la mascota");
                     return;
                 }
 
@@ -1128,15 +1130,15 @@ public class infMascotas extends javax.swing.JInternalFrame {
                 ndHistoria nodoHist = metodos.llenarHistoria(vectorHist);
 
                 if (!instancias.getSql().agregarHistoria(nodoHist)) {
-                    metodos.msgError(this, "Hubo un problema al abrir la historia clinica");
+                    ControladorAlertas.alertFail("Hubo un problema al abrir la historia clinica");
                     return;
                 }
 
                 if (!instancias.getSql().aumentarConsecutivo("HIST", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("HIST")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de las historias clinicas");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de las historias clinicas");
                 }
 
-                metodos.msgExito(this, "Mascota registrado con éxito");
+                ControladorAlertas.alertSuccess("Mascota registrado con éxito");
                 btnActualizar.setEnabled(true);
                 btnGuardar.setEnabled(false);
                 btnHistoria.setEnabled(true);
@@ -1144,7 +1146,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
 //                btnNuevoActionPerformed(evt);
             } catch (Exception e) {
-                metodos.msgError(this, "Hubo un problema al guardar la mascota");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la mascota");
             }
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
@@ -1207,10 +1209,10 @@ public class infMascotas extends javax.swing.JInternalFrame {
                 instancias.getHistoria().setSelected(true);
                 instancias.getMenu().cambiarTitulo("HISTORIA DE " + txtNombre.getText().toUpperCase());
             } else {
-                metodos.msgError(this, "Cargue primero una mascota");
+                ControladorAlertas.alertFail("Cargue primero una mascota");
             }
 //            } else {
-//                metodos.msgAdvertencia(null, "No tiene permisos para esta función");
+//                ControladorAlertas.alert("No tiene permisos para esta función");
 //            }
         } catch (PropertyVetoException ex) {
             Logger.getLogger(infMascotas.class.getName()).log(Level.SEVERE, null, ex);
@@ -1315,7 +1317,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
         }
 
         if (tipo.equals("")) {
-            metodos.msgAdvertencia(this, "Seleccione el tipo de mascota");
+            ControladorAlertas.alert("Seleccione el tipo de mascota");
             return;
         }
 
@@ -1330,12 +1332,10 @@ public class infMascotas extends javax.swing.JInternalFrame {
     }
 
     public void ventanaColores(String nit) {
-        buscColores buscar = new buscColores(instancias.getMenu(), rootPaneCheckingEnabled);
+        VistaBuscadorCatalogo buscar = BuscadoresCatalogo.colores(instancias.getMenu(), rootPaneCheckingEnabled);
         buscar.setLocationRelativeTo(null);
-        instancias.setBuscColores(buscar);
         instancias.setCampoActual(txtColor);
         txtColor.requestFocus();
-        buscar.setInstancia(instancias);
         buscar.noEncontrado(nit);
         buscar.show();
     }
@@ -1355,7 +1355,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
         if (!campo.getText().equalsIgnoreCase("")) {
             if (!instancias.getSql().agregarVacuna(datos)) {
-                metodos.msgError(this, "Hubo un problema al guardar el concepto");
+                ControladorAlertas.alertFail("Hubo un problema al guardar el concepto");
                 return;
             }
         }
@@ -1368,19 +1368,19 @@ public class infMascotas extends javax.swing.JInternalFrame {
 
     public void razas() {
 //        if (rdAve.isSelected()) {
-//            lbAve.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ave.png")));
+//            lbAve.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/ave.png")));
 //        } else {
 //            lbAve.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/ave.jpg")));
 //        }
 //
 //        if (rdGato.isSelected()) {
-//            lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/gato.png")));
+//            lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/gato.png")));
 //        } else {
 //            lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/gato.jpg")));
 //        }
 //
 //        if (rdPerro.isSelected()) {
-//            lbPerro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/perro.png")));
+//            lbPerro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/veterinaria/perro.png")));
 //        } else {
 //            lbPerro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/perro.jpg")));
 //        }
@@ -1476,7 +1476,7 @@ public class infMascotas extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), true, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), true, false, null, "");
         buscar.setOpc("mascota");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);

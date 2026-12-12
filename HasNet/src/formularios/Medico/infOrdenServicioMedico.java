@@ -1,18 +1,26 @@
 package formularios.Medico;
 
+import Utilidades.DatosMaestra;
+import Controlador.Alertas.ControladorAlertas;
+
+import Utilidades.Contactos.Bodegas;
+
+import Dao.Productos.DaoProducto;
+
+import Impresiones.ImpresionesMedico.GeneradorReporteMedico;
 import clases.Instancias;
 import clases.Medico.ndConvenio;
 import clases.Medico.ndEpsPrecargados;
 import clases.Medico.ndOrdenServicio;
 import Utilidades.BaseDatos.SQL;
-import clases.Ventas.ndFactura;
+import Modelo.Documentos.ModeloDocumento;
 import clases.big;
 import clases.metodosGenerales;
-import clases.productos.ndProducto;
-import Modelo.Terceros.ModeloContacto;
-import Vista.Tesoreria.vistaEgresos;
-import formularios.productos.buscProductos;
-import formularios.terceros.buscClientes;
+import Modelo.Productos.ModeloProducto;
+import Modelo.Contactos.ModeloContacto;
+import Vista.Tesoreria.VistaGastos;
+import Vista.Productos.VistaBuscadorProductos;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.Event;
 import java.awt.event.ActionEvent;
@@ -31,6 +39,7 @@ import javax.swing.KeyStroke;
 import javax.swing.table.DefaultTableModel;
 
 public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
+    private final DaoProducto daoProducto = new DaoProducto();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -39,6 +48,19 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     private Dimension dimBarra = null;
     private String valor, convenio = "", simbolo = "";
     DefaultTableModel modelo;
+
+    public final void cargarMedicos() {
+        Object seleccionado = cmbMedico.getSelectedItem();
+        cmbMedico.removeAllItems();
+        Object[][] aux = instancias.getSql().getEmpleadosCargo("Medico");
+        cmbMedico.addItem("");
+        for (int i = 0; i < aux.length; i++) {
+            cmbMedico.addItem(aux[i][1].toString());
+        }
+        if (seleccionado != null) {
+            cmbMedico.setSelectedItem(seleccionado);
+        }
+    }
 
     public infOrdenServicioMedico() {
 
@@ -61,12 +83,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         txtCuota.setText(this.simbolo + " 0");
 
         btnLimpiarActionPerformed(null);
-        cmbMedico.removeAllItems();
-        Object[][] aux = instancias.getSql().getEmpleadosCargo("Medico");
-        cmbMedico.addItem("");
-        for (int i = 0; i < aux.length; i++) {
-            cmbMedico.addItem(aux[i][1].toString());
-        }
+        cargarMedicos();
 
         txtCopago.setEnabled(false);
         txtCuota.setEnabled(false);
@@ -194,10 +211,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbRazon29.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon29.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon29.setText("Medico Atiende:");
 
-        cmbMedico.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbMedico.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbMedico.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " " }));
         cmbMedico.setName("Forma"); // NOI18N
         cmbMedico.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -206,13 +223,13 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon4.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Concepto:");
 
-        lbRazon5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon5.setText("Finalidad:");
 
-        cmbConcepto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbConcepto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consultas", "Procedimientos de diagnósticos", "Procedimientos terapéuticos no quirúrgicos", "Procedimientos terapéuticos quirúrgicos", "Procedimientos de promoción y prevención", "Estancias", "Honorarios", "Derechos de sala", "Materiales e insumos", "Banco de sangre", "Prótesis y órtesis", "Medicamentos POS", "Medicamentos no POS", "Traslado de pacientes" }));
         cmbConcepto.setName("Concepto"); // NOI18N
         cmbConcepto.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -221,7 +238,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        cmbFinalidad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbFinalidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbFinalidad.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "No aplica", "Atención del parto (puerperio)", "Atención del recién nacido", "Atención en planificación familiar", "Detección de alteraciones de crecimiento y desarrollo del menor de diez años", "Detección de alteración del desarrollo joven", "Detección de alteraciones del embarazo", "Detección de alteraciones del adulto", "Detección de alteraciones de agudeza visual", "Detección de enfermedad profesional", "Diagnóstico", "Terapéutico", "Protección específica", "Detección temprana de enfermedad general", "Detección temprana de enfermedad profesional" }));
         cmbFinalidad.setName("Finalidad"); // NOI18N
         cmbFinalidad.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -230,15 +247,15 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon14.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon14.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbRazon14.setText("Personal que atiende:");
 
-        lbRazon13.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon13.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon13.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbRazon13.setText("Ambito Procedimiento:");
 
-        cmbPersonal.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbPersonal.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbPersonal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Médico (a) general", "Médico (A) especialista", "Enfermera (o)", "Auxiliar de enfermería", "Otro" }));
         cmbPersonal.setName("Personal"); // NOI18N
         cmbPersonal.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -247,7 +264,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        cmbAmbito.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbAmbito.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbAmbito.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ambulatorio", "Hospitalario", "De urgencia" }));
         cmbAmbito.setName("Ambito Procedimiento"); // NOI18N
         cmbAmbito.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -256,7 +273,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtAutorizacion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtAutorizacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtAutorizacion.setName("Numero De Autorizacion"); // NOI18N
         txtAutorizacion.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -267,10 +284,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon6.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon6.setText("No. Autorización:");
 
-        txtCantidad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCantidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantidad.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidad.setText("1");
         txtCantidad.setName("Cantidad"); // NOI18N
@@ -283,10 +300,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon12.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon12.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon12.setText("Cant.Autorizada:");
 
-        txtCopago.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCopago.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCopago.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCopago.setText("0");
         txtCopago.setName("Copago"); // NOI18N
@@ -304,10 +321,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon8.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon8.setText("Copago:");
 
-        txtValor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtValor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtValor.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValor.setText("0");
         txtValor.setName("Cantidad"); // NOI18N
@@ -325,10 +342,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon19.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon19.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon19.setText("Valor:");
 
-        txtaCobrar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtaCobrar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtaCobrar.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtaCobrar.setName("Cobro"); // NOI18N
         txtaCobrar.addActionListener(new java.awt.event.ActionListener() {
@@ -345,10 +362,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon11.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon11.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon11.setText("Desc. Servicio:");
 
-        cmbConvenio.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        cmbConvenio.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         cmbConvenio.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NO", "SI" }));
         cmbConvenio.setName("Causa Externa"); // NOI18N
         cmbConvenio.addItemListener(new java.awt.event.ItemListener() {
@@ -362,11 +379,11 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon20.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon20.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon20.setText("Convenio:");
 
         txtEps.setEditable(false);
-        txtEps.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEps.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEps.setToolTipText(" ");
         txtEps.setName("Eps"); // NOI18N
         txtEps.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -378,10 +395,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon21.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon21.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon21.setText("EPS:");
 
-        txtPaciente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtPaciente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPaciente.setName("Codigo"); // NOI18N
         txtPaciente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -397,7 +414,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbPaciente.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbPaciente.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbPaciente.setText("Paciente:");
         lbPaciente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -405,7 +422,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtId.setName("Codigo"); // NOI18N
         txtId.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -417,7 +434,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("No. Orden:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -551,19 +568,19 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon.setText("Causa Externa:");
 
-        lbRazon25.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon25.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon25.setText("Acto quirurgico:");
 
-        lbRazon24.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon24.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon24.setText("Codigo Ips:");
 
-        lbRazon7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon7.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon7.setText("Cuota Moderadora:");
 
-        cmbCausa.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbCausa.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbCausa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Enfermedad general", "Accidente de trabajo", "Accidente de tránsito", "Accidente rábico", "Accidente ofídico", "Otro tipo de accidente", "Evento catastrófico", "Lesión por agresión", "Lesión auto infligida", "Sospecha de maltrato físico", "Sospecha de abuso sexual", "Sospecha de violencia sexual", "Sospecha de maltrato emocional", "Enfermedad profesional", "Otra" }));
         cmbCausa.setName("Causa Externa"); // NOI18N
         cmbCausa.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -572,10 +589,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        cmbActoQuirurgico.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbActoQuirurgico.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbActoQuirurgico.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Unico o unilateral", "Múltiple o bilateral, misma vía, diferente especialidad", "Múltiple o bilateral, misma vía, igual especialidad", "Múltiple o bilateral, diferente vía, diferente especialidad", "Múltiple o bilateral, diferente vía, igual especialidad" }));
 
-        txtCodigoIps.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigoIps.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigoIps.setName("Comision"); // NOI18N
         txtCodigoIps.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -586,7 +603,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtCuota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCuota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCuota.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCuota.setText("0");
         txtCuota.setName("Cuota Moderadora"); // NOI18N
@@ -615,10 +632,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon10.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon10.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon10.setText("Descuento:");
 
-        txtDescuento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDescuento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDescuento.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDescuento.setText("0");
         txtDescuento.setName("Descuento"); // NOI18N
@@ -631,10 +648,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbNit.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNit.setText("Comision:");
 
-        txtComision.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtComision.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtComision.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtComision.setText("0");
         txtComision.setName("Comision"); // NOI18N
@@ -647,10 +664,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon26.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon26.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon26.setText("Cant.Realizada:");
 
-        txtCantidad1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCantidad1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCantidad1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCantidad1.setText("1");
         txtCantidad1.setName("Cantidad"); // NOI18N
@@ -668,7 +685,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon3.setText("No. Poliza:");
 
         txtPoliza.setName("Numero De Pöliza"); // NOI18N
@@ -686,16 +703,16 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon22.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon22.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon22.setText("Fecha:");
 
-        lbRazon18.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon18.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon18.setText("Nombre:");
 
-        lbRazon30.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon30.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon30.setText("Nombre Eps:");
 
-        lbRazon27.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon27.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon27.setText("Conse. Eps:");
 
         txtConsecutivo.setEditable(false);
@@ -732,11 +749,11 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        dtFecha.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+        dtFecha.setFieldFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 12));
 
         rdConsulta.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(rdConsulta);
-        rdConsulta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdConsulta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdConsulta.setSelected(true);
         rdConsulta.setText("Consulta");
         rdConsulta.addItemListener(new java.awt.event.ItemListener() {
@@ -747,7 +764,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
         rdProcedimiento.setBackground(new java.awt.Color(255, 255, 255));
         buttonGroup1.add(rdProcedimiento);
-        rdProcedimiento.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        rdProcedimiento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         rdProcedimiento.setText("Procedimiento");
         rdProcedimiento.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -760,7 +777,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon23.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon23.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon23.setText("Tipo:");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -879,16 +896,16 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbRazon15.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon15.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon15.setText("Forma:");
 
-        lbRazon28.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        lbRazon28.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon28.setText("Codigo Consulta:");
 
-        lbRazon16.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon16.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon16.setText("Diagnostico:");
 
-        lbRazon17.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbRazon17.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon17.setText("Procedimiento:");
 
         txtDiagnostico.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -950,7 +967,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        cmbCodigoConsulta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbCodigoConsulta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbCodigoConsulta.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consulta de Medicina General electiva", "Consulta de Medicina Especializada electiva", "Consulta de Medicina General de control", "Consulta de Medicina Especializada de control" }));
         cmbCodigoConsulta.setName("Forma"); // NOI18N
         cmbCodigoConsulta.addActionListener(new java.awt.event.ActionListener() {
@@ -964,7 +981,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        cmbForma.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbForma.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbForma.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Consulta externa o programada", "Urgencias", "Remitido", "Nacido en la institución" }));
         cmbForma.setName("Forma"); // NOI18N
         cmbForma.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1053,8 +1070,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar1.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1071,8 +1088,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         });
 
         btnActualizar1.setBackground(new java.awt.Color(93, 173, 226));
-        btnActualizar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnActualizar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnActualizar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnActualizar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar1.setText("MODIFICAR");
         btnActualizar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnActualizar1.setEnabled(false);
@@ -1085,8 +1102,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(204, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1098,8 +1115,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         });
 
         btnBuscTerceros.setBackground(new java.awt.Color(247, 220, 111));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnBuscTerceros.setText("IMPRIMIR");
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -1111,8 +1128,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         });
 
         btnAnular.setBackground(new java.awt.Color(241, 148, 138));
-        btnAnular.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/borrar2.png"))); // NOI18N
+        btnAnular.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnAnular.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/borrar2.png"))); // NOI18N
         btnAnular.setText("ANULAR");
         btnAnular.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAnular.setEnabled(false);
@@ -1130,15 +1147,15 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnGuardar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAnular, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
-                .addComponent(btnActualizar1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnActualizar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnBuscTerceros, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -1154,7 +1171,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        txtIdProd.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdProd.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdProd.setName("Cobro"); // NOI18N
         txtIdProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1170,7 +1187,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
         });
 
-        txtIdTercero.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdTercero.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdTercero.setName("Cobro"); // NOI18N
         txtIdTercero.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1394,7 +1411,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     private void txtaCobrarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtaCobrarKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             if (txtConsecutivo.getText().equals("")) {
-                metodos.msgError(this, "Ingrese primero un paciente");
+                ControladorAlertas.alertFail("Ingrese primero un paciente");
                 txtPaciente.requestFocus();
                 return;
             }
@@ -1455,8 +1472,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         if (!txtAutorizacion.getText().equals("")) {
             ndOrdenServicio nodo2 = instancias.getSql().getDatosOrdenServicioAutorizacion(txtAutorizacion.getText());
             if (nodo2.getId() != null) {
-                metodos.msgAdvertencia(this, "El Número de autorización ya existe en la orden " + nodo2.getId());
-                if (metodos.msgPregunta(this, "¿Desea continuar?") != 0) {
+                ControladorAlertas.alert("El Número de autorización ya existe en la orden " + nodo2.getId());
+                if (!ControladorAlertas.option("¿Desea continuar?")) {
                     txtAutorizacion.requestFocus();
                     return;
                 }
@@ -1465,7 +1482,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         }
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
@@ -1475,14 +1492,14 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             Object[] campos2 = {txtPoliza, txtAutorizacion, txtCopago};
             String faltantes2 = metodos.camposVacios(campos2);
             if (!faltantes2.equals("")) {
-                metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+                ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
 
-                if (metodos.msgPregunta(this, "¿Desea continuar?") != 0) {
+                if (!ControladorAlertas.option("¿Desea continuar?")) {
                     return;
                 }
             } else {
                 if (!continuar) {
-                    if (metodos.msgPregunta(this, "¿Desea continuar?") != 0) {
+                    if (!ControladorAlertas.option("¿Desea continuar?")) {
                         return;
                     }
                 }
@@ -1494,7 +1511,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         String consecutivo = "";
 //        String valor = "0";
 //        try {
-//            ndProducto prod = instancias.getSql().getDatosProducto(txtaCobrar.getText());
+//            ModeloProducto prod = daoProducto.obtenerDatosProducto(txtaCobrar.getText());
 //            System.out.println(valor);
 //            valor = prod.getL1();
 //        } catch (Exception e) {
@@ -1504,11 +1521,11 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         ndOrdenServicio nodo = instancias.getSql().getDatosOrdenServicio(txtId.getText());
 
         if (nodo.getId() != null) {
-            metodos.msgError(this, "La orden ya existe");
+            ControladorAlertas.alertFail("La orden ya existe");
             txtId.requestFocus();
 
             if (!instancias.getSql().aumentarConsecutivo("ORDEN", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ORDEN")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la orden");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la orden");
             }
 
             return;
@@ -1549,6 +1566,10 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         consecutivo = txtConsecutivo.getText().substring(0, 5);
         consecutivo = consecutivo + "-" + instancias.getSql().getNumConsecutivoEps(consecutivo)[0];
 
+        if (!instancias.getFactura().validarVigenciaComprobante()) {
+            return;
+        }
+
         String factura = facturar();
 
         //ESTE CODIGO HACE LA FACTURA NO TIENE EPS, SI TIENE EPS DEBE TENER UN COPAGO SINO NO LA REALIZA YA QUE
@@ -1581,24 +1602,24 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         nodo = metodos.llenarOrdenServicio(vector);
 
         if (!instancias.getSql().agregarOrdenServicio(nodo)) {
-            metodos.msgError(this, "Error al guardar la orden");
+            ControladorAlertas.alertFail("Error al guardar la orden");
             return;
         }
         //actualizar consecutivo en eps
         if (!instancias.getSql().aumentarConsecutivoEps(consecutivo.substring(0, 5), Integer.parseInt((String) instancias.getSql().getNumConsecutivoEps(consecutivo.substring(0, 5))[0]) + 1)) {
-            metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la orden");
+            ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la orden");
         }
         /*if (!instancias.getSql().modificarConsecutivoEps(txtEps.getText(), "" + consecutivo)) {
-         metodos.msgError(this, "Hubo un problema al actualizar el consecutivo de la eps");
+         ControladorAlertas.alertFail("Hubo un problema al actualizar el consecutivo de la eps");
          return;
          }*/
 
-        if (instancias.isImprimirOrdenMedica()) {
-            if (metodos.msgPregunta(this, "¿Desea imprimir la orden Nro." + orden + "?") == 0) {
-                instancias.getReporte().verOrdenServicio(txtId.getText());
+        if (DatosMaestra.isImprimirOrdenMedica()) {
+            if (ControladorAlertas.option("¿Desea imprimir la orden Nro." + orden + "?")) {
+                new GeneradorReporteMedico(instancias).verOrdenServicio(txtId.getText());
             }
         } else {
-            metodos.msgExito(this, "Orden Nro " + orden + " exitosa");
+            ControladorAlertas.alertSuccess("Orden Nro " + orden + " exitosa");
         }
 
         for (int x = 0; x < jPanel11.getComponentCount(); x++) {
@@ -1616,7 +1637,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         txtCantidad1.setText("1");
 
         if (!instancias.getSql().aumentarConsecutivo("ORDEN", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ORDEN")[0]) + 1)) {
-            metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la orden");
+            ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la orden");
         }
 
         //AGENDA...
@@ -1630,7 +1651,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         }
         if (!cita.equalsIgnoreCase("")) {
             if (!instancias.getSql().modificarCita(cita, "Confirmada")) {
-                metodos.msgError(null, "No fue posible modificar el estado de la Cita");
+                ControladorAlertas.alertFail("No fue posible modificar el estado de la Cita");
             }
             try {
                 instancias.getAgendaConsulta().setSelected(true);
@@ -1641,7 +1662,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
         btnLimpiarActionPerformed(evt);
 //        } catch (Exception e) {
-//            metodos.msgError(this, "Hubo un problema al guardar el OrdenServicio");
+//            ControladorAlertas.alertFail("Hubo un problema al guardar el OrdenServicio");
 //        }
 
     }//GEN-LAST:event_btnGuardar1ActionPerformed
@@ -1656,17 +1677,17 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         Object[] campos2 = {txtPoliza, txtaCobrar, txtAutorizacion};
         String faltantes2 = metodos.camposVacios(campos2);
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             //try {
 //            String valor = "0";
 //            try {
-//                ndProducto prod = instancias.getSql().getDatosProducto(txtaCobrar.getText());
+//                ModeloProducto prod = daoProducto.obtenerDatosProducto(txtaCobrar.getText());
 //                valor = prod.getL1();
 //            } catch (Exception e) {
 //                valor = "0";
@@ -1722,25 +1743,24 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             if (!nodoDos.getAcobrar().equalsIgnoreCase(nodo.getAcobrar()) || !nodoDos.getPaciente().equalsIgnoreCase(nodo.getPaciente())
                     || !nodoDos.getCopago().equalsIgnoreCase(nodo.getCopago()) || !nodoDos.getDescuento().equalsIgnoreCase(nodo.getDescuento())) {
 
+                if (!instancias.getFactura().validarVigenciaComprobante()) {
+                    return;
+                }
+
                 if (!nodoDos.getOrden().equals("")) {
-                    ndFactura factura = instancias.getSql().getDatosFactura(nodoDos.getOrden());
+                    ModeloDocumento factura = new Dao.Documentos.DaoDocumentos().obtenerPorFactura(Dao.Documentos.DaoDocumentos.TIPOS_FACTURA, nodoDos.getOrden());
 
-                    if (!instancias.getSql().modificarFacturaFechaAnulacion(metodos.fechaConsulta(metodosGenerales.fecha()), instancias.getUsuario(), factura.getFactura(),
-                            "Modificación de la orden medica", true, (String) instancias.getSql().getNumConsecutivo("ANULA")[0])) {
-                        metodos.msgError(this, "Error al agregar la fecha de la anulación");
-                        return;
-                    }
-
-                    if (!instancias.getSql().anularFacturaVerificadorFacturas(factura.getFactura())) {
-                        metodos.msgError(this, "Error al agregar la fecha de la anulación");
+                    if (factura != null && !new Dao.Documentos.DaoDocumentos().anularPorFactura(Dao.Documentos.DaoDocumentos.TIPOS_FACTURA, factura.getFactura(), metodos.fechaConsulta(metodosGenerales.fecha()), instancias.getUsuario(),
+                            "Modificación de la orden medica", (String) instancias.getSql().getNumConsecutivo("ANULA")[0], null)) {
+                        ControladorAlertas.alertFail("Error al agregar la fecha de la anulación");
                         return;
                     }
 
                     if (!instancias.getSql().aumentarConsecutivo("ANULA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ANULA")[0]) + 1)) {
-                        metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la anulación");
+                        ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la anulación");
                     }
 
-                    metodos.msgExito(this, "Factura anulada con éxito");
+                    ControladorAlertas.alertSuccess("Factura anulada con éxito");
                 }
 
                 //ESTE CODIGO HACE LA FACTURA NO TIENE EPS, SI TIENE EPS DEBE TENER UN COPAGO SINO NO LA REALIZA YA QUE
@@ -1753,14 +1773,14 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             }
 
             if (!instancias.getSql().modificarOrdenServicio(nodo)) {
-                metodos.msgError(this, "Error al modificar la orden");
+                ControladorAlertas.alertFail("Error al modificar la orden");
                 return;
             } else {
-                metodos.msgExito(this, "Orden modificado con éxito");
+                ControladorAlertas.alertSuccess("Orden modificado con éxito");
             }
 
-            if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
-                instancias.getReporte().verOrdenServicio(txtId.getText());
+            if (ControladorAlertas.option("¿Desea imprimir?")) {
+                new GeneradorReporteMedico(instancias).verOrdenServicio(txtId.getText());
             }
 
             for (int x = 0; x < jPanel11.getComponentCount(); x++) {
@@ -1778,7 +1798,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
             btnLimpiarActionPerformed(evt);
 //            } catch (Exception e) {
-//                metodos.msgError(this, "Hubo un problema al modificar el OrdenServicio");
+//                ControladorAlertas.alertFail("Hubo un problema al modificar el OrdenServicio");
 //            }
         }
     }//GEN-LAST:event_btnActualizar1ActionPerformed
@@ -1906,8 +1926,8 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnBuscTercerosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscTercerosActionPerformed
-        if (metodos.msgPregunta(this, "¿Desea imprimir?") == 0) {
-            instancias.getReporte().verOrdenServicio(txtId.getText());
+        if (ControladorAlertas.option("¿Desea imprimir?")) {
+            new GeneradorReporteMedico(instancias).verOrdenServicio(txtId.getText());
         }
     }//GEN-LAST:event_btnBuscTercerosActionPerformed
 
@@ -2094,35 +2114,30 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     private void btnAnularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularActionPerformed
         String consecutivo = txtId.getText();
 
-        if (metodos.msgPregunta(this, "¿Esta seguro de anular esta orden?") == 0) {
+        if (ControladorAlertas.option("¿Esta seguro de anular esta orden?")) {
 
             if (!instancias.getSql().inactivarOrden(consecutivo)) {
-                metodos.msgError(this, "Hubo un problema al anular el ingreso");
+                ControladorAlertas.alertFail("Hubo un problema al anular el ingreso");
                 return;
             }
 
             ndOrdenServicio nodoDos = instancias.getSql().getDatosOrdenServicio(txtId.getText());
 
             if (!nodoDos.getOrden().equals("")) {
-                ndFactura factura = instancias.getSql().getDatosFactura(nodoDos.getOrden());
+                ModeloDocumento factura = new Dao.Documentos.DaoDocumentos().obtenerPorFactura(Dao.Documentos.DaoDocumentos.TIPOS_FACTURA, nodoDos.getOrden());
 
-                if (!instancias.getSql().modificarFacturaFechaAnulacion(metodos.fechaConsulta(metodosGenerales.fecha()), instancias.getUsuario(), factura.getFactura(),
-                        "Modificación de la orden medica", true, (String) instancias.getSql().getNumConsecutivo("ANULA")[0])) {
-                    metodos.msgError(this, "Error al agregar la fecha de la anulación");
-                    return;
-                }
-
-                if (!instancias.getSql().anularFacturaVerificadorFacturas(factura.getFactura())) {
-                    metodos.msgError(this, "Error al agregar la fecha de la anulación");
+                if (factura != null && !new Dao.Documentos.DaoDocumentos().anularPorFactura(Dao.Documentos.DaoDocumentos.TIPOS_FACTURA, factura.getFactura(), metodos.fechaConsulta(metodosGenerales.fecha()), instancias.getUsuario(),
+                        "Modificación de la orden medica", (String) instancias.getSql().getNumConsecutivo("ANULA")[0], null)) {
+                    ControladorAlertas.alertFail("Error al agregar la fecha de la anulación");
                     return;
                 }
 
                 if (!instancias.getSql().aumentarConsecutivo("ANULA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("ANULA")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la anulación");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la anulación");
                 }
             }
 
-            metodos.msgExito(this, "Orden y factura anulada con éxito");
+            ControladorAlertas.alertSuccess("Orden y factura anulada con éxito");
             btnLimpiarActionPerformed(null);
         }
     }//GEN-LAST:event_btnAnularActionPerformed
@@ -2191,7 +2206,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
             String estadoInac = instancias.getSql().getEstadoOrdenServicio(nodo.getOrden());
 
             if (estadoInac.equals("true")) {
-                metodos.msgAdvertenciaAjustado(this, "La orden esta anulada");
+                ControladorAlertas.alert("La orden esta anulada");
                 btnLimpiarActionPerformed(null);
                 return;
             }
@@ -2267,18 +2282,13 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
 
     public void cargarProducto(String codigo, int sw) {
 
-        ndProducto nodo = null;
+        ModeloProducto nodo = null;
 
         String codigoProd = "";
         if (codigo.equals("")) {
             codigoProd = "";
         } else {
-            Object[][] listado = instancias.getSql().getCodigosRelacionados(codigo, " where codigo");
-            if (listado.length > 0) {
-                codigo = listado[0][0].toString();
-            }
-
-            nodo = instancias.getSql().getDatosProducto(codigo, "bdProductos");
+            nodo = daoProducto.obtenerDatosProducto(codigo, Bodegas.predeterminada());
             if (nodo.getIdSistema() != null) {
                 codigoProd = nodo.getIdSistema();
             }
@@ -2321,7 +2331,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     }
 
     public void ventanaProductos(String codigo) {
-        buscProductos buscar = new buscProductos(null, rootPaneCheckingEnabled, false, "", "productos1");
+        VistaBuscadorProductos buscar = new VistaBuscadorProductos(null, rootPaneCheckingEnabled, false, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusProductos(buscar);
         instancias.setCampoActual(txtaCobrar);
@@ -2336,13 +2346,13 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         if (nodo.getId() != null) {
 
             if (nodo.isActivo()) {
-                metodos.msgError(null, "Este cliente esta inactivado");
+                ControladorAlertas.alertFail("Este cliente esta inactivado");
                 lbPaciente.requestFocus();
                 return;
             }
 
             if (nodo.getEps() == null) {
-                metodos.msgAdvertencia(this, "El paciente debe tener una EPS relacionada");
+                ControladorAlertas.alert("El paciente debe tener una EPS relacionada");
                 return;
             } else {
                 if (!nodo.getEps().equals("0001")) {
@@ -2380,7 +2390,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtPaciente);
@@ -2437,7 +2447,7 @@ public class infOrdenServicioMedico extends javax.swing.JInternalFrame {
         try {
             this.setSelected(true);
         } catch (PropertyVetoException ex) {
-            Logger.getLogger(vistaEgresos.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(VistaGastos.class.getName()).log(Level.SEVERE, null, ex);
         }
 
         if (nodo.getId() != null) {

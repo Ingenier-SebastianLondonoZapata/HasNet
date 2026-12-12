@@ -1,5 +1,7 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.Medico.ndMedicamentos;
 import clases.metodosGenerales;
@@ -29,6 +31,7 @@ public class buscMedicamentos extends javax.swing.JDialog {
     public buscMedicamentos(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste2);
         instancias = Instancias.getInstancias();
         cargarMedicamentos();
 
@@ -56,12 +59,12 @@ public class buscMedicamentos extends javax.swing.JDialog {
             if (isSelected) {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getSelectionBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 20);
+                Font font = new Font("Arial", Font.PLAIN, 20);
                 setFont(font);
             } else {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 20);
+                Font font = new Font("Arial", Font.PLAIN, 20);
                 setFont(font);
             }
 
@@ -122,7 +125,7 @@ public class buscMedicamentos extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         btnEste2.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste2.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        btnEste2.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         btnEste2.setText("REGISTRAR");
         btnEste2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -130,7 +133,7 @@ public class buscMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 txtIdMouseClicked(evt);
@@ -142,7 +145,7 @@ public class buscMedicamentos extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -181,7 +184,7 @@ public class buscMedicamentos extends javax.swing.JDialog {
         }
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -295,23 +298,23 @@ public class buscMedicamentos extends javax.swing.JDialog {
 
     private void btnEste2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste2ActionPerformed
         if (txtId.getText().equals("")) {
-            metodos.msgAdvertenciaAjustado(null, "Ingrese el nombre del medicamento");
+            ControladorAlertas.alert("Ingrese el nombre del medicamento");
             return;
         }
 
         String aux = instancias.getSql().getDatosMedicamentosNombre(txtId.getText());
         if (aux == null) {
-            if (metodos.msgPregunta(null, "¿Desea agregar medicamento?") == 0) {
+            if (ControladorAlertas.option("¿Desea agregar medicamento?")) {
                 Object[] vector = {"", txtId.getText().toUpperCase(), "", instancias.getUsuario()};
 
                 ndMedicamentos nodo = metodos.llenarMedicamentos(vector);
 
                 if (!instancias.getSql().agregarMedicamento(nodo)) {
-                    metodos.msgError(null, "Error al guardar el medicamento");
+                    ControladorAlertas.alertFail("Error al guardar el medicamento");
                     return;
                 }
 
-                metodos.msgExito(null, "Medicamento ingresado con exito");
+                ControladorAlertas.alertSuccess("Medicamento ingresado con exito");
                 cargarMedicamentos();
                 noEncontrado(txtId.getText());
                 btnEsteActionPerformed(evt);

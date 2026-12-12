@@ -1,13 +1,17 @@
 package formularios.creditos;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Dao.Productos.DaoListaPrecio;
+
 import clases.Instancias;
 import clases.Medico.ndEps;
 import Utilidades.BaseDatos.SQL;
 import clases.big;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import formularios.Labotario.infAcidoUrico;
-import formularios.terceros.buscClientes;
+import Vista.Contactos.VistaBuscadorContactos;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.SQLException;
@@ -18,6 +22,7 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 public class infEmpresas extends javax.swing.JInternalFrame {
+    private final DaoListaPrecio daoListaPrecio = new DaoListaPrecio();
 
     metodosGenerales metodos = new metodosGenerales();
     private Instancias instancias;
@@ -70,7 +75,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
 
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbNit10.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("CONVENIOS");
 
@@ -87,18 +92,18 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon1.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon1.setText("Nit:");
 
-        lbRazon4.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon4.setText("Convenio:");
 
         txtDato2.setEditable(false);
 
         btnBuscTerceros.setBackground(new java.awt.Color(247, 196, 69));
-        btnBuscTerceros.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscTerceros.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscTerceros.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/cliente.png"))); // NOI18N
+        btnBuscTerceros.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/cliente.png"))); // NOI18N
         btnBuscTerceros.setText("CLIENTES      ");
         btnBuscTerceros.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscTerceros.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -109,7 +114,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             }
         });
 
-        lbRazon2.setFont(new java.awt.Font("Bell MT", 1, 16)); // NOI18N
+        lbRazon2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbRazon2.setText("Razon social:");
 
         txtRazon.setEditable(false);
@@ -123,7 +128,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Calibri", 1, 13)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         jLabel1.setText("Los porcentajes podran ser modificados, solo despues de guardar el convenio.");
 
         javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
@@ -178,9 +183,9 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         btnActualizar1.setBackground(new java.awt.Color(0, 0, 0));
-        btnActualizar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnActualizar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnActualizar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnActualizar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/actualizar.png"))); // NOI18N
+        btnActualizar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/actualizar.png"))); // NOI18N
         btnActualizar1.setText("MODIFICAR  ");
         btnActualizar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnActualizar1.setEnabled(false);
@@ -193,9 +198,9 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         });
 
         btnGuardar1.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar1.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar1.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar1.setText("GUARDAR       ");
         btnGuardar1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -212,9 +217,9 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         });
 
         btnBuscar.setBackground(new java.awt.Color(204, 102, 255));
-        btnBuscar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnBuscar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
-        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar.png"))); // NOI18N
+        btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/buscar.png"))); // NOI18N
         btnBuscar.setText("BUSCAR        ");
         btnBuscar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBuscar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -226,9 +231,9 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         });
 
         btnNuevo.setBackground(new java.awt.Color(255, 204, 51));
-        btnNuevo.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnNuevo.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/nuevo.png"))); // NOI18N
+        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/nuevo.png"))); // NOI18N
         btnNuevo.setText("NUEVO         ");
         btnNuevo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnNuevo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -247,11 +252,11 @@ public class infEmpresas extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnBuscar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnGuardar1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnActualizar1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnActualizar1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -361,7 +366,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
                 ModeloContacto nodoDos = instancias.getSql().getDatosTercero(txtId.getText());
 
                 if (nodoDos.getId() == null) {
-                    metodos.msgAdvertencia(this, "El Cliente no existe");
+                    ControladorAlertas.alert("El Cliente no existe");
                 } else {
                     txtRazon.setText(nodoDos.getNombre());
                 }
@@ -387,21 +392,21 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         }
 
         if (txtRazon.getText().equals("")) {
-            metodos.msgAdvertencia(this, "Cargue un cliente valido");
+            ControladorAlertas.alert("Cargue un cliente valido");
             ventanaTerceros("");
             return;
         } else if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             try {
                 ndEps nodo = instancias.getSql().getDatosEps(txtId.getText());
                 if (nodo.getId() != null) {
-                    metodos.msgError(this, "La empresa ya existe");
+                    ControladorAlertas.alertFail("La empresa ya existe");
                     txtId.requestFocus();
                     return;
                 }
@@ -411,20 +416,20 @@ public class infEmpresas extends javax.swing.JInternalFrame {
 
                 nodo = metodos.llenarEps(vector);
                 if (!instancias.getSql().agregarEps(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al guardar La empresa");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar La empresa");
                     return;
                 }
 
                 //CAMBIAR CONSECUTIVO INGRESO
                 if (!sql.aumentarConsecutivo("CONVENIO", Integer.parseInt((String) sql.getNumConsecutivo("CONVENIO")[0]) + 1)) {
-                    metodos.msgError(this, "Hubo un problema al guardar en el consecutivo del ingreso");
+                    ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo del ingreso");
                 }
 
-                metodos.msgExito(this, "Empresa registrado con éxito");
+                ControladorAlertas.alertSuccess("Empresa registrado con éxito");
 
                 btnNuevoActionPerformed(evt);
             } catch (Exception e) {
-                metodos.msgError(this, "Hubo un problema al guardar La empresa");
+                ControladorAlertas.alertFail("Hubo un problema al guardar La empresa");
             }
         }
     }//GEN-LAST:event_btnGuardar1ActionPerformed
@@ -439,12 +444,12 @@ public class infEmpresas extends javax.swing.JInternalFrame {
         Object[] campos2 = {""};
         String faltantes2 = metodos.camposVacios(campos2);
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         } else if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             try {
 
@@ -453,7 +458,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
 
                 ndEps nodo = metodos.llenarEps(vector);
                 if (!instancias.getSql().modificarEps(nodo)) {
-                    metodos.msgError(this, "Hubo un problema al modificar La empresa");
+                    ControladorAlertas.alertFail("Hubo un problema al modificar La empresa");
                     return;
                 }
 
@@ -469,16 +474,16 @@ public class infEmpresas extends javax.swing.JInternalFrame {
                         modelo.setValueAt("0", i, 3);
                     }
 
-                    if (!instancias.getSql().modificarLista(modelo.getValueAt(i, 0).toString(), txtDato2.getText(), big.getMoneda(modelo.getValueAt(i, 3).toString()).toString())) {
-                        metodos.msgError(this, "Hubo un error al modificar el porcentaje de " + modelo.getValueAt(i, 1).toString());
+                    if (!daoListaPrecio.modificarPrecioLista(modelo.getValueAt(i, 0).toString(), txtDato2.getText(), big.getMoneda(modelo.getValueAt(i, 3).toString()).toString())) {
+                        ControladorAlertas.alertFail("Hubo un error al modificar el porcentaje de " + modelo.getValueAt(i, 1).toString());
                     }
                 }
 
-                metodos.msgExito(this, "Eempresa modificado con éxito");
+                ControladorAlertas.alertSuccess("Eempresa modificado con éxito");
 
                 btnNuevoActionPerformed(evt);
             } catch (Exception e) {
-                metodos.msgError(this, "Hubo un problema al modificar La empresa");
+                ControladorAlertas.alertFail("Hubo un problema al modificar La empresa");
             }
         }
     }//GEN-LAST:event_btnActualizar1ActionPerformed
@@ -568,7 +573,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             btnGuardar1.setEnabled(false);
             txtId.setEditable(false);
 
-            int x = metodos.msgPregunta(this, "Cargar los porcentajes de convenio igual a porcentajes originales\nNota: Recomendable primera vez");
+            boolean x = ControladorAlertas.option("Cargar los porcentajes de convenio igual a porcentajes originales\nNota: Recomendable primera vez");
 
             tblProductos.setModel(instancias.getSql().getPorcentajesConvenio(nodo.getDato2()));
             modelo = (DefaultTableModel) tblProductos.getModel();
@@ -583,7 +588,7 @@ public class infEmpresas extends javax.swing.JInternalFrame {
                     modelo.setValueAt("0", i, 2);
                 }
 
-                if (x == 0) {
+                if (x) {
                     modelo.setValueAt(modelo.getValueAt(i, 2), i, 3);
                 } else {
                     try {
@@ -598,11 +603,11 @@ public class infEmpresas extends javax.swing.JInternalFrame {
             return;
         }
 
-        metodos.msgError(this, "La empresa no existe");
+        ControladorAlertas.alertFail("La empresa no existe");
     }
 
     public void ventanaTerceros(String nit) {
-        buscClientes buscar = new buscClientes(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
+        VistaBuscadorContactos buscar = new VistaBuscadorContactos(instancias.getMenu(), rootPaneCheckingEnabled, false, null, "");
         buscar.setLocationRelativeTo(null);
         instancias.setBusClientes(buscar);
         instancias.setCampoActual(txtId);

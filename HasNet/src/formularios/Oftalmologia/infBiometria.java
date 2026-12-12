@@ -1,10 +1,13 @@
 package formularios.Oftalmologia;
 
+import Controlador.Alertas.ControladorAlertas;
+
+import Impresiones.ImpresionesOftalmologia.GeneradorReporteOftalmologia;
 import clases.Instancias;
 import clases.Oftalmologia.ndBiometria;
 import Utilidades.BaseDatos.SQL;
 import clases.metodosGenerales;
-import Modelo.Terceros.ModeloContacto;
+import Modelo.Contactos.ModeloContacto;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyVetoException;
@@ -114,17 +117,17 @@ public class infBiometria extends javax.swing.JInternalFrame {
         pnlFormulario.setBackground(new java.awt.Color(255, 255, 255));
         pnlFormulario.setToolTipText("");
 
-        lbNit10.setFont(new java.awt.Font("Century Gothic", 1, 36)); // NOI18N
+        lbNit10.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lbNit10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit10.setText("BIOMETRIA");
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbDireccion40.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion40.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion40.setText("Nombre:");
 
-        lbDireccion23.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion23.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion23.setText("Medellín,");
 
         txtDia.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -138,7 +141,7 @@ public class infBiometria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion41.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion41.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion41.setText("Cedula:");
 
         txtCedula.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -157,21 +160,21 @@ public class infBiometria extends javax.swing.JInternalFrame {
             }
         });
 
-        lbDireccion42.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion42.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion42.setText("de");
 
         txtMes.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtMes.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtMes.setEnabled(false);
 
-        lbDireccion43.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbDireccion43.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbDireccion43.setText("del");
 
         txtAno.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtAno.setEnabled(false);
 
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/anterior_1.png"))); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/anterior_1.png"))); // NOI18N
         jLabel9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel9.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -179,7 +182,7 @@ public class infBiometria extends javax.swing.JInternalFrame {
             }
         });
 
-        jLabel11.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel11.setText("Volver");
         jLabel11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -256,49 +259,49 @@ public class infBiometria extends javax.swing.JInternalFrame {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        lbRazon36.setFont(new java.awt.Font("Bell MT", 0, 36)); // NOI18N
+        lbRazon36.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         lbRazon36.setText("K");
 
         txtOD.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon40.setFont(new java.awt.Font("Bell MT", 0, 14)); // NOI18N
+        lbRazon40.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbRazon40.setText("H:");
 
-        lbRazon50.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon50.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon50.setText("OD:");
 
         txtOI.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon46.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon46.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon46.setText("O.I.");
 
         txtLongitudAxial.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon53.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon53.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon53.setText("O.I.");
 
-        lbRazon52.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon52.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon52.setText("OD");
 
         txtH.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon62.setFont(new java.awt.Font("Bell MT", 0, 16)); // NOI18N
+        lbRazon62.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbRazon62.setText("LONGITUD AXIAL:");
 
-        lbRazon41.setFont(new java.awt.Font("Bell MT", 0, 14)); // NOI18N
+        lbRazon41.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbRazon41.setText("V:");
 
         txtV.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon37.setFont(new java.awt.Font("Bell MT", 0, 36)); // NOI18N
+        lbRazon37.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         lbRazon37.setText("K");
 
-        lbRazon43.setFont(new java.awt.Font("Bell MT", 0, 14)); // NOI18N
+        lbRazon43.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbRazon43.setText("H:");
 
         txtH1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
 
-        lbRazon44.setFont(new java.awt.Font("Bell MT", 0, 14)); // NOI18N
+        lbRazon44.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbRazon44.setText("V:");
 
         txtV1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
@@ -581,9 +584,9 @@ public class infBiometria extends javax.swing.JInternalFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         btnGuardar2.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar2.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar2.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/imprimir.png"))); // NOI18N
+        btnGuardar2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/imprimir.png"))); // NOI18N
         btnGuardar2.setText("REIMPRIMIR");
         btnGuardar2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar2.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -595,9 +598,9 @@ public class infBiometria extends javax.swing.JInternalFrame {
         });
 
         btnGuardar.setBackground(new java.awt.Color(0, 153, 153));
-        btnGuardar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/guardar.png"))); // NOI18N
         btnGuardar.setText("GUARDAR ");
         btnGuardar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGuardar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -609,9 +612,9 @@ public class infBiometria extends javax.swing.JInternalFrame {
         });
 
         btnLimpiar.setBackground(new java.awt.Color(102, 102, 255));
-        btnLimpiar.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
+        btnLimpiar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
-        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/limpiar.png"))); // NOI18N
+        btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comun/limpiar.png"))); // NOI18N
         btnLimpiar.setText("LIMPIAR  ");
         btnLimpiar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnLimpiar.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
@@ -705,15 +708,15 @@ public class infBiometria extends javax.swing.JInternalFrame {
         String faltantes2 = metodos.camposVacios(campos2);
 
         if (!faltantes.equals("")) {
-            metodos.msgAdvertencia(this, "No puede continuar, faltan los siguientes campos: " + faltantes);
+            ControladorAlertas.alert("No puede continuar, faltan los siguientes campos: " + faltantes);
             return;
         }
 
         if (!faltantes2.equals("")) {
-            metodos.msgAdvertencia(this, "Faltan los siguientes campos: " + faltantes2);
+            ControladorAlertas.alert("Faltan los siguientes campos: " + faltantes2);
         }
 
-        if (metodos.msgPregunta(this, "¿Desea continuar?") == 0) {
+        if (ControladorAlertas.option("¿Desea continuar?")) {
 
             int i = 0;
 
@@ -731,22 +734,22 @@ public class infBiometria extends javax.swing.JInternalFrame {
             ndBiometria nodo = metodos.llenarBiometria(vector);
 
             if (!instancias.getSql().agregarBiometria(nodo)) {
-                metodos.msgError(this, "Hubo un problema al guardar la biometria");
+                ControladorAlertas.alertFail("Hubo un problema al guardar la biometria");
                 return;
             }
 
             i++;
 
             if (!instancias.getSql().aumentarConsecutivo("BIOMETRIA", Integer.parseInt((String) instancias.getSql().getNumConsecutivo("BIOMETRIA")[0]) + 1)) {
-                metodos.msgError(this, "Hubo un problema al guardar en el consecutivo de la biometria");
+                ControladorAlertas.alertFail("Hubo un problema al guardar en el consecutivo de la biometria");
                 return;
             }
 
             if (i > 0) {
-                metodos.msgExito(this, "Biometria guardada con exito");
+                ControladorAlertas.alertSuccess("Biometria guardada con exito");
             }
 
-            instancias.getReporte().ver_Biometria(txt1.getText(), txt2.getText(), txt3.getText(), txt4.getText(),
+            new GeneradorReporteOftalmologia(instancias).ver_Biometria(txt1.getText(), txt2.getText(), txt3.getText(), txt4.getText(),
                     txt5.getText(), txt6.getText(), txt7.getText(), txt8.getText(), txt9.getText(), txt10.getText(),
                     txt11.getText(), txt12.getText(), txt13.getText(), txt14.getText(), txt15.getText(), "",
                     "", "", "", "", "", "", "", "", "", "", "", "", "", "", conse, false);
@@ -765,7 +768,7 @@ public class infBiometria extends javax.swing.JInternalFrame {
 
         ndBiometria bio = instancias.getSql().getDatosBiometria(consecutivo);
 
-        instancias.getReporte().ver_Biometria(bio.getT1(), bio.getT2(), bio.getT3(), bio.getT4(), bio.getT5(), bio.getT6(),
+        new GeneradorReporteOftalmologia(instancias).ver_Biometria(bio.getT1(), bio.getT2(), bio.getT3(), bio.getT4(), bio.getT5(), bio.getT6(),
                 bio.getT7(), bio.getT8(), bio.getT9(), bio.getT10(), bio.getT11(), bio.getT12(), bio.getT13(), bio.getT14(),
                 bio.getT15(), bio.getT16(), bio.getT17(), bio.getT18(), bio.getT19(), bio.getT20(), bio.getT21(), bio.getT22(),
                 bio.getT23(), bio.getT24(), bio.getT25(), bio.getT26(), bio.getT27(), bio.getT28(), bio.getT29(),

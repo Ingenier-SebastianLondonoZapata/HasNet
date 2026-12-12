@@ -1,5 +1,7 @@
 package configuracion;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.metodosGenerales;
 import java.awt.event.ActionEvent;
@@ -55,7 +57,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         jLabel7 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblPendientes = new javax.swing.JTable();
+        tblPendientes = new Vista.Estilos.Componentes.TablaEstilo();
         jPanel1 = new javax.swing.JPanel();
         btnAceptar = new javax.swing.JButton();
         btnRechazar = new javax.swing.JButton();
@@ -78,7 +80,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("X");
         jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -90,7 +92,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
 
-        tblPendientes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblPendientes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblPendientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -108,7 +110,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
             }
         });
         tblPendientes.setInheritsPopupMenu(true);
-        tblPendientes.setRowHeight(22);
+        tblPendientes.setRowHeight(28);
         tblPendientes.getTableHeader().setReorderingAllowed(false);
         tblPendientes.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -128,12 +130,12 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
             tblPendientes.getColumnModel().getColumn(1).setMinWidth(50);
             tblPendientes.getColumnModel().getColumn(1).setPreferredWidth(85);
             tblPendientes.getColumnModel().getColumn(1).setMaxWidth(100);
-            tblPendientes.getColumnModel().getColumn(2).setMinWidth(30);
-            tblPendientes.getColumnModel().getColumn(2).setPreferredWidth(40);
+            tblPendientes.getColumnModel().getColumn(2).setMinWidth(56);
+            tblPendientes.getColumnModel().getColumn(2).setPreferredWidth(60);
             tblPendientes.getColumnModel().getColumn(2).setMaxWidth(60);
-            tblPendientes.getColumnModel().getColumn(4).setMinWidth(55);
-            tblPendientes.getColumnModel().getColumn(4).setPreferredWidth(55);
-            tblPendientes.getColumnModel().getColumn(4).setMaxWidth(55);
+            tblPendientes.getColumnModel().getColumn(4).setMinWidth(70);
+            tblPendientes.getColumnModel().getColumn(4).setPreferredWidth(70);
+            tblPendientes.getColumnModel().getColumn(4).setMaxWidth(70);
             tblPendientes.getColumnModel().getColumn(5).setMinWidth(0);
             tblPendientes.getColumnModel().getColumn(5).setPreferredWidth(0);
             tblPendientes.getColumnModel().getColumn(5).setMaxWidth(0);
@@ -146,10 +148,10 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         }
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
 
         btnAceptar.setBackground(new java.awt.Color(0, 204, 102));
-        btnAceptar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnAceptar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnAceptar.setText("ACEPTAR");
         btnAceptar.setBorder(null);
         btnAceptar.setEnabled(false);
@@ -160,7 +162,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         });
 
         btnRechazar.setBackground(new java.awt.Color(255, 153, 153));
-        btnRechazar.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        btnRechazar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         btnRechazar.setText("RECHAZAR");
         btnRechazar.setBorder(null);
         btnRechazar.setEnabled(false);
@@ -170,18 +172,18 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
             }
         });
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel2.setText("HORA DE LA SOLICITUD:");
 
-        txtHora.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtHora.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtHora.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtHora.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtHora.setEnabled(false);
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel3.setText("TIPO:");
 
-        txtTipo.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtTipo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtTipo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTipo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTipo.setEnabled(false);
@@ -191,25 +193,25 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel4.setText("NOTA:");
 
         txtNota.setColumns(20);
-        txtNota.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNota.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNota.setRows(3);
         txtNota.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNota.setEnabled(false);
         jScrollPane1.setViewportView(txtNota);
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel5.setText("USUARIO:");
 
-        txtUsuario.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtUsuario.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtUsuario.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtUsuario.setEnabled(false);
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 1)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 1)); // NOI18N
         txtId.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtId.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtId.setEnabled(false);
@@ -243,7 +245,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btnRechazar, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -294,7 +296,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 36)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 36)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("NUEVA SOLICITUD");
 
@@ -370,7 +372,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         txtId.setText("");
         btnAceptar.setEnabled(false);
         btnRechazar.setEnabled(false);
-        metodos.msgExito(null, "Solicitud rechazada con exito.");
+        ControladorAlertas.alertSuccess("Solicitud rechazada con exito.");
         instancias.getMenu().actualizarPermisos(0, true, false);
         this.dispose();
     }//GEN-LAST:event_btnRechazarActionPerformed
@@ -384,7 +386,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
         txtId.setText("");
         btnAceptar.setEnabled(false);
         btnRechazar.setEnabled(false);
-        metodos.msgExito(null, "Solicitud aceptada con exito.");
+        ControladorAlertas.alertSuccess("Solicitud aceptada con exito.");
         instancias.getMenu().actualizarPermisos(0, true, false);
         this.dispose();
     }//GEN-LAST:event_btnAceptarActionPerformed
@@ -412,7 +414,7 @@ public class dlgAlertaPermiso extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable tblPendientes;
+    private Vista.Estilos.Componentes.TablaEstilo tblPendientes;
     private javax.swing.JTextField txtHora;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextArea txtNota;

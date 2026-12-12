@@ -1,6 +1,7 @@
 package formularios.Veterinario;
 
 import formularios.Agenda.*;
+import Utilidades.DatosMaestra;
 import clases.Instancias;
 import Utilidades.BaseDatos.SQL;
 import clases.metodosGenerales;
@@ -21,11 +22,10 @@ public class buscHoraHospitalizacion extends javax.swing.JDialog {
     TableRowSorter modeloOrdenado;
     Instancias instancias;
 
-    Object[] datos = null;
-
     public buscHoraHospitalizacion(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste);
 
         instancias = Instancias.getInstancias();
 
@@ -35,7 +35,6 @@ public class buscHoraHospitalizacion extends javax.swing.JDialog {
     }
 
     public void consultarMaestros() {
-        datos = instancias.getSql().getDatosMaestra();
     }
 
     private ActionListener accion(final String opc, final JDialog ventana) {
@@ -66,7 +65,7 @@ public class buscHoraHospitalizacion extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("HORAS");
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -224,16 +223,16 @@ public class buscHoraHospitalizacion extends javax.swing.JDialog {
         int intervalo = 10;
         int contador = 0;
 
-        if (datos[92] != null) {
-            horaIni = Integer.parseInt(datos[92].toString());
+        if (!DatosMaestra.getHoraInicioHospitalizacion().isEmpty()) {
+            horaIni = Integer.parseInt(DatosMaestra.getHoraInicioHospitalizacion());
         }
 
-        if (datos[93] != null) {
-            horaFin = Integer.parseInt(datos[93].toString());
+        if (!DatosMaestra.getHoraFinHospitalizacion().isEmpty()) {
+            horaFin = Integer.parseInt(DatosMaestra.getHoraFinHospitalizacion());
         }
 
-        if (datos[94] != null) {
-            intervalo = Integer.parseInt(datos[94].toString());
+        if (!DatosMaestra.getIntervaloHospitalizacion().isEmpty()) {
+            intervalo = Integer.parseInt(DatosMaestra.getIntervaloHospitalizacion());
         }
 
         modelo = (DefaultTableModel) tblRegistros.getModel();

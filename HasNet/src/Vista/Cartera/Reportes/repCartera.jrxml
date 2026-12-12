@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="repCartera" language="java" whenNoDataType="NoDataSection" pageWidth="1020" pageHeight="612" orientation="Landscape" columnWidth="1000" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10">
+	<style name="celda" fontName="Arial" fontSize="8">
+		<box leftPadding="3" rightPadding="3">
+			<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+			<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+			<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+			<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+		</box>
+	</style>
+	<style name="encabezado" style="celda" mode="Opaque" backcolor="#E8EEF7" hAlign="Center" vAlign="Middle" isBold="true"/>
+	<style name="total" style="celda" mode="Opaque" backcolor="#F2F2F2" hAlign="Right" vAlign="Middle" isBold="true"/>
+	<style name="estado" style="celda" vAlign="Middle">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{diasVencida} != null && $F{diasVencida}.intValue() > 0]]></conditionExpression>
+			<style forecolor="#C0392B" isBold="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{diasVencida} != null && $F{diasVencida}.intValue() == 0]]></conditionExpression>
+			<style forecolor="#D35400" isBold="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{diasVencida} != null && $F{diasVencida}.intValue() < 0]]></conditionExpression>
+			<style forecolor="#1E8449"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="origen" class="java.lang.String"/>
+	<parameter name="total" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="titulo" class="java.lang.String">
+		<defaultValueExpression><![CDATA["REPORTE DE CARTERA"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="encabezado" class="java.lang.String"/>
+	<parameter name="etiquetaVendedor" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Vendedor"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="conseManual" class="java.lang.String"/>
+	<parameter name="simbolo" class="java.lang.String">
+		<defaultValueExpression><![CDATA["$"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cadenaDecimales" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="patronMoneda" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></defaultValueExpression>
+	</parameter>
+	<queryString><![CDATA[SELECT documento, turno, cliente, nit, nombre, telefono, ciudad, direccion, vendedor, terminal, fechaFactura, vencimiento, valor, abonado, saldo, diasVencida FROM $P!{origen} $P!{total} ORDER BY nombre, cliente, vencimiento, documento]]></queryString>
+	<field name="documento" class="java.lang.String"/>
+	<field name="turno" class="java.lang.String"/>
+	<field name="cliente" class="java.lang.String"/>
+	<field name="nit" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="telefono" class="java.lang.String"/>
+	<field name="ciudad" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="vendedor" class="java.lang.String"/>
+	<field name="terminal" class="java.lang.String"/>
+	<field name="fechaFactura" class="java.util.Date"/>
+	<field name="vencimiento" class="java.util.Date"/>
+	<field name="valor" class="java.math.BigDecimal"/>
+	<field name="abonado" class="java.math.BigDecimal"/>
+	<field name="saldo" class="java.math.BigDecimal"/>
+	<field name="diasVencida" class="java.lang.Number"/>
+	<variable name="dias" class="java.lang.Integer">
+		<variableExpression><![CDATA[$F{diasVencida} == null ? Integer.valueOf(0) : Integer.valueOf($F{diasVencida}.intValue())]]></variableExpression>
+	</variable>
+	<variable name="valorCliente" class="java.math.BigDecimal" resetType="Group" resetGroup="cliente" calculation="Sum">
+		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
+	</variable>
+	<variable name="abonadoCliente" class="java.math.BigDecimal" resetType="Group" resetGroup="cliente" calculation="Sum">
+		<variableExpression><![CDATA[$F{abonado}]]></variableExpression>
+	</variable>
+	<variable name="saldoCliente" class="java.math.BigDecimal" resetType="Group" resetGroup="cliente" calculation="Sum">
+		<variableExpression><![CDATA[$F{saldo}]]></variableExpression>
+	</variable>
+	<variable name="vencidoCliente" class="java.math.BigDecimal" resetType="Group" resetGroup="cliente" calculation="Sum">
+		<variableExpression><![CDATA[$V{dias}.intValue() > 0 ? $F{saldo} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="valorTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
+	</variable>
+	<variable name="abonadoTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{abonado}]]></variableExpression>
+	</variable>
+	<variable name="saldoTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{saldo}]]></variableExpression>
+	</variable>
+	<variable name="clientes" class="java.lang.Integer" incrementType="Group" incrementGroup="cliente" calculation="Count">
+		<variableExpression><![CDATA[$F{cliente}]]></variableExpression>
+	</variable>
+	<variable name="porVencer" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{dias}.intValue() <= 0 ? $F{saldo} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vencida30" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{dias}.intValue() >= 1 && $V{dias}.intValue() <= 30 ? $F{saldo} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vencida60" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{dias}.intValue() >= 31 && $V{dias}.intValue() <= 60 ? $F{saldo} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vencida90" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{dias}.intValue() >= 61 && $V{dias}.intValue() <= 90 ? $F{saldo} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vencidaMas90" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$V{dias}.intValue() > 90 ? $F{saldo} : java.math.BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<group name="cliente" minHeightToStartNewPage="60">
+		<groupExpression><![CDATA[$F{cliente}]]></groupExpression>
+		<groupHeader>
+			<band height="34" splitType="Prevent">
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="0" y="4" width="1000" height="16" backcolor="#E8EEF7"/>
+					<box leftPadding="4" rightPadding="4">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="9" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[($F{nit} == null || $F{nit}.trim().isEmpty() || "0".equals($F{nit}.trim()) ? "" : $F{nit}.trim() + " - ") + ($F{nombre} == null ? "" : $F{nombre}.trim())]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="0" y="20" width="1000" height="14" forecolor="#5F6B77" backcolor="#E8EEF7"/>
+					<box leftPadding="4" rightPadding="4">
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[(($F{telefono} == null || $F{telefono}.trim().isEmpty() || "0".equals($F{telefono}.trim()) ? "" : "Tel: " + $F{telefono}.trim() + "     ")
++ ($F{ciudad} == null || $F{ciudad}.trim().isEmpty() ? "" : $F{ciudad}.trim() + "     ")
++ ($F{direccion} == null || $F{direccion}.trim().isEmpty() ? "" : $F{direccion}.trim())).trim()]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="22">
+				<textField isBlankWhenNull="true">
+					<reportElement style="celda" x="0" y="0" width="445" height="16"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vencidoCliente}.signum() > 0 ? "Vencido: " + new java.text.DecimalFormat($P{patronMoneda}).format($V{vencidoCliente}) : ""]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement style="celda" x="445" y="0" width="265" height="16"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Saldo del cliente (" + $V{cliente_COUNT} + ($V{cliente_COUNT}.intValue() == 1 ? " documento)" : " documentos)")]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement style="celda" x="710" y="0" width="95" height="16"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{valorCliente}]]></textFieldExpression>
+					<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement style="celda" x="805" y="0" width="95" height="16"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{abonadoCliente}]]></textFieldExpression>
+					<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement style="celda" x="900" y="0" width="100" height="16"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{saldoCliente}]]></textFieldExpression>
+					<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<title>
+		<band height="40" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="1000" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{titulo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="22" width="1000" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{encabezado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="18">
+			<staticText>
+				<reportElement style="encabezado" x="0" y="0" width="140" height="18"/>
+				<text>Documento</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="140" y="0" width="70" height="18"/>
+				<text>Fecha</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="210" y="0" width="70" height="18"/>
+				<text>Vence</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="280" y="0" width="70" height="18"/>
+				<text>D&#237;as vencida</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="350" y="0" width="95" height="18"/>
+				<text>Estado</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="encabezado" x="445" y="0" width="190" height="18"/>
+				<textFieldExpression><![CDATA[$P{etiquetaVendedor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="encabezado" x="635" y="0" width="75" height="18"/>
+				<text>Terminal</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="710" y="0" width="95" height="18"/>
+				<text>Valor</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="805" y="0" width="95" height="18"/>
+				<text>Abonado</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="900" y="0" width="100" height="18"/>
+				<text>Saldo</text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="0" y="0" width="140" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{documento} + ("SI".equals($P{conseManual}) && $F{turno} != null && !$F{turno}.trim().isEmpty() && !"0".equals($F{turno}.trim()) ? " (" + $F{turno}.trim() + ")" : "")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="140" y="0" width="70" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fechaFactura}]]></textFieldExpression>
+				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="210" y="0" width="70" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{vencimiento}]]></textFieldExpression>
+				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="estado" stretchType="RelativeToTallestObject" x="280" y="0" width="70" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{dias}.intValue() > 0 ? $V{dias} : null]]></textFieldExpression>
+				<patternExpression><![CDATA["#,##0"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="estado" stretchType="RelativeToTallestObject" x="350" y="0" width="95" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{dias}.intValue() > 0 ? "VENCIDA" : ($V{dias}.intValue() == 0 ? "VENCE HOY" : "POR VENCER")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="445" y="0" width="190" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{vendedor}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="635" y="0" width="75" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{terminal}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="710" y="0" width="95" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="805" y="0" width="95" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{abonado} == null || $F{abonado}.signum() == 0 ? null : $F{abonado}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" stretchType="RelativeToTallestObject" x="900" y="0" width="100" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{saldo}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="14">
+			<textField isBlankWhenNull="true">
+				<reportElement x="840" y="0" width="160" height="14">
+					<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{IS_IGNORE_PAGINATION})]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["P" + (char) 225 + "gina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="146" splitType="Prevent">
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="0" y="0" width="710" height="17"/>
+				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + ($V{REPORT_COUNT}.intValue() == 1 ? " documento de " : " documentos de ") + $V{clientes} + ($V{clientes}.intValue() == 1 ? " cliente)" : " clientes)")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="710" y="0" width="95" height="17"/>
+				<textFieldExpression><![CDATA[$V{valorTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="805" y="0" width="95" height="17"/>
+				<textFieldExpression><![CDATA[$V{abonadoTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="900" y="0" width="100" height="17"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="encabezado" x="0" y="30" width="170" height="16"/>
+				<textElement textAlignment="Left"/>
+				<text>EDADES DE CARTERA</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="170" y="30" width="100" height="16"/>
+				<text>Saldo</text>
+			</staticText>
+			<staticText>
+				<reportElement style="encabezado" x="270" y="30" width="60" height="16"/>
+				<text>%</text>
+			</staticText>
+			<staticText>
+				<reportElement style="celda" x="0" y="46" width="170" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<text>Por vencer (incluye hoy)</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="170" y="46" width="100" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{porVencer}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="270" y="46" width="60" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal} == null || $V{saldoTotal}.signum() == 0 ? null : $V{porVencer}.multiply(new java.math.BigDecimal(100)).divide($V{saldoTotal}, 1, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+				<patternExpression><![CDATA["0.0'%'"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="celda" x="0" y="61" width="170" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<text>Vencida de 1 a 30 d&#237;as</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="170" y="61" width="100" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{vencida30}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="270" y="61" width="60" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal} == null || $V{saldoTotal}.signum() == 0 ? null : $V{vencida30}.multiply(new java.math.BigDecimal(100)).divide($V{saldoTotal}, 1, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+				<patternExpression><![CDATA["0.0'%'"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="celda" x="0" y="76" width="170" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<text>Vencida de 31 a 60 d&#237;as</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="170" y="76" width="100" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{vencida60}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="270" y="76" width="60" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal} == null || $V{saldoTotal}.signum() == 0 ? null : $V{vencida60}.multiply(new java.math.BigDecimal(100)).divide($V{saldoTotal}, 1, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+				<patternExpression><![CDATA["0.0'%'"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="celda" x="0" y="91" width="170" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<text>Vencida de 61 a 90 d&#237;as</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="170" y="91" width="100" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{vencida90}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="270" y="91" width="60" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal} == null || $V{saldoTotal}.signum() == 0 ? null : $V{vencida90}.multiply(new java.math.BigDecimal(100)).divide($V{saldoTotal}, 1, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+				<patternExpression><![CDATA["0.0'%'"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="celda" x="0" y="106" width="170" height="15"/>
+				<textElement verticalAlignment="Middle"/>
+				<text>Vencida m&#225;s de 90 d&#237;as</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="170" y="106" width="100" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{vencidaMas90}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="270" y="106" width="60" height="15"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal} == null || $V{saldoTotal}.signum() == 0 ? null : $V{vencidaMas90}.multiply(new java.math.BigDecimal(100)).divide($V{saldoTotal}, 1, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+				<patternExpression><![CDATA["0.0'%'"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="total" x="0" y="121" width="170" height="16"/>
+				<textElement textAlignment="Left"/>
+				<text>TOTAL SALDO</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement style="total" x="170" y="121" width="100" height="16"/>
+				<textFieldExpression><![CDATA[$V{saldoTotal}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{patronMoneda}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement style="total" x="270" y="121" width="60" height="16"/>
+				<text>100%</text>
+			</staticText>
+		</band>
+	</summary>
+	<noData>
+		<band height="60">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="1000" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{titulo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="22" width="1000" height="14"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{encabezado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="40" width="1000" height="16"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text>No se encontraron cuentas pendientes con los filtros seleccionados</text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>

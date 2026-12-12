@@ -22,8 +22,9 @@ public class Option extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
 
+        AjustadorTextoAlerta.ajustarCompleto(lbAsk, ask, 560, 54, 18);
+        pack();
         this.setLocationRelativeTo(null);
-        lbAsk.setText(ask);
     }
 
     /**
@@ -38,14 +39,14 @@ public class Option extends javax.swing.JDialog {
         jPanel1 = new javax.swing.JPanel();
         lbAsk = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        btnAcept = new javax.swing.JButton();
-        btnReject = new javax.swing.JButton();
+        btnAcept = new Vista.Estilos.Componentes.BotonAccion();
+        btnReject = new Vista.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(52, 152, 219), 2));
         jPanel1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 jPanel1KeyReleased(evt);
@@ -53,22 +54,19 @@ public class Option extends javax.swing.JDialog {
         });
 
         lbAsk.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
+        lbAsk.setForeground(new java.awt.Color(44, 62, 80));
         lbAsk.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbAsk.setText("¿Ask?");
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-
-        btnAcept.setBackground(new java.awt.Color(131, 225, 71));
-        btnAcept.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnAcept.setVariante("PRIMARIO");
         btnAcept.setText("SI");
         btnAcept.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAceptActionPerformed(evt);
             }
         });
-
-        btnReject.setBackground(new java.awt.Color(255, 153, 153));
-        btnReject.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnReject.setVariante("SECUNDARIO");
         btnReject.setText("NO");
         btnReject.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -112,7 +110,7 @@ public class Option extends javax.swing.JDialog {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(31, 31, 31)
-                .addComponent(lbAsk, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbAsk)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(37, Short.MAX_VALUE))
@@ -192,8 +190,8 @@ public class Option extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAcept;
-    private javax.swing.JButton btnReject;
+    private Vista.Estilos.Componentes.BotonAccion btnAcept;
+    private Vista.Estilos.Componentes.BotonAccion btnReject;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lbAsk;

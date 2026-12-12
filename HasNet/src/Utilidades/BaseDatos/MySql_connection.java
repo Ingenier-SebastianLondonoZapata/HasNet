@@ -1,172 +1,174 @@
 package Utilidades.BaseDatos;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
+import Utilidades.Constantes;
 import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class MySql_connection {
 
+    private static final String PREFIJO = "local";
+
     private static Connection conexion;
     private static MySql_connection mysql_connection;
+    private static String baseDatosActual = Constantes.BASE_DATOS_PRINCIPAL;
+    private static final ThreadLocal<Connection> TRANSACCION = new ThreadLocal<>();
 
-    private final String nombreBaseDatos;
+    public interface OperacionTransaccional {
 
-    private MySql_connection(String nombreBaseDatos) {
-        this.nombreBaseDatos = nombreBaseDatos;
-        conectar();
+        void ejecutar() throws SQLException;
     }
 
-    public static MySql_connection getInstancia(String nombreBaseDatos) {
+    public static final class ConfirmacionInciertaException extends SQLException {
+
+        private ConfirmacionInciertaException(SQLException causa) {
+            super("No se pudo confirmar la transacción", causa);
+        }
+    }
+
+    private MySql_connection() {
+    }
+
+    public static synchronized MySql_connection getInstancia(String nombreBaseDatos) {
         if (mysql_connection == null) {
-            mysql_connection = new MySql_connection(nombreBaseDatos);
+            baseDatosActual = CredencialesBaseDatos.validarNombreBaseDatos(nombreBaseDatos);
+            mysql_connection = new MySql_connection();
+            mysql_connection.conectar();
         }
 
         return mysql_connection;
     }
 
-    public static MySql_connection getMySql_connection(String nombreBaseDatos, Boolean esDesdeMultiempresas) {
-        if (esDesdeMultiempresas) {
-            try {
-                desconectar();
-            } catch (SQLException ex) {
-                Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, null, ex);
-            }
-
-            mysql_connection = new MySql_connection(nombreBaseDatos);
-        } else {
-            if (mysql_connection == null) {
-                mysql_connection = new MySql_connection(nombreBaseDatos);
-            }
+    public static synchronized MySql_connection getMySql_connection(String nombreBaseDatos, Boolean esDesdeMultiempresas) {
+        if (Boolean.TRUE.equals(esDesdeMultiempresas)) {
+            cambiarBaseDatos(nombreBaseDatos);
+            return mysql_connection;
         }
+        return getInstancia(nombreBaseDatos);
+    }
 
-        return mysql_connection;
+    public static synchronized void cambiarBaseDatos(String nombreBaseDatos) {
+        String nueva = CredencialesBaseDatos.validarNombreBaseDatos(nombreBaseDatos);
+        if (mysql_connection != null && nueva.equalsIgnoreCase(baseDatosActual) && conexionAbierta()) {
+            return;
+        }
+        try {
+            desconectar();
+        } catch (SQLException ex) {
+            Logger.getLogger(MySql_connection.class.getName()).log(Level.WARNING, "No se pudo cerrar la conexión anterior", ex);
+        }
+        baseDatosActual = nueva;
+        if (mysql_connection == null) {
+            mysql_connection = new MySql_connection();
+        }
+        mysql_connection.conectar();
+    }
+
+    public static synchronized String getBaseDatosActual() {
+        return baseDatosActual;
+    }
+
+    private static boolean conexionAbierta() {
+        try {
+            return conexion != null && !conexion.isClosed();
+        } catch (SQLException ex) {
+            return false;
+        }
     }
 
     private void conectar() {
-        String rutaBaseDatos = leerArchivoPropiedades();
-        String sURL = "jdbc:mysql://" + rutaBaseDatos + ":3306/" + nombreBaseDatos;
+        try {
+            conexion = abrirConexion();
+        } catch (SQLException | IllegalStateException ex) {
+            Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, "No se pudo conectar a la base de datos " + baseDatosActual, ex);
+        }
+    }
 
+    private static Connection abrirConexion(String baseDatos) throws SQLException {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            conexion = DriverManager.getConnection(sURL, "click", "cl1ckP4$4yMzf");
-            System.out.println("Conexión a la base de datos exitosa");
-        } catch (ClassNotFoundException | SQLException ex) {
-            Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (ClassNotFoundException ex) {
+            throw new SQLException("No se encontró el driver de MySQL", ex);
+        }
+
+        String url = CredencialesBaseDatos.construirUrl(CredencialesBaseDatos.obtenerHostLocal(), PREFIJO, baseDatos, "");
+        return DriverManager.getConnection(url, CredencialesBaseDatos.propiedadesConexion(PREFIJO));
+    }
+
+    private Connection abrirConexion() throws SQLException {
+        return abrirConexion(baseDatosActual);
+    }
+
+    public void ejecutarEnTransaccion(OperacionTransaccional operacion) throws SQLException {
+        if (TRANSACCION.get() != null) {
+            throw new SQLException("Ya hay una transacción en curso");
+        }
+        Connection propia = crearConexionIndependiente();
+        boolean completada = false;
+        try {
+            propia.setAutoCommit(false);
+            TRANSACCION.set(propia);
+            operacion.ejecutar();
+            completada = true;
+            try {
+                propia.commit();
+            } catch (SQLException ex) {
+                throw new ConfirmacionInciertaException(ex);
+            }
+        } finally {
+            TRANSACCION.remove();
+            cerrarTransaccion(propia, completada);
+        }
+    }
+
+    private static void cerrarTransaccion(Connection propia, boolean completada) {
+        try {
+            if (!completada && !propia.isClosed()) {
+                propia.rollback();
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, "No se pudo revertir la transacción", ex);
+        }
+        try {
+            propia.close();
+        } catch (SQLException ex) {
+            Logger.getLogger(MySql_connection.class.getName()).log(Level.WARNING, "No se pudo cerrar la conexión de la transacción", ex);
         }
     }
 
     public Connection getConnection() {
-        try {
-            if (conexion == null || conexion.isClosed()) {
-                System.out.println("Reconectando a la base de datos...");
+        Connection enTransaccion = TRANSACCION.get();
+        if (enTransaccion != null) {
+            return enTransaccion;
+        }
+        synchronized (MySql_connection.class) {
+            if (!conexionAbierta()) {
                 conectar();
             }
-        } catch (SQLException ex) {
-            Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, null, ex);
-            conectar();
+            return conexion;
         }
-
-        return conexion;
     }
 
-    public static void desconectar() throws SQLException {
+    public Connection crearConexionIndependiente() throws SQLException {
+        try {
+            return abrirConexion();
+        } catch (IllegalStateException ex) {
+            throw new SQLException(ex.getMessage(), ex);
+        }
+    }
+
+    public static Connection crearConexionPrincipal() throws SQLException {
+        try {
+            return abrirConexion(Constantes.BASE_DATOS_PRINCIPAL);
+        } catch (IllegalStateException ex) {
+            throw new SQLException(ex.getMessage(), ex);
+        }
+    }
+
+    public static synchronized void desconectar() throws SQLException {
         if (conexion != null && !conexion.isClosed()) {
             conexion.close();
-            conexion = null;
         }
-    }
-
-    private static String leerArchivoPropiedades() {
-        String texto;
-        StringBuilder resultado = new StringBuilder();
-
-        try (BufferedReader contenido = new BufferedReader(new FileReader("C:\\Java.old\\Propiedades.txt"))) {
-            while ((texto = contenido.readLine()) != null) {
-                resultado.append(texto);
-            }
-        } catch (Exception e) {
-            System.out.println("Error al leer el archivo de propiedades " + e.getMessage());
-        }
-
-        return resultado.toString();
+        conexion = null;
     }
 }
-
-/*public class MySql_connection {
-
- private static Connection conexion = null;
- private static MySql_connection mysql_connection;
-
- public static MySql_connection getMySql_connection(String nombreBaseDatos, Boolean esDesdeMultiempresas) {
- if (esDesdeMultiempresas) {
- try {
- desconectar();
- } catch (SQLException ex) {
- Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, null, ex);
- }
-
- System.out.println("La base de datos utilizada: " + nombreBaseDatos);
- mysql_connection = new MySql_connection(nombreBaseDatos);
- } else {
- if (mysql_connection == null) {
- mysql_connection = new MySql_connection(nombreBaseDatos);
- }
- }
-
- return mysql_connection;
- }
-
- private MySql_connection(String nombreBaseDatos) {
- String rutaBaseDatos = leerArchivoPropiedades();
- String sURL = "jdbc:mysql://" + rutaBaseDatos + ":3306/" + nombreBaseDatos;
-
- try {
- Class.forName("com.mysql.cj.jdbc.Driver");
- conexion = DriverManager.getConnection(sURL, "click", "cl1ckP4$4yMzf");
- if (conexion != null) {
- System.out.println("Conexión a la base de datos exitosa");
- } else {
- System.out.println("No se pudo conectar a la base de datos");
- }
- } catch (ClassNotFoundException ex) {
- Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, null, ex);
- } catch (SQLException ex) {
- Logger.getLogger(MySql_connection.class.getName()).log(Level.SEVERE, null, ex);
- }
- }
-
- public Connection getConnection() {
- return conexion;
- }
-
- public static MySql_connection getInstancia(String nombreBaseDatos) {
- if (mysql_connection == null) {
- mysql_connection = new MySql_connection(nombreBaseDatos);
- }
- return mysql_connection;
- }   
-
- public static void desconectar() throws SQLException {
- if (conexion != null) {
- conexion.close();
- }
- }
-
- private static String leerArchivoPropiedades() {
- String texto = "", resultado = "";
- try {
- FileReader lector = new FileReader("C:\\Java.old\\Propiedades.txt");
- BufferedReader contenido = new BufferedReader(lector);
- while ((texto = contenido.readLine()) != null) {
- resultado = resultado + texto;
- }
- } catch (Exception e) {
- System.out.println("Error al leer el archivo de propiedades" + e);
- }
-
- return resultado;
- }
- }
- */

@@ -1,5 +1,7 @@
 package formularios.Medico;
 
+import Controlador.Alertas.ControladorAlertas;
+
 import clases.Instancias;
 import clases.metodosGenerales;
 import java.awt.Color;
@@ -28,6 +30,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
     public buscAyudaDiagnostico(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Vista.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros, new javax.swing.JRadioButton[0], btnEste, btnEste2);
         instancias = Instancias.getInstancias();
         cargarAyudas();
 
@@ -52,12 +55,12 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
             if (isSelected) {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getSelectionBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 20);
+                Font font = new Font("Arial", Font.PLAIN, 20);
                 setFont(font);
             } else {
                 setForeground(new Color(0, 0, 0));
                 setBackground(table.getBackground());
-                Font font = new Font("Century Gothic", Font.PLAIN, 20);
+                Font font = new Font("Arial", Font.PLAIN, 20);
                 setFont(font);
             }
 
@@ -116,7 +119,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         btnEste2.setBackground(new java.awt.Color(46, 204, 113));
-        btnEste2.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
+        btnEste2.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         btnEste2.setText("REGISTRAR");
         btnEste2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -135,7 +138,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"001", "Celular"},
@@ -174,7 +177,7 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
         }
 
         btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnEste.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -289,12 +292,12 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
     private void btnEste2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste2ActionPerformed
         String aux = instancias.getSql().getDatosAyudaDiagnostico(txtId.getText());
         if (aux == null) {
-            if (metodos.msgPregunta(null, "¿Agregar la ayuda diagnostica?") == 0) {
+            if (ControladorAlertas.option("¿Agregar la ayuda diagnostica?")) {
                 if (!instancias.getSql().agregarAyudaDiagnostico(txtId.getText())) {
-                    metodos.msgError(null, "Error al agregar la ayuda diagnostica");
+                    ControladorAlertas.alertFail("Error al agregar la ayuda diagnostica");
                     return;
                 }
-                metodos.msgExito(null, "Ayuda agregada con exito");
+                ControladorAlertas.alertSuccess("Ayuda agregada con exito");
                 cargarAyudas();
                 noEncontrado(txtId.getText());
                 btnEsteActionPerformed(evt);
