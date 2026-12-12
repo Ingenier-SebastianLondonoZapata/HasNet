@@ -308,11 +308,13 @@ public class DaoHistorialMovimientos {
                         + "WHERE d.documento = '" + id + "'";
                 break;
             default:
-                sql = "SELECT d.codigo AS Codigo, d.descripcion AS descripcion, COALESCE(d.valor, 0) AS lista, 1 AS cantidad, "
+                sql = "SELECT COALESCE(NULLIF(ce.codigoUsuario, ''), d.codigo) AS Codigo, "
+                        + "COALESCE(NULLIF(ce.concepto, ''), d.descripcion) AS descripcion, COALESCE(d.valor, 0) AS lista, 1 AS cantidad, "
                         + "COALESCE(d.valor, 0) AS subtotal, 0 AS descuento, 0 AS porcIva, COALESCE(d.iva, 0) AS iva, "
                         + "0 AS impoconsumo, '' AS idProd, '' AS preparacion, '' AS idCosteo, COALESCE(d.subtotal, 0) AS total, "
                         + "1 AS cant2, d.codigo AS idSistema "
-                        + "FROM bdEgresoCods d WHERE d.egreso IN ('" + id + "', "
+                        + "FROM bdEgresoCods d LEFT JOIN codsEgresos ce ON ce.codigo = d.codigo "
+                        + "WHERE d.egreso IN ('" + id + "', "
                         + "(SELECT e.egreso FROM bdEgreso e WHERE e.Id = '" + id + "' LIMIT 1))";
                 break;
             case ABONO:

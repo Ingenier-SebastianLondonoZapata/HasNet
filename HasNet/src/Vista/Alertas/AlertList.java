@@ -54,12 +54,13 @@ public final class AlertList extends javax.swing.JDialog {
             }
         });
 
-        jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(214, 137, 16));
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 30)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText(" ESPERA !");
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+
         btnAceptar.setVariante("PRIMARIO");
         btnAceptar.setText("ACEPTAR");
         btnAceptar.addActionListener(new java.awt.event.ActionListener() {
@@ -67,6 +68,7 @@ public final class AlertList extends javax.swing.JDialog {
                 btnAceptarActionPerformed(evt);
             }
         });
+
         btnDevolver.setVariante("SECUNDARIO");
         btnDevolver.setText("DEVOLVER");
         btnDevolver.addActionListener(new java.awt.event.ActionListener() {
@@ -96,7 +98,6 @@ public final class AlertList extends javax.swing.JDialog {
                 .addGap(15, 15, 15))
         );
 
-        tblDetalles.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblDetalles.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -113,11 +114,13 @@ public final class AlertList extends javax.swing.JDialog {
                 return canEdit [columnIndex];
             }
         });
+        tblDetalles.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblDetalles.setRowHeight(29);
+        tblDetalles.getTableHeader().setReorderingAllowed(false);
         jScrollPane2.setViewportView(tblDetalles);
 
-        lbMensaje.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         lbMensaje.setForeground(new java.awt.Color(44, 62, 80));
+        lbMensaje.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
         lbMensaje.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbMensaje.setText("Message alert.");
         lbMensaje.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -145,7 +148,7 @@ public final class AlertList extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lbMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbMensaje)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 364, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)

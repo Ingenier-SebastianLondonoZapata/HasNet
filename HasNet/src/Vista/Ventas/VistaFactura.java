@@ -398,6 +398,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         columnaImpoconsumo.setMinWidth(0);
         columnaImpoconsumo.setMaxWidth(0);
         columnaImpoconsumo.setPreferredWidth(0);
+        Vista.Estilos.EstiloFormulario.anchoMinimoEncabezados(tblProductos);
         pnlGrupos.setBackground(fondo);
 
         Vista.Estilos.EstiloFormulario.boton(btnGuardar, Vista.Estilos.IconoAccion.Tipo.GUARDAR, Vista.Estilos.EstiloFormulario.Variante.PRIMARIO);

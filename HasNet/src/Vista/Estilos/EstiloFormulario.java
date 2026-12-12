@@ -142,7 +142,10 @@ public final class EstiloFormulario {
                     ? columna.getHeaderRenderer() : encabezado.getDefaultRenderer();
             int ancho = renderizador.getTableCellRendererComponent(tabla, columna.getHeaderValue(), false, false, -1, i)
                     .getPreferredSize().width + 4;
-            columna.setMinWidth(Math.min(ancho, columna.getMaxWidth()));
+            if (columna.getMaxWidth() < ancho) {
+                columna.setMaxWidth(ancho);
+            }
+            columna.setMinWidth(ancho);
             if (columna.getPreferredWidth() < ancho) {
                 columna.setPreferredWidth(ancho);
             }

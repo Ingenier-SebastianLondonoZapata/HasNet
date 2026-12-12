@@ -95,6 +95,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private String CORREO_ELECTRONICO = "";
     private boolean detectarClicABoton = false;
     private ModeloDatosDocumento datosDocumento;
+    private boolean documentoElectronico;
 
     DefaultTableModel modeloPro;
 
@@ -2970,6 +2971,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         String tipo = seleccion.toString();
         String consecutivo = txtConsecutivo.getText();
         String nombreTitulo;
+        documentoElectronico = false;
 
         if (esCompraSeleccionada()) {
             String numeroCompra = prefijoCompraSeleccionada() + consecutivo;
@@ -3035,7 +3037,16 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         nombreTitulo = "REIMPRESIÓN DE " + documentoConOtroConsecutivo(numero, documento.getTurno());
         datosDocumento = ModeloDatosDocumento.construirModelo(documento);
+        documentoElectronico = esFacturaElectronica(documento);
         instancias.getMenu().cambiarTitulo(nombreTitulo);
+    }
+
+    private static boolean esFacturaElectronica(ModeloDocumento documento) {
+        if (!(documento instanceof Modelo.Documentos.ModeloFactura)) {
+            return false;
+        }
+        String tipoComprobante = ((Modelo.Documentos.ModeloFactura) documento).getTipoComprobante();
+        return Constantes.FACTURACION_ELECTRONICA.equals(tipoComprobante) || Constantes.FACTURACION_ELECTRONICA_POS.equals(tipoComprobante);
     }
 
     private void llenarProductosDocumento() {
@@ -3252,7 +3263,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             }
         } else {
             lbFacturaRelacionada.setVisible(false);
-            btnAnular.setVisible(!datosDocumento.isEsAnulado());
+            btnAnular.setVisible(!datosDocumento.isEsAnulado() && !documentoElectronico);
         }
 
         BODEGA_SELECCIONADA = Bodegas.resolver(datosDocumento.getBodega(), instancias.getConfiguraciones().isInventarioBodegas());

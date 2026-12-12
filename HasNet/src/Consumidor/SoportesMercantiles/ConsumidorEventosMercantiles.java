@@ -37,6 +37,8 @@ public class ConsumidorEventosMercantiles {
         }
 
         variablesEntorno.generarEnviroments(instancias.getNitEmisor(), instancias);
+        System.out.println("Evento mercantil " + evento + " (" + documento.getIdentificador() + ") POST " + variablesEntorno.urlEventosMercantiles);
+        System.out.println("Body evento mercantil: " + json);
         RespuestaServicio respuesta = consumirServicio.ejecutarPost(variablesEntorno.urlEventosMercantiles, json);
         System.out.println("Respuesta evento mercantil " + evento + " (" + documento.getIdentificador() + "): " + respuesta.getCuerpo());
         return leerRespuesta(respuesta);
