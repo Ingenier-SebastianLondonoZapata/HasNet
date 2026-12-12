@@ -132,7 +132,7 @@ public final class VistaFactura extends javax.swing.JPanel {
     metodosGenerales metodos = new metodosGenerales();
     Instancias instancias;
 
-    private DecimalFormat formatoDosDecimales = new DecimalFormat("#.00");
+    private DecimalFormat formatoDosDecimales = new DecimalFormat("0.00");
     private String ID_CLIENTE_CARGADO = null;
     private ModeloContacto DATOS_CLIENTE_CARGADO = null;
     private String[] vendedoresDisponibles = new String[0];
@@ -7331,11 +7331,13 @@ public final class VistaFactura extends javax.swing.JPanel {
         subtotal = baseSinDescuento.subtract(descuentoBase);
         BigDecimal totalIva = subtotal.multiply(porcentajeIva).setScale(2, RoundingMode.HALF_UP);
         BigDecimal totalImpoconsumo = subtotal.multiply(porcentajeImpoconsumo).setScale(2, RoundingMode.HALF_UP);
-        if (DatosMaestra.isPrecioVentaConImpoconsumo()) {
-            totalImpoconsumo = valorConImpuestosIncluidos.subtract(subtotal)
-                    .subtract(DatosMaestra.isPrecioVentaConIva() ? totalIva : BigDecimal.ZERO);
-        } else if (DatosMaestra.isPrecioVentaConIva()) {
-            totalIva = valorConImpuestosIncluidos.subtract(subtotal);
+        boolean impoconsumoIncluido = DatosMaestra.isPrecioVentaConImpoconsumo() && porcentajeImpoconsumo.signum() > 0;
+        boolean ivaIncluido = DatosMaestra.isPrecioVentaConIva() && porcentajeIva.signum() > 0;
+        BigDecimal impuestosIncluidos = valorConImpuestosIncluidos.subtract(subtotal);
+        if (impoconsumoIncluido) {
+            totalImpoconsumo = impuestosIncluidos.subtract(ivaIncluido ? totalIva : BigDecimal.ZERO);
+        } else if (ivaIncluido) {
+            totalIva = impuestosIncluidos.subtract(DatosMaestra.isPrecioVentaConImpoconsumo() ? totalImpoconsumo : BigDecimal.ZERO);
         }
         total = subtotal.add(totalIva).add(totalImpoconsumo);
 

@@ -68,7 +68,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     private squemaFacturacionElectronica squemaFacturacionElectronica = new squemaFacturacionElectronica();
     private ConsumidorFacturacionElectronica consumidorFacturacionElectronica = new ConsumidorFacturacionElectronica();
 
-    private DecimalFormat formatoDosDecimales = new DecimalFormat("#.00");
+    private DecimalFormat formatoDosDecimales = new DecimalFormat("0.00");
     private BigDecimal porcentajeReteFuente = BigDecimal.ZERO;
     private boolean contieneReteIva = false;
 
