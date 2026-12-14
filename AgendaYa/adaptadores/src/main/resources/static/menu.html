@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2C3E50">
+    <title>Menú · Agenda Ya</title>
+    <link rel="stylesheet" href="/menu.css">
+</head>
+<body>
+<header class="encabezado">
+    <div class="encabezado__textos">
+        <h1 id="nombreEmpresa">Cargando menú…</h1>
+        <p id="subtitulo" class="encabezado__subtitulo"></p>
+    </div>
+</header>
+
+<nav id="categorias" class="categorias" aria-label="Categorías" hidden></nav>
+
+<main id="contenido" class="contenido">
+    <p id="mensajeCarga" class="mensaje">Un momento, estamos cargando el menú.</p>
+</main>
+
+<section id="seguimiento" class="seguimiento" hidden>
+    <div class="seguimiento__tarjeta">
+        <div id="seguimientoIcono" class="seguimiento__icono" aria-hidden="true"></div>
+        <h2 id="seguimientoTitulo"></h2>
+        <p id="seguimientoTexto" class="mensaje"></p>
+        <ul id="seguimientoLineas" class="lista-resumen"></ul>
+        <p class="total-fila"><span>Total</span><strong id="seguimientoTotal"></strong></p>
+        <button id="botonNuevoPedido" class="boton boton--secundario" type="button">Hacer otro pedido</button>
+    </div>
+</section>
+
+<div id="barraCarrito" class="barra-carrito" hidden>
+    <button id="botonVerCarrito" class="boton boton--primario boton--ancho" type="button">
+        <span id="cantidadCarrito" class="insignia">0</span>
+        <span>Ver pedido</span>
+        <span id="totalCarrito"></span>
+    </button>
+</div>
+
+<div id="fondoHoja" class="fondo-hoja" hidden></div>
+<section id="hojaCarrito" class="hoja" role="dialog" aria-modal="true" aria-labelledby="tituloHoja" hidden>
+    <div class="hoja__cabecera">
+        <h2 id="tituloHoja">Tu pedido</h2>
+        <button id="botonCerrarHoja" class="boton-icono" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <ul id="lineasCarrito" class="lineas"></ul>
+    <form id="formularioPedido" class="formulario" novalidate>
+        <div id="datosCliente" hidden>
+            <label class="campo">
+                <span>Nombre</span>
+                <input id="nombreCliente" name="nombre" autocomplete="name" maxlength="150">
+            </label>
+            <label class="campo">
+                <span>Teléfono</span>
+                <input id="telefonoCliente" name="telefono" type="tel" autocomplete="tel" maxlength="30">
+            </label>
+        </div>
+        <label class="campo">
+            <span>Observaciones del pedido (opcional)</span>
+            <textarea id="observaciones" rows="2" maxlength="500"></textarea>
+        </label>
+        <p id="errorPedido" class="error" role="alert" hidden></p>
+        <p class="total-fila"><span>Total</span><strong id="totalHoja"></strong></p>
+        <button id="botonEnviar" class="boton boton--primario boton--ancho" type="submit">Enviar pedido</button>
+    </form>
+</section>
+
+<template id="plantillaProducto">
+    <article class="producto">
+        <img class="producto__imagen" alt="" loading="lazy" hidden>
+        <div class="producto__datos">
+            <h3 class="producto__nombre"></h3>
+            <p class="producto__descripcion"></p>
+            <p class="producto__precio"></p>
+        </div>
+        <div class="producto__acciones"></div>
+    </article>
+</template>
+
+<script src="/menu.js"></script>
+</body>
+</html>

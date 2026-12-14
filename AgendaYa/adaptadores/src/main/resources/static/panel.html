@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2C3E50">
+    <title>Panel · Agenda Ya</title>
+    <link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+
+<section id="vistaIngreso" class="ingreso">
+    <form id="formularioIngreso" class="ingreso__tarjeta" novalidate>
+        <div class="marca">Agenda <strong>Ya</strong></div>
+        <h1>Panel del restaurante</h1>
+        <p class="texto-secundario">Ingresa con tu usuario y contraseña.</p>
+        <label class="campo">
+            <span>Usuario</span>
+            <input id="usuarioIngreso" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label class="campo">
+            <span>Contraseña</span>
+            <input id="claveIngreso" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="interruptor recordar">
+            <input id="recordarIngreso" type="checkbox">
+            <span>Mantener sesión iniciada en este equipo (30 días)</span>
+        </label>
+        <p id="errorIngreso" class="alerta alerta--error" role="alert" hidden></p>
+        <button id="botonIngresar" class="boton boton--primario boton--ancho" type="submit">Ingresar</button>
+    </form>
+</section>
+
+<div id="vistaPanel" hidden>
+    <header class="barra">
+        <div class="barra__marca">
+            <span class="marca marca--clara">Agenda <strong>Ya</strong></span>
+            <span id="nombreEmpresa" class="barra__empresa"></span>
+        </div>
+        <div class="barra__acciones">
+            <span id="usuarioActual" class="barra__usuario"></span>
+            <a id="enlacePublico" class="boton boton--fantasma" target="_blank" rel="noopener">Ver menú público</a>
+            <button id="botonMiClave" class="boton boton--fantasma" type="button">Mi contraseña</button>
+            <button id="botonSalir" class="boton boton--fantasma" type="button">Salir</button>
+        </div>
+    </header>
+
+    <nav class="pestanas" role="tablist">
+        <button class="pestana pestana--activa" type="button" role="tab" data-pestana="pedidos">
+            Pedidos <span id="contadorPendientes" class="insignia" hidden>0</span>
+        </button>
+        <button class="pestana" type="button" role="tab" data-pestana="menu">Menú</button>
+        <button class="pestana" type="button" role="tab" data-pestana="mesas" data-solo-admin>Mesas y QR</button>
+        <button class="pestana" type="button" role="tab" data-pestana="usuarios" data-solo-admin>Usuarios</button>
+    </nav>
+
+    <div id="avisoHasNet" class="alerta alerta--info contenedor" hidden>
+        Esta empresa sincroniza su menú y sus mesas desde HasNet. Los cambios que hagas aquí se reemplazan en la
+        siguiente sincronización.
+    </div>
+
+    <main class="contenedor">
+        <section id="pestanaPedidos" class="pestana-contenido">
+            <div class="herramientas">
+                <div class="filtros" role="group" aria-label="Filtro de pedidos">
+                    <button class="chip chip--activo" type="button" data-filtro="pendientes">Por confirmar</button>
+                    <button class="chip" type="button" data-filtro="todos">Últimas 12 horas</button>
+                </div>
+                <label class="interruptor">
+                    <input id="sonidoActivo" type="checkbox" checked>
+                    <span>Sonido al llegar pedidos</span>
+                </label>
+            </div>
+            <p id="estadoActualizacion" class="texto-secundario texto-pequeno"></p>
+            <div id="listaPedidos" class="rejilla-pedidos"></div>
+        </section>
+
+        <section id="pestanaMenu" class="pestana-contenido" hidden>
+            <div class="herramientas">
+                <input id="buscarProducto" class="buscador" type="search" placeholder="Buscar producto o categoría">
+                <button id="botonNuevoProducto" class="boton boton--primario" type="button" data-solo-admin>+ Nuevo producto</button>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th class="numero">Precio</th>
+                        <th>Disponible</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpoProductos"></tbody>
+                </table>
+                <p id="menuVacio" class="vacio" hidden>Todavía no hay productos. Crea el primero con
+                    “Nuevo producto”.</p>
+            </div>
+        </section>
+
+        <section id="pestanaMesas" class="pestana-contenido" hidden>
+            <div class="herramientas">
+                <button id="botonNuevaMesa" class="boton boton--primario" type="button">+ Nueva mesa</button>
+                <button id="botonImprimir" class="boton boton--secundario" type="button">Imprimir QR</button>
+            </div>
+            <article class="tarjeta tarjeta--general">
+                <img id="qrGeneral" class="qr" alt="Código QR de pedidos generales">
+                <div>
+                    <h2>QR general de pedidos</h2>
+                    <p class="texto-secundario">Para pedidos para llevar o a domicilio. Pide nombre y teléfono al
+                        cliente.</p>
+                    <p><a id="enlaceGeneral" target="_blank" rel="noopener"></a></p>
+                    <button id="descargarQrGeneral" class="boton boton--secundario" type="button">Descargar QR</button>
+                </div>
+            </article>
+            <div id="listaMesas" class="rejilla-mesas"></div>
+            <p id="mesasVacio" class="vacio" hidden>Todavía no hay mesas. Crea la primera con “Nueva mesa”.</p>
+        </section>
+
+        <section id="pestanaUsuarios" class="pestana-contenido" hidden>
+            <div class="herramientas">
+                <p class="texto-secundario">Los administradores manejan todo. Los meseros ven y confirman pedidos y
+                    marcan productos agotados.</p>
+                <button id="botonNuevoUsuario" class="boton boton--primario" type="button">+ Nuevo usuario</button>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Último ingreso</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpoUsuarios"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<dialog id="dialogoProducto" class="dialogo">
+    <form id="formularioProducto" method="dialog" novalidate>
+        <h2 id="tituloProducto">Nuevo producto</h2>
+        <div class="dos-columnas">
+            <label class="campo">
+                <span>Nombre *</span>
+                <input id="productoNombre" maxlength="150" required>
+            </label>
+            <label class="campo">
+                <span>Precio *</span>
+                <input id="productoPrecio" type="number" min="0" step="50" required>
+            </label>
+            <label class="campo">
+                <span>Categoría</span>
+                <input id="productoCategoria" maxlength="80" list="listaCategorias" placeholder="GENERAL">
+                <datalist id="listaCategorias"></datalist>
+            </label>
+            <label class="campo" id="campoCodigo">
+                <span>Código (opcional)</span>
+                <input id="productoCodigo" maxlength="60" placeholder="Se genera automático">
+            </label>
+        </div>
+        <label class="campo">
+            <span>Descripción</span>
+            <textarea id="productoDescripcion" rows="2" maxlength="500"></textarea>
+        </label>
+        <div class="dos-columnas">
+            <label class="campo">
+                <span>Imagen (dirección https://)</span>
+                <input id="productoImagen" type="url" maxlength="500" placeholder="https://…">
+            </label>
+            <label class="campo">
+                <span>Orden en la categoría</span>
+                <input id="productoOrden" type="number" step="1" value="0">
+            </label>
+        </div>
+        <label class="interruptor">
+            <input id="productoDisponible" type="checkbox" checked>
+            <span>Disponible para pedir</span>
+        </label>
+        <p id="errorProducto" class="alerta alerta--error" role="alert" hidden></p>
+        <div class="dialogo__acciones">
+            <button class="boton boton--secundario" type="button" data-cerrar>Cancelar</button>
+            <button class="boton boton--primario" type="submit">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="dialogoMesa" class="dialogo dialogo--angosto">
+    <form id="formularioMesa" method="dialog" novalidate>
+        <h2 id="tituloMesa">Nueva mesa</h2>
+        <label class="campo">
+            <span>Nombre *</span>
+            <input id="mesaNombre" maxlength="60" required placeholder="Mesa 1">
+        </label>
+        <label class="campo">
+            <span>Ubicación</span>
+            <input id="mesaUbicacion" maxlength="100" placeholder="Terraza, salón…">
+        </label>
+        <label class="interruptor" id="campoMesaActiva">
+            <input id="mesaActiva" type="checkbox" checked>
+            <span>Recibe pedidos</span>
+        </label>
+        <p id="errorMesa" class="alerta alerta--error" role="alert" hidden></p>
+        <div class="dialogo__acciones">
+            <button class="boton boton--secundario" type="button" data-cerrar>Cancelar</button>
+            <button class="boton boton--primario" type="submit">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="dialogoUsuario" class="dialogo dialogo--angosto">
+    <form id="formularioUsuario" method="dialog" novalidate>
+        <h2 id="tituloUsuario">Nuevo usuario</h2>
+        <label class="campo">
+            <span>Nombre *</span>
+            <input id="usuarioNombre" maxlength="100" required placeholder="Carlos Pérez">
+        </label>
+        <label class="campo" id="campoUsuarioLogin">
+            <span>Usuario para ingresar *</span>
+            <input id="usuarioLogin" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="carlos.arepas">
+        </label>
+        <label class="campo">
+            <span>Rol *</span>
+            <select id="usuarioRol">
+                <option value="MESERO">Mesero</option>
+                <option value="ADMIN">Administrador</option>
+            </select>
+        </label>
+        <label class="campo">
+            <span id="etiquetaUsuarioClave">Contraseña * (mínimo 8 caracteres)</span>
+            <input id="usuarioClave" type="password" maxlength="128" autocomplete="new-password">
+        </label>
+        <label class="interruptor" id="campoUsuarioActivo">
+            <input id="usuarioActivo" type="checkbox" checked>
+            <span>Usuario activo</span>
+        </label>
+        <p id="errorUsuario" class="alerta alerta--error" role="alert" hidden></p>
+        <div class="dialogo__acciones">
+            <button class="boton boton--secundario" type="button" data-cerrar>Cancelar</button>
+            <button class="boton boton--primario" type="submit">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="dialogoClave" class="dialogo dialogo--angosto">
+    <form id="formularioClave" method="dialog" novalidate>
+        <h2>Cambiar mi contraseña</h2>
+        <label class="campo">
+            <span>Contraseña actual</span>
+            <input id="claveActual" type="password" autocomplete="current-password">
+        </label>
+        <label class="campo">
+            <span>Contraseña nueva (mínimo 8 caracteres)</span>
+            <input id="claveNueva" type="password" maxlength="128" autocomplete="new-password">
+        </label>
+        <label class="campo">
+            <span>Repite la contraseña nueva</span>
+            <input id="claveRepetida" type="password" maxlength="128" autocomplete="new-password">
+        </label>
+        <p class="texto-secundario texto-pequeno">Se cerrará tu sesión en los demás equipos.</p>
+        <p id="errorClave" class="alerta alerta--error" role="alert" hidden></p>
+        <div class="dialogo__acciones">
+            <button class="boton boton--secundario" type="button" data-cerrar>Cancelar</button>
+            <button class="boton boton--primario" type="submit">Cambiar</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="zonaImpresion" class="zona-impresion" aria-hidden="true"></div>
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<template id="plantillaPedido">
+    <article class="pedido">
+        <header class="pedido__cabecera">
+            <div>
+                <h3 class="pedido__titulo"></h3>
+                <p class="pedido__cliente texto-secundario"></p>
+            </div>
+            <span class="estado"></span>
+        </header>
+        <p class="pedido__hora texto-secundario texto-pequeno"></p>
+        <ul class="pedido__lineas"></ul>
+        <p class="pedido__observaciones"></p>
+        <footer class="pedido__pie">
+            <strong class="pedido__total"></strong>
+            <div class="pedido__acciones"></div>
+        </footer>
+    </article>
+</template>
+
+<script src="/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+spring.datasource.url=jdbc:mysql://HOST_AWS:3306/HSPagos?useUnicode=true&serverTimezone=UTC&sslMode=REQUIRED
+spring.datasource.username=USUARIO_AGENDAYA
+spring.datasource.password=CLAVE_AGENDAYA
+agendaya.api.clave-interna=CLAVE_LARGA_ALEATORIA
