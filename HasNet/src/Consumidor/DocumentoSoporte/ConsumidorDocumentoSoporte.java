@@ -1,10 +1,12 @@
 package Consumidor.DocumentoSoporte;
 
+import Consumidor.FacturacionElectronica.ImpresionDocumentoElectronico;
 import Controlador.DocumentoSoporte.*;
+import Modelo.FacturacionElectronica.Salida.ModeloDocumentoElectronico;
 import Controlador.ConsumirServicio.ControladorConsumirServicioREST;
 import Controlador.Alertas.ControladorAlertas;
 import Modelo.DocumentoSoporte.Entrada.ModeloDocumentoSoporte;
-import Utilidades.Constantes;
+import Utilidades.BaseDatos.DescuentosDocumentosElectronicos;
 import Validaciones.DocumentosElectronicos.squemaDocumentosElectronicos;
 import clases.Instancias;
 import clases.metodosGenerales;
@@ -25,6 +27,10 @@ public class ConsumidorDocumentoSoporte {
     controladorCrearJSON controladorCrearJSON = new controladorCrearJSON();
 
     public boolean generarDocumentoSoporte(ModeloDocumentoSoporte modeloDocumentoSoporte, boolean esNotaCredito) throws Exception {
+        return generarDocumentoSoporte(modeloDocumentoSoporte, esNotaCredito, null);
+    }
+
+    public boolean generarDocumentoSoporte(ModeloDocumentoSoporte modeloDocumentoSoporte, boolean esNotaCredito, String documentoInterno) throws Exception {
         if (modeloDocumentoSoporte == null) {
             return false;
         }
@@ -39,7 +45,12 @@ public class ConsumidorDocumentoSoporte {
 
         System.out.println("JSONCompleto: " + JSONCompleto);
         String identificadorCompra = modeloDocumentoSoporte.getDsPrefijo() + "-" + modeloDocumentoSoporte.getDsNumeroFactura();
-        return enviarJSONDocumentoSoporte(JSONCompleto, identificadorCompra);
+        boolean enviado = enviarJSONDocumentoSoporte(JSONCompleto, identificadorCompra);
+        if (enviado && !esNotaCredito) {
+            ImpresionDocumentoElectronico.registrarEnvio(documentoInterno, ModeloDocumentoElectronico.DOCUMENTO_SOPORTE,
+                    modeloDocumentoSoporte.getDsPrefijo(), modeloDocumentoSoporte.getDsNumeroFactura());
+        }
+        return enviado;
     }
 
     private boolean enviarJSONDocumentoSoporte(JSONObject JSON, String identificadorFactura) throws Exception {
@@ -57,8 +68,6 @@ public class ConsumidorDocumentoSoporte {
     }
 
     private void generarRegistro(String identificadorCompra) {
-        String identificadorCliente = Constantes.leerIdentificadorCliente();
-        instancias.getSqlPagos().agregarRegistroFactura(identificadorCliente, identificadorCompra, metodosGenerales.fechaHora());
-        instancias.getSqlPagos().consumirDocumentoElectronico(identificadorCliente);
+        DescuentosDocumentosElectronicos.registrarConsumo(identificadorCompra);
     }
 }

@@ -844,7 +844,7 @@
                           <Component id="jPanel1" max="32767" attributes="0"/>
                           <Component id="jtblComprobantes" min="-2" pref="400" max="32767" attributes="0"/>
                           <Component id="lbProducto1" max="32767" attributes="0"/>
-                          <Component id="jScrollPane2" max="32767" attributes="0"/>
+                          <Component id="jScrollPane2" min="-2" pref="400" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace min="25" pref="25" max="25" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">

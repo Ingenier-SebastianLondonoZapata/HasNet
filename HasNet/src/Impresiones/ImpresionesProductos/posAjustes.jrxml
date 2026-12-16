@@ -52,6 +52,10 @@ ORDER BY d.Id]]>
 	<field name="total" class="java.math.BigDecimal"/>
 	<field name="detalleLinea" class="java.lang.String"/>
 	<field name="Codigo" class="java.lang.String"/>
+	<variable name="formatoMoneda" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales})]]></variableExpression>
+		<initialValueExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales})]]></initialValueExpression>
+	</variable>
 	<variable name="totalUnidades" class="java.lang.Double" calculation="Sum">
 		<variableExpression><![CDATA[$F{cantidad}]]></variableExpression>
 	</variable>
@@ -62,92 +66,136 @@ ORDER BY d.Id]]>
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="200" splitType="Stretch">
+		<band height="161" splitType="Stretch">
 			<image>
-				<reportElement positionType="Float" x="40" y="0" width="117" height="71"/>
+				<reportElement positionType="Float" isRemoveLineWhenBlank="true" x="40" y="0" width="117" height="71">
+					<printWhenExpression><![CDATA[Boolean.valueOf($P{urlImagen} != null)]]></printWhenExpression>
+				</reportElement>
 				<imageExpression><![CDATA[$P{urlImagen}]]></imageExpression>
 			</image>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="71" width="190" height="66"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" isRemoveLineWhenBlank="true" x="0" y="72" width="190" height="10" forecolor="#2C3E50">
+					<printWhenExpression><![CDATA[Boolean.valueOf($P{info} != null && !$P{info}.replaceAll("<[^>]*>", "").trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Top" markup="html">
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{info}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{info} == null ? null : $P{info}.replaceAll("(?i)(\\s|<br\\s*/?>)+(?=(</center>)?\\s*(</html>)?\\s*$)", "").replaceAll("(?i)^(<html>)?\\s*(<center>)?(\\s|<br\\s*/?>)+", "$1$2")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="88" width="137" height="12" forecolor="#2C3E50"/>
+				<textElement verticalAlignment="Middle" markup="styled">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[("Ajuste Salida".equalsIgnoreCase($F{tipo}) ? "AJUSTE SALIDA No." : "AJUSTE ENTRADA No.") + " <style forecolor=\"#C0392B\">" + ($P{factura} == null ? "" : $P{factura}) + "</style>"]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" x="0" y="140" width="190" height="12" forecolor="#FF0000">
+				<reportElement positionType="Float" x="138" y="88" width="52" height="12" forecolor="#C0392B">
 					<printWhenExpression><![CDATA[Boolean.valueOf($F{anulada} != null && $F{anulada}.booleanValue())]]></printWhenExpression>
 				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="9" isBold="true"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[ANULADO]]></text>
 			</staticText>
 			<frame>
-				<reportElement positionType="Float" x="0" y="152" width="190" height="10"/>
-				<textField isStretchWithOverflow="true">
-					<reportElement positionType="Float" x="0" y="0" width="190" height="10"/>
-					<textElement verticalAlignment="Middle" markup="styled">
-						<font fontName="Arial" size="8" isBold="true"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$F{titulo} + " No. <style forecolor=\"#FF0000\">" + $P{factura} + "</style>"]]></textFieldExpression>
-				</textField>
-			</frame>
-			<frame>
-				<reportElement positionType="Float" x="0" y="162" width="190" height="10"/>
+				<reportElement positionType="Float" x="0" y="102" width="190" height="10"/>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="0" width="50" height="10"/>
+					<reportElement positionType="Float" x="0" y="0" width="52" height="10" forecolor="#5F6B77"/>
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Fecha:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="50" y="0" width="60" height="10"/>
+					<reportElement positionType="Float" x="52" y="0" width="58" height="10" forecolor="#2C3E50"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Arial" size="8" isBold="true"/>
+						<font fontName="Arial" size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="125" y="0" width="24" height="10"/>
+					<reportElement positionType="Float" x="120" y="0" width="26" height="10" forecolor="#5F6B77"/>
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 					<text><![CDATA[Hora:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" pattern="h:mm a" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="149" y="0" width="41" height="10"/>
+					<reportElement positionType="Float" x="146" y="0" width="44" height="10" forecolor="#2C3E50"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Arial" size="8" isBold="true"/>
+						<font fontName="Arial" size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{hora}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="0" y="172" width="190" height="10"/>
+				<reportElement positionType="Float" isRemoveLineWhenBlank="true" x="0" y="112" width="190" height="10">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{usuario} != null && !$F{usuario}.trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="0" width="58" height="10"/>
+					<reportElement positionType="Float" x="0" y="0" width="52" height="10" forecolor="#5F6B77"/>
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
-					<text><![CDATA[Responsable:]]></text>
+					<text><![CDATA[Usuario:]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="58" y="0" width="132" height="10"/>
+					<reportElement positionType="Float" x="52" y="0" width="138" height="10" forecolor="#2C3E50"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Arial" size="8" isBold="true"/>
+						<font fontName="Arial" size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{usuario}]]></textFieldExpression>
 				</textField>
 			</frame>
+			<frame>
+				<reportElement positionType="Float" isRemoveLineWhenBlank="true" x="0" y="122" width="190" height="10">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{tipo} != null && !$F{tipo}.trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement positionType="Float" x="0" y="0" width="52" height="10" forecolor="#5F6B77"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo ajuste:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="52" y="0" width="138" height="10" forecolor="#2C3E50"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement positionType="Float" isRemoveLineWhenBlank="true" x="0" y="132" width="190" height="10">
+					<printWhenExpression><![CDATA[Boolean.valueOf($F{terminal} != null && !$F{terminal}.trim().isEmpty())]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement positionType="Float" x="0" y="0" width="52" height="10" forecolor="#5F6B77"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Terminal:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="52" y="0" width="138" height="10" forecolor="#2C3E50"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{terminal}]]></textFieldExpression>
+				</textField>
+			</frame>
 			<staticText>
-				<reportElement positionType="Float" x="0" y="185" width="190" height="13"/>
+				<reportElement positionType="Float" x="0" y="145" width="190" height="13" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Productos]]></text>
 			</staticText>
+			<line>
+				<reportElement positionType="Float" x="0" y="159" width="190" height="1" forecolor="#B8C1CA"/>
+			</line>
 		</band>
 	</title>
 	<pageHeader>
@@ -156,83 +204,66 @@ ORDER BY d.Id]]>
 	<columnHeader>
 		<band height="14" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="0" width="62" height="13"/>
+				<reportElement x="0" y="0" width="62" height="13" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Valor Und]]></text>
+				<text><![CDATA[Valor Unit]]></text>
 			</staticText>
-			<line>
-				<reportElement x="62" y="0" width="1" height="13"/>
-			</line>
 			<staticText>
-				<reportElement x="63" y="0" width="62" height="13"/>
+				<reportElement x="63" y="0" width="62" height="13" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Cant]]></text>
 			</staticText>
-			<line>
-				<reportElement x="125" y="0" width="1" height="13"/>
-			</line>
 			<staticText>
-				<reportElement x="126" y="0" width="64" height="13"/>
+				<reportElement x="126" y="0" width="64" height="13" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Total]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="13" width="190" height="1"/>
+				<reportElement x="62" y="0" width="1" height="13" forecolor="#B8C1CA"/>
+			</line>
+			<line>
+				<reportElement x="125" y="0" width="1" height="13" forecolor="#B8C1CA"/>
+			</line>
+			<line>
+				<reportElement x="0" y="13" width="190" height="1" forecolor="#B8C1CA"/>
 			</line>
 		</band>
 	</columnHeader>
 	<detail>
 		<band height="24" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="190" height="11"/>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="190" height="11" forecolor="#2C3E50"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($P{mostrarCodigo}.booleanValue() && $F{Codigo} != null ? $F{Codigo} + ", " : "") + $F{descripcion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($P{mostrarCodigo}.booleanValue() && $F{Codigo} != null && !$F{Codigo}.trim().isEmpty() ? $F{Codigo}.trim() + ", " : "") + ($F{descripcion} == null ? "" : $F{descripcion}) + ($F{detalleLinea} != null && !$F{detalleLinea}.trim().isEmpty() ? " - " + $F{detalleLinea}.trim() : "")]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="0" y="11" width="62" height="11"/>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="11" width="62" height="11" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{lista})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{lista} == null ? null : $V{formatoMoneda}.format($F{lista})]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="#,##0.####" isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="63" y="11" width="62" height="11"/>
+				<reportElement positionType="FixRelativeToBottom" x="63" y="11" width="62" height="11" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="Arial" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="126" y="11" width="64" height="11"/>
+				<reportElement positionType="FixRelativeToBottom" x="126" y="11" width="64" height="11" forecolor="#2C3E50"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{total})]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="11" splitType="Stretch">
-			<printWhenExpression><![CDATA[Boolean.valueOf($F{detalleLinea} != null && !$F{detalleLinea}.trim().isEmpty())]]></printWhenExpression>
-			<staticText>
-				<reportElement x="0" y="0" width="33" height="11"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Detalle:]]></text>
-			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="34" y="0" width="156" height="11"/>
-				<textElement verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{detalleLinea}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{total} == null ? null : $V{formatoMoneda}.format($F{total})]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
@@ -245,76 +276,82 @@ ORDER BY d.Id]]>
 	<summary>
 		<band height="110" splitType="Stretch">
 			<line>
-				<reportElement positionType="Float" x="0" y="3" width="190" height="1"/>
+				<reportElement positionType="Float" x="0" y="3" width="190" height="1" forecolor="#B8C1CA"/>
 			</line>
 			<frame>
-				<reportElement positionType="Float" x="49" y="6" width="110" height="11"/>
+				<reportElement positionType="Float" x="49" y="6" width="110" height="12"/>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="0" width="50" height="11"/>
+					<reportElement positionType="Float" x="0" y="0" width="50" height="12" forecolor="#2C3E50"/>
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="7" isBold="true"/>
 					</textElement>
-					<text><![CDATA[Unidades:]]></text>
+					<text><![CDATA[Unidades]]></text>
 				</staticText>
 				<textField isStretchWithOverflow="true" pattern="#,##0.####" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="51" y="0" width="59" height="11"/>
+					<reportElement positionType="Float" x="51" y="0" width="59" height="12" forecolor="#2C3E50"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
-						<font fontName="Arial" size="8" isBold="true"/>
+						<font fontName="Arial" size="8"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$V{totalUnidades}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="49" y="17" width="110" height="11"/>
+				<reportElement positionType="Float" x="49" y="18" width="110" height="12"/>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="0" width="50" height="11"/>
+					<reportElement positionType="Float" x="0" y="0" width="50" height="12" forecolor="#2C3E50"/>
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="7" isBold="true"/>
 					</textElement>
-					<text><![CDATA[Subtotal:]]></text>
+					<text><![CDATA[Subtotal]]></text>
 				</staticText>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="51" y="0" width="59" height="11"/>
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="51" y="0" width="59" height="12" forecolor="#2C3E50"/>
 					<textElement textAlignment="Right" verticalAlignment="Middle">
-						<font fontName="Arial" size="8" isBold="true"/>
+						<font fontName="Arial" size="8"/>
 					</textElement>
-					<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($V{totalSubtotal})]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$V{formatoMoneda}.format($V{totalSubtotal} == null ? java.math.BigDecimal.ZERO : $V{totalSubtotal})]]></textFieldExpression>
 				</textField>
 			</frame>
 			<frame>
-				<reportElement positionType="Float" x="49" y="28" width="110" height="11"/>
+				<reportElement positionType="Float" x="49" y="30" width="110" height="11"/>
 				<staticText>
-					<reportElement positionType="Float" x="0" y="0" width="50" height="11"/>
+					<reportElement mode="Opaque" positionType="Float" x="0" y="0" width="50" height="11" forecolor="#FFFFFF" backcolor="#2C3E50"/>
 					<textElement verticalAlignment="Middle">
-						<font fontName="Arial" size="7" isBold="true"/>
-					</textElement>
-					<text><![CDATA[Total:]]></text>
-				</staticText>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="51" y="0" width="59" height="11"/>
-					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA[new DecimalFormat($P{simbolo} + " #,##0").format($F{valor})]]></textFieldExpression>
+					<text><![CDATA[TOTAL]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement mode="Opaque" positionType="Float" x="51" y="0" width="59" height="11" forecolor="#FFFFFF" backcolor="#2C3E50"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0").format($F{valor} == null ? java.math.BigDecimal.ZERO : $F{valor})]]></textFieldExpression>
 				</textField>
 			</frame>
 			<line>
-				<reportElement positionType="Float" x="20" y="72" width="150" height="1"/>
+				<reportElement positionType="Float" x="0" y="43" width="190" height="1" forecolor="#B8C1CA"/>
+			</line>
+			<line>
+				<reportElement positionType="Float" x="20" y="72" width="150" height="1" forecolor="#2C3E50"/>
 			</line>
 			<staticText>
-				<reportElement positionType="Float" x="20" y="73" width="150" height="11"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<reportElement positionType="Float" x="0" y="73" width="190" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center">
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FIRMA RESPONSABLE]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="92" width="190" height="11"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="7" isBold="true"/>
+				<reportElement positionType="Float" x="1" y="88" width="190" height="16" forecolor="#2C3E50"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Arial" size="6" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{informacionLegalHasNet}]]></textFieldExpression>
 			</textField>
+			<line>
+				<reportElement positionType="Float" x="0" y="107" width="190" height="1" forecolor="#B8C1CA"/>
+			</line>
 		</band>
 	</summary>
 </jasperReport>

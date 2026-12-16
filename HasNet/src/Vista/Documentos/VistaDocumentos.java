@@ -1,6 +1,8 @@
 package Vista.Documentos;
 
+import Consumidor.FacturacionElectronica.ImpresionDocumentoElectronico;
 import Dao.Ventas.DaoPlanSepare;
+import Modelo.FacturacionElectronica.Salida.ModeloDocumentoElectronico;
 import Dao.Documentos.DaoDocumentos;
 import Dao.Productos.DaoProducto;
 import Dao.Productos.DaoHistorialCompras;
@@ -96,6 +98,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private boolean detectarClicABoton = false;
     private ModeloDatosDocumento datosDocumento;
     private boolean documentoElectronico;
+    private ModeloDocumentoElectronico identidadElectronicaRespaldo;
+    private ModeloDocumentoElectronico identidadElectronicaActual;
+    private final ImpresionDocumentoElectronico impresionElectronica = new ImpresionDocumentoElectronico();
 
     DefaultTableModel modeloPro;
 
@@ -2415,12 +2420,22 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         String pieDePagina = instancias.getPie() == null ? "" : instancias.getPie();
 
         String tipoOpcion = cmbTipoDocumento.getSelectedItem().toString();
+        ModeloDocumentoElectronico identidadElectronica = identidadElectronicaActual;
+        if (identidadElectronica != null && !tipoOpcion.equals("FACTURA")) {
+            impresionElectronica.imprimir(identidadElectronica);
+            return;
+        }
+
         switch (tipoOpcion) {
             case "FACTURA": {
                 String documento = "FACT-" + NUMERO_DOCUMENTO_SELECCIONADO;
 
-                new GeneradorReporteFactura(instancias).ver_Factura(txtObservaciones.getText(), infoEmpresa, informacionLegal, encabezado, pieDePagina, tipoImpresion,
-                        documento, false, titulo, impresoraEstablecida);
+                if (identidadElectronica != null) {
+                    impresionElectronica.imprimir(identidadElectronica);
+                } else {
+                    new GeneradorReporteFactura(instancias).ver_Factura(txtObservaciones.getText(), infoEmpresa, informacionLegal, encabezado, pieDePagina, tipoImpresion,
+                            documento, false, titulo, impresoraEstablecida);
+                }
 
                 String contratoCredito = instancias.getSql().getContratoCreditoFactura(documento);
                 if (!contratoCredito.isEmpty() && ControladorAlertas.option("¿Imprimir aprobación de crédito?")) {
@@ -2972,6 +2987,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         String consecutivo = txtConsecutivo.getText();
         String nombreTitulo;
         documentoElectronico = false;
+        identidadElectronicaRespaldo = null;
 
         if (esCompraSeleccionada()) {
             String numeroCompra = prefijoCompraSeleccionada() + consecutivo;
@@ -3038,7 +3054,59 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         nombreTitulo = "REIMPRESIÓN DE " + documentoConOtroConsecutivo(numero, documento.getTurno());
         datosDocumento = ModeloDatosDocumento.construirModelo(documento);
         documentoElectronico = esFacturaElectronica(documento);
+        if (documentoElectronico) {
+            identidadElectronicaRespaldo = construirIdentidadElectronica(numero, documento.getConsecutivo(), tipo.equals("FACTURA"));
+        }
         instancias.getMenu().cambiarTitulo(nombreTitulo);
+    }
+
+    private static ModeloDocumentoElectronico construirIdentidadElectronica(String documento, String consecutivo, boolean esFactura) {
+        String numero = consecutivo == null ? "" : consecutivo.trim();
+        String cuerpo = documento.substring(documento.indexOf('-') + 1);
+        if (!numero.matches("[0-9]+") || !cuerpo.endsWith(numero)) {
+            numero = cuerpo.replaceAll("^.*?([0-9]+)$", "$1");
+        }
+        if (!numero.matches("[0-9]+")) {
+            return null;
+        }
+        ModeloDocumentoElectronico identidad = new ModeloDocumentoElectronico();
+        identidad.setDocumento(documento);
+        identidad.setTipo(esFactura ? ModeloDocumentoElectronico.FACTURA : ModeloDocumentoElectronico.NOTA_DEBITO);
+        identidad.setPrefijo(cuerpo.substring(0, cuerpo.length() - numero.length()));
+        identidad.setNumero(numero);
+        return identidad;
+    }
+
+    private String documentoSeleccionadoParaImpresion() {
+        String tipo = cmbTipoDocumento.getSelectedItem() == null ? "" : cmbTipoDocumento.getSelectedItem().toString();
+        if (tipo.equals("FACTURA")) {
+            return "FACT-" + txtConsecutivo.getText();
+        }
+        if (tipo.equals(TIPO_NOTA_DEBITO)) {
+            return "ND-" + txtConsecutivo.getText();
+        }
+        if (esCompraSeleccionada() || esMovimientoSeleccionado()) {
+            return datosDocumento == null ? null : datosDocumento.getIdentificadorFactura();
+        }
+        return null;
+    }
+
+    private ModeloDocumentoElectronico identidadElectronicaSeleccionada() {
+        if (!instancias.getConfiguraciones().isFacturaElectronica()) {
+            return null;
+        }
+        String documento = documentoSeleccionadoParaImpresion();
+        if (documento == null || documento.isEmpty()) {
+            return null;
+        }
+        ModeloDocumentoElectronico registrado = impresionElectronica.buscar(documento);
+        if (registrado != null) {
+            return registrado;
+        }
+        if (identidadElectronicaRespaldo != null && documento.equals(identidadElectronicaRespaldo.getDocumento())) {
+            return identidadElectronicaRespaldo;
+        }
+        return null;
     }
 
     private static boolean esFacturaElectronica(ModeloDocumento documento) {
@@ -3175,11 +3243,12 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
     private void aplicarVistaCuadre() {
         boolean cuadre = movimientoSeleccionado() == Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE;
+        boolean soloCarta = cuadre || identidadElectronicaActual != null;
         boolean estabaBloqueado = !carta.isEnabled();
-        pos.setEnabled(!cuadre);
-        carta.setEnabled(!cuadre);
-        mediaCarta.setEnabled(!cuadre);
-        if (cuadre) {
+        pos.setEnabled(!soloCarta);
+        carta.setEnabled(!soloCarta);
+        mediaCarta.setEnabled(!soloCarta);
+        if (soloCarta) {
             carta.setSelected(true);
         } else if (estabaBloqueado) {
             setTipo();
@@ -3237,6 +3306,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         txtTotal.setText(big.setMoneda(datosDocumento.getTotalGeneral()));
         lblDocumentoAnulado.setVisible(datosDocumento.isEsAnulado());
         btnReimprimir.setVisible(true);
+        identidadElectronicaActual = identidadElectronicaSeleccionada();
         aplicarVistaCuadre();
 
         if (esCompraSeleccionada()) {
@@ -3311,6 +3381,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private void verInformacionDetalladaDocumento() {
 
         datosDocumento = null;
+        identidadElectronicaActual = null;
         consultarInformacionDocumento();
         if (datosDocumento == null) {
             ControladorAlertas.alert("No se encontró la información del documento seleccionado");

@@ -2324,7 +2324,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             ModeloFacturacionElectronica modeloFacturacionElectronica = crearModeloFacturacionEletronica(factura, datosCliente);
 
             try {
-                facturaElectronicaExitosa = consumidorFacturacionElectronica.generarFacturacionElectronica(modeloFacturacionElectronica, false, false, true, false);
+                facturaElectronicaExitosa = consumidorFacturacionElectronica.generarFacturacionElectronica(modeloFacturacionElectronica, false, false, true, false, factura);
             } catch (Exception ex) {
                 System.err.println("Hubo un error al enviar el JSON de la factura electronica: " + ex);
             }

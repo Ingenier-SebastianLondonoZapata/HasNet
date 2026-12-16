@@ -290,6 +290,11 @@ public class buscAyudaDiagnostico extends javax.swing.JDialog {
     }//GEN-LAST:event_txtIdMouseClicked
 
     private void btnEste2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste2ActionPerformed
+        if (txtId.getText().trim().isEmpty()) {
+            ControladorAlertas.alertFail("Ingrese el nombre de la ayuda diagnóstica");
+            txtId.requestFocus();
+            return;
+        }
         String aux = instancias.getSql().getDatosAyudaDiagnostico(txtId.getText());
         if (aux == null) {
             if (ControladorAlertas.option("¿Agregar la ayuda diagnostica?")) {

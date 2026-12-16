@@ -1373,7 +1373,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         boolean documentoSoporteExitoso = false;
         try {
             ModeloDocumentoSoporte modeloDocumentoSoporte = crearModeloDocumentoSoporte(identificadorEgreso, DATOS_CLIENTE_CARGADO);
-            documentoSoporteExitoso = consumidorDocumentoSoporte.generarDocumentoSoporte(modeloDocumentoSoporte, false);
+            documentoSoporteExitoso = consumidorDocumentoSoporte.generarDocumentoSoporte(modeloDocumentoSoporte, false, identificadorEgreso);
         } catch (Exception ex) {
             System.err.println("Hubo un error al enviar el JSON del documento soporte: " + ex);
         }

@@ -48,7 +48,7 @@
               <Color blue="fa" green="f9" red="f7" type="rgb"/>
             </Property>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-              <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(5, 0, 1, 0, new java.awt.Color(46, 204, 113)), javax.swing.BorderFactory.createEmptyBorder(12, 22, 12, 18))" type="code"/>
+              <Connection code="javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(220, 224, 230)), javax.swing.BorderFactory.createEmptyBorder(12, 22, 12, 18))" type="code"/>
             </Property>
           </Properties>
           <Constraints>
@@ -177,10 +177,11 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="11" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="VALOR DE LA COMPRA"/>
+                        <Property name="text" type="java.lang.String" value="&lt;html&gt;VALOR DE LA COMPRA&lt;/html&gt;"/>
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -193,6 +194,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="22" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="$ 0"/>
                       </Properties>
                       <Constraints>
@@ -209,6 +211,7 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="0 productos"/>
                       </Properties>
                       <Constraints>
@@ -238,10 +241,11 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="11" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="UTILIDAD ESTIMADA"/>
+                        <Property name="text" type="java.lang.String" value="&lt;html&gt;UTILIDAD ESTIMADA&lt;/html&gt;"/>
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -254,6 +258,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="22" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="$ 0"/>
                       </Properties>
                       <Constraints>
@@ -270,6 +275,7 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="Al vender las unidades compradas"/>
                       </Properties>
                       <Constraints>
@@ -299,10 +305,11 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="11" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="MARGEN PROMEDIO"/>
+                        <Property name="text" type="java.lang.String" value="&lt;html&gt;MARGEN PROMEDIO&lt;/html&gt;"/>
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -315,6 +322,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="22" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="0%"/>
                       </Properties>
                       <Constraints>
@@ -331,6 +339,7 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="Sobre el precio sin impuestos"/>
                       </Properties>
                       <Constraints>
@@ -360,10 +369,11 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="11" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="COSTO PONDERADO"/>
+                        <Property name="text" type="java.lang.String" value="&lt;html&gt;COSTO PONDERADO&lt;/html&gt;"/>
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -376,6 +386,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="22" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="Sin cambios"/>
                       </Properties>
                       <Constraints>
@@ -392,6 +403,7 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="0 suben  &#xb7;  0 bajan"/>
                       </Properties>
                       <Constraints>
@@ -421,10 +433,11 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="11" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="ALERTAS DE PRECIO"/>
+                        <Property name="text" type="java.lang.String" value="&lt;html&gt;ALERTAS DE PRECIO&lt;/html&gt;"/>
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
@@ -437,6 +450,7 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial" size="22" style="1"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="Sin alertas"/>
                       </Properties>
                       <Constraints>
@@ -453,6 +467,7 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="8c" green="82" red="78" type="rgb"/>
                         </Property>
+                        <Property name="ajusteAlAncho" type="boolean" value="true"/>
                         <Property name="text" type="java.lang.String" value="0 con p&#xe9;rdida  &#xb7;  0 sin precio"/>
                       </Properties>
                       <Constraints>
@@ -494,7 +509,7 @@
                         <Column editable="false" title="Ponderado nuevo" type="java.lang.Object"/>
                         <Column editable="false" title="Variaci&#xf3;n" type="java.lang.Object"/>
                         <Column editable="true" title="Precio venta" type="java.lang.Object"/>
-                        <Column editable="false" title="Utilidad" type="java.lang.Object"/>
+                        <Column editable="false" title="Utilidad und." type="java.lang.Object"/>
                         <Column editable="false" title="Margen" type="java.lang.Object"/>
                         <Column editable="false" title="Existencias" type="java.lang.Object"/>
                         <Column editable="false" title="idSistema" type="java.lang.Object"/>

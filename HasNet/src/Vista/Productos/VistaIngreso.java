@@ -1212,7 +1212,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jtblComprobantes, javax.swing.GroupLayout.PREFERRED_SIZE, 400, Short.MAX_VALUE)
                     .addComponent(lbProducto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 400, Short.MAX_VALUE))
                 .addGap(25, 25, 25)
                 .addGroup(pnlDatosAdicionalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlDatosAdicionalesLayout.createSequentialGroup()
@@ -1444,7 +1444,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 ModeloDocumentoSoporte modeloDocumentoSoporte = crearModeloDocumentoSoporte(ingreso, DATOS_CLIENTE_CARGADO);
 
                 try {
-                    documentoSoporteExitoso = consumidorDocumentoSoporte.generarDocumentoSoporte(modeloDocumentoSoporte, false);
+                    documentoSoporteExitoso = consumidorDocumentoSoporte.generarDocumentoSoporte(modeloDocumentoSoporte, false, ingreso);
                 } catch (Exception ex) {
                     System.err.println("Hubo un error al enviar el JSON de la factura electronica: " + ex);
                 }

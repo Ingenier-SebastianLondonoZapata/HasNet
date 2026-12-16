@@ -254,8 +254,9 @@ public class buscMedicamentosVeterinario extends javax.swing.JDialog {
     }//GEN-LAST:event_txtIdMouseClicked
 
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
-        if (txtId.getText().equals("")) {
+        if (txtId.getText().trim().isEmpty()) {
             ControladorAlertas.alertFail("Ingrese el nombre del medicamento");
+            txtId.requestFocus();
             return;
         }
 

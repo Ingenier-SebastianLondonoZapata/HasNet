@@ -5,6 +5,7 @@
  */
 package formularios.Oftalmologia;
 
+import Controlador.Alertas.ControladorAlertas;
 import clases.Instancias;
 import clases.metodosGenerales;
 import Vista.Contactos.VistaBuscadorContactos;
@@ -209,6 +210,11 @@ public class buscMedicamentosOf extends javax.swing.JDialog {
     }//GEN-LAST:event_txtIdMouseClicked
 
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
+        if (txtId.getText().trim().isEmpty()) {
+            ControladorAlertas.alertFail("Ingrese el nombre del medicamento");
+            txtId.requestFocus();
+            return;
+        }
         String aux = instancias.getSql().getDatosMedicamentos2(txtId.getText());
         if(aux == null){
             if(!instancias.getSql().agregarMedicamento(txtId.getText())){

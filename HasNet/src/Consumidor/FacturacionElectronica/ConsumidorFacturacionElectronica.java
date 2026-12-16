@@ -7,7 +7,8 @@ import Modelo.FacturacionElectronica.Entrada.ModeloConsultaFacturaElectronica;
 import Modelo.FacturacionElectronica.Entrada.ModeloDatosFacturaElectronica;
 import Modelo.FacturacionElectronica.Entrada.ModeloFacturacionElectronica;
 import Modelo.FacturacionElectronica.Salida.ConsultaFacturaElectronicaDTO;
-import Utilidades.Constantes;
+import Modelo.FacturacionElectronica.Salida.ModeloDocumentoElectronico;
+import Utilidades.BaseDatos.DescuentosDocumentosElectronicos;
 import Validaciones.DocumentosElectronicos.squemaDocumentosElectronicos;
 import clases.Instancias;
 import clases.metodosGenerales;
@@ -30,6 +31,11 @@ public class ConsumidorFacturacionElectronica {
 
     public boolean generarFacturacionElectronica(ModeloFacturacionElectronica modeloFacturacionElectronica, boolean esNotaDebito, boolean esNotaDebitoPos,
             boolean esNotaCredito, boolean esFacturacionPos) throws Exception {
+        return generarFacturacionElectronica(modeloFacturacionElectronica, esNotaDebito, esNotaDebitoPos, esNotaCredito, esFacturacionPos, null);
+    }
+
+    public boolean generarFacturacionElectronica(ModeloFacturacionElectronica modeloFacturacionElectronica, boolean esNotaDebito, boolean esNotaDebitoPos,
+            boolean esNotaCredito, boolean esFacturacionPos, String documentoInterno) throws Exception {
         if (modeloFacturacionElectronica == null) {
             return false;
         }
@@ -45,7 +51,14 @@ public class ConsumidorFacturacionElectronica {
 
         System.out.println("JSONCompleto: " + JSONCompleto);
         String identificadorFactura = modeloFacturacionElectronica.getDsPrefijo() + "-" + modeloFacturacionElectronica.getDsNumeroFactura();
-        return enviarJSONFacturacionElectronica(JSONCompleto, identificadorFactura, tituloCargando(esNotaDebito, esNotaCredito));
+        boolean enviado = enviarJSONFacturacionElectronica(JSONCompleto, identificadorFactura, tituloCargando(esNotaDebito, esNotaCredito));
+        if (enviado) {
+            String tipo = esNotaCredito ? ModeloDocumentoElectronico.NOTA_CREDITO
+                    : (esNotaDebito || esNotaDebitoPos) ? ModeloDocumentoElectronico.NOTA_DEBITO : ModeloDocumentoElectronico.FACTURA;
+            ImpresionDocumentoElectronico.registrarEnvio(documentoInterno, tipo,
+                    modeloFacturacionElectronica.getDsPrefijo(), modeloFacturacionElectronica.getDsNumeroFactura());
+        }
+        return enviado;
     }
 
     public ConsultaFacturaElectronicaDTO consultarFacturaElectronica(String factura) throws Exception {
@@ -70,9 +83,7 @@ public class ConsumidorFacturacionElectronica {
     }
 
     private void generarRegistro(String identificadorFactura) {
-        String identificadorCliente = Constantes.leerIdentificadorCliente();
-        instancias.getSqlPagos().agregarRegistroFactura(identificadorCliente, identificadorFactura, metodosGenerales.fechaHora());
-        instancias.getSqlPagos().consumirDocumentoElectronico(identificadorCliente);
+        DescuentosDocumentosElectronicos.registrarConsumo(identificadorFactura);
     }
 
     private String tituloCargando(boolean esNotaDebito, boolean esNotaCredito) {

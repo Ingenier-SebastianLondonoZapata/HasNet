@@ -61,6 +61,8 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
 
     private static final BigDecimal CIEN = new BigDecimal("100");
     private static final BigDecimal MARGEN_BAJO = new BigDecimal("15");
+    private static final int TAMANO_VALOR = 22;
+    private static final int TAMANO_VALOR_MINIMO = 12;
 
     private static final Color VERDE = new Color(30, 132, 73);
     private static final Color VERDE_FONDO = new Color(232, 246, 237);
@@ -93,6 +95,12 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         cargarLineas(movimientos == null ? Collections.<MovimientoInventario>emptyList() : movimientos);
         llenarTabla();
         actualizarResumen();
+        pnlIndicadores.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent evento) {
+                SwingUtilities.invokeLater(VistaAnalisisCostoUtilidad.this::ajustarValoresAlAncho);
+            }
+        });
 
         modelo.addTableModelListener(evento -> {
             if (!llenando && evento.getType() == TableModelEvent.UPDATE && evento.getColumn() == COL_PRECIO
@@ -117,14 +125,14 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pack();
         java.awt.Rectangle pantalla = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         int ancho = pantalla.width * 90 / 100;
-        int alto = Math.min(getHeight(), pantalla.height);
+        int alto = pantalla.height * 90 / 100;
         setBounds(pantalla.x + (pantalla.width - ancho) / 2, pantalla.y + (pantalla.height - alto) / 2, ancho, alto);
     }
 
     private void configurarTabla() {
         int[][] anchos = {
             {0, 0, 0}, {270, 150, 0}, {60, 50, 90}, {115, 100, 140}, {135, 130, 160}, {135, 130, 160},
-            {84, 84, 84}, {115, 105, 150}, {110, 95, 140}, {76, 76, 76}, {175, 150, 240}, {0, 0, 0}
+            {84, 84, 84}, {115, 105, 150}, {135, 125, 170}, {76, 76, 76}, {175, 150, 240}, {0, 0, 0}
         };
         for (int i = 0; i < anchos.length; i++) {
             TableColumn columna = tblProductos.getColumnModel().getColumn(i);
@@ -262,45 +270,96 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
             }
         }
 
-        lbCompraValor.setText(big.setMoneda(totalCompra));
-        lbCompraDetalle.setText(lineas.size() + (lineas.size() == 1 ? " producto  ·  " : " productos  ·  ")
-                + big.setNumero(unidades) + " und.");
+        lbCompraValor.setText(valorTarjeta(big.setMoneda(totalCompra)));
+        lbCompraDetalle.setText(enLineas(lineas.size() + (lineas.size() == 1 ? " producto" : " productos"),
+                big.setNumero(unidades) + " und."));
 
-        lbUtilidadValor.setText(big.setMoneda(utilidadTotal));
+        lbUtilidadValor.setText(valorTarjeta(big.setMoneda(utilidadTotal)));
         lbUtilidadValor.setForeground(utilidadTotal.signum() < 0 ? ROJO : VERDE);
 
         if (ventaTotal.signum() > 0) {
             BigDecimal margenPromedio = utilidadTotal.multiply(CIEN).divide(ventaTotal, 1, RoundingMode.HALF_UP);
-            lbMargenValor.setText(porcentaje(margenPromedio));
+            lbMargenValor.setText(valorTarjeta(porcentaje(margenPromedio)));
             lbMargenValor.setForeground(colorMargen(margenPromedio));
         } else {
-            lbMargenValor.setText("Sin precio");
+            lbMargenValor.setText(valorTarjeta("Sin precio"));
             lbMargenValor.setForeground(GRIS);
         }
-        lbMargenDetalle.setText(precioConImpuestos ? "Sobre el precio sin impuestos" : "Sobre el precio de venta");
+        lbMargenDetalle.setText(enLineas(precioConImpuestos ? "Sobre el precio sin impuestos" : "Sobre el precio de venta"));
+        lbUtilidadDetalle.setText(enLineas("Al vender las unidades compradas"));
 
         if (suben == 0 && bajan == 0) {
-            lbPonderadoValor.setText("Sin cambios");
+            lbPonderadoValor.setText(valorTarjeta("Sin cambios"));
             lbPonderadoValor.setForeground(TEXTO);
         } else if (suben >= bajan) {
-            lbPonderadoValor.setText("▲ " + suben + (suben == 1 ? " sube" : " suben"));
+            lbPonderadoValor.setText(valorTarjeta("▲ " + suben + (suben == 1 ? " sube" : " suben")));
             lbPonderadoValor.setForeground(ROJO);
         } else {
-            lbPonderadoValor.setText("▼ " + bajan + (bajan == 1 ? " baja" : " bajan"));
+            lbPonderadoValor.setText(valorTarjeta("▼ " + bajan + (bajan == 1 ? " baja" : " bajan")));
             lbPonderadoValor.setForeground(VERDE);
         }
-        lbPonderadoDetalle.setText(suben + " suben  ·  " + bajan + " bajan  ·  "
-                + (lineas.size() - suben - bajan) + " iguales o nuevos");
+        int iguales = lineas.size() - suben - bajan;
+        lbPonderadoDetalle.setText(enLineas(suben + (suben == 1 ? " sube" : " suben"),
+                bajan + (bajan == 1 ? " baja" : " bajan"),
+                iguales + (iguales == 1 ? " igual o nuevo" : " iguales o nuevos")));
 
         int alertas = conPerdida + sinPrecio + margenBajo;
         if (alertas == 0) {
-            lbAlertasValor.setText("Sin alertas");
+            lbAlertasValor.setText(valorTarjeta("Sin alertas"));
             lbAlertasValor.setForeground(VERDE);
         } else {
-            lbAlertasValor.setText(alertas + (alertas == 1 ? " producto" : " productos"));
+            lbAlertasValor.setText(valorTarjeta(alertas + (alertas == 1 ? " producto" : " productos")));
             lbAlertasValor.setForeground(conPerdida > 0 || sinPrecio > 0 ? ROJO : AMBAR);
         }
-        lbAlertasDetalle.setText(conPerdida + " con pérdida  ·  " + sinPrecio + " sin precio  ·  " + margenBajo + " bajo " + MARGEN_BAJO + "%");
+        lbAlertasDetalle.setText(enLineas(conPerdida + " con pérdida", sinPrecio + " sin precio",
+                margenBajo + " con margen bajo " + MARGEN_BAJO + "%"));
+        SwingUtilities.invokeLater(this::ajustarValoresAlAncho);
+    }
+
+    private void ajustarValoresAlAncho() {
+        Vista.Estilos.Componentes.Etiqueta[] valores = {lbCompraValor, lbUtilidadValor, lbMargenValor, lbPonderadoValor, lbAlertasValor};
+        for (Vista.Estilos.Componentes.Etiqueta valor : valores) {
+            java.awt.Insets bordes = valor.getInsets();
+            int disponible = valor.getWidth() - bordes.left - bordes.right;
+            if (disponible <= 0) {
+                continue;
+            }
+            String plano = valor.getText().replaceAll("<[^>]*>", "").replace("&nbsp;", " ").replace("&lt;", "<").replace("&amp;", "&");
+            int tamano = TAMANO_VALOR;
+            while (tamano > TAMANO_VALOR_MINIMO && palabraMasAncha(plano, new Font("Arial", Font.BOLD, tamano)) > disponible) {
+                tamano--;
+            }
+            if (valor.getFont().getSize() != tamano) {
+                valor.setFont(new Font("Arial", Font.BOLD, tamano));
+            }
+        }
+    }
+
+    private int palabraMasAncha(String texto, Font fuente) {
+        java.awt.FontMetrics medidas = getFontMetrics(fuente);
+        int maximo = 0;
+        for (String palabra : texto.split(" ")) {
+            maximo = Math.max(maximo, medidas.stringWidth(palabra));
+        }
+        return maximo;
+    }
+
+    private static String valorTarjeta(String valor) {
+        String texto = valor.replace("&", "&amp;").replace("<", "&lt;")
+                .replaceAll("^([$▲▼]) ", "$1&nbsp;").replaceAll("^([▲▼]&nbsp;\\d+) ", "$1&nbsp;");
+        return "<html>" + texto + "</html>";
+    }
+
+    private static String enLineas(String... partes) {
+        StringBuilder texto = new StringBuilder("<html>");
+        for (int i = 0; i < partes.length; i++) {
+            if (i > 0) {
+                texto.append(" &nbsp;·&nbsp; ");
+            }
+            String parte = partes[i].replace("&", "&amp;").replace("<", "&lt;");
+            texto.append(partes.length > 1 ? parte.replace(" ", "&nbsp;") : parte);
+        }
+        return texto.append("</html>").toString();
     }
 
     private void cambiarPrecio(int fila) {
@@ -587,7 +646,7 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pnlFondo.setLayout(new java.awt.BorderLayout());
 
         pnlEncabezado.setBackground(new java.awt.Color(247, 249, 250));
-        pnlEncabezado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(5, 0, 1, 0, new java.awt.Color(46, 204, 113)), javax.swing.BorderFactory.createEmptyBorder(12, 22, 12, 18)));
+        pnlEncabezado.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(220, 224, 230)), javax.swing.BorderFactory.createEmptyBorder(12, 22, 12, 18)));
         pnlEncabezado.setLayout(new java.awt.BorderLayout(20, 0));
 
         pnlTitulos.setOpaque(false);
@@ -628,16 +687,21 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pnlCompra.setLayout(new java.awt.BorderLayout(0, 4));
 
         lbCompraTitulo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+
+        lbCompraTitulo.setAjusteAlAncho(true);
         lbCompraTitulo.setForeground(new java.awt.Color(120, 130, 140));
-        lbCompraTitulo.setText("VALOR DE LA COMPRA");
+        lbCompraTitulo.setText("<html>VALOR DE LA COMPRA</html>");
         pnlCompra.add(lbCompraTitulo, java.awt.BorderLayout.NORTH);
 
         lbCompraValor.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+
+        lbCompraValor.setAjusteAlAncho(true);
         lbCompraValor.setText("$ 0");
         pnlCompra.add(lbCompraValor, java.awt.BorderLayout.CENTER);
 
         lbCompraDetalle.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbCompraDetalle.setForeground(new java.awt.Color(120, 130, 140));
+        lbCompraDetalle.setAjusteAlAncho(true);
         lbCompraDetalle.setText("0 productos");
         pnlCompra.add(lbCompraDetalle, java.awt.BorderLayout.SOUTH);
 
@@ -648,16 +712,21 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pnlUtilidad.setLayout(new java.awt.BorderLayout(0, 4));
 
         lbUtilidadTitulo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+
+        lbUtilidadTitulo.setAjusteAlAncho(true);
         lbUtilidadTitulo.setForeground(new java.awt.Color(120, 130, 140));
-        lbUtilidadTitulo.setText("UTILIDAD ESTIMADA");
+        lbUtilidadTitulo.setText("<html>UTILIDAD ESTIMADA</html>");
         pnlUtilidad.add(lbUtilidadTitulo, java.awt.BorderLayout.NORTH);
 
         lbUtilidadValor.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+
+        lbUtilidadValor.setAjusteAlAncho(true);
         lbUtilidadValor.setText("$ 0");
         pnlUtilidad.add(lbUtilidadValor, java.awt.BorderLayout.CENTER);
 
         lbUtilidadDetalle.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbUtilidadDetalle.setForeground(new java.awt.Color(120, 130, 140));
+        lbUtilidadDetalle.setAjusteAlAncho(true);
         lbUtilidadDetalle.setText("Al vender las unidades compradas");
         pnlUtilidad.add(lbUtilidadDetalle, java.awt.BorderLayout.SOUTH);
 
@@ -668,16 +737,21 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pnlMargen.setLayout(new java.awt.BorderLayout(0, 4));
 
         lbMargenTitulo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+
+        lbMargenTitulo.setAjusteAlAncho(true);
         lbMargenTitulo.setForeground(new java.awt.Color(120, 130, 140));
-        lbMargenTitulo.setText("MARGEN PROMEDIO");
+        lbMargenTitulo.setText("<html>MARGEN PROMEDIO</html>");
         pnlMargen.add(lbMargenTitulo, java.awt.BorderLayout.NORTH);
 
         lbMargenValor.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+
+        lbMargenValor.setAjusteAlAncho(true);
         lbMargenValor.setText("0%");
         pnlMargen.add(lbMargenValor, java.awt.BorderLayout.CENTER);
 
         lbMargenDetalle.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbMargenDetalle.setForeground(new java.awt.Color(120, 130, 140));
+        lbMargenDetalle.setAjusteAlAncho(true);
         lbMargenDetalle.setText("Sobre el precio sin impuestos");
         pnlMargen.add(lbMargenDetalle, java.awt.BorderLayout.SOUTH);
 
@@ -688,16 +762,21 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pnlPonderado.setLayout(new java.awt.BorderLayout(0, 4));
 
         lbPonderadoTitulo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+
+        lbPonderadoTitulo.setAjusteAlAncho(true);
         lbPonderadoTitulo.setForeground(new java.awt.Color(120, 130, 140));
-        lbPonderadoTitulo.setText("COSTO PONDERADO");
+        lbPonderadoTitulo.setText("<html>COSTO PONDERADO</html>");
         pnlPonderado.add(lbPonderadoTitulo, java.awt.BorderLayout.NORTH);
 
         lbPonderadoValor.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+
+        lbPonderadoValor.setAjusteAlAncho(true);
         lbPonderadoValor.setText("Sin cambios");
         pnlPonderado.add(lbPonderadoValor, java.awt.BorderLayout.CENTER);
 
         lbPonderadoDetalle.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbPonderadoDetalle.setForeground(new java.awt.Color(120, 130, 140));
+        lbPonderadoDetalle.setAjusteAlAncho(true);
         lbPonderadoDetalle.setText("0 suben  ·  0 bajan");
         pnlPonderado.add(lbPonderadoDetalle, java.awt.BorderLayout.SOUTH);
 
@@ -708,16 +787,21 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
         pnlAlertas.setLayout(new java.awt.BorderLayout(0, 4));
 
         lbAlertasTitulo.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
+
+        lbAlertasTitulo.setAjusteAlAncho(true);
         lbAlertasTitulo.setForeground(new java.awt.Color(120, 130, 140));
-        lbAlertasTitulo.setText("ALERTAS DE PRECIO");
+        lbAlertasTitulo.setText("<html>ALERTAS DE PRECIO</html>");
         pnlAlertas.add(lbAlertasTitulo, java.awt.BorderLayout.NORTH);
 
         lbAlertasValor.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+
+        lbAlertasValor.setAjusteAlAncho(true);
         lbAlertasValor.setText("Sin alertas");
         pnlAlertas.add(lbAlertasValor, java.awt.BorderLayout.CENTER);
 
         lbAlertasDetalle.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         lbAlertasDetalle.setForeground(new java.awt.Color(120, 130, 140));
+        lbAlertasDetalle.setAjusteAlAncho(true);
         lbAlertasDetalle.setText("0 con pérdida  ·  0 sin precio");
         pnlAlertas.add(lbAlertasDetalle, java.awt.BorderLayout.SOUTH);
 
@@ -732,7 +816,7 @@ public class VistaAnalisisCostoUtilidad extends javax.swing.JDialog {
 
             },
             new String [] {
-                "Código", "Producto", "Cant", "Costo compra", "Ponderado actual", "Ponderado nuevo", "Variación", "Precio venta", "Utilidad", "Margen", "Existencias", "idSistema"
+                "Código", "Producto", "Cant", "Costo compra", "Ponderado actual", "Ponderado nuevo", "Variación", "Precio venta", "Utilidad und.", "Margen", "Existencias", "idSistema"
             }
         ) {
             boolean[] canEdit = new boolean [] {

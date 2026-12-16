@@ -141,10 +141,11 @@ public class VistaBuscadorCatalogo extends javax.swing.JDialog {
         }
 
         RegistroCatalogo registro = configuracion.getRegistro();
-        String texto = txtId.getText();
+        String texto = txtId.getText().trim();
 
-        if (texto.equals("")) {
-            ControladorAlertas.alertFail(registro.getMensajeVacio());
+        if (texto.isEmpty()) {
+            ControladorAlertas.alertFail(registro.getMensajeVacio() == null ? "Ingrese el nombre del registro" : registro.getMensajeVacio());
+            txtId.requestFocus();
             return;
         }
 

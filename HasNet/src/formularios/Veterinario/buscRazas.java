@@ -245,6 +245,11 @@ public class buscRazas extends javax.swing.JDialog {
     }//GEN-LAST:event_txtIdMouseClicked
 
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
+        if (txtId.getText().trim().isEmpty()) {
+            ControladorAlertas.alertFail("Ingrese el nombre de la raza");
+            txtId.requestFocus();
+            return;
+        }
         String aux = instancias.getSql().getDatosRazas(txtId.getText());
         if (aux == null) {
             if (ControladorAlertas.option("¿Desea agregar la raza?")) {

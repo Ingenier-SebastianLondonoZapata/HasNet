@@ -6,9 +6,9 @@ import Enums.EventoMercantil;
 import Modelo.SoportesMercantiles.DocumentoMercantil;
 import Modelo.SoportesMercantiles.RegistroSoporteMercantil;
 import Modelo.SoportesMercantiles.ResultadoEventoMercantil;
+import Utilidades.BaseDatos.DescuentosDocumentosElectronicos;
 import Utilidades.Constantes;
 import clases.Instancias;
-import clases.metodosGenerales;
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
@@ -165,12 +165,7 @@ public class ServicioSoportesMercantiles {
     }
 
     private void consumirDocumento(DocumentoMercantil documento) {
-        String identificadorCliente = Constantes.leerIdentificadorCliente();
-        Instancias.getInstancias().getSqlPagos().agregarRegistroFactura(identificadorCliente,
-                "SM-" + documento.getIdentificador(), metodosGenerales.fechaHora());
-        if (!Instancias.getInstancias().getSqlPagos().consumirDocumentoElectronico(identificadorCliente)) {
-            System.err.println("No se pudo descontar el documento electrónico del soporte mercantil " + documento.getIdentificador());
-        }
+        DescuentosDocumentosElectronicos.registrarConsumo("SM-" + documento.getIdentificador());
     }
 
     private Set<String> eventosCompletados(String cufe) {

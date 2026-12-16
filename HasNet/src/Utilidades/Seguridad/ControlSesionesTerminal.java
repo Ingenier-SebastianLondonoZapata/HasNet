@@ -1,6 +1,7 @@
 package Utilidades.Seguridad;
 
 import Controlador.Alertas.ControladorAlertas;
+import Utilidades.BaseDatos.DescuentosDocumentosElectronicos;
 import Utilidades.Constantes;
 import clases.Instancias;
 import java.sql.SQLException;
@@ -51,6 +52,7 @@ public final class ControlSesionesTerminal {
         terminalesPermitidas = permitidas;
         avisoMostrado = false;
         iniciarSenal();
+        DescuentosDocumentosElectronicos.iniciarReintentos();
         return null;
     }
 

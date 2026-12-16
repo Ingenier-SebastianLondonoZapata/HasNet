@@ -1665,6 +1665,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         });
         tblCuotas.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         tblCuotas.setRowHeight(24);
+        tblCuotas.getTableHeader().setReorderingAllowed(false);
         jScrollPane3.setViewportView(tblCuotas);
 
         txtInteres.setText("0");
@@ -2759,13 +2760,13 @@ public final class VistaFactura extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addComponent(lbFacturaRelacionada, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtRelacion, 80, 110, Short.MAX_VALUE)
+                .addComponent(txtRelacion, 80, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(10, 10, 10)
                 .addComponent(lbConceptoNotaDebito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmbConcepto, 120, 160, Short.MAX_VALUE)
+                .addComponent(cmbConcepto, 120, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(10, 10, 10)
-                .addComponent(rdNotaDebitoPos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(rdNotaDebitoPos)
                 .addGap(15, 15, 15))
         );
         pnlInformacionNotaDebitoLayout.setVerticalGroup(
@@ -8128,10 +8129,10 @@ public final class VistaFactura extends javax.swing.JPanel {
             if (esNotaDebito()) {
                 boolean notaDebitoPos = rdNotaDebitoPos.isSelected();
                 facturaElectronicaExitosa = consumidorFacturacionElectronica.generarFacturacionElectronica(modeloFacturacionElectronica,
-                        !notaDebitoPos, notaDebitoPos, false, false);
+                        !notaDebitoPos, notaDebitoPos, false, false, factura);
             } else {
                 facturaElectronicaExitosa = consumidorFacturacionElectronica.generarFacturacionElectronica(modeloFacturacionElectronica, false, false,
-                        false, rdPos.isSelected());
+                        false, rdPos.isSelected(), factura);
             }
         } catch (Exception ex) {
             System.err.println("Hubo un error al enviar el JSON de la factura electronica: " + ex);

@@ -40,12 +40,17 @@ public class SQL1 {
     }
 
     public Object[] obtenerNumeroConsecutivo(String idCliente) {
+        DescuentosDocumentosElectronicos.reintentarPendientes();
         reiniciarMesDocumentos(idCliente);
         try (PreparedStatement consulta = mysql.getConnection().prepareStatement(
                 "SELECT numeroFEDisponibles + IF(vigenciaFEMensuales >= CURDATE(), numeroFEMensuales, 0) FROM bdClientes WHERE idCliente = ?")) {
             consulta.setString(1, idCliente);
             try (ResultSet resultado = consulta.executeQuery()) {
-                return new Object[]{resultado.next() ? String.valueOf(resultado.getInt(1)) : "0"};
+                int disponibles = resultado.next() ? resultado.getInt(1) : 0;
+                if (disponibles > 0) {
+                    disponibles = Math.max(0, disponibles - DescuentosDocumentosElectronicos.pendientesPorDescontar(idCliente));
+                }
+                return new Object[]{String.valueOf(disponibles)};
             }
         } catch (SQLException | NullPointerException e) {
             System.out.println(e);

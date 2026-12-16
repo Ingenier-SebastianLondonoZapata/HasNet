@@ -245,7 +245,11 @@ public class buscOcupaciones extends javax.swing.JDialog {
     }//GEN-LAST:event_txtDescripcionMouseClicked
 
     private void btnEste1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEste1ActionPerformed
-        System.out.println("descripcion " + txtDescripcion.getText());
+        if (txtDescripcion.getText().trim().isEmpty()) {
+            ControladorAlertas.alertFail("Ingrese el nombre de la ocupación");
+            txtDescripcion.requestFocus();
+            return;
+        }
         if (ControladorAlertas.option("¿Agregar la ocupación?")) {
             if (!instancias.getSql().agregarOcupacion(txtDescripcion.getText())) {
                 ControladorAlertas.alertFail("Error al ingresar la ocupación");
