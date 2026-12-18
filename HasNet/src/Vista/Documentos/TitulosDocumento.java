@@ -106,7 +106,7 @@ enum TitulosDocumento {
     }
 
     boolean tieneFiltroElectronico() {
-        return this == FACTURA || admiteDocumentoSoporte();
+        return this == FACTURA || this == NOTA_DEBITO || this == NOTA_CREDITO || admiteDocumentoSoporte();
     }
 
     String textoFiltroElectronico() {

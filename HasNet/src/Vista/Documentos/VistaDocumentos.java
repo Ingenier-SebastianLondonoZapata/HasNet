@@ -604,7 +604,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         String terminal = "ADMIN".equals(instancias.getUsuario()) ? null : String.valueOf(instancias.getTerminal());
 
         List<ModeloTablaDocumentos> documentos = daoHistorialMovimientos.obtenerDocumentos(movimientoSeleccionado(),
-                fechaInicial, fechaFinal, terminal, chkSoloAnuladas.isSelected(), filtraSoloDocumentosSoporte());
+                fechaInicial, fechaFinal, terminal, chkSoloAnuladas.isSelected(),
+                chkSoloFacturasElectronicas.isSelected() && chkSoloFacturasElectronicas.isVisible());
 
         limpiarDatosTabla();
         cargarDocumentosTabla(documentos);

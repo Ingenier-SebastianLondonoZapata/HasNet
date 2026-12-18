@@ -112,7 +112,19 @@ public final class CatalogoMigraciones {
                     "UPDATE bdNc SET cliente = '222222222222' WHERE cliente = '1010'",
                     "UPDATE bdIngreso SET proveedor = '222222222222' WHERE proveedor = '1010'",
                     "UPDATE bdEgreso SET nit = '222222222222' WHERE nit = '1010'",
-                    "UPDATE bdEgreso SET razon = 'CUANTÍAS MENORES' WHERE razon = 'VENTAS DE CONTADO'")
+                    "UPDATE bdEgreso SET razon = 'CUANTÍAS MENORES' WHERE razon = 'VENTAS DE CONTADO'"),
+            new Migracion("2026.12.18-tabla-documentos-electronicos",
+                    "CREATE TABLE IF NOT EXISTS bdDocumentosElectronicos ("
+                    + "documento VARCHAR(100) NOT NULL, "
+                    + "tipo VARCHAR(40) NOT NULL, "
+                    + "prefijo VARCHAR(10) NOT NULL DEFAULT '', "
+                    + "numero VARCHAR(50) NOT NULL, "
+                    + "cufe VARCHAR(255) NULL, "
+                    + "pdf LONGBLOB NULL, "
+                    + "fechaRegistro DATETIME NOT NULL, "
+                    + "fechaDescarga DATETIME NULL, "
+                    + "PRIMARY KEY (documento)"
+                    + ") ENGINE=InnoDB DEFAULT CHARSET=utf8")
     ));
 
     public static final class Consultas {

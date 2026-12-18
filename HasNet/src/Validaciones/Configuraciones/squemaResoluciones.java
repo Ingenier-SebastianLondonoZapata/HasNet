@@ -60,6 +60,10 @@ public class squemaResoluciones extends javax.swing.JPanel {
             errores_validacion.add("Debe ingresar el número del diseño");
         }
 
+        if (!disenho.isEmpty() && !disenho.matches("[0-9]+")) {
+            errores_validacion.add("El diseño solo puede contener números");
+        }
+
         if (numeroResolucion.isEmpty()) {
             errores_validacion.add("Debe ingresar el número de resolución");
         }

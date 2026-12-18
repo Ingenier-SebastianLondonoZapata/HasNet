@@ -83,6 +83,10 @@ public class DaoHistorialMovimientos {
         "Diferencia", "Cant2", "idSistema"
     };
 
+    private static final String NOTA_CREDITO_ELECTRONICA = "(EXISTS (SELECT 1 FROM bdDocumentosElectronicos de WHERE de.documento = n.Id) "
+            + "OR EXISTS (SELECT 1 FROM bdDocumentos f WHERE f.factura = n.factura AND f.tipoComprobante IN ('"
+            + Constantes.FACTURACION_ELECTRONICA + "', '" + Constantes.FACTURACION_ELECTRONICA_POS + "')))";
+
     private static final String DEBE_EFECTIVO = "CAST(COALESCE(c.efectivoSistema, 0) AS DECIMAL(20,2)) + COALESCE(c.propinas, 0) - COALESCE(c.recogida, 0)";
 
     private final DaoGenerales daoGenerales = new DaoGenerales();
@@ -92,7 +96,7 @@ public class DaoHistorialMovimientos {
     }
 
     public List<ModeloTablaDocumentos> obtenerDocumentos(Movimiento movimiento, String fechaInicial, String fechaFinal,
-            String terminal, boolean soloAnulados, boolean soloDocumentosSoporte) {
+            String terminal, boolean soloAnulados, boolean soloElectronicos) {
         List<String> condiciones = new ArrayList<>();
         List<String> parametros = new ArrayList<>();
         String sql;
@@ -119,7 +123,7 @@ public class DaoHistorialMovimientos {
                         + "COALESCE(e.total, 0) AS total, e.terminal AS terminal, e.tipo AS tipoDocumento "
                         + "FROM bdEgreso e";
                 condiciones.add("e.Id LIKE 'EGR-%'");
-                if (soloDocumentosSoporte) {
+                if (soloElectronicos) {
                     condiciones.add("e.tipoComprobante = ?");
                     parametros.add(Constantes.DOCUMENTO_SOPORTE);
                 }
@@ -153,9 +157,13 @@ public class DaoHistorialMovimientos {
                 break;
             case NOTA_CREDITO:
                 sql = "SELECT n.Id AS id, n.fecha AS fecha, t.id AS nit, t.nombre AS nombre, n.usuario AS usuario, "
-                        + "COALESCE(n.valor, 0) AS total, n.terminal AS terminal, 'NOTA CRÉDITO' AS tipoDocumento "
+                        + "COALESCE(n.valor, 0) AS total, n.terminal AS terminal, "
+                        + "CASE WHEN " + NOTA_CREDITO_ELECTRONICA + " THEN '" + Constantes.FACTURACION_ELECTRONICA + "' ELSE 'NOTA CRÉDITO' END AS tipoDocumento "
                         + "FROM bdNc n LEFT JOIN bdTerceros t ON t.idSistema = n.cliente";
                 condiciones.add("n.Id LIKE 'NC-%'");
+                if (soloElectronicos) {
+                    condiciones.add(NOTA_CREDITO_ELECTRONICA);
+                }
                 agregarFiltros(condiciones, parametros, "n", "n.fecha", fechaInicial, fechaFinal, terminal, true, soloAnulados);
                 break;
         }

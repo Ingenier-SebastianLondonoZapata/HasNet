@@ -87,6 +87,27 @@ public class DaoDocumentosElectronicos {
         }
     }
 
+    public String obtenerCufe(String documento) {
+        ModeloDocumentoElectronico guardado = obtener(documento);
+        return guardado == null || guardado.getCufe() == null ? "" : guardado.getCufe().trim();
+    }
+
+    public boolean guardarCufe(String documento, String tipo, String prefijo, String numero, String cufe) {
+        String sql = "INSERT INTO bdDocumentosElectronicos (documento, tipo, prefijo, numero, cufe, fechaRegistro) "
+                + "VALUES (?, ?, ?, ?, ?, NOW()) ON DUPLICATE KEY UPDATE cufe = VALUES(cufe)";
+        try (PreparedStatement ps = conexion().prepareStatement(sql)) {
+            ps.setString(1, documento);
+            ps.setString(2, tipo);
+            ps.setString(3, prefijo == null ? "" : prefijo);
+            ps.setString(4, numero);
+            ps.setString(5, cufe);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException ex) {
+            LOGGER.log(Level.SEVERE, "No se pudo guardar el CUFE del documento electrónico " + documento, ex);
+            return false;
+        }
+    }
+
     public boolean guardarPdf(ModeloDocumentoElectronico modelo) {
         String sql = "INSERT INTO bdDocumentosElectronicos (documento, tipo, prefijo, numero, cufe, pdf, fechaRegistro, fechaDescarga) "
                 + "VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW()) "

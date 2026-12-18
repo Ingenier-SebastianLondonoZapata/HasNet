@@ -21,7 +21,10 @@ public class VistaResolucion extends javax.swing.JDialog {
     public VistaResolucion(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        cmbTipoComprobante.addActionListener(e -> sincronizarFechaFinal());
+        cmbTipoComprobante.addActionListener(e -> {
+            sincronizarFechaFinal();
+            sincronizarDisenho();
+        });
         dtFechaInicio.addPropertyChangeListener("date", e -> sincronizarFechaFinal());
         this.getRootPane().registerKeyboardAction(accionCerrar(), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
                 JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
@@ -85,6 +88,7 @@ public class VistaResolucion extends javax.swing.JDialog {
         lbConsecutivo.setVisible(datos != null);
         txtConsecutivo.setVisible(datos != null);
         sincronizarFechaFinal();
+        sincronizarDisenho();
         txtDescripcion.requestFocus();
     }
 
@@ -100,6 +104,21 @@ public class VistaResolucion extends javax.swing.JDialog {
         } else if (!dtFechaFinal.isEnabled()) {
             dtFechaFinal.setEnabled(true);
             dtFechaFinal.setDate(null);
+        }
+    }
+
+    private boolean esTipoElectronico() {
+        Object tipo = cmbTipoComprobante.getSelectedItem();
+        return tipo != null && (Constantes.esFacturacionElectronica(tipo.toString())
+                || Constantes.DOCUMENTO_SOPORTE.equals(tipo.toString()));
+    }
+
+    private void sincronizarDisenho() {
+        boolean electronico = esTipoElectronico();
+        lbDisenho.setEnabled(electronico);
+        txtDisenho.setEnabled(electronico);
+        if (!electronico) {
+            txtDisenho.setText("");
         }
     }
 
@@ -121,7 +140,7 @@ public class VistaResolucion extends javax.swing.JDialog {
     private void guardar() {
         String descripcion = txtDescripcion.getText().trim();
         String tipo = cmbTipoComprobante.getSelectedItem() == null ? "" : cmbTipoComprobante.getSelectedItem().toString();
-        String disenho = txtDisenho.getText().trim();
+        String disenho = esTipoElectronico() ? txtDisenho.getText().trim() : "";
         String numeroResolucion = txtNumeroResolucion.getText().trim();
         String prefijo = txtPrefijo.getText().trim().toUpperCase();
         Date fechaInicio = dtFechaInicio.getDate();
@@ -256,6 +275,11 @@ public class VistaResolucion extends javax.swing.JDialog {
         lbDisenho.setText("Diseño:");
 
         txtDisenho.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtDisenho.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtDisenhoKeyTyped(evt);
+            }
+        });
 
         lbNumeroResolucion.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lbNumeroResolucion.setText("Número resolución:");
@@ -426,6 +450,12 @@ public class VistaResolucion extends javax.swing.JDialog {
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
         guardar();
     }//GEN-LAST:event_btnAceptarActionPerformed
+
+    private void txtDisenhoKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDisenhoKeyTyped
+        if (!Character.isDigit(evt.getKeyChar())) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtDisenhoKeyTyped
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;

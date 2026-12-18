@@ -259,6 +259,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         btnAgregarResolucion = new javax.swing.JButton();
         btnModificarResolucion = new javax.swing.JButton();
         btnCambiarEstadoResolucion = new javax.swing.JButton();
+        btnConsultarResoluciones = new javax.swing.JButton();
         pnlPrefijos = new javax.swing.JPanel();
         jScrollPane24 = new javax.swing.JScrollPane();
         tblPrefijos = new Vista.Estilos.Componentes.TablaEstilo();
@@ -644,7 +645,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
             .addGroup(pnlDatosEmpresaLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlDatosEmpresaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lbOtroConsecutivo, javax.swing.GroupLayout.DEFAULT_SIZE, 26, Short.MAX_VALUE)
+                    .addComponent(lbOtroConsecutivo)
                     .addComponent(txtNumeroFactosElectronicas, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDatosEmpresaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -652,7 +653,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
                     .addComponent(jScrollPane19, javax.swing.GroupLayout.DEFAULT_SIZE, 171, Short.MAX_VALUE))
                 .addGap(5, 5, 5)
                 .addGroup(pnlDatosEmpresaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane22, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
+                    .addComponent(jScrollPane22, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
                     .addComponent(jScrollPane21, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDatosEmpresaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -847,6 +848,18 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
             }
         });
 
+        btnConsultarResoluciones.setBackground(new java.awt.Color(46, 204, 113));
+        btnConsultarResoluciones.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        btnConsultarResoluciones.setText("Consultar resoluciones asociadas");
+        btnConsultarResoluciones.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnConsultarResoluciones.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        btnConsultarResoluciones.setMargin(new java.awt.Insets(2, 7, 2, 5));
+        btnConsultarResoluciones.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnConsultarResolucionesActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -856,7 +869,8 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 893, Short.MAX_VALUE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnConsultarResoluciones, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnAgregarResolucion)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnModificarResolucion)
@@ -868,12 +882,13 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(5, 5, 5)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 83, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 91, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAgregarResolucion, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnModificarResolucion, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCambiarEstadoResolucion, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnCambiarEstadoResolucion, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnConsultarResoluciones, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(6, 6, 6))
         );
 
@@ -1278,10 +1293,10 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
                         .addComponent(btnActualizarLogo)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlImpresionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane18, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                    .addComponent(jScrollPane18, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
                     .addComponent(jScrollPane20, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlImpresionesGrupo, javax.swing.GroupLayout.DEFAULT_SIZE, 340, Short.MAX_VALUE)
+                .addComponent(pnlImpresionesGrupo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -1591,7 +1606,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         );
 
         pnlOrdenMedica.setBackground(new java.awt.Color(255, 255, 255));
-        pnlOrdenMedica.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ordenes de Servicio", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
+        pnlOrdenMedica.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ordenes de Servicio", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12))); // NOI18N
 
         jLabel7.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel7.setText("Cod Prestador Servicio:");
@@ -1923,7 +1938,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
                 .addComponent(pnlOrdenMedica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlMedicoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlInformacionMedico2, javax.swing.GroupLayout.DEFAULT_SIZE, 248, Short.MAX_VALUE)
+                    .addComponent(pnlInformacionMedico2, javax.swing.GroupLayout.PREFERRED_SIZE, 248, Short.MAX_VALUE)
                     .addComponent(pnlInformacionMedico1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -2025,7 +2040,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         pnlAgenda.setBackground(new java.awt.Color(255, 255, 255));
 
         pnlIntervalosAgenda.setBackground(new java.awt.Color(255, 255, 255));
-        pnlIntervalosAgenda.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Intervalos de la agenda", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlIntervalosAgenda.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Intervalos de la agenda", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
 
         cmbIntervalo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbIntervalo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "10", "20", "30", "40", "50", "60" }));
@@ -2283,7 +2298,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         pnlVeterinario.setBackground(new java.awt.Color(255, 255, 255));
 
         pnlAgenda1.setBackground(new java.awt.Color(255, 255, 255));
-        pnlAgenda1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Intervalos de aplicación medicamentos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
+        pnlAgenda1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Intervalos de aplicación medicamentos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
 
         cmbIntervalo1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cmbIntervalo1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "10", "20", "30", "40", "50", "60" }));
@@ -2345,7 +2360,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         cmbDoctores3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Escoja un usuario..." }));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Titulo de los formatos", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Titulo de los formatos", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 14))); // NOI18N
 
         txtNombreFormato.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombreFormato.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -2376,7 +2391,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         );
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel9.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Hospitalización", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
+        jPanel9.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Hospitalización", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 0, 12))); // NOI18N
 
         rdRedondearCantidades.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         rdRedondearCantidades.setText("Redondear cantidades");
@@ -3727,7 +3742,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
             .addGroup(pnlFormularioLayout.createSequentialGroup()
                 .addGap(10, 10, 10)
                 .addGroup(pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(tabPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 940, Short.MAX_VALUE)
+                    .addComponent(tabPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 940, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(10, 10, 10))
         );
@@ -3737,7 +3752,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
                 .addGap(10, 10, 10)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tabPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
+                .addComponent(tabPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 497, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -5473,6 +5488,206 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         buscar.show();
     }//GEN-LAST:event_btnListarUsuariosActionPerformed
 
+    private void btnConsultarResolucionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarResolucionesActionPerformed
+        consultarResolucionesEmisor();
+    }//GEN-LAST:event_btnConsultarResolucionesActionPerformed
+
+    private void consultarResolucionesEmisor() {
+        Consumidor.FacturacionElectronica.ConsumidorResoluciones.Resultado resultado
+                = new Consumidor.FacturacionElectronica.ConsumidorResoluciones().consultarYRegistrar();
+        if (!resultado.isExitoso()) {
+            ControladorAlertas.alertFail(resultado.getMensaje());
+            return;
+        }
+        if (resultado.getResoluciones().isEmpty()) {
+            ControladorAlertas.alert("El emisor no tiene resoluciones asociadas en la DIAN");
+            return;
+        }
+
+        DefaultTableModel modelo = (DefaultTableModel) tblComprobantes.getModel();
+        String disenhoBase = disenhoResolucionElectronica();
+        List<Object> nuevas = new ArrayList<>();
+        List<Object> modificadas = new ArrayList<>();
+        int ultimaFila = -1;
+
+        for (Modelo.FacturacionElectronica.Salida.ModeloResolucionDian dian : resultado.getResoluciones()) {
+            int fila = filaResolucionDian(dian);
+            ModeloResolucion actual = fila < 0 ? null : resolucionParaActualizar(fila);
+            if (fila >= 0 && actual == null) {
+                continue;
+            }
+            ModeloResolucion nueva = resolucionDesdeDian(dian, actual, disenhoBase);
+            if (nueva == null) {
+                continue;
+            }
+
+            if (actual == null) {
+                nueva.setIdResolucion(siguienteIdResolucionTemporal--);
+                modelo.addRow(filaResolucion(nueva, DaoResoluciones.ESTADO_ACTIVA));
+                fila = modelo.getRowCount() - 1;
+                nuevas.add(textoResolucionNueva(nueva));
+            } else {
+                String cambios = cambiosResolucion(actual, nueva);
+                if (cambios.isEmpty()) {
+                    continue;
+                }
+                Object[] valores = filaResolucion(nueva, valorCeldaResolucion(fila, 11));
+                for (int columna = 0; columna < valores.length; columna++) {
+                    modelo.setValueAt(valores[columna], fila, columna);
+                }
+                modificadas.add("MODIFICADA  ·  " + prefijoVisible(nueva.getPrefijo()) + "  ·  " + nueva.getDescripcionResolucion()
+                        + "\n" + cambios + "\n   Número actual: " + numeroVisible(nueva.getConsecutivo()) + " (se conserva)");
+            }
+            resolucionesPendientes.put(nueva.getIdResolucion(), nueva);
+            ultimaFila = fila;
+        }
+
+        if (nuevas.isEmpty() && modificadas.isEmpty()) {
+            ControladorAlertas.alert("Las resoluciones de la tabla ya están al día con las registradas en la DIAN");
+            return;
+        }
+
+        tblComprobantes.setRowSelectionInterval(ultimaFila, ultimaFila);
+        actualizarBotonEstadoResolucion();
+
+        List<Object> detalle = new ArrayList<>();
+        detalle.addAll(nuevas);
+        detalle.addAll(modificadas);
+        if (!nuevas.isEmpty() && disenhoBase.isEmpty()) {
+            detalle.add("Complete el diseño de las resoluciones nuevas con \"Modificar resolución\".");
+        }
+        String resumen = "Desde la DIAN: " + cantidadResoluciones(nuevas.size(), "nueva", "nuevas")
+                + (nuevas.isEmpty() || modificadas.isEmpty() ? "" : " y ")
+                + cantidadResoluciones(modificadas.size(), "modificada", "modificadas")
+                + ". Presione Guardar para aplicar los cambios.";
+        ControladorAlertas.alertaGrandeListado(resumen, detalle, false);
+    }
+
+    private int filaResolucionDian(Modelo.FacturacionElectronica.Salida.ModeloResolucionDian dian) {
+        String prefijo = dian.getPrefijo().trim();
+        for (int fila = 0; fila < tblComprobantes.getRowCount(); fila++) {
+            if (!prefijo.equalsIgnoreCase(valorCeldaResolucion(fila, 5).trim())) {
+                continue;
+            }
+            String tipo = valorCeldaResolucion(fila, 2);
+            if (!prefijo.isEmpty() || Constantes.esFacturacionElectronica(tipo) || Constantes.DOCUMENTO_SOPORTE.equals(tipo)) {
+                return fila;
+            }
+        }
+        return -1;
+    }
+
+    private ModeloResolucion resolucionParaActualizar(int fila) {
+        int id = idResolucionDeLaFila(fila);
+        ModeloResolucion pendiente = resolucionesPendientes.get(id);
+        if (pendiente != null) {
+            return pendiente;
+        }
+        ModeloResolucion guardada = daoResoluciones.obtenerInformacionResolucion(id);
+        if (guardada == null) {
+            return null;
+        }
+        guardada.setFechaInicio(fechaModal(guardada.getFechaInicio()));
+        guardada.setFechaFinal(fechaModal(guardada.getFechaFinal()));
+        return guardada;
+    }
+
+    private ModeloResolucion resolucionDesdeDian(Modelo.FacturacionElectronica.Salida.ModeloResolucionDian dian, ModeloResolucion actual,
+            String disenhoBase) {
+        int inicio;
+        int fin;
+        try {
+            int a = Integer.parseInt(dian.getNumeracionInicio());
+            int b = Integer.parseInt(dian.getNumeracionFin());
+            inicio = Math.min(a, b);
+            fin = Math.max(a, b);
+        } catch (NumberFormatException ex) {
+            return null;
+        }
+        String fechaInicio = fechaModal(dian.getFechaResolucion());
+        String fechaFinal = fechaModal(dian.getFechaVencimiento());
+        if (actual == null) {
+            return new ModeloResolucion(0, "RESOLUCIÓN DIAN " + dian.getResolucion(), Constantes.FACTURACION_ELECTRONICA, disenhoBase,
+                    dian.getResolucion(), dian.getPrefijo().toUpperCase(), fechaInicio, fechaFinal, inicio, fin);
+        }
+        ModeloResolucion nueva = new ModeloResolucion(actual.getIdResolucion(), actual.getDescripcionResolucion(), actual.getTipoResolucion(),
+                actual.getDisenho(), dian.getResolucion(), dian.getPrefijo().toUpperCase(), fechaInicio, fechaFinal, inicio, fin);
+        nueva.setConsecutivo(actual.getConsecutivo());
+        return nueva;
+    }
+
+    private String cambiosResolucion(ModeloResolucion actual, ModeloResolucion nueva) {
+        List<String> cambios = new ArrayList<>();
+        if (!java.util.Objects.equals(actual.getNumeroResolucion(), nueva.getNumeroResolucion())) {
+            cambios.add(lineaCambio("Resolución", actual.getNumeroResolucion(), nueva.getNumeroResolucion()));
+        }
+        if (!java.util.Objects.equals(actual.getFechaInicio(), nueva.getFechaInicio())) {
+            cambios.add(lineaCambio("Fecha inicio", fechaVisible(actual.getFechaInicio()), fechaVisible(nueva.getFechaInicio())));
+        }
+        if (!java.util.Objects.equals(actual.getFechaFinal(), nueva.getFechaFinal())) {
+            cambios.add(lineaCambio("Fecha final", fechaVisible(actual.getFechaFinal()), fechaVisible(nueva.getFechaFinal())));
+        }
+        if (!java.util.Objects.equals(actual.getNumeracionDel(), nueva.getNumeracionDel())) {
+            cambios.add(lineaCambio("Numeración desde", numeroVisible(actual.getNumeracionDel()), numeroVisible(nueva.getNumeracionDel())));
+        }
+        if (!java.util.Objects.equals(actual.getNumeracionHasta(), nueva.getNumeracionHasta())) {
+            cambios.add(lineaCambio("Numeración hasta", numeroVisible(actual.getNumeracionHasta()), numeroVisible(nueva.getNumeracionHasta())));
+        }
+        return String.join("\n", cambios);
+    }
+
+    private String lineaCambio(String campo, String antes, String despues) {
+        return "   " + campo + ":  " + antes + "  →  " + despues;
+    }
+
+    private String textoResolucionNueva(ModeloResolucion r) {
+        return "NUEVA  ·  " + prefijoVisible(r.getPrefijo()) + "  ·  " + r.getDescripcionResolucion()
+                + "\n   Resolución:  " + r.getNumeroResolucion()
+                + "\n   Numeración:  " + numeroVisible(r.getNumeracionDel()) + " a " + numeroVisible(r.getNumeracionHasta())
+                + "\n   Vigencia:  " + fechaVisible(r.getFechaInicio()) + " a " + fechaVisible(r.getFechaFinal());
+    }
+
+    private String prefijoVisible(String prefijo) {
+        return prefijo == null || prefijo.trim().isEmpty() ? "SIN PREFIJO" : prefijo.trim();
+    }
+
+    private String numeroVisible(int numero) {
+        return String.format(new java.util.Locale("es", "CO"), "%,d", numero);
+    }
+
+    private String fechaVisible(String fecha) {
+        return fecha == null ? "" : fecha.replace('-', '/');
+    }
+
+    private String cantidadResoluciones(int cantidad, String singular, String plural) {
+        if (cantidad == 0) {
+            return "";
+        }
+        return cantidad + " resolución" + (cantidad == 1 ? " " + singular : "es " + plural);
+    }
+
+    private String fechaModal(String valor) {
+        if (valor == null || valor.length() < 10) {
+            return valor;
+        }
+        String fecha = valor.substring(0, 10);
+        String[] partes = fecha.split("-");
+        if (partes.length == 3 && partes[0].length() == 4) {
+            return partes[2] + "-" + partes[1] + "-" + partes[0];
+        }
+        return fecha.replace('/', '-');
+    }
+
+    private String disenhoResolucionElectronica() {
+        for (int fila = 0; fila < tblComprobantes.getRowCount(); fila++) {
+            String disenho = valorCeldaResolucion(fila, 3);
+            if (Constantes.FACTURACION_ELECTRONICA.equals(valorCeldaResolucion(fila, 2)) && !disenho.trim().isEmpty()) {
+                return disenho.trim();
+            }
+        }
+        return "";
+    }
+
     private static final String CARPETA_FIRMAS = System.getProperty("user.dir") + "\\imagenes\\firmas\\";
     private static final String FIRMA_POR_DEFECTO = CARPETA_FIRMAS + "ADMIN.jpg";
 
@@ -5983,6 +6198,8 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
         estadosResolucionPendientes.clear();
         siguienteIdResolucionTemporal = -1;
         tblComprobantes.setModel(daoResoluciones.obtenerResolucionesEnTabla());
+        btnConsultarResoluciones.setVisible(instancias.getConfiguraciones() != null
+                && instancias.getConfiguraciones().isFacturaElectronica());
 
         // La base de datos entrega yyyy-MM-dd; en pantalla se muestra dd/MM/yyyy
         for (int i = 0; i < tblComprobantes.getRowCount(); i++) {
@@ -8405,6 +8622,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
     private javax.swing.JButton btnBusProd;
     private javax.swing.JButton btnCambiarEstadoBodega;
     private javax.swing.JButton btnCambiarEstadoResolucion;
+    private javax.swing.JButton btnConsultarResoluciones;
     private javax.swing.JButton btnGenerarTabla;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnGuardar4;

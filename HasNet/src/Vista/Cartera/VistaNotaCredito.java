@@ -36,6 +36,8 @@ import Utilidades.Utilidades;
 import Utilidades.BaseDatos.SQL;
 import Vista.Productos.VistaInventarioInicial;
 import Dao.Documentos.DaoDocumentos;
+import Dao.Documentos.DaoDocumentosElectronicos;
+import Modelo.FacturacionElectronica.Salida.ModeloDocumentoElectronico;
 import Modelo.Documentos.ModeloFactura;
 import clases.Ventas.ndNotasCredito;
 import clases.big;
@@ -1675,19 +1677,18 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         }
 
         if (Constantes.esFacturacionElectronica(nodo.getTipoComprobante())) {
-            try {
-                ConsultaFacturaElectronicaDTO datosFactura = consumidorFacturacionElectronica.consultarFacturaElectronica(factura.replace("FACT-", ""));
-                if (datosFactura.getCufe() == null || datosFactura.getCufe().isEmpty()) {
-                    alertas.alertFail(Constantes.FACTURACION_ELECTRONICA_POS.equals(nodo.getTipoComprobante())
-                            ? "Documento POS sin cude" : "Factura sin cufe");
-                    return;
-                }
-
-                CUFE_FACTURA_ELECTRONICA = datosFactura.getCufe();
-            } catch (Exception ex) {
+            String cufe = obtenerCufeFactura(nodo.getFactura());
+            if (cufe == null) {
                 alertas.alertFail("Error al consultar la factura electrónica");
                 return;
             }
+            if (cufe.isEmpty()) {
+                alertas.alertFail(Constantes.FACTURACION_ELECTRONICA_POS.equals(nodo.getTipoComprobante())
+                        ? "Documento POS sin cude" : "Factura sin cufe");
+                return;
+            }
+
+            CUFE_FACTURA_ELECTRONICA = cufe;
         }
 
         try {
@@ -1763,6 +1764,30 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         if (nodo.getReteIva().compareTo(BigDecimal.ZERO) > 0) {
             this.contieneReteIva = true;
         }
+    }
+
+    private String obtenerCufeFactura(String factura) {
+        DaoDocumentosElectronicos daoElectronicos = new DaoDocumentosElectronicos();
+        String cufe = daoElectronicos.obtenerCufe(factura);
+        if (!cufe.isEmpty()) {
+            return cufe;
+        }
+        String numeroFactura = factura.replace("FACT-", "");
+        try {
+            ConsultaFacturaElectronicaDTO datosFactura = consumidorFacturacionElectronica.consultarFacturaElectronica(numeroFactura);
+            cufe = datosFactura.getCufe() == null ? "" : datosFactura.getCufe().trim();
+        } catch (Exception ex) {
+            Logger.getLogger(VistaNotaCredito.class.getName()).log(Level.WARNING, "No se pudo consultar el CUFE de " + factura, ex);
+            return null;
+        }
+        if (!cufe.isEmpty()) {
+            int i = 0;
+            while (i < numeroFactura.length() && !Character.isDigit(numeroFactura.charAt(i))) {
+                i++;
+            }
+            daoElectronicos.guardarCufe(factura, ModeloDocumentoElectronico.FACTURA, numeroFactura.substring(0, i), numeroFactura.substring(i), cufe);
+        }
+        return cufe;
     }
 
     public Object[] getOcultarIvaPanama() {
