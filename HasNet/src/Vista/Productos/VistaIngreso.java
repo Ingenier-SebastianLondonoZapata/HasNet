@@ -3558,8 +3558,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
         modeloDocumentoSoporte.setDsPrefijo(prefijo);
         modeloDocumentoSoporte.setDsNumeroFactura(numero);
 
-        String tipoOperacion = cmbTipoImpresion.getSelectedItem().equals("POS") ? "POS" : "ESTANDAR";
-        modeloDocumentoSoporte.setTipoOperacion(tipoOperacion);
+        modeloDocumentoSoporte.setTipoOperacion("ESTANDAR");
         modeloDocumentoSoporte.setFechaEmision(metodos.fecha4(metodosGenerales.fecha()) + " " + metodosGenerales.fechaHora().split(" ")[1]);
         modeloDocumentoSoporte.setFechaVencimiento(metodos.fecha4(txtVencimiento.getText()));
         modeloDocumentoSoporte.setTipoDocumentoElectronico("SOPORTE_ADQUISICION");

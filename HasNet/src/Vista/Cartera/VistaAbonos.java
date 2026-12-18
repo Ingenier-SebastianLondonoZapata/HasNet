@@ -54,6 +54,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
 
     private String factura;
     BigDecimal NC = null;
+    private String nitNotaCredito;
     FuncionalidadAbonos funcionalidadAbonos;
     FuncionalidadPagos funcionalidadPagos;
     public static final String TIPO_CARTERA = "CUENTAS POR COBRAR";
@@ -2452,10 +2453,12 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             txtComprobante.requestFocus();
         } else {
-            if (NC != null) {
-                if (NC.compareTo(big.getMoneda(txtNC.getText())) == -1) {
-                    txtNC.setText(txtNC.getText().substring(0, txtNC.getText().length() - 1));
-                    ControladorAlertas.alert("Valor no valido, el cliente no cuenta con esta suma");
+            BigDecimal disponibleNc = notaCreditoDisponible();
+            if (disponibleNc.signum() > 0) {
+                if (disponibleNc.compareTo(big.getMoneda(txtNC.getText())) < 0) {
+                    txtNC.setText(this.simbolo + " 0");
+                    ControladorAlertas.alert("Valor no valido, el cliente solo cuenta con " + big.setMoneda(disponibleNc) + " en notas crédito");
+                    calcularSaldo(txtNC);
                     return;
                 }
 
@@ -2466,6 +2469,9 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                 txtNC.setText(big.setMoneda(big.getMoneda(txtNC.getText())));
 
             } else {
+                if (big.getMoneda(txtNC.getText()).signum() > 0) {
+                    ControladorAlertas.alert("El cliente no tiene saldo disponible en notas crédito");
+                }
                 txtNC.setText(this.simbolo + " 0");
             }
 
@@ -2734,6 +2740,9 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         }
         if (abonar.compareTo(big.getMoneda(txtTotalIntereses.getText())) > 0) {
             ControladorAlertas.alert("El valor a abonar supera el saldo del crédito");
+            return;
+        }
+        if (!validarNotaCredito(medios[3])) {
             return;
         }
 
@@ -3645,6 +3654,10 @@ private void mostrarColumnaSeleccion(boolean visible) {
             return "";
         }
 
+        if (!validarNotaCredito(getMediosPago().getNotaCredito())) {
+            return "";
+        }
+
         String abono = funcionalidadAbonos.obtenerConsecutivoAbono();
         String referencia = funcionalidadAbonos.obtenerReferenciaAbono();
         ModeloContacto nodo = instancias.getSql().getDatosTercero(txtNit.getText());
@@ -3811,6 +3824,10 @@ private void mostrarColumnaSeleccion(boolean visible) {
             return "";
         }
 
+        if (!validarNotaCredito(getMediosPago().getNotaCredito())) {
+            return "";
+        }
+
         String abono = funcionalidadAbonos.obtenerConsecutivoAbono();
         String referencia = funcionalidadAbonos.obtenerReferenciaAbono();
         ModeloContacto nodo = instancias.getSql().getDatosTercero(txtNit.getText());
@@ -3893,6 +3910,18 @@ private void mostrarColumnaSeleccion(boolean visible) {
         BigDecimal total = BigDecimal.ZERO;
         for (BigDecimal valor : valoresMediosCredito()) {
             total = total.add(valor);
+        }
+
+        if (campo == txtCreditoNC && getValorCampo(campo).signum() > 0) {
+            BigDecimal disponibleNc = notaCreditoDisponible();
+            if (getValorCampo(campo).compareTo(disponibleNc) > 0) {
+                ControladorAlertas.alert(disponibleNc.signum() > 0
+                        ? "Valor no valido, el cliente solo cuenta con " + big.setMoneda(disponibleNc) + " en notas crédito"
+                        : "El cliente no tiene saldo disponible en notas crédito");
+                total = total.subtract(getValorCampo(campo));
+                campo.setText(this.simbolo + " 0");
+                campo.requestFocus();
+            }
         }
 
         BigDecimal saldo = getValorCampo(txtTotalIntereses);
@@ -4107,6 +4136,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
         txtValor.setText(valorRegistro(fila, 5));
 
         NC = sumarNotasCredito(txtNit.getText());
+        nitNotaCredito = txtNit.getText().trim();
         cargarSaldosDocumento();
         reiniciarMediosPago();
 
@@ -4195,9 +4225,38 @@ private void mostrarColumnaSeleccion(boolean visible) {
         return valor == null ? "" : valor.toString();
     }
 
+    private BigDecimal notaCreditoDisponible() {
+        String nit = txtNit.getText().trim();
+        if (esPagos() || nit.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+        if (NC == null || !nit.equals(nitNotaCredito)) {
+            NC = sumarNotasCredito(nit);
+            nitNotaCredito = nit;
+        }
+        return NC;
+    }
+
+    private boolean validarNotaCredito(BigDecimal valorNotaCredito) {
+        if (valorNotaCredito == null || valorNotaCredito.signum() <= 0) {
+            return true;
+        }
+        NC = null;
+        BigDecimal disponible = notaCreditoDisponible();
+        if (valorNotaCredito.compareTo(disponible) > 0) {
+            ControladorAlertas.alertFail("El valor en nota crédito (" + big.setMoneda(valorNotaCredito)
+                    + ") supera el saldo disponible del cliente (" + big.setMoneda(disponible) + ")");
+            return false;
+        }
+        return true;
+    }
+
     private BigDecimal sumarNotasCredito(String nit) {
         ModeloContacto tercero = instancias.getSql().getDatosTercero(nit);
         BigDecimal total = BigDecimal.ZERO;
+        if (tercero == null || tercero.getIdSistema() == null) {
+            return total;
+        }
 
         for (Object[] nota : instancias.getSql().getNcCliente(tercero.getIdSistema())) {
             total = total.add(big.getBigDecimal(nota[0].toString()));
@@ -4455,7 +4514,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
         txtNombre.setText(valorRegistro(fila, 2));
         txtNombre1.setText(valorRegistro(fila, 2));
         txtValor.setText(valorRegistro(fila, 5));
-        NC = BigDecimal.ZERO;
+        NC = null;
 
         BigDecimal totalPagos = BigDecimal.ZERO;
         for (Object[] pago : instancias.getSql().getRegistrosPagos(factura)) {

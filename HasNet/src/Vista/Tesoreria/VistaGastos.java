@@ -2059,8 +2059,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
         modeloDocumentoSoporte.setDsPrefijo(obtenerPrefijoDocumentoSoporte());
         modeloDocumentoSoporte.setDsNumeroFactura(egreso.replace("EGR-", ""));
 
-        String tipoOperacion = rdPos.isSelected() ? "POS" : "ESTANDAR";
-        modeloDocumentoSoporte.setTipoOperacion(tipoOperacion);
+        modeloDocumentoSoporte.setTipoOperacion("ESTANDAR");
         modeloDocumentoSoporte.setFechaEmision(metodos.fecha4(metodosGenerales.fecha()) + " " + metodosGenerales.fechaHora().split(" ")[1]);
         modeloDocumentoSoporte.setFechaVencimiento(metodos.fecha4(metodosGenerales.fecha()) + " " + metodosGenerales.fechaHora().split(" ")[1]);
         modeloDocumentoSoporte.setTipoDocumentoElectronico("SOPORTE_ADQUISICION");
@@ -2371,6 +2370,8 @@ public class VistaGastos extends javax.swing.JInternalFrame {
             txtNombreCliente.setEditable(false);
             txtTelefono.setEditable(false);
             return;
+
+
         }
 
         txtNombreCliente.setText("");

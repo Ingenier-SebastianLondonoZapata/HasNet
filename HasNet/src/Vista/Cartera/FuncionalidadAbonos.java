@@ -98,14 +98,17 @@ public class FuncionalidadAbonos {
     /**
      * Guarda el abono de un interes de mora sobre la factura generada para el
      * cobro. La factura de mora se paga completa, asi que queda cancelada.
-     *
-     * No descuenta notas credito: el abono de las cuotas se guarda con el mismo
-     * medio de pago y las descontaria dos veces.
      */
     public boolean registrarAbonoMora(String idAbono, String referencia, String idTercero, String comprobante,
             AbonoCuenta cuenta, MediosPagoAbono medios) {
 
-        return guardarAbono(idAbono, referencia, idTercero, comprobante, Arrays.asList(cuenta), medios);
+        if (!guardarAbono(idAbono, referencia, idTercero, comprobante, Arrays.asList(cuenta), medios)) {
+            return false;
+        }
+
+        descontarNotasCredito(idTercero, medios.getNotaCredito());
+
+        return true;
     }
 
     private boolean guardarAbono(String idAbono, String referencia, String idTercero, String comprobante,
@@ -189,7 +192,7 @@ public class FuncionalidadAbonos {
         BigDecimal pendiente = valorUtilizado;
 
         for (Object[] nota : instancias.getSql().getNcCliente(idTercero)) {
-            if (pendiente.compareTo(BigDecimal.ZERO) < 0) {
+            if (pendiente.compareTo(BigDecimal.ZERO) <= 0) {
                 break;
             }
 

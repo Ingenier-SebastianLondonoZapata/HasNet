@@ -7418,8 +7418,8 @@ public class SQL {
             "restante", "Id", "factura"
         };
         String origen = " bdNc";
-        Object dtDatos[][] = getDatos(colName, origen, "select restante, Id, factura FROM bdNc where cliente = '" + cliente + "' AND restante <> 0 AND reembolsar = false",
-                " where cliente = '" + cliente + "' AND restante <> 0 AND reembolsar = false");
+        Object dtDatos[][] = getDatos(colName, origen, "select restante, Id, factura FROM bdNc where cliente = '" + cliente + "' AND restante > 0 AND reembolsar = false AND IFNULL(anulada, 0) = 0",
+                " where cliente = '" + cliente + "' AND restante > 0 AND reembolsar = false AND IFNULL(anulada, 0) = 0");
 
         return dtDatos;
     }

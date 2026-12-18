@@ -1674,11 +1674,12 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             return;
         }
 
-        if (Constantes.FACTURACION_ELECTRONICA.equals(nodo.getTipoComprobante())) {
+        if (Constantes.esFacturacionElectronica(nodo.getTipoComprobante())) {
             try {
                 ConsultaFacturaElectronicaDTO datosFactura = consumidorFacturacionElectronica.consultarFacturaElectronica(factura.replace("FACT-", ""));
-                if (datosFactura.getCufe().isEmpty()) {
-                    alertas.alertFail("Factura sin cufe");
+                if (datosFactura.getCufe() == null || datosFactura.getCufe().isEmpty()) {
+                    alertas.alertFail(Constantes.FACTURACION_ELECTRONICA_POS.equals(nodo.getTipoComprobante())
+                            ? "Documento POS sin cude" : "Factura sin cufe");
                     return;
                 }
 

@@ -2306,7 +2306,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         chkSisteCredito.setText("Siste Credito");
 
         lbCupo.setText("EL CLIENTE SUPERA EL CUPO");
-        lbCupo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lbCupo.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
 
         jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
@@ -6000,7 +6000,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         String[] facturaRelacionada = obtenerDatosFacturaRelacionada();
         modeloFacturacionElectronica.setPrefijoFacturaReferencia(facturaRelacionada[0]);
         modeloFacturacionElectronica.setNumeroFacturaReferencia(facturaRelacionada[1]);
-        modeloFacturacionElectronica.setConceptoNotaDebito(cmbConcepto.getSelectedItem().toString());
+        modeloFacturacionElectronica.setConceptoNotaDebito(String.valueOf(cmbConcepto.getSelectedIndex()));
         modeloFacturacionElectronica.setDescripcionNotaDebito(txtObservaciones.getText());
     }
 
@@ -6385,21 +6385,19 @@ public final class VistaFactura extends javax.swing.JPanel {
 
                     try {
                         if (big.getBigDecimal(cupo).subtract(cartera).compareTo(BigDecimal.ZERO) != 1) {
-                            mostrarCarteraYCupo(big.setMoneda(cartera), this.simbolo + " 0");
+                            mostrarCarteraYCupo(nodo.getIdSistema(), cartera, BigDecimal.ZERO);
                             txtCupo.setText(this.simbolo + " 0");
                             txtCartera.setText(big.setMoneda(cartera));
                         } else {
-                            mostrarCarteraYCupo(big.setMoneda(cartera), big.setMoneda(big.getBigDecimal(cupo).subtract(cartera)));
+                            mostrarCarteraYCupo(nodo.getIdSistema(), cartera, big.getBigDecimal(cupo).subtract(cartera));
                             txtCupo.setText(big.setMoneda(big.getBigDecimal(cupo).subtract(cartera)));
                             txtCartera.setText(big.setMoneda(cartera));
                         }
                     } catch (Exception e) {
-                        mostrarCarteraYCupo(big.setMoneda(cartera), this.simbolo + " 0");
+                        mostrarCarteraYCupo(nodo.getIdSistema(), cartera, BigDecimal.ZERO);
                         txtCupo.setText(this.simbolo + " 0");
                         txtCartera.setText(big.setMoneda(cartera));
                     }
-
-                    lbCupo.setVisible(true);
                 }
             }
 
@@ -7065,8 +7063,56 @@ public final class VistaFactura extends javax.swing.JPanel {
         });
     }
 
-    private void mostrarCarteraYCupo(String cartera, String cupo) {
-        lbCupo.setText("<html>CARTERA PENDIENTE: " + cartera + "<br>TIENE CUPO DE: " + cupo + "</html>");
+    private void mostrarCarteraYCupo(String idCliente, BigDecimal cartera, BigDecimal cupo) {
+        List<String> datos = new ArrayList<>();
+        if (cartera != null && cartera.signum() > 0) {
+            datos.add("CARTERA: " + big.setMoneda(cartera));
+        }
+        if (cupo != null && cupo.signum() > 0) {
+            datos.add("CUPO: " + big.setMoneda(cupo));
+        }
+        BigDecimal notaCredito = notaCreditoAFavor(idCliente);
+        if (notaCredito.signum() > 0) {
+            datos.add("NOTA CRÉDITO: " + big.setMoneda(notaCredito));
+        }
+        String texto = String.join("  |  ", datos);
+        lbCupo.setToolTipText(texto.isEmpty() ? null : texto);
+        lbCupo.setVisible(!texto.isEmpty());
+        if (texto.isEmpty()) {
+            lbCupo.setText("");
+            return;
+        }
+
+        java.awt.FontMetrics medidas = lbCupo.getFontMetrics(lbCupo.getFont());
+        String separador = "  |  ";
+        List<String> lineas = new ArrayList<>();
+        String linea = "";
+        for (String dato : datos) {
+            if (!linea.isEmpty() && medidas.stringWidth(linea + separador + dato) > ANCHO_MAXIMO_CUPO) {
+                lineas.add(linea);
+                linea = dato;
+            } else {
+                linea = linea.isEmpty() ? dato : linea + separador + dato;
+            }
+        }
+        lineas.add(linea);
+
+        lbCupo.setText(lineas.size() == 1 ? linea : "<html>" + String.join("<br>", lineas).replace("  ", "&nbsp;&nbsp;") + "</html>");
+        lbCupo.revalidate();
+    }
+
+    private static final int ANCHO_MAXIMO_CUPO = 320;
+
+    private BigDecimal notaCreditoAFavor(String idCliente) {
+        BigDecimal total = BigDecimal.ZERO;
+        try {
+            for (Object[] nota : instancias.getSql().getNcCliente(idCliente)) {
+                total = total.add(big.getBigDecimal(nota[0]));
+            }
+        } catch (Exception e) {
+            return BigDecimal.ZERO;
+        }
+        return total;
     }
 
     public void actualizarVistaConsecutivo() {

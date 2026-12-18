@@ -100,7 +100,7 @@ public class ControladorCrearJSON {
         }
 
         if (esNotaDebitoPos) {
-            jsonFacturacionElectronica.put("notasCreditoReferencia", new JSONArray().put(
+            jsonFacturacionElectronica.put("notasDebitoReferencia", new JSONArray().put(
                     new JSONObject()
                             .put("prefijo", modeloFacturacion.getPrefijoFacturaReferencia())
                             .put("numero", modeloFacturacion.getNumeroFacturaReferencia())
