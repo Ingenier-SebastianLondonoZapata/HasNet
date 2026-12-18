@@ -95,6 +95,19 @@ public class DaoHistorialMovimientos {
         return MySql_connection.getInstancia(Constantes.BASE_DATOS_PRINCIPAL).getConnection();
     }
 
+    public boolean esNotaCreditoElectronica(String documento) {
+        String sql = "SELECT 1 FROM bdNc n WHERE n.Id = ? AND " + NOTA_CREDITO_ELECTRONICA;
+        try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
+            stmt.setString(1, documento);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al verificar si la nota crédito " + documento + " es electrónica", e);
+            return false;
+        }
+    }
+
     public List<ModeloTablaDocumentos> obtenerDocumentos(Movimiento movimiento, String fechaInicial, String fechaFinal,
             String terminal, boolean soloAnulados, boolean soloElectronicos) {
         List<String> condiciones = new ArrayList<>();

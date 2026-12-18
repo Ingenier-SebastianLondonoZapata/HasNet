@@ -99,6 +99,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private ModeloDatosDocumento datosDocumento;
     private boolean documentoElectronico;
     private boolean documentoElectronicoPos;
+    private boolean movimientoElectronico;
     private ModeloDocumentoElectronico identidadElectronicaRespaldo;
     private ModeloDocumentoElectronico identidadElectronicaActual;
     private final ImpresionDocumentoElectronico impresionElectronica = new ImpresionDocumentoElectronico();
@@ -704,6 +705,11 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private void anularMovimiento() {
         if (datosDocumento.isEsAnulado()) {
             ControladorAlertas.alert("El documento se encuentra anulado");
+            return;
+        }
+
+        if (movimientoElectronico) {
+            ControladorAlertas.alert("Una nota crédito electrónica no se puede anular");
             return;
         }
 
@@ -1964,10 +1970,10 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(lbTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtTelefono, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE))
-                            .addComponent(txtDireccion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtVendedor, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(txtTelefono, 0, 138, Short.MAX_VALUE))
+                            .addComponent(txtDireccion, 0, 340, Short.MAX_VALUE)
+                            .addComponent(txtNombre, 0, 340, Short.MAX_VALUE)
+                            .addComponent(txtVendedor, javax.swing.GroupLayout.Alignment.TRAILING, 0, 340, Short.MAX_VALUE))
                         .addGap(5, 5, 5))))
         );
         jPanel6Layout.setVerticalGroup(
@@ -2997,6 +3003,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         String nombreTitulo;
         documentoElectronico = false;
         documentoElectronicoPos = false;
+        movimientoElectronico = false;
         identidadElectronicaRespaldo = null;
 
         if (esCompraSeleccionada()) {
@@ -3018,6 +3025,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
                 return;
             }
             datosDocumento = datosMovimiento;
+            movimientoElectronico = movimiento == Dao.Documentos.DaoHistorialMovimientos.Movimiento.NOTA_CREDITO
+                    && daoHistorialMovimientos.esNotaCreditoElectronica(numeroMovimiento);
             instancias.getMenu().cambiarTitulo("REIMPRESIÓN DE " + numeroMovimiento);
             return;
         }
@@ -3311,7 +3320,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             return;
         }
 
-        txtVendedor.setText(datosDocumento.getVendedor());
+        mostrarConTooltip(txtVendedor, datosDocumento.getVendedor());
         txtFechaFactura.setText(datosDocumento.getFechaFactura());
         txtVencimiento.setText(datosDocumento.getFechaVencimiento());
         txtSubTotal.setText(big.setMoneda(datosDocumento.getSubtotalGeneral()));
@@ -3331,7 +3340,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
             btnAnular.setVisible(!realizada && !datosDocumento.isEsAnulado());
         } else if (esMovimientoSeleccionado()) {
             lbFacturaRelacionada.setVisible(false);
-            btnAnular.setVisible(!datosDocumento.isEsAnulado() && movimientoSeleccionado() != Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE);
+            btnAnular.setVisible(!datosDocumento.isEsAnulado() && !movimientoElectronico
+                    && movimientoSeleccionado() != Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE);
         } else if (datosDocumento.getEstadoGeneral().equals(EstadosTipoDocumento.FACTURADA.getNombre())) {
             btnAnular.setVisible(false);
             lbFacturaRelacionada.setVisible(true);
@@ -3361,14 +3371,21 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         }
     }
 
+    private void mostrarConTooltip(javax.swing.JTextField campo, String valor) {
+        String texto = valor == null ? "" : valor;
+        campo.setText(texto);
+        campo.setCaretPosition(0);
+        campo.setToolTipText(texto.trim().isEmpty() ? null : texto);
+    }
+
     private void llenarDatosContacto() {
         NUMERO_DOCUMENTO_SELECCIONADO = txtConsecutivo.getText();
         String identificador = datosDocumento.getIdentificadorCliente();
         if (identificador == null || identificador.trim().isEmpty()) {
-            txtNit.setText("");
-            txtNombre.setText("");
-            txtDireccion.setText("");
-            txtTelefono.setText("");
+            mostrarConTooltip(txtNit, "");
+            mostrarConTooltip(txtNombre, "");
+            mostrarConTooltip(txtDireccion, "");
+            mostrarConTooltip(txtTelefono, "");
             txtDiasPlazo.setText("0");
             CORREO_ELECTRONICO = "";
             return;
@@ -3376,13 +3393,13 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
         ModeloContacto datosContacto = instancias.getSql().getDatosTercero(identificador);
 
-        txtNit.setText(datosContacto.getId());
+        mostrarConTooltip(txtNit, datosContacto.getId());
         CORREO_ELECTRONICO = datosContacto.getEmail() == null ? "" : datosContacto.getEmail();
 
         if (datosContacto.getNombre() != null) {
-            txtNombre.setText(datosContacto.getNombre());
-            txtDireccion.setText(datosContacto.getDireccion());
-            txtTelefono.setText(datosContacto.getTelefono());
+            mostrarConTooltip(txtNombre, datosContacto.getNombre());
+            mostrarConTooltip(txtDireccion, datosContacto.getDireccion());
+            mostrarConTooltip(txtTelefono, datosContacto.getTelefono());
         }
 
         try {
