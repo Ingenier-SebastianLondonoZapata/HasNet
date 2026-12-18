@@ -96,7 +96,38 @@ public class SQL1 {
 
     public boolean agregarRegistroFactura(String idCliente, String numeroFactura, String fecha) {
         String instruccion_sql = "insert into bdRegistrosClientes(idCliente, numeroFactura, fecha) values (?,?,?);";
-        return Agregar_Registro(new Object[]{idCliente, numeroFactura, fecha}, null, instruccion_sql);
+        return Agregar_Registro(new Object[]{idCliente, recortarNumeroFactura(numeroFactura), fecha}, null, instruccion_sql);
+    }
+
+    private static final int LARGO_NUMERO_FACTURA_RESPALDO = 30;
+    private static volatile Integer largoNumeroFactura;
+
+    private String recortarNumeroFactura(String numeroFactura) {
+        String valor = numeroFactura == null ? "" : numeroFactura.trim();
+        int largo = largoNumeroFactura();
+        return valor.length() > largo ? valor.substring(0, largo) : valor;
+    }
+
+    private int largoNumeroFactura() {
+        Integer largo = largoNumeroFactura;
+        if (largo != null) {
+            return largo;
+        }
+        try (PreparedStatement consulta = mysql.getConnection().prepareStatement(
+                "SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() "
+                + "AND TABLE_NAME = 'bdRegistrosClientes' AND COLUMN_NAME = 'numeroFactura'")) {
+            try (ResultSet resultado = consulta.executeQuery()) {
+                if (resultado.next() && resultado.getLong(1) > 0) {
+                    largo = (int) Math.min(resultado.getLong(1), Integer.MAX_VALUE);
+                    largoNumeroFactura = largo;
+                    return largo;
+                }
+            }
+        } catch (SQLException | RuntimeException ex) {
+            java.util.logging.Logger.getLogger(SQL1.class.getName()).log(java.util.logging.Level.WARNING,
+                    "No se pudo consultar el tamaño de bdRegistrosClientes.numeroFactura", ex);
+        }
+        return LARGO_NUMERO_FACTURA_RESPALDO;
     }
 
     public modeloConfiguracion obtenerConfiguracionCliente(String idCliente) {

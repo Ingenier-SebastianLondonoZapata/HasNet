@@ -165,7 +165,8 @@ public class ServicioSoportesMercantiles {
     }
 
     private void consumirDocumento(DocumentoMercantil documento) {
-        DescuentosDocumentosElectronicos.registrarConsumo("SM-" + documento.getIdentificador());
+        String numero = documento.getNumeroDocumento();
+        DescuentosDocumentosElectronicos.registrarConsumo("SM-" + (numero.isEmpty() ? documento.getIdentificador() : numero));
     }
 
     private Set<String> eventosCompletados(String cufe) {
