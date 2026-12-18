@@ -7611,7 +7611,7 @@ public class VistaConfiguraciones extends javax.swing.JInternalFrame {
 
     static {
         DESCRIPCIONES_CONFIGURACION.put(OPCION_CONSECUTIVO_ADICIONAL, "Imprime en la factura un consecutivo adicional (manual) además del número de la factura.");
-        DESCRIPCIONES_CONFIGURACION.put("Ventas contado predeterminado", "Al abrir una factura nueva se carga automáticamente el cliente de contado (1010), sin tener que buscarlo.");
+        DESCRIPCIONES_CONFIGURACION.put("Ventas contado predeterminado", "Al abrir una factura nueva se carga automáticamente el cliente por defecto (" + Constantes.NOMBRE_CLIENTE_POR_DEFECTO + ", " + Constantes.CLIENTE_POR_DEFECTO + "), sin tener que buscarlo.");
         DESCRIPCIONES_CONFIGURACION.put("Modificar nombre de productos", "Permite cambiar el nombre de un producto directamente en la factura, sin modificarlo en el inventario.");
         DESCRIPCIONES_CONFIGURACION.put(OPCION_MODIFICAR_PRECIO, "Permite cambiar el precio de venta de un producto al momento de facturarlo.");
         DESCRIPCIONES_CONFIGURACION.put("Combinar productos iguales", "Si se carga un producto que ya está en la lista, se suma la cantidad en la misma fila en lugar de agregar una fila nueva.");

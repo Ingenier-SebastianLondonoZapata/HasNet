@@ -1529,7 +1529,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         }
 
         if (instancias.getConfiguraciones().isFacturaElectronica()) {
-            if (txtNit.getText().equals("1010")) {
+            if (txtNit.getText().equals(Constantes.CLIENTE_POR_DEFECTO)) {
                 ControladorAlertas.alert("No se puede realizar la NC a este cliente");
                 return false;
             }
@@ -2274,7 +2274,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     public void realizarNc() {
 
         if (instancias.getConfiguraciones().isFacturaElectronica()) {
-            if (txtNit.getText().equals("1010")) {
+            if (txtNit.getText().equals(Constantes.CLIENTE_POR_DEFECTO)) {
                 ControladorAlertas.alert("No se puede realizar la NC a este cliente");
                 return;
             }

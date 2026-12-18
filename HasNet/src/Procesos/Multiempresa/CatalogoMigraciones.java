@@ -99,7 +99,20 @@ public final class CatalogoMigraciones {
                     "ALTER TABLE bdCuadre ADD COLUMN IF NOT EXISTS gastoEfectivo DECIMAL(18,2) NULL DEFAULT NULL AFTER gasto"),
             new Migracion("2026.12.17-transferencia-abonos-pagos",
                     "ALTER TABLE bdAbonos ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,3) NULL DEFAULT 0 AFTER targeta",
-                    "ALTER TABLE bdIngreso ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,3) NULL DEFAULT 0 AFTER tarjeta")
+                    "ALTER TABLE bdIngreso ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,3) NULL DEFAULT 0 AFTER tarjeta"),
+            new Migracion("2026.12.18-cliente-cuantias-menores",
+                    "UPDATE bdTerceros SET id = '222222222222', nombre = 'CUANTÍAS MENORES' "
+                    + "WHERE id = '1010' AND NOT EXISTS (SELECT 1 FROM (SELECT idSistema FROM bdTerceros WHERE id = '222222222222') existente)",
+                    "UPDATE bdTerceros SET completa = 'CUANTÍAS MENORES' WHERE id = '222222222222' AND completa = 'VENTAS DE CONTADO'",
+                    "UPDATE bdDocumentos SET cliente = '222222222222' WHERE cliente = '1010'",
+                    "UPDATE bdDocumentosDetalle SET tercero = '222222222222' WHERE tercero = '1010'",
+                    "UPDATE bdAbonos SET cliente = '222222222222' WHERE cliente = '1010'",
+                    "UPDATE bdAbono SET cliente = '222222222222' WHERE cliente = '1010'",
+                    "UPDATE bdAbonoGeneral SET tercero = '222222222222' WHERE tercero = '1010'",
+                    "UPDATE bdNc SET cliente = '222222222222' WHERE cliente = '1010'",
+                    "UPDATE bdIngreso SET proveedor = '222222222222' WHERE proveedor = '1010'",
+                    "UPDATE bdEgreso SET nit = '222222222222' WHERE nit = '1010'",
+                    "UPDATE bdEgreso SET razon = 'CUANTÍAS MENORES' WHERE razon = 'VENTAS DE CONTADO'")
     ));
 
     public static final class Consultas {

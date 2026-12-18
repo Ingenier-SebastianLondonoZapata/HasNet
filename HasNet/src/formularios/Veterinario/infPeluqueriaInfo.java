@@ -1,5 +1,6 @@
 package formularios.Veterinario;
 
+import Utilidades.Constantes;
 import Controlador.Alertas.ControladorAlertas;
 
 import Utilidades.Contactos.Bodegas;
@@ -2072,7 +2073,7 @@ public class infPeluqueriaInfo extends javax.swing.JDialog {
             } catch (Exception e) {
             }
         } else {
-            instancias.getFactura().cargarClienteYProducto("1010", new String[][]{new String[]{txtServicio.getText(), "1"}});
+            instancias.getFactura().cargarClienteYProducto(Constantes.CLIENTE_POR_DEFECTO, new String[][]{new String[]{txtServicio.getText(), "1"}});
             if (ControladorAlertas.option("¿Desea registrar este cliente?")) {
                 try {
                     instancias.getClientes().setSelected(true);

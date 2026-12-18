@@ -3537,7 +3537,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             if (nit.isEmpty()) {
                 cargar1010();
             }
-        } else if ("1010".equals(nit)) {
+        } else if (Constantes.CLIENTE_POR_DEFECTO.equals(nit)) {
             limpiarPlacaAlCambiarCliente();
             reiniciarClienteCargado();
             txtNit.setText("");
@@ -3555,8 +3555,8 @@ public final class VistaFactura extends javax.swing.JPanel {
         if (esPlanSepare() || esFacturaCredito) {
             return;
         }
-        txtNit.setText("1010");
-        cargarCliente("1010");
+        txtNit.setText(Constantes.CLIENTE_POR_DEFECTO);
+        cargarCliente(Constantes.CLIENTE_POR_DEFECTO);
     }
 
     private boolean llevaResolucion() {
@@ -3612,7 +3612,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             txtNit.requestFocus();
         }
 
-        if (txtNit.getText().equals("1010")) {
+        if (txtNit.getText().equals(Constantes.CLIENTE_POR_DEFECTO)) {
             txtNit.requestFocus();
             focusDiasPlazo = true;
             txtDiasPlazo.setText("0");
@@ -6317,7 +6317,7 @@ public final class VistaFactura extends javax.swing.JPanel {
                 return;
             }
 
-            if (tipoProceso.equals("pedido") && nit.equals("1010")) {
+            if (tipoProceso.equals("pedido") && nit.equals(Constantes.CLIENTE_POR_DEFECTO)) {
                 txtNombre.setEnabled(true);
                 txtNombre.setEditable(true);
             } else {
@@ -6369,7 +6369,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             if (DatosMaestra.isValidarCupoCredito()) {
                 String cupo = nodo.getCupo(), plazo = nodo.getPlazo();
 
-                if (!nodo.getId().equals("1010")) {
+                if (!nodo.getId().equals(Constantes.CLIENTE_POR_DEFECTO)) {
                     Object[] resul = instancias.getSql().getCarteraPendiente1(nodo.getIdSistema());
                     BigDecimal cartera = big.getBigDecimal(resul[0]);
                     if (cartera == null) {

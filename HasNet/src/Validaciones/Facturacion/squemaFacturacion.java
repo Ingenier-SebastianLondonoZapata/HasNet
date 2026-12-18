@@ -122,7 +122,7 @@ public class squemaFacturacion extends javax.swing.JPanel {
         if (datos.isFacturaCredito()) {
             String nitCliente = datos.getNit() != null ? datos.getNit().trim() : "";
             if (nitCliente.equals(USUARIO_POR_DEFECTO) || nitCliente.startsWith(USUARIO_POR_DEFECTO + "-")) {
-                errores.add("El crédito requiere un cliente diferente a ventas de contado (1010)");
+                errores.add("El crédito requiere un cliente diferente a " + Constantes.NOMBRE_CLIENTE_POR_DEFECTO + " (" + Constantes.CLIENTE_POR_DEFECTO + ")");
             }
             boolean sinCuotas = datos.getCuotas().equals("0") || datos.getCuotas().isEmpty();
             if (sinCuotas) {
@@ -139,7 +139,7 @@ public class squemaFacturacion extends javax.swing.JPanel {
             }
         }
     }
-    private static final String USUARIO_POR_DEFECTO = "1010";
+    private static final String USUARIO_POR_DEFECTO = Constantes.CLIENTE_POR_DEFECTO;
     private static final String MENSAJE_CLIENTE_NO_CARGADO = "No ha cargado ningún cliente";
 
     private BigDecimal valorMoneda(String texto) {
@@ -157,7 +157,7 @@ public class squemaFacturacion extends javax.swing.JPanel {
     private void agregarErroresPlanSepare(List<Object> errores, String nit, String diasPlazo) {
         String nitCliente = nit != null ? nit.trim() : "";
         if (nitCliente.equals(USUARIO_POR_DEFECTO) || nitCliente.startsWith(USUARIO_POR_DEFECTO + "-")) {
-            errores.add("El plan separe requiere un cliente diferente a ventas de contado (1010)");
+            errores.add("El plan separe requiere un cliente diferente a " + Constantes.NOMBRE_CLIENTE_POR_DEFECTO + " (" + Constantes.CLIENTE_POR_DEFECTO + ")");
         }
         String plazo = diasPlazo != null ? diasPlazo.trim() : "";
         if (plazo.isEmpty() || plazo.equals("0")) {

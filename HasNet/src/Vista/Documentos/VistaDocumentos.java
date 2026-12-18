@@ -98,6 +98,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
     private boolean detectarClicABoton = false;
     private ModeloDatosDocumento datosDocumento;
     private boolean documentoElectronico;
+    private boolean documentoElectronicoPos;
     private ModeloDocumentoElectronico identidadElectronicaRespaldo;
     private ModeloDocumentoElectronico identidadElectronicaActual;
     private final ImpresionDocumentoElectronico impresionElectronica = new ImpresionDocumentoElectronico();
@@ -2994,6 +2995,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         String consecutivo = txtConsecutivo.getText();
         String nombreTitulo;
         documentoElectronico = false;
+        documentoElectronicoPos = false;
         identidadElectronicaRespaldo = null;
 
         if (esCompraSeleccionada()) {
@@ -3061,6 +3063,8 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         nombreTitulo = "REIMPRESIÓN DE " + documentoConOtroConsecutivo(numero, documento.getTurno());
         datosDocumento = ModeloDatosDocumento.construirModelo(documento);
         documentoElectronico = esFacturaElectronica(documento);
+        documentoElectronicoPos = documento instanceof Modelo.Documentos.ModeloFactura
+                && Constantes.FACTURACION_ELECTRONICA_POS.equals(((Modelo.Documentos.ModeloFactura) documento).getTipoComprobante());
         if (documentoElectronico) {
             identidadElectronicaRespaldo = construirIdentidadElectronica(numero, documento.getConsecutivo(), tipo.equals("FACTURA"));
         }
@@ -3250,12 +3254,15 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
     private void aplicarVistaCuadre() {
         boolean cuadre = movimientoSeleccionado() == Dao.Documentos.DaoHistorialMovimientos.Movimiento.CUADRE;
-        boolean soloCarta = cuadre || identidadElectronicaActual != null;
-        boolean estabaBloqueado = !carta.isEnabled();
-        pos.setEnabled(!soloCarta);
-        carta.setEnabled(!soloCarta);
-        mediaCarta.setEnabled(!soloCarta);
-        if (soloCarta) {
+        boolean soloPos = !cuadre && documentoElectronico && documentoElectronicoPos;
+        boolean soloCarta = !soloPos && (cuadre || identidadElectronicaActual != null);
+        boolean estabaBloqueado = !carta.isEnabled() || !pos.isEnabled();
+        pos.setEnabled(!soloCarta && !soloPos);
+        carta.setEnabled(!soloCarta && !soloPos);
+        mediaCarta.setEnabled(!soloCarta && !soloPos);
+        if (soloPos) {
+            pos.setSelected(true);
+        } else if (soloCarta) {
             carta.setSelected(true);
         } else if (estabaBloqueado) {
             setTipo();

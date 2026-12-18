@@ -1,5 +1,6 @@
 package formularios.Parqueadero;
 
+import Utilidades.Constantes;
 import Controlador.Alertas.ControladorAlertas;
 
 import clases.Instancias;
@@ -592,13 +593,13 @@ public class dlgParqueo extends javax.swing.JDialog {
                 if (placa.length > 0) {
                     nodo2 = instancias.getSql().getDatosTercero(placa[0][0].toString());
                 } else {
-                    nodo2 = instancias.getSql().getDatosTercero("1010");
+                    nodo2 = instancias.getSql().getDatosTercero(Constantes.CLIENTE_POR_DEFECTO);
                 }
 
                 System.out.println("nodo " + nodo2.getId());
                 System.out.println("dias plazo " + diasPlazo);
 
-                if (!diasPlazo.equals("") && nodo2.getId().equals("1010")) {
+                if (!diasPlazo.equals("") && nodo2.getId().equals(Constantes.CLIENTE_POR_DEFECTO)) {
                     ControladorAlertas.alertFail("No puede realizar ventas a credito a este cliente, porque no esta registrado.");
                     txtDiasPlazo.setText("");
                     return;

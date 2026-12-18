@@ -36,7 +36,7 @@ final class DatosBaseEmpresa {
     private static final String CARGO_PELUQUERO = "PELUQUERO";
 
     private static final String ID_SISTEMA_CLIENTE_CONTADO = "TERC-00000001";
-    private static final String NOMBRE_CLIENTE_CONTADO = "VENTAS DE CONTADO";
+    private static final String NOMBRE_CLIENTE_CONTADO = Constantes.NOMBRE_CLIENTE_POR_DEFECTO;
     private static final String NOMBRE_BODEGA_PRINCIPAL = "BODEGA PRINCIPAL";
     private static final String USUARIO_SISTEMA = "ADMIN";
 

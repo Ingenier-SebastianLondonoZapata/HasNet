@@ -24,7 +24,7 @@ public class ControladorCrearJSON {
                 .put("canal", canal)
                 .put("dsPrefijo", modeloFacturacion.getDsPrefijo())
                 .put("dsNumeroFactura", modeloFacturacion.getDsNumeroFactura())
-                .put("dsVendedor", modeloFacturacion.getDsVendedor())
+                .put(esFacturacionPos ? "Vendedor" : "dsVendedor", modeloFacturacion.getDsVendedor())
                 .put("fechaEmision", modeloFacturacion.getFechaEmision())
                 .put("fechaVencimiento", modeloFacturacion.getFechaVencimiento())
                 .put("emailAdquiriente", modeloFacturacion.getEmailAdquiriente())

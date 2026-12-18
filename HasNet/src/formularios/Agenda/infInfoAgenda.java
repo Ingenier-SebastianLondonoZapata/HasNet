@@ -1,5 +1,6 @@
 package formularios.Agenda;
 
+import Utilidades.Constantes;
 import Utilidades.DatosMaestra;
 import Controlador.Alertas.ControladorAlertas;
 
@@ -1718,7 +1719,7 @@ public class infInfoAgenda extends javax.swing.JDialog {
             } catch (Exception e) {
             }
         } else {
-            instancias.getFactura().cargarClienteYProducto("1010", new String[][]{new String[]{txtIdMotivo.getText(), "1"}});
+            instancias.getFactura().cargarClienteYProducto(Constantes.CLIENTE_POR_DEFECTO, new String[][]{new String[]{txtIdMotivo.getText(), "1"}});
             if (ControladorAlertas.option("¿Desea registrar este cliente?")) {
                 try {
                     instancias.getClientes().setSelected(true);

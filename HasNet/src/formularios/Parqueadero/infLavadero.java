@@ -1,5 +1,6 @@
 package formularios.Parqueadero;
 
+import Utilidades.Constantes;
 import Controlador.Alertas.ControladorAlertas;
 import Vista.Buscadores.BuscadoresCatalogo;
 import Vista.Buscadores.VistaBuscadorCatalogo;
@@ -1494,7 +1495,7 @@ public class infLavadero extends javax.swing.JInternalFrame {
 
         if (egreso.equals("SI")) {
             instancias.getGastos().setSaltarPasos(true);
-            instancias.getGastos().desdeLavadero("1010", total.toString(), "",
+            instancias.getGastos().desdeLavadero(Constantes.CLIENTE_POR_DEFECTO, total.toString(), "",
                     "LIQUIDACIÓN PERSONAL DE LAVADO", "LIQUIDACIÓN A (" + txtEmpleado1.getText() + ") " + txtRazon1.getText() + " POR PRESTAR LOS SERVICIOS DE LAVADO", "", tipo);
         }
 
