@@ -8,6 +8,7 @@ import Dao.Terceros.DaoBodegas;
 import Dao.Terceros.DaoContactos;
 import Enums.TipoContacto;
 import Utilidades.Contactos.Bodegas;
+import Utilidades.Constantes;
 import Utilidades.Contactos.NombreContacto;
 import Enums.enumTipoIdentificacion;
 import Impresiones.ImpresionesMedico.GeneradorReporteMedico;
@@ -3273,6 +3274,10 @@ public class VistaContactos extends javax.swing.JInternalFrame {
 
         while (identificacion.endsWith("-")) {
             identificacion = identificacion.substring(0, identificacion.length() - 1);
+        }
+
+        if (identificacion.startsWith(Constantes.CLIENTE_POR_DEFECTO + "-")) {
+            return Constantes.CLIENTE_POR_DEFECTO;
         }
 
         return identificacion;

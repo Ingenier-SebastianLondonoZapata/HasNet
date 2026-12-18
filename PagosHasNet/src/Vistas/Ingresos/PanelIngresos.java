@@ -35,8 +35,13 @@ public class PanelIngresos extends javax.swing.JPanel {
 
     public PanelIngresos() {
         initComponents();
+        Vistas.Estilos.EstiloFormulario.marcar(pnlEncabezado);
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTarjetaGastos);
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTarjetaIngresos);
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTarjetaReparto);
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTarjetaUtilidad);
         spnAnio.setEditor(new JSpinner.NumberEditor(spnAnio, "0"));
-        java.awt.Font fuenteEncabezado = new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14);
+        java.awt.Font fuenteEncabezado = new java.awt.Font("Arial", java.awt.Font.BOLD, 14);
         tblMovimientos.getTableHeader().setFont(fuenteEncabezado);
         tblGastos.getTableHeader().setFont(fuenteEncabezado);
         tblGastos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
@@ -169,50 +174,49 @@ public class PanelIngresos extends javax.swing.JPanel {
     private void initComponents() {
 
         pnlEncabezado = new javax.swing.JPanel();
-        btnMesAnterior = new javax.swing.JButton();
-        lbPeriodo = new javax.swing.JLabel();
-        btnMesSiguiente = new javax.swing.JButton();
-        lbMes = new javax.swing.JLabel();
-        cmbMes = new javax.swing.JComboBox<>();
-        lbAnio = new javax.swing.JLabel();
+        btnMesAnterior = new Vistas.Estilos.Componentes.BotonAccion();
+        lbPeriodo = new Vistas.Estilos.Componentes.Etiqueta();
+        btnMesSiguiente = new Vistas.Estilos.Componentes.BotonAccion();
+        lbMes = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbMes = new Vistas.Estilos.Componentes.CampoLista();
+        lbAnio = new Vistas.Estilos.Componentes.Etiqueta();
         spnAnio = new javax.swing.JSpinner();
         pnlTarjetaIngresos = new javax.swing.JPanel();
-        lbTituloIngresos = new javax.swing.JLabel();
-        lbIngresos = new javax.swing.JLabel();
-        lbDetalleIngresos = new javax.swing.JLabel();
+        lbTituloIngresos = new Vistas.Estilos.Componentes.Etiqueta();
+        lbIngresos = new Vistas.Estilos.Componentes.Etiqueta();
+        lbDetalleIngresos = new Vistas.Estilos.Componentes.Etiqueta();
         pnlTarjetaGastos = new javax.swing.JPanel();
-        lbTituloGastos = new javax.swing.JLabel();
-        lbGastos = new javax.swing.JLabel();
-        lbDetalleGastos = new javax.swing.JLabel();
+        lbTituloGastos = new Vistas.Estilos.Componentes.Etiqueta();
+        lbGastos = new Vistas.Estilos.Componentes.Etiqueta();
+        lbDetalleGastos = new Vistas.Estilos.Componentes.Etiqueta();
         pnlTarjetaUtilidad = new javax.swing.JPanel();
-        lbTituloUtilidad = new javax.swing.JLabel();
-        lbUtilidad = new javax.swing.JLabel();
-        lbDetalleUtilidad = new javax.swing.JLabel();
+        lbTituloUtilidad = new Vistas.Estilos.Componentes.Etiqueta();
+        lbUtilidad = new Vistas.Estilos.Componentes.Etiqueta();
+        lbDetalleUtilidad = new Vistas.Estilos.Componentes.Etiqueta();
         pnlTarjetaReparto = new javax.swing.JPanel();
-        lbTituloReparto = new javax.swing.JLabel();
-        lbEstado = new javax.swing.JLabel();
-        lbDetalleReparto = new javax.swing.JLabel();
-        pnlMovimientos = new javax.swing.JPanel();
+        lbTituloReparto = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEstado = new Vistas.Estilos.Componentes.Etiqueta();
+        lbDetalleReparto = new Vistas.Estilos.Componentes.Etiqueta();
+        pnlMovimientos = new Vistas.Estilos.Componentes.PanelTarjeta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblMovimientos = new javax.swing.JTable();
-        pnlGastos = new javax.swing.JPanel();
-        lbConceptoGasto = new javax.swing.JLabel();
-        txtConceptoGasto = new javax.swing.JTextField();
-        lbValorGasto = new javax.swing.JLabel();
-        txtValorGasto = new javax.swing.JTextField();
-        btnAgregarGasto = new javax.swing.JButton();
+        tblMovimientos = new Vistas.Estilos.Componentes.TablaEstilo();
+        pnlGastos = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbConceptoGasto = new Vistas.Estilos.Componentes.Etiqueta();
+        txtConceptoGasto = new Vistas.Estilos.Componentes.CampoTexto();
+        lbValorGasto = new Vistas.Estilos.Componentes.Etiqueta();
+        txtValorGasto = new Vistas.Estilos.Componentes.CampoTexto();
+        btnAgregarGasto = new Vistas.Estilos.Componentes.BotonAccion();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblGastos = new javax.swing.JTable();
-        btnEliminarGasto = new javax.swing.JButton();
-        lbAyudaReparto = new javax.swing.JLabel();
-        btnAnularReparto = new javax.swing.JButton();
-        btnRepartir = new javax.swing.JButton();
+        tblGastos = new Vistas.Estilos.Componentes.TablaEstilo();
+        btnEliminarGasto = new Vistas.Estilos.Componentes.BotonAccion();
+        lbAyudaReparto = new Vistas.Estilos.Componentes.Etiqueta();
+        btnAnularReparto = new Vistas.Estilos.Componentes.BotonAccion();
+        btnRepartir = new Vistas.Estilos.Componentes.BotonAccion();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
         pnlEncabezado.setBackground(new java.awt.Color(44, 62, 80));
 
-        btnMesAnterior.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         btnMesAnterior.setText("<");
         btnMesAnterior.setToolTipText("Mes anterior");
         btnMesAnterior.addActionListener(new java.awt.event.ActionListener() {
@@ -221,12 +225,11 @@ public class PanelIngresos extends javax.swing.JPanel {
             }
         });
 
-        lbPeriodo.setFont(new java.awt.Font("Century Gothic", 1, 22)); // NOI18N
         lbPeriodo.setForeground(new java.awt.Color(255, 255, 255));
+        lbPeriodo.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         lbPeriodo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbPeriodo.setText("MES AÑO");
 
-        btnMesSiguiente.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
         btnMesSiguiente.setText(">");
         btnMesSiguiente.setToolTipText("Mes siguiente");
         btnMesSiguiente.addActionListener(new java.awt.event.ActionListener() {
@@ -235,11 +238,11 @@ public class PanelIngresos extends javax.swing.JPanel {
             }
         });
 
-        lbMes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbMes.setForeground(new java.awt.Color(236, 240, 241));
+        lbMes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbMes.setText("Mes:");
 
-        cmbMes.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        cmbMes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbMes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }));
         cmbMes.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -247,11 +250,11 @@ public class PanelIngresos extends javax.swing.JPanel {
             }
         });
 
-        lbAnio.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbAnio.setForeground(new java.awt.Color(236, 240, 241));
+        lbAnio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbAnio.setText("Año:");
 
-        spnAnio.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        spnAnio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         spnAnio.setModel(new javax.swing.SpinnerNumberModel(2026, 2020, 2100, 1));
         spnAnio.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -297,15 +300,15 @@ public class PanelIngresos extends javax.swing.JPanel {
 
         pnlTarjetaIngresos.setBackground(new java.awt.Color(232, 248, 239));
 
-        lbTituloIngresos.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTituloIngresos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbTituloIngresos.setForeground(new java.awt.Color(127, 140, 141));
         lbTituloIngresos.setText("INGRESOS DEL MES");
 
-        lbIngresos.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbIngresos.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbIngresos.setForeground(new java.awt.Color(39, 174, 96));
         lbIngresos.setText("$ 0");
 
-        lbDetalleIngresos.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        lbDetalleIngresos.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lbDetalleIngresos.setForeground(new java.awt.Color(127, 140, 141));
         lbDetalleIngresos.setText("0 movimientos");
 
@@ -335,15 +338,15 @@ public class PanelIngresos extends javax.swing.JPanel {
 
         pnlTarjetaGastos.setBackground(new java.awt.Color(253, 237, 236));
 
-        lbTituloGastos.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTituloGastos.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbTituloGastos.setForeground(new java.awt.Color(127, 140, 141));
         lbTituloGastos.setText("GASTOS DEL MES");
 
-        lbGastos.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbGastos.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbGastos.setForeground(new java.awt.Color(192, 57, 43));
         lbGastos.setText("$ 0");
 
-        lbDetalleGastos.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        lbDetalleGastos.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lbDetalleGastos.setForeground(new java.awt.Color(127, 140, 141));
         lbDetalleGastos.setText("0 gastos");
 
@@ -373,15 +376,15 @@ public class PanelIngresos extends javax.swing.JPanel {
 
         pnlTarjetaUtilidad.setBackground(new java.awt.Color(234, 242, 248));
 
-        lbTituloUtilidad.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTituloUtilidad.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbTituloUtilidad.setForeground(new java.awt.Color(127, 140, 141));
         lbTituloUtilidad.setText("UTILIDAD");
 
-        lbUtilidad.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbUtilidad.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbUtilidad.setForeground(new java.awt.Color(44, 62, 80));
         lbUtilidad.setText("$ 0");
 
-        lbDetalleUtilidad.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        lbDetalleUtilidad.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lbDetalleUtilidad.setForeground(new java.awt.Color(127, 140, 141));
         lbDetalleUtilidad.setText("Margen 0%");
 
@@ -411,15 +414,15 @@ public class PanelIngresos extends javax.swing.JPanel {
 
         pnlTarjetaReparto.setBackground(new java.awt.Color(244, 246, 246));
 
-        lbTituloReparto.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
+        lbTituloReparto.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lbTituloReparto.setForeground(new java.awt.Color(127, 140, 141));
         lbTituloReparto.setText("REPARTO ENTRE COLABORADORES");
 
-        lbEstado.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbEstado.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbEstado.setForeground(new java.awt.Color(192, 57, 43));
         lbEstado.setText("PENDIENTE");
 
-        lbDetalleReparto.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        lbDetalleReparto.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lbDetalleReparto.setForeground(new java.awt.Color(127, 140, 141));
         lbDetalleReparto.setText("Aún no se ha repartido");
 
@@ -447,10 +450,9 @@ public class PanelIngresos extends javax.swing.JPanel {
                 .addGap(12, 12, 12))
         );
 
-        pnlMovimientos.setBackground(new java.awt.Color(255, 255, 255));
-        pnlMovimientos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Ingresos del mes", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlMovimientos.setTitulo("Ingresos del mes");
 
-        tblMovimientos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblMovimientos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblMovimientos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -469,6 +471,7 @@ public class PanelIngresos extends javax.swing.JPanel {
         });
         tblMovimientos.setRowHeight(26);
         tblMovimientos.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane1.setViewportView(tblMovimientos);
         if (tblMovimientos.getColumnModel().getColumnCount() > 0) {
             tblMovimientos.getColumnModel().getColumn(0).setMinWidth(90);
@@ -499,18 +502,17 @@ public class PanelIngresos extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        pnlGastos.setBackground(new java.awt.Color(255, 255, 255));
-        pnlGastos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Gastos del mes (servicios externos)", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlGastos.setTitulo("Gastos del mes (servicios externos)");
 
-        lbConceptoGasto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbConceptoGasto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbConceptoGasto.setText("Concepto:");
 
-        txtConceptoGasto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtConceptoGasto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
-        lbValorGasto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbValorGasto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbValorGasto.setText("Valor:");
 
-        txtValorGasto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtValorGasto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtValorGasto.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorGasto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -521,8 +523,7 @@ public class PanelIngresos extends javax.swing.JPanel {
             }
         });
 
-        btnAgregarGasto.setBackground(new java.awt.Color(46, 204, 113));
-        btnAgregarGasto.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnAgregarGasto.setVariante("PRIMARIO");
         btnAgregarGasto.setText("AGREGAR");
         btnAgregarGasto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -530,7 +531,7 @@ public class PanelIngresos extends javax.swing.JPanel {
             }
         });
 
-        tblGastos.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        tblGastos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblGastos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -549,6 +550,7 @@ public class PanelIngresos extends javax.swing.JPanel {
         });
         tblGastos.setRowHeight(26);
         tblGastos.getTableHeader().setReorderingAllowed(false);
+        jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane2.setViewportView(tblGastos);
         if (tblGastos.getColumnModel().getColumnCount() > 0) {
             tblGastos.getColumnModel().getColumn(0).setMinWidth(0);
@@ -563,8 +565,6 @@ public class PanelIngresos extends javax.swing.JPanel {
             tblGastos.getColumnModel().getColumn(3).setMaxWidth(140);
         }
 
-        btnEliminarGasto.setBackground(new java.awt.Color(255, 204, 204));
-        btnEliminarGasto.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnEliminarGasto.setText("ELIMINAR SELECCIONADO");
         btnEliminarGasto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -614,12 +614,10 @@ public class PanelIngresos extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        lbAyudaReparto.setFont(new java.awt.Font("Century Gothic", 2, 13)); // NOI18N
+        lbAyudaReparto.setFont(new java.awt.Font("Arial", 2, 13)); // NOI18N
         lbAyudaReparto.setForeground(new java.awt.Color(127, 140, 141));
         lbAyudaReparto.setText("Al marcar el mes como repartido se guardan los totales y ya no se pueden modificar sus gastos.");
 
-        btnAnularReparto.setBackground(new java.awt.Color(255, 204, 204));
-        btnAnularReparto.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnAnularReparto.setText("ANULAR REPARTO");
         btnAnularReparto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -627,9 +625,7 @@ public class PanelIngresos extends javax.swing.JPanel {
             }
         });
 
-        btnRepartir.setBackground(new java.awt.Color(52, 152, 219));
-        btnRepartir.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnRepartir.setForeground(new java.awt.Color(255, 255, 255));
+        btnRepartir.setVariante("DESTACADO");
         btnRepartir.setText("MARCAR COMO REPARTIDO");
         btnRepartir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -783,44 +779,44 @@ public class PanelIngresos extends javax.swing.JPanel {
     }//GEN-LAST:event_btnAnularRepartoActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAgregarGasto;
-    private javax.swing.JButton btnAnularReparto;
-    private javax.swing.JButton btnEliminarGasto;
-    private javax.swing.JButton btnMesAnterior;
-    private javax.swing.JButton btnMesSiguiente;
-    private javax.swing.JButton btnRepartir;
-    private javax.swing.JComboBox<String> cmbMes;
+    private Vistas.Estilos.Componentes.BotonAccion btnAgregarGasto;
+    private Vistas.Estilos.Componentes.BotonAccion btnAnularReparto;
+    private Vistas.Estilos.Componentes.BotonAccion btnEliminarGasto;
+    private Vistas.Estilos.Componentes.BotonAccion btnMesAnterior;
+    private Vistas.Estilos.Componentes.BotonAccion btnMesSiguiente;
+    private Vistas.Estilos.Componentes.BotonAccion btnRepartir;
+    private Vistas.Estilos.Componentes.CampoLista cmbMes;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JLabel lbAnio;
-    private javax.swing.JLabel lbAyudaReparto;
-    private javax.swing.JLabel lbConceptoGasto;
-    private javax.swing.JLabel lbDetalleGastos;
-    private javax.swing.JLabel lbDetalleIngresos;
-    private javax.swing.JLabel lbDetalleReparto;
-    private javax.swing.JLabel lbDetalleUtilidad;
-    private javax.swing.JLabel lbEstado;
-    private javax.swing.JLabel lbGastos;
-    private javax.swing.JLabel lbIngresos;
-    private javax.swing.JLabel lbMes;
-    private javax.swing.JLabel lbPeriodo;
-    private javax.swing.JLabel lbTituloGastos;
-    private javax.swing.JLabel lbTituloIngresos;
-    private javax.swing.JLabel lbTituloReparto;
-    private javax.swing.JLabel lbTituloUtilidad;
-    private javax.swing.JLabel lbUtilidad;
-    private javax.swing.JLabel lbValorGasto;
+    private Vistas.Estilos.Componentes.Etiqueta lbAnio;
+    private Vistas.Estilos.Componentes.Etiqueta lbAyudaReparto;
+    private Vistas.Estilos.Componentes.Etiqueta lbConceptoGasto;
+    private Vistas.Estilos.Componentes.Etiqueta lbDetalleGastos;
+    private Vistas.Estilos.Componentes.Etiqueta lbDetalleIngresos;
+    private Vistas.Estilos.Componentes.Etiqueta lbDetalleReparto;
+    private Vistas.Estilos.Componentes.Etiqueta lbDetalleUtilidad;
+    private Vistas.Estilos.Componentes.Etiqueta lbEstado;
+    private Vistas.Estilos.Componentes.Etiqueta lbGastos;
+    private Vistas.Estilos.Componentes.Etiqueta lbIngresos;
+    private Vistas.Estilos.Componentes.Etiqueta lbMes;
+    private Vistas.Estilos.Componentes.Etiqueta lbPeriodo;
+    private Vistas.Estilos.Componentes.Etiqueta lbTituloGastos;
+    private Vistas.Estilos.Componentes.Etiqueta lbTituloIngresos;
+    private Vistas.Estilos.Componentes.Etiqueta lbTituloReparto;
+    private Vistas.Estilos.Componentes.Etiqueta lbTituloUtilidad;
+    private Vistas.Estilos.Componentes.Etiqueta lbUtilidad;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorGasto;
     private javax.swing.JPanel pnlEncabezado;
-    private javax.swing.JPanel pnlGastos;
-    private javax.swing.JPanel pnlMovimientos;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlGastos;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlMovimientos;
     private javax.swing.JPanel pnlTarjetaGastos;
     private javax.swing.JPanel pnlTarjetaIngresos;
     private javax.swing.JPanel pnlTarjetaReparto;
     private javax.swing.JPanel pnlTarjetaUtilidad;
     private javax.swing.JSpinner spnAnio;
-    private javax.swing.JTable tblGastos;
-    private javax.swing.JTable tblMovimientos;
-    private javax.swing.JTextField txtConceptoGasto;
-    private javax.swing.JTextField txtValorGasto;
+    private Vistas.Estilos.Componentes.TablaEstilo tblGastos;
+    private Vistas.Estilos.Componentes.TablaEstilo tblMovimientos;
+    private Vistas.Estilos.Componentes.CampoTexto txtConceptoGasto;
+    private Vistas.Estilos.Componentes.CampoTexto txtValorGasto;
     // End of variables declaration//GEN-END:variables
 }

@@ -6,11 +6,10 @@
 package Controlador.Alertas;
 
 import Vistas.Alertas.AlertList;
-import Vistas.Alertas.BigAlert;
 import Vistas.Alertas.Fail;
 import Vistas.Alertas.Option;
 import Vistas.Alertas.Success;
-import Vistas.Alertas.alert;
+import Vistas.Alertas.Alert;
 import java.util.List;
 
 /**
@@ -58,13 +57,12 @@ public class controladorAlertas extends javax.swing.JPanel {
     }
 
     public static void alert(String message) {
-        alert messageAlert = new alert(null, true, message);
+        Alert messageAlert = new Alert(null, true, message);
         messageAlert.setVisible(true);
     }
 
     public static void bigAlert(String message) {
-        BigAlert messageBigAlert = new BigAlert(null, true, message);
-        messageBigAlert.setVisible(true);
+        alert(message);
     }
 
     public static Boolean option(String ask) {
@@ -74,7 +72,7 @@ public class controladorAlertas extends javax.swing.JPanel {
     }
 
     public static void alertaGrandeListado(String message, List<Object> listadoDetalles) {
-        AlertList mensajeAlertaListado = new AlertList(null, true, message, listadoDetalles);
+        AlertList mensajeAlertaListado = new AlertList(null, true, message, listadoDetalles, false);
         mensajeAlertaListado.setVisible(true);
     }
 

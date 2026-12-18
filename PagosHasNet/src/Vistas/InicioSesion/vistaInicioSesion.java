@@ -2,216 +2,386 @@ package Vistas.InicioSesion;
 
 import Controlador.Alertas.controladorAlertas;
 import Modelos.Usuario.modeloUsuario;
-import clases.Instancias;
 import Vistas.Menu.vistaMenu;
+import clases.ContrasenasSeguras;
+import clases.ControlIntentosSesion;
+import clases.Instancias;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Image;
+import java.awt.Point;
+import java.awt.Toolkit;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.awt.event.KeyEvent;
-import java.io.IOException;
-import java.net.ServerSocket;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.Arrays;
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
+import javax.swing.border.Border;
 
 public class vistaInicioSesion extends javax.swing.JFrame {
 
+    private static final Color COLOR_BORDE = new Color(189, 195, 199);
+    private static final Color COLOR_FOCO = new Color(93, 173, 226);
+    private static final Color COLOR_TEXTO_SECUNDARIO = new Color(110, 110, 110);
+    private static final char CARACTER_OCULTO = '•';
+    private static final String MENSAJE_DATOS_INCORRECTOS = "Usuario o contraseña incorrectos";
+    private static final char[] CONTRASENA_FICTICIA = "hasnet-pagos".toCharArray();
+
     private static final Instancias instancias = Instancias.getInstancias();
-    private final controladorAlertas alertas = new controladorAlertas();
+    private static String hashFicticio;
+
+    private Point inicioArrastre;
 
     public vistaInicioSesion() {
         initComponents();
-
+        aplicarEstilo();
+        pack();
         this.setLocationRelativeTo(null);
-        txtPassword.requestFocus();
+        txtUsuario.requestFocusInWindow();
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel2 = new javax.swing.JPanel();
+        pnlFondo = new javax.swing.JPanel();
+        btnCerrar = new javax.swing.JLabel();
+        lbLogo = new javax.swing.JLabel();
         lbTitulo = new javax.swing.JLabel();
-        lbGato = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
+        lbSubtitulo = new javax.swing.JLabel();
+        lbUsuario = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        lbContrasena = new javax.swing.JLabel();
         txtPassword = new javax.swing.JPasswordField();
-        btnSalida = new javax.swing.JLabel();
+        chkMostrar = new javax.swing.JCheckBox();
+        lbBloqMayus = new javax.swing.JLabel();
+        btnIngresar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("HS.PAGOS");
-        setBackground(new java.awt.Color(51, 51, 51));
-        setIconImage(new ImageIcon(getClass().getResource("/imagenes/icono.png")).getImage());
+        setTitle("HasNet Pagos - Iniciar sesión");
         setUndecorated(true);
         setResizable(false);
+        setIconImage(new ImageIcon(getClass().getResource("/imagenes/icono.png")).getImage());
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 2));
+        pnlFondo.setBackground(new java.awt.Color(255, 255, 255));
 
-        lbTitulo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        btnCerrar.setFont(new java.awt.Font("Arial", 0, 20)); // NOI18N
+        btnCerrar.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        btnCerrar.setText("×");
+        btnCerrar.setToolTipText("Salir");
+        btnCerrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnCerrarMouseClicked(evt);
+            }
+        });
+
+        lbLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         lbTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbTitulo.setText("La mejor aplicación para el control de tu negocio");
+        lbTitulo.setText("Bienvenido a HasNet Pagos");
 
-        lbGato.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbGato.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/calculadora.png"))); // NOI18N
+        lbSubtitulo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        lbSubtitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbSubtitulo.setText("Ingrese sus credenciales para continuar");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        lbUsuario.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbUsuario.setText("Usuario");
 
-        txtUsuario.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
-        txtUsuario.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtUsuario.setText("ADMIN");
-        txtUsuario.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtUsuario.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        txtUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtUsuarioKeyPressed(evt);
+            }
+        });
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel2.setText("Usuario");
+        lbContrasena.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbContrasena.setText("Contraseña");
 
-        jLabel3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel3.setText("Contraseña");
-
-        txtPassword.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        txtPassword.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtPassword.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtPassword.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtPassword.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                txtPasswordKeyPressed(evt);
+            }
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPasswordKeyReleased(evt);
             }
         });
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(113, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
-                    .addComponent(txtUsuario))
-                .addContainerGap(133, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(10, 10, 10)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtUsuario)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        btnSalida.setFont(new java.awt.Font("Arial Black", 0, 24)); // NOI18N
-        btnSalida.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        btnSalida.setText("X");
-        btnSalida.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                btnSalidaMouseClicked(evt);
+        chkMostrar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        chkMostrar.setText("Mostrar contraseña");
+        chkMostrar.setOpaque(false);
+        chkMostrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkMostrarActionPerformed(evt);
             }
         });
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbGato, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(12, 12, 12))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnSalida, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())))
+        lbBloqMayus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbBloqMayus.setForeground(new java.awt.Color(192, 57, 43));
+        lbBloqMayus.setText("Bloq Mayús activado");
+
+        btnIngresar.setBackground(new java.awt.Color(46, 204, 113));
+        btnIngresar.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        btnIngresar.setForeground(new java.awt.Color(255, 255, 255));
+        btnIngresar.setText("Ingresar");
+        btnIngresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresarActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout pnlFondoLayout = new javax.swing.GroupLayout(pnlFondo);
+        pnlFondo.setLayout(pnlFondoLayout);
+        pnlFondoLayout.setHorizontalGroup(
+            pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlFondoLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8))
+            .addGroup(pnlFondoLayout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbSubtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbContrasena, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlFondoLayout.createSequentialGroup()
+                        .addComponent(chkMostrar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lbBloqMayus))
+                    .addComponent(btnIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(40, 40, 40))
         );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(btnSalida, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(10, 10, 10)
-                .addComponent(lbTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(48, 48, 48)
-                .addComponent(lbGato, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(75, Short.MAX_VALUE))
+        pnlFondoLayout.setVerticalGroup(
+            pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFondoLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(lbTitulo)
+                .addGap(4, 4, 4)
+                .addComponent(lbSubtitulo)
+                .addGap(24, 24, 24)
+                .addComponent(lbUsuario)
+                .addGap(4, 4, 4)
+                .addComponent(txtUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(lbContrasena)
+                .addGap(4, 4, 4)
+                .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(6, 6, 6)
+                .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(chkMostrar)
+                    .addComponent(lbBloqMayus))
+                .addGap(20, 20, 20)
+                .addComponent(btnIngresar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0))
+            .addComponent(pnlFondo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnSalidaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSalidaMouseClicked
+    private void btnCerrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCerrarMouseClicked
         System.exit(0);
-    }//GEN-LAST:event_btnSalidaMouseClicked
+    }//GEN-LAST:event_btnCerrarMouseClicked
+
+    private void txtUsuarioKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtUsuarioKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtPassword.requestFocusInWindow();
+        }
+    }//GEN-LAST:event_txtUsuarioKeyPressed
+
+    private void txtPasswordKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPasswordKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            ingresar();
+        }
+    }//GEN-LAST:event_txtPasswordKeyPressed
 
     private void txtPasswordKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPasswordKeyReleased
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            modeloUsuario nodo = instancias.getSql().getDatosUsuario(txtUsuario.getText());
-            if (nodo.getIdUsuario() != null) {
-                char[] ingresada = txtPassword.getPassword();
-                boolean coincide = clases.ContrasenasSeguras.verificar(ingresada, nodo.getPassword());
-                if (coincide && clases.ContrasenasSeguras.necesitaActualizacion(nodo.getPassword())) {
-                    instancias.getSql().actualizarPasswordUsuario(nodo.getIdUsuario(), clases.ContrasenasSeguras.generarHash(ingresada), nodo.getPassword());
-                }
-                java.util.Arrays.fill(ingresada, ' ');
-                if (!coincide) {
-                    alertas.alert("Usuario o contraseña incorrectos");
-                    txtUsuario.requestFocus();
-                    return;
-                }
-
-                vistaMenu formularioInicial = new vistaMenu();
-                formularioInicial.setExtendedState(JFrame.MAXIMIZED_BOTH);
-                formularioInicial.show();
-                this.dispose();
-            } else {
-                alertas.alertFail("Usuario o contraseña incorrectos");
-                txtUsuario.requestFocus();
-            }
-        }
+        actualizarAvisoMayusculas();
     }//GEN-LAST:event_txtPasswordKeyReleased
 
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
+    private void chkMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkMostrarActionPerformed
+        txtPassword.setEchoChar(chkMostrar.isSelected() ? (char) 0 : CARACTER_OCULTO);
+        txtPassword.requestFocusInWindow();
+    }//GEN-LAST:event_chkMostrarActionPerformed
 
-            public void run() {
-                vistaInicioSesion vistaInicio = new vistaInicioSesion();
-                vistaInicio.setLocationRelativeTo(null);
-                vistaInicio.setVisible(true);
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        ingresar();
+    }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void ingresar() {
+        if (!btnIngresar.isEnabled()) {
+            return;
+        }
+        btnIngresar.setEnabled(false);
+        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        char[] contrasena = txtPassword.getPassword();
+        try {
+            if (validarCredenciales(txtUsuario.getText(), contrasena)) {
+                txtPassword.setText("");
+                vistaMenu formularioInicial = new vistaMenu();
+                formularioInicial.setExtendedState(JFrame.MAXIMIZED_BOTH);
+                formularioInicial.setVisible(true);
+                dispose();
+                return;
+            }
+            txtPassword.setText("");
+            txtPassword.requestFocusInWindow();
+        } finally {
+            Arrays.fill(contrasena, ' ');
+            setCursor(Cursor.getDefaultCursor());
+            btnIngresar.setEnabled(true);
+        }
+    }
+
+    private boolean validarCredenciales(String usuario, char[] contrasena) {
+        String usuarioLimpio = usuario == null ? "" : usuario.trim();
+        if (usuarioLimpio.isEmpty() || contrasena.length == 0) {
+            controladorAlertas.alert("Ingrese el usuario y la contraseña");
+            return false;
+        }
+
+        long minutosBloqueo = ControlIntentosSesion.minutosBloqueoRestantes(usuarioLimpio);
+        if (minutosBloqueo > 0) {
+            controladorAlertas.alertFail("Demasiados intentos fallidos. Intente de nuevo en " + minutosBloqueo + " minuto(s)");
+            return false;
+        }
+
+        modeloUsuario usuarioRegistrado = instancias.getSql().getDatosUsuario(usuarioLimpio);
+        boolean existe = usuarioRegistrado != null && usuarioRegistrado.getIdUsuario() != null;
+        boolean coincide;
+        if (existe) {
+            coincide = ContrasenasSeguras.verificar(contrasena, usuarioRegistrado.getPassword());
+        } else {
+            ContrasenasSeguras.verificar(contrasena, hashFicticio());
+            coincide = false;
+        }
+
+        if (!coincide) {
+            int restantes = ControlIntentosSesion.registrarFallo(usuarioLimpio);
+            controladorAlertas.alertFail(restantes == 0 ? "Demasiados intentos fallidos. El usuario queda bloqueado por 5 minutos"
+                    : MENSAJE_DATOS_INCORRECTOS);
+            return false;
+        }
+
+        ControlIntentosSesion.registrarExito(usuarioLimpio);
+        if (ContrasenasSeguras.necesitaActualizacion(usuarioRegistrado.getPassword())) {
+            instancias.getSql().actualizarPasswordUsuario(usuarioRegistrado.getIdUsuario(),
+                    ContrasenasSeguras.generarHash(contrasena), usuarioRegistrado.getPassword());
+        }
+        return true;
+    }
+
+    private static synchronized String hashFicticio() {
+        if (hashFicticio == null) {
+            hashFicticio = ContrasenasSeguras.generarHash(CONTRASENA_FICTICIA);
+        }
+        return hashFicticio;
+    }
+
+    private void aplicarEstilo() {
+        pnlFondo.setBorder(BorderFactory.createLineBorder(COLOR_BORDE));
+        lbSubtitulo.setForeground(COLOR_TEXTO_SECUNDARIO);
+        btnCerrar.setForeground(COLOR_TEXTO_SECUNDARIO);
+        btnCerrar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnIngresar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnIngresar.setFocusPainted(false);
+        btnIngresar.setBorderPainted(false);
+        btnIngresar.setOpaque(true);
+        txtPassword.setEchoChar(CARACTER_OCULTO);
+        lbBloqMayus.setVisible(false);
+        estiloCampo(txtUsuario);
+        estiloCampo(txtPassword);
+
+        java.net.URL imagen = getClass().getResource("/imagenes/calculadora.png");
+        if (imagen != null) {
+            lbLogo.setIcon(new ImageIcon(new ImageIcon(imagen).getImage().getScaledInstance(140, 140, Image.SCALE_SMOOTH)));
+        }
+
+        MouseAdapter arrastre = new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                inicioArrastre = e.getPoint();
+            }
+
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                if (inicioArrastre != null) {
+                    Point actual = getLocation();
+                    setLocation(actual.x + e.getX() - inicioArrastre.x, actual.y + e.getY() - inicioArrastre.y);
+                }
+            }
+        };
+        pnlFondo.addMouseListener(arrastre);
+        pnlFondo.addMouseMotionListener(arrastre);
+    }
+
+    private void estiloCampo(JComponent campo) {
+        Border relleno = BorderFactory.createEmptyBorder(4, 10, 4, 10);
+        campo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(COLOR_BORDE), relleno));
+        campo.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                campo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(COLOR_FOCO, 2),
+                        BorderFactory.createEmptyBorder(3, 9, 3, 9)));
+                if (campo == txtPassword) {
+                    actualizarAvisoMayusculas();
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                campo.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(COLOR_BORDE), relleno));
             }
         });
     }
 
+    private void actualizarAvisoMayusculas() {
+        try {
+            lbBloqMayus.setVisible(Toolkit.getDefaultToolkit().getLockingKeyState(KeyEvent.VK_CAPS_LOCK));
+        } catch (UnsupportedOperationException ex) {
+            lbBloqMayus.setVisible(false);
+        }
+    }
+
+    public static void main(String args[]) {
+        Vistas.Estilos.FuenteGlobal.aplicar();
+        java.awt.EventQueue.invokeLater(() -> new vistaInicioSesion().setVisible(true));
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel btnSalida;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JLabel lbGato;
+    private javax.swing.JLabel btnCerrar;
+    private javax.swing.JButton btnIngresar;
+    private javax.swing.JCheckBox chkMostrar;
+    private javax.swing.JLabel lbBloqMayus;
+    private javax.swing.JLabel lbContrasena;
+    private javax.swing.JLabel lbLogo;
+    private javax.swing.JLabel lbSubtitulo;
     private javax.swing.JLabel lbTitulo;
+    private javax.swing.JLabel lbUsuario;
+    private javax.swing.JPanel pnlFondo;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables

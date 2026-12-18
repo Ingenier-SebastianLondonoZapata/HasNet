@@ -249,8 +249,8 @@ public class modeloConfiguracion {
             nodo.getTelefono(), nodo.getFechaInicio(), nodo.getDiasAntesAlertaBloqueo(), nodo.getDiasDespuesGabelaBloqueo(),
             nodo.isCongeladas(), nodo.isMedico(), nodo.isVeterinaria(), nodo.isParqueadero(), nodo.isOrdenServicio(), nodo.isCreditos(), nodo.isSepare(), nodo.isPedido(),
             nodo.isAgenda(), nodo.isRestaurante(), nodo.isRecordatorios(), nodo.isLaboratorio(), nodo.isServicioAutomotor(), nodo.isOftalmologia(),
-            nodo.isInventarioBodegas(), nodo.isProductosSerial(), nodo.isFacturacionLote(), nodo.isFacturaElectronica(),
-            nodo.isPruebasFacturacionElectronica(), nodo.isMultiempresa(), nodo.getNumeroEmpresas()
+            nodo.isInventarioBodegas(), nodo.isProductosSerial(), nodo.isFacturacionLote(),
+            nodo.isMultiempresa(), nodo.getNumeroEmpresas()
         };
 
         return vector;

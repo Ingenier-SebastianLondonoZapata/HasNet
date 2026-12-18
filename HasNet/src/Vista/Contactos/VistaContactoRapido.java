@@ -8,6 +8,7 @@ import Enums.enumTipoIdentificacion;
 import Modelo.Contactos.ContactoApiDTO;
 import Modelo.Contactos.ModeloConsultaContacto;
 import Modelo.Contactos.ModeloContacto;
+import Utilidades.Constantes;
 import Utilidades.Contactos.NombreContacto;
 import Utilidades.Contactos.Regiones;
 import Validaciones.Contactos.SquemaContactoRapido;
@@ -330,6 +331,9 @@ public class VistaContactoRapido extends javax.swing.JDialog {
         String valor = txtIdentificacion.getText().trim().replace(" ", "");
         while (valor.endsWith("-")) {
             valor = valor.substring(0, valor.length() - 1);
+        }
+        if (valor.startsWith(Constantes.CLIENTE_POR_DEFECTO + "-")) {
+            return Constantes.CLIENTE_POR_DEFECTO;
         }
         return valor;
     }

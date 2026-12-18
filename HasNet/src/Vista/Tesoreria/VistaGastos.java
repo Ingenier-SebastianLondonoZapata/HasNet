@@ -2268,7 +2268,7 @@ public class VistaGastos extends javax.swing.JInternalFrame {
             porcentaje = 0;
         }
 
-        BigDecimal impuesto = BigDecimal.valueOf(porcentaje).multiply(subtotal).divide(big.getBigDecimal(100), RoundingMode.HALF_UP);
+        BigDecimal impuesto = BigDecimal.valueOf(porcentaje).multiply(subtotal).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
         BigDecimal total = subtotal.add(impuesto);
 
         tblEgresos.setValueAt(big.setMonedaExacta(subtotal), fila, 3);

@@ -1,7 +1,10 @@
 package clases;
 
+import Modelos.Clientes.ModalidadFacturacion;
+import Modelos.Clientes.modeloClienteRegistrado;
 import Modelos.JSONCreacion.modeloCreacion;
 import Modelos.Usuario.modeloUsuario;
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -122,20 +125,144 @@ public class SQL {
         }
     }
 
-    public boolean agregarCliente(String idCliente, String nit, String tipoIdentificacion, String nombre, String telefono, String fechaInicio) {
-        String instruccion_sql = "insert into bdClientes(idCliente, nit, tipoIdentificacion, nombre, telefono, fechaInicio) values (?,?,?,?,?,?);";
-        return Agregar_Registro(new Object[]{idCliente, nit, tipoIdentificacion, nombre, telefono, fechaInicio}, null, instruccion_sql);
+    public boolean agregarCliente(String idCliente, String nit, String tipoIdentificacion, String nombre, String telefono, String fechaInicio,
+            ModalidadFacturacion modalidad) {
+        String instruccion_sql = "insert into bdClientes(idCliente, nit, tipoIdentificacion, nombre, telefono, fechaInicio, facturaElectronica, pruebasFacturacion) "
+                + "values (?,?,?,?,?,?,?,?);";
+        return Agregar_Registro(new Object[]{idCliente, nit, tipoIdentificacion, nombre, telefono, fechaInicio,
+            modalidad.isFacturaElectronica(), modalidad.isPruebas()}, null, instruccion_sql);
     }
 
-    public boolean agregarDatosCliente(String idCliente, modeloCreacion modelo) {
-        String instruccion_sql = "insert into bdDatosClientes(idCliente, tipoPersona, tipoIdentificacion, identificacion, nombres, segundoNombre, primerApellido, "
-                + "segundoApellido, direccion, telefono, email, emailRemitente, emailDefecto, cdDaneCiudad, cdDaneDepartamento, tipoRegimen, sitioWeb, codigoPostal, "
-                + "codigoCIIU, codigoObligaciones, codigoTributario, imagenHeaderIzquierda, identificadorPruebasDIAN) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
-        return Agregar_Registro(new Object[]{idCliente, modelo.getTipoPersona(), modelo.getTipoIdentificacion(), modelo.getIdentificacion(), modelo.getNombres(),
+    private static final String COLUMNAS_DATOS_CLIENTE = "idCliente, tipoPersona, tipoIdentificacion, identificacion, nombres, segundoNombre, primerApellido, "
+            + "segundoApellido, direccion, telefono, email, emailRemitente, emailDefecto, cdDaneCiudad, cdDaneDepartamento, tipoRegimen, sitioWeb, codigoPostal, "
+            + "codigoCIIU, codigoObligaciones, codigoTributario, imagenHeaderIzquierda, identificadorPruebasDIAN";
+
+    private static Object[] valoresDatosCliente(String idCliente, modeloCreacion modelo) {
+        return new Object[]{idCliente, modelo.getTipoPersona(), modelo.getTipoIdentificacion(), modelo.getIdentificacion(), modelo.getNombres(),
             modelo.getSegundoNombre(), modelo.getPrimerApellido(), modelo.getSegundoApellido(), modelo.getDireccion(), modelo.getTelefono(), modelo.getEmail(),
             modelo.getEmailRemitente(), modelo.getEmailDefecto(), modelo.getCdDaneCiudad(), modelo.getCdDaneDepartamento(), modelo.getTipoRegimen(), modelo.getSitioWeb(),
             modelo.getCodigoPostal(), modelo.getCodigoCIIU(), modelo.getCodigoObligaciones(), modelo.getCodigoTributario(), modelo.getImagenHeaderIzquierda(),
-            modelo.getIdentificadorPruebasDIAN()}, null, instruccion_sql);
+            modelo.getIdentificadorPruebasDIAN()};
+    }
+
+    public boolean agregarDatosCliente(String idCliente, modeloCreacion modelo) {
+        String instruccion_sql = "insert into bdDatosClientes(" + COLUMNAS_DATOS_CLIENTE + ") values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+        return Agregar_Registro(valoresDatosCliente(idCliente, modelo), null, instruccion_sql);
+    }
+
+    public modeloClienteRegistrado obtenerClienteRegistrado(String idCliente) throws SQLException {
+        String instruccion_sql = "SELECT c.nit, c.tipoIdentificacion AS tipoIdCliente, c.nombre, c.telefono AS telefonoCliente, c.fechaInicio, "
+                + "c.facturaElectronica, c.pruebasFacturacion, d.tipoPersona, d.tipoIdentificacion, d.identificacion, d.nombres, d.segundoNombre, "
+                + "d.primerApellido, d.segundoApellido, d.direccion, d.email, d.emailRemitente, d.emailDefecto, d.cdDaneCiudad, d.cdDaneDepartamento, "
+                + "d.tipoRegimen, d.sitioWeb, d.codigoPostal, d.codigoCIIU, d.codigoObligaciones, d.codigoTributario, d.imagenHeaderIzquierda, "
+                + "d.identificadorPruebasDIAN, "
+                + "(SELECT r.nombreDepartamento FROM bdRegiones r WHERE r.codigoDepartamento = d.cdDaneDepartamento LIMIT 1) AS nombreDepartamento, "
+                + "(SELECT r.nombreMunicipio FROM bdRegiones r WHERE r.codigoDepartamento = d.cdDaneDepartamento "
+                + "AND (r.codigoMunicipio = CONCAT(d.cdDaneDepartamento, d.cdDaneCiudad) OR r.codigoMunicipio = d.cdDaneCiudad) LIMIT 1) AS nombreMunicipio "
+                + "FROM bdClientes c LEFT JOIN bdDatosClientes d ON d.idCliente = c.idCliente WHERE c.idCliente = ?";
+        try (PreparedStatement pstm = conexion().prepareStatement(instruccion_sql)) {
+            pstm.setString(1, idCliente);
+            try (ResultSet res = pstm.executeQuery()) {
+                if (!res.next()) {
+                    return null;
+                }
+                modeloCreacion datos = new modeloCreacion();
+                datos.setTipoServicio("FACTURACION");
+                datos.setTipoPersona(texto(res.getString("tipoPersona")));
+                datos.setTipoIdentificacion(primero(res.getString("tipoIdentificacion"), res.getString("tipoIdCliente")));
+                datos.setIdentificacion(primero(res.getString("identificacion"), res.getString("nit")));
+                datos.setNombres(primero(res.getString("nombres"), res.getString("nombre")));
+                datos.setSegundoNombre(texto(res.getString("segundoNombre")));
+                datos.setPrimerApellido(texto(res.getString("primerApellido")));
+                datos.setSegundoApellido(texto(res.getString("segundoApellido")));
+                datos.setDireccion(texto(res.getString("direccion")));
+                datos.setTelefono(texto(res.getString("telefonoCliente")));
+                datos.setEmail(texto(res.getString("email")));
+                datos.setEmailRemitente(texto(res.getString("emailRemitente")));
+                datos.setEmailDefecto(texto(res.getString("emailDefecto")));
+                datos.setCdDaneCiudad(texto(res.getString("cdDaneCiudad")));
+                datos.setCdDaneDepartamento(texto(res.getString("cdDaneDepartamento")));
+                datos.setTipoRegimen(texto(res.getString("tipoRegimen")));
+                datos.setSitioWeb(texto(res.getString("sitioWeb")));
+                datos.setCodigoPostal(texto(res.getString("codigoPostal")));
+                datos.setCodigoCIIU(texto(res.getString("codigoCIIU")));
+                datos.setCodigoObligaciones(texto(res.getString("codigoObligaciones")));
+                datos.setCodigoTributario(texto(res.getString("codigoTributario")));
+                datos.setImagenHeaderIzquierda(texto(res.getString("imagenHeaderIzquierda")));
+                datos.setIdentificadorPruebasDIAN(texto(res.getString("identificadorPruebasDIAN")));
+                ModalidadFacturacion modalidad = ModalidadFacturacion.desde(res.getBoolean("facturaElectronica"), res.getBoolean("pruebasFacturacion"));
+                return new modeloClienteRegistrado(idCliente, texto(res.getString("nombre")), datos, texto(res.getString("fechaInicio")), modalidad,
+                        res.getString("nombreDepartamento"), res.getString("nombreMunicipio"));
+            }
+        }
+    }
+
+    public void actualizarCliente(String idCliente, String nombre, modeloCreacion modelo, ModalidadFacturacion modalidad) throws SQLException {
+        StringBuilder actualizaciones = new StringBuilder();
+        for (String columna : COLUMNAS_DATOS_CLIENTE.split(",\\s*")) {
+            if (!"idCliente".equals(columna)) {
+                actualizaciones.append(actualizaciones.length() == 0 ? "" : ", ").append(columna).append(" = VALUES(").append(columna).append(")");
+            }
+        }
+        Connection conexion = conexion();
+        boolean autoCommitPrevio = conexion.getAutoCommit();
+        conexion.setAutoCommit(false);
+        try {
+            try (PreparedStatement pstm = conexion.prepareStatement("UPDATE bdClientes SET nit = ?, tipoIdentificacion = ?, nombre = ?, telefono = ?, "
+                    + "facturaElectronica = ?, pruebasFacturacion = ? WHERE idCliente = ?")) {
+                pstm.setString(1, modelo.getIdentificacion());
+                pstm.setString(2, modelo.getTipoIdentificacion());
+                pstm.setString(3, nombre);
+                pstm.setString(4, modelo.getTelefono());
+                pstm.setBoolean(5, modalidad.isFacturaElectronica());
+                pstm.setBoolean(6, modalidad.isPruebas());
+                pstm.setString(7, idCliente);
+                if (pstm.executeUpdate() != 1) {
+                    throw new SQLException("El cliente " + idCliente + " no existe");
+                }
+            }
+            try (PreparedStatement pstm = conexion.prepareStatement("INSERT INTO bdDatosClientes(" + COLUMNAS_DATOS_CLIENTE + ") "
+                    + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE " + actualizaciones)) {
+                Object[] valores = valoresDatosCliente(idCliente, modelo);
+                for (int i = 0; i < valores.length; i++) {
+                    pstm.setObject(i + 1, valores[i]);
+                }
+                pstm.executeUpdate();
+            }
+            conexion.commit();
+        } catch (SQLException | RuntimeException ex) {
+            conexion.rollback();
+            throw ex;
+        } finally {
+            conexion.setAutoCommit(autoCommitPrevio);
+        }
+    }
+
+    public void actualizarModalidadFacturacion(String idCliente, ModalidadFacturacion modalidad) throws SQLException {
+        try (PreparedStatement pstm = conexion().prepareStatement("UPDATE bdClientes SET facturaElectronica = ?, pruebasFacturacion = ? WHERE idCliente = ?")) {
+            pstm.setBoolean(1, modalidad.isFacturaElectronica());
+            pstm.setBoolean(2, modalidad.isPruebas());
+            pstm.setString(3, idCliente);
+            if (pstm.executeUpdate() != 1) {
+                throw new SQLException("El cliente " + idCliente + " no existe");
+            }
+        }
+    }
+
+    private Connection conexion() throws SQLException {
+        Connection conexion = mysql.getConnection();
+        if (conexion == null) {
+            throw new SQLException("No hay conexión con la base de datos de pagos");
+        }
+        return conexion;
+    }
+
+    private static String texto(String valor) {
+        return valor == null ? "" : valor.trim();
+    }
+
+    private static String primero(String valor, String alterno) {
+        return texto(valor).isEmpty() ? texto(alterno) : texto(valor);
     }
 
     public boolean agregarRegistroPago(String idCliente, String fechaLimite) {
@@ -144,9 +271,18 @@ public class SQL {
     }
 
     public Object[][] obtenerRegistrosClientes() {
-        String colName[] = {"idCliente", "nit", "nombre", "telefono", "fechaInicio"};
-        String origen = " bdClientes ";
-        return getDatos(colName, origen, "SELECT idCliente, nit, nombre, telefono, fechaInicio from bdClientes ", "");
+        List<Object[]> filas = new ArrayList<>();
+        String instruccion_sql = "SELECT idCliente, nit, nombre, telefono, fechaInicio, facturaElectronica, pruebasFacturacion FROM bdClientes";
+        try (PreparedStatement pstm = conexion().prepareStatement(instruccion_sql);
+                ResultSet res = pstm.executeQuery()) {
+            while (res.next()) {
+                filas.add(new Object[]{res.getString("idCliente"), res.getString("nit"), res.getString("nombre"), res.getString("telefono"),
+                    res.getString("fechaInicio"), ModalidadFacturacion.desde(res.getBoolean("facturaElectronica"), res.getBoolean("pruebasFacturacion")).getEtiqueta()});
+            }
+        } catch (SQLException e) {
+            Logger.getLogger(SQL.class.getName()).log(Level.SEVERE, "Error al consultar los clientes", e);
+        }
+        return filas.toArray(new Object[0][]);
     }
 
     public Object[][] obtenerPagosPendientes() {
@@ -176,7 +312,7 @@ public class SQL {
         String instruccion_sql = "update bdClientes set regimen=?, nit=?, nombre=?, telefono=?, fechaInicio=?, "
                 + "diasAntesAlertaBloqueo=?, diasDespuesGabelaBloqueo=?, congeladas=?, medico=?, veterinaria=?, parqueadero=?, ordenServicio=?, creditos=?, "
                 + "separe=?, pedido=?, agenda=?, restaurante=?, recordatorios=?, laboratorio=?, servicioAutomotor=?, oftalmologia=?, inventarioBodegas=?, "
-                + "productosSerial=?, facturacionLote=?, facturaElectronica=?, pruebasFacturacion=?, multiempresa=?, numeroEmpresas=? where idCliente = ?";
+                + "productosSerial=?, facturacionLote=?, multiempresa=?, numeroEmpresas=? where idCliente = ?";
         Object[] datos = modelo.pasarDatosConfiguracion(modelo);
         Object[] datosConCliente = Arrays.copyOf(datos, datos.length + 1);
         datosConCliente[datos.length] = idCliente;

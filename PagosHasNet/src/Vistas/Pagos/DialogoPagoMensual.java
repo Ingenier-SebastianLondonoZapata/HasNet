@@ -35,6 +35,9 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
         this.idPago = idPago;
         this.fechaLimite = fechaLimite;
         initComponents();
+        Vistas.Estilos.EstiloFormulario.marcar(pnlEncabezado);
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTotal);
+        Vistas.Estilos.EstiloPantalla.aplicar(getContentPane());
         if (cargarDatos()) {
             mostrarDatos();
             listo = true;
@@ -210,59 +213,60 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
         grpTipoPago = new javax.swing.ButtonGroup();
         pnlContenido = new javax.swing.JPanel();
         pnlEncabezado = new javax.swing.JPanel();
-        lbTitulo = new javax.swing.JLabel();
-        lbSubtitulo = new javax.swing.JLabel();
+        lbTitulo = new Vistas.Estilos.Componentes.Etiqueta();
+        lbSubtitulo = new Vistas.Estilos.Componentes.Etiqueta();
         pnlDatos = new javax.swing.JPanel();
-        lbEtiquetaFecha = new javax.swing.JLabel();
-        lbFecha = new javax.swing.JLabel();
-        lbEtiquetaTerminales = new javax.swing.JLabel();
-        lbTerminales = new javax.swing.JLabel();
-        lbEtiquetaPlan = new javax.swing.JLabel();
-        lbPlan = new javax.swing.JLabel();
-        pnlTipoPago = new javax.swing.JPanel();
+        lbEtiquetaFecha = new Vistas.Estilos.Componentes.Etiqueta();
+        lbFecha = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEtiquetaTerminales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbTerminales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEtiquetaPlan = new Vistas.Estilos.Componentes.Etiqueta();
+        lbPlan = new Vistas.Estilos.Componentes.Etiqueta();
+        pnlTipoPago = new Vistas.Estilos.Componentes.PanelTarjeta();
         rdMensualidad = new javax.swing.JRadioButton();
         rdPendientes = new javax.swing.JRadioButton();
-        pnlMensualidad = new javax.swing.JPanel();
-        lbMeses = new javax.swing.JLabel();
+        pnlMensualidad = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbMeses = new Vistas.Estilos.Componentes.Etiqueta();
         spnMeses = new javax.swing.JSpinner();
-        lbValorMes = new javax.swing.JLabel();
+        lbValorMes = new Vistas.Estilos.Componentes.Etiqueta();
         sepMeses = new javax.swing.JSeparator();
-        lbServidor = new javax.swing.JLabel();
-        lbValorServidor = new javax.swing.JLabel();
-        lbTerminalesPagar = new javax.swing.JLabel();
+        sepMeses.setForeground(new java.awt.Color(221, 226, 232));
+        lbServidor = new Vistas.Estilos.Componentes.Etiqueta();
+        lbValorServidor = new Vistas.Estilos.Componentes.Etiqueta();
+        lbTerminalesPagar = new Vistas.Estilos.Componentes.Etiqueta();
         spnTerminales = new javax.swing.JSpinner();
-        lbValorTerminales = new javax.swing.JLabel();
-        lbEspeciales = new javax.swing.JLabel();
-        lbValorEspeciales = new javax.swing.JLabel();
-        lbEmpresas = new javax.swing.JLabel();
-        lbValorEmpresas = new javax.swing.JLabel();
+        lbValorTerminales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEspeciales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbValorEspeciales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEmpresas = new Vistas.Estilos.Componentes.Etiqueta();
+        lbValorEmpresas = new Vistas.Estilos.Componentes.Etiqueta();
         chkPlan = new javax.swing.JCheckBox();
-        lbValorPlan = new javax.swing.JLabel();
-        lbNuevaFecha = new javax.swing.JLabel();
-        pnlPendientes = new javax.swing.JPanel();
-        lbPendientes = new javax.swing.JLabel();
+        lbValorPlan = new Vistas.Estilos.Componentes.Etiqueta();
+        lbNuevaFecha = new Vistas.Estilos.Componentes.Etiqueta();
+        pnlPendientes = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbPendientes = new Vistas.Estilos.Componentes.Etiqueta();
         spnPendientes = new javax.swing.JSpinner();
-        lbValorPendientes = new javax.swing.JLabel();
+        lbValorPendientes = new Vistas.Estilos.Componentes.Etiqueta();
         pnlTotal = new javax.swing.JPanel();
-        lbEtiquetaTotal = new javax.swing.JLabel();
-        lbTotal = new javax.swing.JLabel();
-        btnCancelar = new javax.swing.JButton();
-        btnPagar = new javax.swing.JButton();
+        lbEtiquetaTotal = new Vistas.Estilos.Componentes.Etiqueta();
+        lbTotal = new Vistas.Estilos.Componentes.Etiqueta();
+        btnCancelar = new Vistas.Estilos.Componentes.BotonAccion();
+        btnPagar = new Vistas.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Registrar pago");
         setResizable(false);
 
-        pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
         pnlEncabezado.setBackground(new java.awt.Color(44, 62, 80));
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
         lbTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTitulo.setText("Cliente");
 
-        lbSubtitulo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbSubtitulo.setForeground(new java.awt.Color(236, 240, 241));
+        lbSubtitulo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbSubtitulo.setText("NIT");
 
         javax.swing.GroupLayout pnlEncabezadoLayout = new javax.swing.GroupLayout(pnlEncabezado);
@@ -286,27 +290,27 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
                 .addGap(15, 15, 15))
         );
 
-        pnlDatos.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDatos.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbEtiquetaFecha.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        lbEtiquetaFecha.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lbEtiquetaFecha.setForeground(new java.awt.Color(127, 140, 141));
         lbEtiquetaFecha.setText("FECHA LÍMITE");
 
-        lbFecha.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbFecha.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbFecha.setText("-");
 
-        lbEtiquetaTerminales.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        lbEtiquetaTerminales.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lbEtiquetaTerminales.setForeground(new java.awt.Color(127, 140, 141));
         lbEtiquetaTerminales.setText("TERMINALES ADICIONALES");
 
-        lbTerminales.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbTerminales.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbTerminales.setText("-");
 
-        lbEtiquetaPlan.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        lbEtiquetaPlan.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lbEtiquetaPlan.setForeground(new java.awt.Color(127, 140, 141));
         lbEtiquetaPlan.setText("PLAN MENSUAL DE DOCUMENTOS");
 
-        lbPlan.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbPlan.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbPlan.setText("-");
 
         javax.swing.GroupLayout pnlDatosLayout = new javax.swing.GroupLayout(pnlDatos);
@@ -345,12 +349,13 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
                         .addComponent(lbPlan))))
         );
 
-        pnlTipoPago.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTipoPago.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "¿Qué desea pagar?", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlTipoPago.setTitulo("¿Qué desea pagar?");
 
-        rdMensualidad.setBackground(new java.awt.Color(255, 255, 255));
         grpTipoPago.add(rdMensualidad);
-        rdMensualidad.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        rdMensualidad.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rdMensualidad.setForeground(new java.awt.Color(44, 62, 80));
+        rdMensualidad.setFocusPainted(false);
+        rdMensualidad.setOpaque(false);
         rdMensualidad.setSelected(true);
         rdMensualidad.setText("Mensualidad");
         rdMensualidad.addActionListener(new java.awt.event.ActionListener() {
@@ -359,9 +364,11 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
             }
         });
 
-        rdPendientes.setBackground(new java.awt.Color(255, 255, 255));
         grpTipoPago.add(rdPendientes);
-        rdPendientes.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        rdPendientes.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rdPendientes.setForeground(new java.awt.Color(44, 62, 80));
+        rdPendientes.setFocusPainted(false);
+        rdPendientes.setOpaque(false);
         rdPendientes.setText("Terminales pendientes del periodo actual");
         rdPendientes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -390,13 +397,12 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
                 .addGap(6, 6, 6))
         );
 
-        pnlMensualidad.setBackground(new java.awt.Color(255, 255, 255));
-        pnlMensualidad.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detalle de la mensualidad", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlMensualidad.setTitulo("Detalle de la mensualidad");
 
-        lbMeses.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbMeses.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbMeses.setText("Meses a pagar");
 
-        spnMeses.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        spnMeses.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         spnMeses.setModel(new javax.swing.SpinnerNumberModel(1, 1, 12, 1));
         spnMeses.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -404,20 +410,20 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
             }
         });
 
-        lbValorMes.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        lbValorMes.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lbValorMes.setForeground(new java.awt.Color(127, 140, 141));
         lbValorMes.setText("Valor por mes: $ 0");
 
-        lbServidor.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        lbServidor.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lbServidor.setText("Servidor (incluye una terminal)");
 
-        lbValorServidor.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbValorServidor.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbValorServidor.setText("$ 0");
 
-        lbTerminalesPagar.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        lbTerminalesPagar.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lbTerminalesPagar.setText("Terminales adicionales a pagar");
 
-        spnTerminales.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        spnTerminales.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         spnTerminales.setModel(new javax.swing.SpinnerNumberModel(0, 0, 0, 1));
         spnTerminales.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -425,23 +431,25 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
             }
         });
 
-        lbValorTerminales.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbValorTerminales.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbValorTerminales.setText("$ 0");
 
-        lbEspeciales.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        lbEspeciales.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lbEspeciales.setText("Módulos y acciones especiales");
 
-        lbValorEspeciales.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbValorEspeciales.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbValorEspeciales.setText("$ 0");
 
-        lbEmpresas.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        lbEmpresas.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lbEmpresas.setText("Empresas adicionales");
 
-        lbValorEmpresas.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbValorEmpresas.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbValorEmpresas.setText("$ 0");
 
-        chkPlan.setBackground(new java.awt.Color(255, 255, 255));
-        chkPlan.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        chkPlan.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        chkPlan.setForeground(new java.awt.Color(44, 62, 80));
+        chkPlan.setFocusPainted(false);
+        chkPlan.setOpaque(false);
         chkPlan.setText("Plan mensual de documentos");
         chkPlan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -449,10 +457,10 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
             }
         });
 
-        lbValorPlan.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbValorPlan.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbValorPlan.setText("$ 0");
 
-        lbNuevaFecha.setFont(new java.awt.Font("Century Gothic", 2, 13)); // NOI18N
+        lbNuevaFecha.setFont(new java.awt.Font("Arial", 2, 13)); // NOI18N
         lbNuevaFecha.setForeground(new java.awt.Color(127, 140, 141));
         lbNuevaFecha.setText("Nueva fecha límite:");
 
@@ -530,13 +538,12 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
                 .addGap(8, 8, 8))
         );
 
-        pnlPendientes.setBackground(new java.awt.Color(255, 255, 255));
-        pnlPendientes.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Terminales pendientes del periodo actual", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlPendientes.setTitulo("Terminales pendientes del periodo actual");
 
-        lbPendientes.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        lbPendientes.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lbPendientes.setText("Terminales a pagar");
 
-        spnPendientes.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        spnPendientes.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         spnPendientes.setModel(new javax.swing.SpinnerNumberModel(0, 0, 0, 1));
         spnPendientes.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -544,7 +551,7 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
             }
         });
 
-        lbValorPendientes.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbValorPendientes.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbValorPendientes.setText("$ 0");
 
         javax.swing.GroupLayout pnlPendientesLayout = new javax.swing.GroupLayout(pnlPendientes);
@@ -573,10 +580,10 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
 
         pnlTotal.setBackground(new java.awt.Color(232, 248, 239));
 
-        lbEtiquetaTotal.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbEtiquetaTotal.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEtiquetaTotal.setText("TOTAL A PAGAR");
 
-        lbTotal.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbTotal.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbTotal.setForeground(new java.awt.Color(39, 174, 96));
         lbTotal.setText("$ 0");
 
@@ -601,8 +608,6 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
                 .addGap(10, 10, 10))
         );
 
-        btnCancelar.setBackground(new java.awt.Color(255, 204, 204));
-        btnCancelar.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
         btnCancelar.setText("CANCELAR");
         btnCancelar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -610,8 +615,6 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
             }
         });
 
-        btnPagar.setBackground(new java.awt.Color(46, 204, 113));
-        btnPagar.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
         btnPagar.setText("REGISTRAR PAGO");
         btnPagar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -725,42 +728,42 @@ public class DialogoPagoMensual extends javax.swing.JDialog {
     }//GEN-LAST:event_btnPagarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCancelar;
-    private javax.swing.JButton btnPagar;
+    private Vistas.Estilos.Componentes.BotonAccion btnCancelar;
+    private Vistas.Estilos.Componentes.BotonAccion btnPagar;
     private javax.swing.JCheckBox chkPlan;
     private javax.swing.ButtonGroup grpTipoPago;
-    private javax.swing.JLabel lbEmpresas;
-    private javax.swing.JLabel lbEspeciales;
-    private javax.swing.JLabel lbEtiquetaFecha;
-    private javax.swing.JLabel lbEtiquetaPlan;
-    private javax.swing.JLabel lbEtiquetaTerminales;
-    private javax.swing.JLabel lbEtiquetaTotal;
-    private javax.swing.JLabel lbFecha;
-    private javax.swing.JLabel lbMeses;
-    private javax.swing.JLabel lbValorMes;
+    private Vistas.Estilos.Componentes.Etiqueta lbEmpresas;
+    private Vistas.Estilos.Componentes.Etiqueta lbEspeciales;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaFecha;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaPlan;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaTerminales;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaTotal;
+    private Vistas.Estilos.Componentes.Etiqueta lbFecha;
+    private Vistas.Estilos.Componentes.Etiqueta lbMeses;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorMes;
     private javax.swing.JSeparator sepMeses;
     private javax.swing.JSpinner spnMeses;
-    private javax.swing.JLabel lbNuevaFecha;
-    private javax.swing.JLabel lbPendientes;
-    private javax.swing.JLabel lbPlan;
-    private javax.swing.JLabel lbServidor;
-    private javax.swing.JLabel lbSubtitulo;
-    private javax.swing.JLabel lbTerminales;
-    private javax.swing.JLabel lbTerminalesPagar;
-    private javax.swing.JLabel lbTitulo;
-    private javax.swing.JLabel lbTotal;
-    private javax.swing.JLabel lbValorEmpresas;
-    private javax.swing.JLabel lbValorEspeciales;
-    private javax.swing.JLabel lbValorPendientes;
-    private javax.swing.JLabel lbValorPlan;
-    private javax.swing.JLabel lbValorServidor;
-    private javax.swing.JLabel lbValorTerminales;
+    private Vistas.Estilos.Componentes.Etiqueta lbNuevaFecha;
+    private Vistas.Estilos.Componentes.Etiqueta lbPendientes;
+    private Vistas.Estilos.Componentes.Etiqueta lbPlan;
+    private Vistas.Estilos.Componentes.Etiqueta lbServidor;
+    private Vistas.Estilos.Componentes.Etiqueta lbSubtitulo;
+    private Vistas.Estilos.Componentes.Etiqueta lbTerminales;
+    private Vistas.Estilos.Componentes.Etiqueta lbTerminalesPagar;
+    private Vistas.Estilos.Componentes.Etiqueta lbTitulo;
+    private Vistas.Estilos.Componentes.Etiqueta lbTotal;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorEmpresas;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorEspeciales;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorPendientes;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorPlan;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorServidor;
+    private Vistas.Estilos.Componentes.Etiqueta lbValorTerminales;
     private javax.swing.JPanel pnlContenido;
     private javax.swing.JPanel pnlDatos;
     private javax.swing.JPanel pnlEncabezado;
-    private javax.swing.JPanel pnlMensualidad;
-    private javax.swing.JPanel pnlPendientes;
-    private javax.swing.JPanel pnlTipoPago;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlMensualidad;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlPendientes;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlTipoPago;
     private javax.swing.JPanel pnlTotal;
     private javax.swing.JRadioButton rdMensualidad;
     private javax.swing.JRadioButton rdPendientes;

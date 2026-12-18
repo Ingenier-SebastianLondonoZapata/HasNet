@@ -30,7 +30,8 @@ public class PanelReportes extends javax.swing.JPanel {
 
     public PanelReportes() {
         initComponents();
-        tblMovimientos.getTableHeader().setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14));
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTotales);
+        tblMovimientos.getTableHeader().setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 14));
         cmbTipo.removeAllItems();
         cmbTipo.addItem(TODOS);
         codigosTipo.add(null);
@@ -129,41 +130,40 @@ public class PanelReportes extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlFiltros = new javax.swing.JPanel();
-        lbDesde = new javax.swing.JLabel();
+        pnlFiltros = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbDesde = new Vistas.Estilos.Componentes.Etiqueta();
         dtDesde = new com.toedter.calendar.JDateChooser();
-        lbHasta = new javax.swing.JLabel();
+        lbHasta = new Vistas.Estilos.Componentes.Etiqueta();
         dtHasta = new com.toedter.calendar.JDateChooser();
-        lbTipo = new javax.swing.JLabel();
-        cmbTipo = new javax.swing.JComboBox<>();
-        lbCliente = new javax.swing.JLabel();
-        txtCliente = new javax.swing.JTextField();
-        btnConsultar = new javax.swing.JButton();
-        btnExportar = new javax.swing.JButton();
+        lbTipo = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbTipo = new Vistas.Estilos.Componentes.CampoLista();
+        lbCliente = new Vistas.Estilos.Componentes.Etiqueta();
+        txtCliente = new Vistas.Estilos.Componentes.CampoTexto();
+        btnConsultar = new Vistas.Estilos.Componentes.BotonAccion();
+        btnExportar = new Vistas.Estilos.Componentes.BotonAccion();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblMovimientos = new javax.swing.JTable();
+        tblMovimientos = new Vistas.Estilos.Componentes.TablaEstilo();
         pnlTotales = new javax.swing.JPanel();
-        lbCantidad = new javax.swing.JLabel();
-        lbIngresos = new javax.swing.JLabel();
-        lbGastos = new javax.swing.JLabel();
-        lbNeto = new javax.swing.JLabel();
+        lbCantidad = new Vistas.Estilos.Componentes.Etiqueta();
+        lbIngresos = new Vistas.Estilos.Componentes.Etiqueta();
+        lbGastos = new Vistas.Estilos.Componentes.Etiqueta();
+        lbNeto = new Vistas.Estilos.Componentes.Etiqueta();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
-        pnlFiltros.setBackground(new java.awt.Color(255, 255, 255));
-        pnlFiltros.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filtros del reporte de movimientos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlFiltros.setTitulo("Filtros del reporte de movimientos");
 
         lbDesde.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbDesde.setText("Desde:");
 
         dtDesde.setDateFormatString("dd/MM/yyyy");
-        dtDesde.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        dtDesde.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         lbHasta.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbHasta.setText("Hasta:");
 
         dtHasta.setDateFormatString("dd/MM/yyyy");
-        dtHasta.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        dtHasta.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         lbTipo.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbTipo.setText("Tipo:");
@@ -174,7 +174,7 @@ public class PanelReportes extends javax.swing.JPanel {
         lbCliente.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lbCliente.setText("Cliente:");
 
-        txtCliente.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCliente.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCliente.setToolTipText("NIT o nombre (deje vacío para todos)");
         txtCliente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -182,9 +182,6 @@ public class PanelReportes extends javax.swing.JPanel {
             }
         });
 
-        btnConsultar.setBackground(new java.awt.Color(52, 152, 219));
-        btnConsultar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnConsultar.setForeground(new java.awt.Color(255, 255, 255));
         btnConsultar.setText("CONSULTAR");
         btnConsultar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -192,8 +189,6 @@ public class PanelReportes extends javax.swing.JPanel {
             }
         });
 
-        btnExportar.setBackground(new java.awt.Color(46, 204, 113));
-        btnExportar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnExportar.setText("EXPORTAR A EXCEL");
         btnExportar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -273,6 +268,7 @@ public class PanelReportes extends javax.swing.JPanel {
         });
         tblMovimientos.setRowHeight(26);
         tblMovimientos.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane1.setViewportView(tblMovimientos);
         if (tblMovimientos.getColumnModel().getColumnCount() > 0) {
             tblMovimientos.getColumnModel().getColumn(0).setMinWidth(90);
@@ -290,18 +286,18 @@ public class PanelReportes extends javax.swing.JPanel {
 
         pnlTotales.setBackground(new java.awt.Color(232, 248, 239));
 
-        lbCantidad.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbCantidad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbCantidad.setText("0 movimientos");
 
-        lbIngresos.setFont(new java.awt.Font("Century Gothic", 1, 17)); // NOI18N
+        lbIngresos.setFont(new java.awt.Font("Arial", 1, 17)); // NOI18N
         lbIngresos.setForeground(new java.awt.Color(39, 174, 96));
         lbIngresos.setText("Ingresos: $ 0");
 
-        lbGastos.setFont(new java.awt.Font("Century Gothic", 1, 17)); // NOI18N
+        lbGastos.setFont(new java.awt.Font("Arial", 1, 17)); // NOI18N
         lbGastos.setForeground(new java.awt.Color(192, 57, 43));
         lbGastos.setText("Gastos: $ 0");
 
-        lbNeto.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
+        lbNeto.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbNeto.setText("Neto: $ 0");
 
         javax.swing.GroupLayout pnlTotalesLayout = new javax.swing.GroupLayout(pnlTotales);
@@ -371,23 +367,23 @@ public class PanelReportes extends javax.swing.JPanel {
     }//GEN-LAST:event_btnExportarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnConsultar;
-    private javax.swing.JButton btnExportar;
-    private javax.swing.JComboBox<String> cmbTipo;
+    private Vistas.Estilos.Componentes.BotonAccion btnConsultar;
+    private Vistas.Estilos.Componentes.BotonAccion btnExportar;
+    private Vistas.Estilos.Componentes.CampoLista cmbTipo;
     private com.toedter.calendar.JDateChooser dtDesde;
     private com.toedter.calendar.JDateChooser dtHasta;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbCantidad;
-    private javax.swing.JLabel lbCliente;
-    private javax.swing.JLabel lbDesde;
-    private javax.swing.JLabel lbGastos;
-    private javax.swing.JLabel lbHasta;
-    private javax.swing.JLabel lbIngresos;
-    private javax.swing.JLabel lbNeto;
-    private javax.swing.JLabel lbTipo;
-    private javax.swing.JPanel pnlFiltros;
+    private Vistas.Estilos.Componentes.Etiqueta lbCantidad;
+    private Vistas.Estilos.Componentes.Etiqueta lbCliente;
+    private Vistas.Estilos.Componentes.Etiqueta lbDesde;
+    private Vistas.Estilos.Componentes.Etiqueta lbGastos;
+    private Vistas.Estilos.Componentes.Etiqueta lbHasta;
+    private Vistas.Estilos.Componentes.Etiqueta lbIngresos;
+    private Vistas.Estilos.Componentes.Etiqueta lbNeto;
+    private Vistas.Estilos.Componentes.Etiqueta lbTipo;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlFiltros;
     private javax.swing.JPanel pnlTotales;
-    private javax.swing.JTable tblMovimientos;
-    private javax.swing.JTextField txtCliente;
+    private Vistas.Estilos.Componentes.TablaEstilo tblMovimientos;
+    private Vistas.Estilos.Componentes.CampoTexto txtCliente;
     // End of variables declaration//GEN-END:variables
 }

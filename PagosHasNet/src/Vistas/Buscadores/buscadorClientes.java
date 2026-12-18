@@ -18,12 +18,16 @@ public class buscadorClientes extends javax.swing.JDialog {
     DefaultTableModel modelo;
     TableRowSorter modeloOrdenado;
     Instancias instancias;
-    vistaMenu vistaMenu = new vistaMenu();
+    vistaMenu vistaMenu;
     private String opcionCarga = "";
 
     public buscadorClientes(java.awt.Frame parent, boolean modal, vistaMenu menu, String opcionCarga) {
         super(parent, modal);
         initComponents();
+        Vistas.Estilos.DisenoBuscador.aplicar(this, txtId, jScrollPane1, tblRegistros,
+                new javax.swing.JRadioButton[]{rd1, rd2, rd4, rdTelefono}, btnEste);
+        pack();
+        setLocationRelativeTo(parent);
 
         vistaMenu = menu;
         this.opcionCarga = opcionCarga;
@@ -62,17 +66,20 @@ public class buscadorClientes extends javax.swing.JDialog {
         rd1 = new javax.swing.JRadioButton();
         rd2 = new javax.swing.JRadioButton();
         rdTelefono = new javax.swing.JRadioButton();
-        txtId = new javax.swing.JTextField();
+        txtId = new Vistas.Estilos.Componentes.CampoTexto();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRegistros = new javax.swing.JTable();
-        btnEste = new javax.swing.JButton();
+        tblRegistros = new Vistas.Estilos.Componentes.TablaEstilo();
+        btnEste = new Vistas.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Buscador de clientes...");
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(251, 252, 253));
 
-        rd4.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd4.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rd4.setForeground(new java.awt.Color(44, 62, 80));
+        rd4.setFocusPainted(false);
+        rd4.setOpaque(false);
         rd4.setSelected(true);
         rd4.setText("General");
         rd4.addItemListener(new java.awt.event.ItemListener() {
@@ -86,7 +93,10 @@ public class buscadorClientes extends javax.swing.JDialog {
             }
         });
 
-        rd1.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rd1.setForeground(new java.awt.Color(44, 62, 80));
+        rd1.setFocusPainted(false);
+        rd1.setOpaque(false);
         rd1.setText("Nit");
         rd1.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -94,7 +104,10 @@ public class buscadorClientes extends javax.swing.JDialog {
             }
         });
 
-        rd2.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rd2.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rd2.setForeground(new java.awt.Color(44, 62, 80));
+        rd2.setFocusPainted(false);
+        rd2.setOpaque(false);
         rd2.setText("Nombre");
         rd2.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -102,7 +115,10 @@ public class buscadorClientes extends javax.swing.JDialog {
             }
         });
 
-        rdTelefono.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        rdTelefono.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rdTelefono.setForeground(new java.awt.Color(44, 62, 80));
+        rdTelefono.setFocusPainted(false);
+        rdTelefono.setOpaque(false);
         rdTelefono.setText("Celular");
         rdTelefono.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
@@ -110,7 +126,7 @@ public class buscadorClientes extends javax.swing.JDialog {
             }
         });
 
-        txtId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtId.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtIdActionPerformed(evt);
@@ -122,7 +138,7 @@ public class buscadorClientes extends javax.swing.JDialog {
             }
         });
 
-        tblRegistros.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        tblRegistros.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -146,10 +162,9 @@ public class buscadorClientes extends javax.swing.JDialog {
                 tblRegistrosKeyReleased(evt);
             }
         });
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane1.setViewportView(tblRegistros);
 
-        btnEste.setBackground(new java.awt.Color(204, 204, 204));
-        btnEste.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnEste.setText("SELECCIONAR");
         btnEste.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -397,7 +412,7 @@ public class buscadorClientes extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEste;
+    private Vistas.Estilos.Componentes.BotonAccion btnEste;
     private javax.swing.ButtonGroup filtro;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
@@ -405,7 +420,7 @@ public class buscadorClientes extends javax.swing.JDialog {
     private javax.swing.JRadioButton rd2;
     private javax.swing.JRadioButton rd4;
     private javax.swing.JRadioButton rdTelefono;
-    private javax.swing.JTable tblRegistros;
-    private javax.swing.JTextField txtId;
+    private Vistas.Estilos.Componentes.TablaEstilo tblRegistros;
+    private Vistas.Estilos.Componentes.CampoTexto txtId;
     // End of variables declaration//GEN-END:variables
 }

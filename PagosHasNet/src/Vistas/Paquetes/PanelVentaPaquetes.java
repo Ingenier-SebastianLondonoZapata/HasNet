@@ -18,7 +18,7 @@ public class PanelVentaPaquetes extends javax.swing.JPanel {
 
     public PanelVentaPaquetes() {
         initComponents();
-        tblDatos.getTableHeader().setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 15));
+        tblDatos.getTableHeader().setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 15));
         tblDatos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         configurarColumnasSaldos();
     }
@@ -92,19 +92,19 @@ public class PanelVentaPaquetes extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lbBuscar = new javax.swing.JLabel();
-        txtBuscar = new javax.swing.JTextField();
-        btnVender = new javax.swing.JButton();
-        lbAyuda = new javax.swing.JLabel();
+        lbBuscar = new Vistas.Estilos.Componentes.Etiqueta();
+        txtBuscar = new Vistas.Estilos.Componentes.CampoTexto();
+        btnVender = new Vistas.Estilos.Componentes.BotonAccion();
+        lbAyuda = new Vistas.Estilos.Componentes.Etiqueta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblDatos = new javax.swing.JTable();
+        tblDatos = new Vistas.Estilos.Componentes.TablaEstilo();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
-        lbBuscar.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
+        lbBuscar.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lbBuscar.setText("Buscar cliente:");
 
-        txtBuscar.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        txtBuscar.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         txtBuscar.setToolTipText("Escriba el NIT o el nombre del cliente");
         txtBuscar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -112,8 +112,6 @@ public class PanelVentaPaquetes extends javax.swing.JPanel {
             }
         });
 
-        btnVender.setBackground(new java.awt.Color(46, 204, 113));
-        btnVender.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
         btnVender.setText("VENDER PAQUETE");
         btnVender.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -121,11 +119,11 @@ public class PanelVentaPaquetes extends javax.swing.JPanel {
             }
         });
 
-        lbAyuda.setFont(new java.awt.Font("Century Gothic", 2, 13)); // NOI18N
+        lbAyuda.setFont(new java.awt.Font("Arial", 2, 13)); // NOI18N
         lbAyuda.setForeground(new java.awt.Color(127, 140, 141));
         lbAyuda.setText("Seleccione un cliente y presione VENDER PAQUETE, o haga doble clic sobre él.");
 
-        tblDatos.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        tblDatos.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         tblDatos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -149,6 +147,7 @@ public class PanelVentaPaquetes extends javax.swing.JPanel {
                 tblDatosMouseClicked(evt);
             }
         });
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane1.setViewportView(tblDatos);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -199,11 +198,11 @@ public class PanelVentaPaquetes extends javax.swing.JPanel {
     }//GEN-LAST:event_tblDatosMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnVender;
+    private Vistas.Estilos.Componentes.BotonAccion btnVender;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbAyuda;
-    private javax.swing.JLabel lbBuscar;
-    private javax.swing.JTable tblDatos;
-    private javax.swing.JTextField txtBuscar;
+    private Vistas.Estilos.Componentes.Etiqueta lbAyuda;
+    private Vistas.Estilos.Componentes.Etiqueta lbBuscar;
+    private Vistas.Estilos.Componentes.TablaEstilo tblDatos;
+    private Vistas.Estilos.Componentes.CampoTexto txtBuscar;
     // End of variables declaration//GEN-END:variables
 }

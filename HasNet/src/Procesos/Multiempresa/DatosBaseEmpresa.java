@@ -37,6 +37,19 @@ final class DatosBaseEmpresa {
 
     private static final String ID_SISTEMA_CLIENTE_CONTADO = "TERC-00000001";
     private static final String NOMBRE_CLIENTE_CONTADO = Constantes.NOMBRE_CLIENTE_POR_DEFECTO;
+    private static final String[][] DATOS_CLIENTE_CONTADO = {
+        {"tipo", "Nit"},
+        {"completa", Constantes.NOMBRE_CLIENTE_POR_DEFECTO},
+        {"pNombre", "CUANTÍAS"},
+        {"pApellido", "MENORES"},
+        {"departamento", "ANTIOQUIA"},
+        {"ciudad", "MEDELLIN"},
+        {"categoria", "050013"},
+        {"email", "abc@gmail.com"},
+        {"direccion", "abc # 00 - 00"},
+        {"pais", "Colombia"},
+        {"zona", "Urbana"}
+    };
     private static final String NOMBRE_BODEGA_PRINCIPAL = "BODEGA PRINCIPAL";
     private static final String USUARIO_SISTEMA = "ADMIN";
 
@@ -167,6 +180,7 @@ final class DatosBaseEmpresa {
 
     private static void asegurarClienteContado(Connection conexion, String esquema) throws SQLException {
         String tabla = EsquemaEmpresa.tabla(esquema, "bdTerceros");
+        quitarDigitoClienteContado(conexion, tabla);
         try (PreparedStatement insertar = conexion.prepareStatement("INSERT INTO " + tabla
                 + " (idSistema, id, nombre, fecha, cupo, activo, terminal, tipoTercero) "
                 + "SELECT ?, ?, ?, CURDATE(), 0, 0, 'TERM-1', 'TERCERO' FROM DUAL "
@@ -180,7 +194,45 @@ final class DatosBaseEmpresa {
                 LOGGER.log(Level.INFO, "Cliente {0} creado en {1}", new Object[]{Constantes.CLIENTE_POR_DEFECTO, esquema});
             }
         }
+        completarDatosClienteContado(conexion, tabla);
         asegurarConsecutivoMinimo(conexion, esquema, "TERCERO", 2);
+    }
+
+    private static void completarDatosClienteContado(Connection conexion, String tabla) throws SQLException {
+        StringBuilder sql = new StringBuilder("UPDATE ").append(tabla).append(" SET ");
+        for (int i = 0; i < DATOS_CLIENTE_CONTADO.length; i++) {
+            String columna = DATOS_CLIENTE_CONTADO[i][0];
+            sql.append(i > 0 ? ", " : "").append(columna).append(" = IF(").append(columna).append(" IS NULL OR TRIM(")
+                    .append(columna).append(") = '', ?, ").append(columna).append(")");
+        }
+        sql.append(" WHERE id = ?");
+        try (PreparedStatement completar = conexion.prepareStatement(sql.toString())) {
+            for (int i = 0; i < DATOS_CLIENTE_CONTADO.length; i++) {
+                completar.setString(i + 1, DATOS_CLIENTE_CONTADO[i][1]);
+            }
+            completar.setString(DATOS_CLIENTE_CONTADO.length + 1, Constantes.CLIENTE_POR_DEFECTO);
+            completar.executeUpdate();
+        }
+    }
+
+    private static void quitarDigitoClienteContado(Connection conexion, String tabla) throws SQLException {
+        try (PreparedStatement consultar = conexion.prepareStatement("SELECT 1 FROM " + tabla + " WHERE id = ?")) {
+            consultar.setString(1, Constantes.CLIENTE_POR_DEFECTO);
+            try (ResultSet rs = consultar.executeQuery()) {
+                if (rs.next()) {
+                    return;
+                }
+            }
+        }
+        try (PreparedStatement actualizar = conexion.prepareStatement("UPDATE " + tabla
+                + " SET id = ? WHERE idSistema = ? AND id LIKE ?")) {
+            actualizar.setString(1, Constantes.CLIENTE_POR_DEFECTO);
+            actualizar.setString(2, ID_SISTEMA_CLIENTE_CONTADO);
+            actualizar.setString(3, Constantes.CLIENTE_POR_DEFECTO + "-%");
+            if (actualizar.executeUpdate() > 0) {
+                LOGGER.log(Level.INFO, "Cliente {0} sin dígito de verificación en {1}", new Object[]{Constantes.CLIENTE_POR_DEFECTO, tabla});
+            }
+        }
     }
 
     private static void asegurarBodegaPrincipal(Connection conexion, String esquema) throws SQLException {

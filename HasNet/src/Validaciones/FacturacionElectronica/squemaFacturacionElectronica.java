@@ -7,6 +7,7 @@ package Validaciones.FacturacionElectronica;
 
 import Controlador.Alertas.ControladorAlertas;
 import Utilidades.Constantes;
+import Utilidades.DocumentosElectronicos;
 import clases.Instancias;
 import Modelo.Contactos.ModeloContacto;
 import java.net.Socket;
@@ -81,7 +82,7 @@ public class squemaFacturacionElectronica extends javax.swing.JPanel {
             System.out.println("numero de movimientos: " + numeroFacturasDisponibles);
         }
 
-        if (null == datosCliente.getId() || Constantes.CLIENTE_POR_DEFECTO.equals(datosCliente.getId())) {
+        if (null == datosCliente.getId() || datosCliente.getId().trim().isEmpty()) {
             errores_validacion.add("Debe cargar un cliente para facturar electrónicamente");
         }
 
@@ -125,11 +126,7 @@ public class squemaFacturacionElectronica extends javax.swing.JPanel {
             errores_validacion.add("El cliente debe tener un email");
         }
 
-        if (null != datosCliente.getId() && datosCliente.getId().contains("-")) {
-            if (null == datosCliente.getId().split("-")[1]) {
-                errores_validacion.add("El cliente debe tener dígito de verificación");
-            }
-        } else {
+        if (DocumentosElectronicos.separarIdentificacion(datosCliente.getId())[1].isEmpty()) {
             errores_validacion.add("El cliente debe tener dígito de verificación");
         }
 

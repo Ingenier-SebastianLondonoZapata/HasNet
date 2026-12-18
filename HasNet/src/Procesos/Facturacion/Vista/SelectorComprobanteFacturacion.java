@@ -43,12 +43,12 @@ public class SelectorComprobanteFacturacion {
     private SelectorComprobanteFacturacion() {
     }
 
-    public static Seleccion solicitar(Component padre, ServicioFacturacionDocumentos servicio, List<String> nitsClientes,
+    public static Seleccion solicitar(Component padre, ServicioFacturacionDocumentos servicio,
             String tipoDocumento, Collection<String> vendedoresDocumentos) {
-        return solicitar(padre, servicio, nitsClientes, tipoDocumento, vendedoresDocumentos, false);
+        return solicitar(padre, servicio, tipoDocumento, vendedoresDocumentos, false);
     }
 
-    public static Seleccion solicitar(Component padre, ServicioFacturacionDocumentos servicio, List<String> nitsClientes,
+    public static Seleccion solicitar(Component padre, ServicioFacturacionDocumentos servicio,
             String tipoDocumento, Collection<String> vendedoresDocumentos, boolean permitirUnificar) {
         List<ModeloResolucion> resoluciones = servicio.obtenerComprobantes();
 
@@ -70,7 +70,7 @@ public class SelectorComprobanteFacturacion {
         }
 
         int indexSeleccionado = dialogo.getIndiceComprobante();
-        String error = servicio.validarComprobanteParaClientes(indexSeleccionado, nitsClientes);
+        String error = servicio.validarComprobante(indexSeleccionado);
         if (error != null) {
             JOptionPane.showMessageDialog(padre, error, "Comprobante no permitido", JOptionPane.WARNING_MESSAGE);
             return null;

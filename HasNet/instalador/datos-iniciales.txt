@@ -32,3 +32,6 @@ bdusuario | usuario = 'ADMIN'
 # Ajustes para un cliente nuevo
 sql: UPDATE bdconsecutivos SET numero = '1'
 sql: UPDATE bdmaestra SET nitEmpresa = NULL, nombreEmpresa = NULL, regimenEmpresa = NULL, direccionEmpresa = NULL, telefonoEmpresa = NULL, responsabilidadesFiscales = NULL, bodega = 'BODEGA-1'
+sql: UPDATE bdmaestra SET contrasena = '', codPrestadorServicio = NULL, tipoIdPrestadorServicio = NULL, terminosGarantia = ''
+sql: UPDATE bdusuario SET contra = 'pbkdf2_sha256$210000$F8z7aOwXQhDawS4LFysqdg==$yWqkD4u2Lv2SGBjaNaIf209MGhswUlqiBqEEHZZ5vIM=' WHERE usuario = 'ADMIN'
+sql: UPDATE bdmaestraimpresiones SET piePagina = '', informacionLegal = '', tipoImpresion = 'Sin-Codigo', anexoFactura = 'Soy consciente y plenamente capaz del negocio jurídico que he realizado, de su naturaleza, consecuencias, características, condiciones y calidad, entre otras. Dejo constancia de que recibí la información conforme a lo dispuesto en la Ley 1480 de 2011 (Estatuto del Consumidor).'

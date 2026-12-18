@@ -7,7 +7,6 @@ import Enums.TipoDocumento;
 import Modelo.Maestra.ModeloResolucion;
 import Modelo.Ventas.DocumentoMovimiento;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
-import Utilidades.Constantes;
 import Validaciones.Configuraciones.VigenciaResolucion;
 import clases.Cartera.ndCxc;
 import clases.Instancias;
@@ -43,37 +42,13 @@ public class ServicioFacturacionDocumentos {
         return obtenerVistaFactura(tipoDocumento) != null;
     }
 
-    public String validarComprobanteParaClientes(int indexComprobante, List<String> nitsClientes) {
+    public String validarComprobante(int indexComprobante) {
         List<ModeloResolucion> comprobantes = obtenerComprobantes();
         if (indexComprobante < 0 || indexComprobante >= comprobantes.size()) {
             return "El comprobante seleccionado no existe.";
         }
 
-        String errorVigencia = VigenciaResolucion.obtenerError(comprobantes.get(indexComprobante).getIdResolucion());
-        if (errorVigencia != null) {
-            return errorVigencia;
-        }
-
-        String tipoResolucion = comprobantes.get(indexComprobante).getTipoResolucion();
-        if (Constantes.esFacturacionElectronica(tipoResolucion) && !contieneClienteValido(nitsClientes)) {
-            return "No es posible generar facturación electrónica con el cliente por defecto ("
-                    + Constantes.CLIENTE_POR_DEFECTO + ").\n"
-                    + "La facturación electrónica requiere un cliente válido.";
-        }
-
-        return null;
-    }
-
-    public boolean esComprobanteElectronico(int indexComprobante) {
-        List<ModeloResolucion> comprobantes = obtenerComprobantes();
-        return indexComprobante >= 0 && indexComprobante < comprobantes.size()
-                && Constantes.esFacturacionElectronica(comprobantes.get(indexComprobante).getTipoResolucion());
-    }
-
-    public static boolean esClientePorDefecto(String nit) {
-        String nitCliente = nit != null ? nit.trim() : "";
-        String nitBase = nitCliente.contains("-") ? nitCliente.split("-")[0] : nitCliente;
-        return nitBase.isEmpty() || Constantes.CLIENTE_POR_DEFECTO.equals(nitBase);
+        return VigenciaResolucion.obtenerError(comprobantes.get(indexComprobante).getIdResolucion());
     }
 
     public String obtenerVendedorDocumento(String tipoDocumento, String idDocumento) {
@@ -240,14 +215,5 @@ public class ServicioFacturacionDocumentos {
             return instancias.getPlanSepare();
         }
         return null;
-    }
-
-    private boolean contieneClienteValido(List<String> nitsClientes) {
-        for (String nit : nitsClientes) {
-            if (!esClientePorDefecto(nit)) {
-                return true;
-            }
-        }
-        return false;
     }
 }

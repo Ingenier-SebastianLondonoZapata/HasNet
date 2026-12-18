@@ -28,7 +28,10 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
         super(padre, true);
         this.idCliente = idCliente;
         initComponents();
-        tblPlanes.getTableHeader().setFont(new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 14));
+        Vistas.Estilos.EstiloFormulario.marcar(pnlEncabezado);
+        Vistas.Estilos.EstiloFormulario.marcar(pnlTotal);
+        Vistas.Estilos.EstiloPantalla.aplicar(getContentPane());
+        tblPlanes.getTableHeader().setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 14));
         tblPlanes.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tblPlanes.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
@@ -141,41 +144,41 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
 
         pnlContenido = new javax.swing.JPanel();
         pnlEncabezado = new javax.swing.JPanel();
-        lbTitulo = new javax.swing.JLabel();
-        lbSubtitulo = new javax.swing.JLabel();
+        lbTitulo = new Vistas.Estilos.Componentes.Etiqueta();
+        lbSubtitulo = new Vistas.Estilos.Componentes.Etiqueta();
         pnlDatos = new javax.swing.JPanel();
-        lbEtiquetaSinVencimiento = new javax.swing.JLabel();
-        lbSinVencimiento = new javax.swing.JLabel();
-        lbEtiquetaMensuales = new javax.swing.JLabel();
-        lbMensuales = new javax.swing.JLabel();
-        lbEtiquetaPlan = new javax.swing.JLabel();
-        lbPlan = new javax.swing.JLabel();
-        pnlPaquetes = new javax.swing.JPanel();
+        lbEtiquetaSinVencimiento = new Vistas.Estilos.Componentes.Etiqueta();
+        lbSinVencimiento = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEtiquetaMensuales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbMensuales = new Vistas.Estilos.Componentes.Etiqueta();
+        lbEtiquetaPlan = new Vistas.Estilos.Componentes.Etiqueta();
+        lbPlan = new Vistas.Estilos.Componentes.Etiqueta();
+        pnlPaquetes = new Vistas.Estilos.Componentes.PanelTarjeta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblPlanes = new javax.swing.JTable();
-        pnlResumen = new javax.swing.JPanel();
-        lbDescripcion = new javax.swing.JLabel();
+        tblPlanes = new Vistas.Estilos.Componentes.TablaEstilo();
+        pnlResumen = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbDescripcion = new Vistas.Estilos.Componentes.Etiqueta();
         pnlTotal = new javax.swing.JPanel();
-        lbEtiquetaTotal = new javax.swing.JLabel();
-        lbTotal = new javax.swing.JLabel();
-        btnCancelarPlan = new javax.swing.JButton();
-        btnCerrar = new javax.swing.JButton();
-        btnVender = new javax.swing.JButton();
+        lbEtiquetaTotal = new Vistas.Estilos.Componentes.Etiqueta();
+        lbTotal = new Vistas.Estilos.Componentes.Etiqueta();
+        btnCancelarPlan = new Vistas.Estilos.Componentes.BotonAccion();
+        btnCerrar = new Vistas.Estilos.Componentes.BotonAccion();
+        btnVender = new Vistas.Estilos.Componentes.BotonAccion();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Vender paquete de facturación");
         setResizable(false);
 
-        pnlContenido.setBackground(new java.awt.Color(255, 255, 255));
+        pnlContenido.setBackground(new java.awt.Color(251, 252, 253));
 
         pnlEncabezado.setBackground(new java.awt.Color(44, 62, 80));
 
-        lbTitulo.setFont(new java.awt.Font("Century Gothic", 1, 20)); // NOI18N
         lbTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lbTitulo.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lbTitulo.setText("Cliente");
 
-        lbSubtitulo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lbSubtitulo.setForeground(new java.awt.Color(236, 240, 241));
+        lbSubtitulo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbSubtitulo.setText("NIT");
 
         javax.swing.GroupLayout pnlEncabezadoLayout = new javax.swing.GroupLayout(pnlEncabezado);
@@ -199,27 +202,27 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
                 .addGap(15, 15, 15))
         );
 
-        pnlDatos.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDatos.setBackground(new java.awt.Color(251, 252, 253));
 
-        lbEtiquetaSinVencimiento.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        lbEtiquetaSinVencimiento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lbEtiquetaSinVencimiento.setForeground(new java.awt.Color(127, 140, 141));
         lbEtiquetaSinVencimiento.setText("SIN VENCIMIENTO");
 
-        lbSinVencimiento.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbSinVencimiento.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbSinVencimiento.setText("0 documentos");
 
-        lbEtiquetaMensuales.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        lbEtiquetaMensuales.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lbEtiquetaMensuales.setForeground(new java.awt.Color(127, 140, 141));
         lbEtiquetaMensuales.setText("MENSUALES VIGENTES");
 
-        lbMensuales.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbMensuales.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbMensuales.setText("0 documentos");
 
-        lbEtiquetaPlan.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        lbEtiquetaPlan.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lbEtiquetaPlan.setForeground(new java.awt.Color(127, 140, 141));
         lbEtiquetaPlan.setText("PLAN MENSUAL");
 
-        lbPlan.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbPlan.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbPlan.setText("Ninguno");
 
         javax.swing.GroupLayout pnlDatosLayout = new javax.swing.GroupLayout(pnlDatos);
@@ -258,10 +261,9 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
                         .addComponent(lbPlan))))
         );
 
-        pnlPaquetes.setBackground(new java.awt.Color(255, 255, 255));
-        pnlPaquetes.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Paquetes disponibles", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlPaquetes.setTitulo("Paquetes disponibles");
 
-        tblPlanes.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
+        tblPlanes.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         tblPlanes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -280,6 +282,7 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
         });
         tblPlanes.setRowHeight(28);
         tblPlanes.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane1.setViewportView(tblPlanes);
         if (tblPlanes.getColumnModel().getColumnCount() > 0) {
             tblPlanes.getColumnModel().getColumn(0).setMinWidth(0);
@@ -308,10 +311,9 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
                 .addGap(8, 8, 8))
         );
 
-        pnlResumen.setBackground(new java.awt.Color(255, 255, 255));
-        pnlResumen.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "¿Qué pasará al vender?", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Century Gothic", 1, 14))); // NOI18N
+        pnlResumen.setTitulo("¿Qué pasará al vender?");
 
-        lbDescripcion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbDescripcion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lbDescripcion.setText("Seleccione un paquete.");
         lbDescripcion.setVerticalAlignment(javax.swing.SwingConstants.TOP);
 
@@ -334,10 +336,10 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
 
         pnlTotal.setBackground(new java.awt.Color(232, 248, 239));
 
-        lbEtiquetaTotal.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
+        lbEtiquetaTotal.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lbEtiquetaTotal.setText("SE COBRA AHORA");
 
-        lbTotal.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        lbTotal.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lbTotal.setForeground(new java.awt.Color(39, 174, 96));
         lbTotal.setText("$ 0");
 
@@ -362,8 +364,6 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
                 .addGap(10, 10, 10))
         );
 
-        btnCancelarPlan.setBackground(new java.awt.Color(255, 226, 157));
-        btnCancelarPlan.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnCancelarPlan.setText("CANCELAR PLAN MENSUAL");
         btnCancelarPlan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -371,8 +371,6 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
             }
         });
 
-        btnCerrar.setBackground(new java.awt.Color(255, 204, 204));
-        btnCerrar.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
         btnCerrar.setText("CERRAR");
         btnCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -380,8 +378,6 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
             }
         });
 
-        btnVender.setBackground(new java.awt.Color(46, 204, 113));
-        btnVender.setFont(new java.awt.Font("Century Gothic", 1, 15)); // NOI18N
         btnVender.setText("VENDER");
         btnVender.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -489,27 +485,27 @@ public class DialogoVentaPaquete extends javax.swing.JDialog {
     }//GEN-LAST:event_btnVenderActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCancelarPlan;
-    private javax.swing.JButton btnCerrar;
-    private javax.swing.JButton btnVender;
+    private Vistas.Estilos.Componentes.BotonAccion btnCancelarPlan;
+    private Vistas.Estilos.Componentes.BotonAccion btnCerrar;
+    private Vistas.Estilos.Componentes.BotonAccion btnVender;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lbDescripcion;
-    private javax.swing.JLabel lbEtiquetaMensuales;
-    private javax.swing.JLabel lbEtiquetaPlan;
-    private javax.swing.JLabel lbEtiquetaSinVencimiento;
-    private javax.swing.JLabel lbEtiquetaTotal;
-    private javax.swing.JLabel lbMensuales;
-    private javax.swing.JLabel lbPlan;
-    private javax.swing.JLabel lbSinVencimiento;
-    private javax.swing.JLabel lbSubtitulo;
-    private javax.swing.JLabel lbTitulo;
-    private javax.swing.JLabel lbTotal;
+    private Vistas.Estilos.Componentes.Etiqueta lbDescripcion;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaMensuales;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaPlan;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaSinVencimiento;
+    private Vistas.Estilos.Componentes.Etiqueta lbEtiquetaTotal;
+    private Vistas.Estilos.Componentes.Etiqueta lbMensuales;
+    private Vistas.Estilos.Componentes.Etiqueta lbPlan;
+    private Vistas.Estilos.Componentes.Etiqueta lbSinVencimiento;
+    private Vistas.Estilos.Componentes.Etiqueta lbSubtitulo;
+    private Vistas.Estilos.Componentes.Etiqueta lbTitulo;
+    private Vistas.Estilos.Componentes.Etiqueta lbTotal;
     private javax.swing.JPanel pnlContenido;
     private javax.swing.JPanel pnlDatos;
     private javax.swing.JPanel pnlEncabezado;
-    private javax.swing.JPanel pnlPaquetes;
-    private javax.swing.JPanel pnlResumen;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlPaquetes;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlResumen;
     private javax.swing.JPanel pnlTotal;
-    private javax.swing.JTable tblPlanes;
+    private Vistas.Estilos.Componentes.TablaEstilo tblPlanes;
     // End of variables declaration//GEN-END:variables
 }

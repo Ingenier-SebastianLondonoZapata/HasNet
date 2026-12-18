@@ -32,6 +32,7 @@ import clases.Instancias;
 import Modelo.Contactos.ModeloContacto;
 import Procesos.Inventario.Servicio.ServicioInventario;
 import Utilidades.DatosMaestra;
+import Utilidades.DocumentosElectronicos;
 import Utilidades.Utilidades;
 import Utilidades.BaseDatos.SQL;
 import Vista.Productos.VistaInventarioInicial;
@@ -1531,11 +1532,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         }
 
         if (instancias.getConfiguraciones().isFacturaElectronica()) {
-            if (txtNit.getText().equals(Constantes.CLIENTE_POR_DEFECTO)) {
-                ControladorAlertas.alert("No se puede realizar la NC a este cliente");
-                return false;
-            }
-
             if (txtObservaciones.getText().trim().isEmpty()) {
                 ControladorAlertas.alert("Debe ingresar la observación de la nota credito");
                 return false;
@@ -2063,8 +2059,9 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         modeloFacturacionElectronica.setFechaVencimiento(metodos.fecha4(metodosGenerales.fecha()));
         modeloFacturacionElectronica.setEmailAdquiriente(datosCliente.getEmail());
         modeloFacturacionElectronica.setTipoIdentificacionAdquiriente(enumTipoIdentificacion.obtenerTipoIdentificacion(datosCliente.getTipo()));
-        modeloFacturacionElectronica.setIdentificacionAdquiriente(datosCliente.getId());
-        modeloFacturacionElectronica.setDigitoVerificacionAdquiriente(datosCliente.getId().split("-")[1]);
+        String[] identificacion = DocumentosElectronicos.separarIdentificacion(datosCliente.getId());
+        modeloFacturacionElectronica.setIdentificacionAdquiriente(identificacion[0]);
+        modeloFacturacionElectronica.setDigitoVerificacionAdquiriente(identificacion[1]);
         modeloFacturacionElectronica.setCodigoPostalAdquirente(datosCliente.getCodigoPostal());
         modeloFacturacionElectronica.setTipoPersonaAdquiriente(enumTipoPersona.obtenerTipoPersona(datosCliente.getNaturaleza()));
 
@@ -2091,7 +2088,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
             modeloFacturacionElectronica.setCdDaneDepartamento(datosDepartamentoYCiudad[0][0].toString());
             modeloFacturacionElectronica.setDsNombreDepartamento(datosCliente.getDepartamento());
             modeloFacturacionElectronica.setCdIsoPais("CO");
-            modeloFacturacionElectronica.setDsNombrePais(datosCliente.getPais());
+            modeloFacturacionElectronica.setDsNombrePais(DocumentosElectronicos.nombrePais(datosCliente.getPais()));
         } else {
             alertas.alertFail("Revisar la ciudad y departamento del cliente");
             return null;
@@ -2299,11 +2296,6 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
     public void realizarNc() {
 
         if (instancias.getConfiguraciones().isFacturaElectronica()) {
-            if (txtNit.getText().equals(Constantes.CLIENTE_POR_DEFECTO)) {
-                ControladorAlertas.alert("No se puede realizar la NC a este cliente");
-                return;
-            }
-
             if (txtObservaciones.getText().equals("")) {
                 ControladorAlertas.alert("Debe ingresar la observación de la nota credito");
                 return;

@@ -7,6 +7,7 @@ package Validaciones.DocumentoSoporte;
 
 import Controlador.Alertas.ControladorAlertas;
 import Utilidades.Constantes;
+import Utilidades.DocumentosElectronicos;
 import clases.Instancias;
 import Modelo.Contactos.ModeloContacto;
 import java.net.Socket;
@@ -114,11 +115,7 @@ public class squemaDocumentoSoporte extends javax.swing.JPanel {
             errores_validacion.add("El " + descripcionContacto + " debe tener un email");
         }
 
-        if (null != datosContacto.getId() && datosContacto.getId().contains("-")) {
-            if (null == datosContacto.getId().split("-")[1]) {
-                errores_validacion.add("El " + descripcionContacto + " debe tener dígito de verificación");
-            }
-        } else {
+        if (DocumentosElectronicos.separarIdentificacion(datosContacto.getId())[1].isEmpty()) {
             errores_validacion.add("El " + descripcionContacto + " debe tener dígito de verificación");
         }
 

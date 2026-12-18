@@ -101,6 +101,11 @@ public class DatosMaestra {
         return general != null ? s(general.getContrasena()) : "";
     }
 
+    public static boolean validarContrasenaPermisos(String ingresada) {
+        String configurada = getContrasenaPermisos();
+        return !configurada.isEmpty() && configurada.equals(ingresada);
+    }
+
     public static String getPassword() {
         return general != null ? s(general.getPassword()) : "";
     }

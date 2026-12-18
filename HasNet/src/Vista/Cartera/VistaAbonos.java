@@ -3715,15 +3715,12 @@ private void mostrarColumnaSeleccion(boolean visible) {
             }
         }
 
-        List<String> nits = new ArrayList<>();
-        nits.add(txtNit.getText());
-
         List<String> vendedoresSepares = new ArrayList<>();
         for (AbonoCuenta cuenta : separesSaldados) {
             vendedoresSepares.add(servicio.obtenerVendedorDocumento(TipoDocumento.PLAN_SEPARE.getValor(), cuenta.getIngreso()));
         }
 
-        SelectorComprobanteFacturacion.Seleccion seleccion = SelectorComprobanteFacturacion.solicitar(this, servicio, nits,
+        SelectorComprobanteFacturacion.Seleccion seleccion = SelectorComprobanteFacturacion.solicitar(this, servicio,
                 TipoDocumento.PLAN_SEPARE.getValor(), vendedoresSepares);
         if (seleccion == null) {
             ControladorAlertas.alert("El abono salda el plan separe y requiere generar la factura. "

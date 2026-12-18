@@ -3,7 +3,6 @@ package Procesos.Facturacion.Servicio;
 import Enums.TipoDocumento;
 import Modelo.FacturacionMasiva.DocumentoSeleccionado;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
-import Utilidades.Constantes;
 import clases.Instancias;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -29,7 +28,6 @@ public class ServicioFacturacionMasiva {
         }
 
         List<String> errores = new ArrayList<>();
-        documentos = excluirClientePorDefecto(documentos, indexComprobante, errores);
         int exitosos = 0;
 
         for (DocumentoSeleccionado doc : documentos) {
@@ -54,7 +52,6 @@ public class ServicioFacturacionMasiva {
         }
 
         List<String> errores = new ArrayList<>();
-        documentos = excluirClientePorDefecto(documentos, indexComprobante, errores);
         int exitosos = 0;
 
         for (List<DocumentoSeleccionado> grupo : agruparPorCliente(documentos).values()) {
@@ -72,23 +69,6 @@ public class ServicioFacturacionMasiva {
         }
 
         mostrarResumen(exitosos, errores);
-    }
-
-    private List<DocumentoSeleccionado> excluirClientePorDefecto(List<DocumentoSeleccionado> documentos,
-            int indexComprobante, List<String> errores) {
-        if (!servicioDocumentos.esComprobanteElectronico(indexComprobante)) {
-            return documentos;
-        }
-        List<DocumentoSeleccionado> validos = new ArrayList<>();
-        for (DocumentoSeleccionado doc : documentos) {
-            if (ServicioFacturacionDocumentos.esClientePorDefecto(doc.getNitCliente())) {
-                errores.add(doc.getIdDocumento() + ": no se facturó porque tiene el cliente por defecto ("
-                        + Constantes.CLIENTE_POR_DEFECTO + "); la facturación electrónica requiere un cliente válido.");
-            } else {
-                validos.add(doc);
-            }
-        }
-        return validos;
     }
 
     private Map<String, List<DocumentoSeleccionado>> agruparPorCliente(List<DocumentoSeleccionado> documentos) {

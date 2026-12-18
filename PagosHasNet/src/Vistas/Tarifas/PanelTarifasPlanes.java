@@ -22,7 +22,7 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
 
     public PanelTarifasPlanes() {
         initComponents();
-        java.awt.Font fuenteEncabezado = new java.awt.Font("Century Gothic", java.awt.Font.BOLD, 15);
+        java.awt.Font fuenteEncabezado = new java.awt.Font("Arial", java.awt.Font.BOLD, 15);
         tblTarifas.getTableHeader().setFont(fuenteEncabezado);
         tblPlanes.getTableHeader().setFont(fuenteEncabezado);
         tblPlanes.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
@@ -112,33 +112,32 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlTarifas = new javax.swing.JPanel();
+        pnlTarifas = new Vistas.Estilos.Componentes.PanelTarjeta();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblTarifas = new javax.swing.JTable();
-        btnGuardarTarifas = new javax.swing.JButton();
-        pnlPaquetes = new javax.swing.JPanel();
-        lbNombrePlan = new javax.swing.JLabel();
-        txtNombrePlan = new javax.swing.JTextField();
-        lbTipoPlan = new javax.swing.JLabel();
-        cmbTipoPlan = new javax.swing.JComboBox<>();
-        lbDocumentos = new javax.swing.JLabel();
-        txtDocumentos = new javax.swing.JTextField();
-        lbPrecio = new javax.swing.JLabel();
-        txtPrecio = new javax.swing.JTextField();
+        tblTarifas = new Vistas.Estilos.Componentes.TablaEstilo();
+        btnGuardarTarifas = new Vistas.Estilos.Componentes.BotonAccion();
+        pnlPaquetes = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbNombrePlan = new Vistas.Estilos.Componentes.Etiqueta();
+        txtNombrePlan = new Vistas.Estilos.Componentes.CampoTexto();
+        lbTipoPlan = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbTipoPlan = new Vistas.Estilos.Componentes.CampoLista();
+        lbDocumentos = new Vistas.Estilos.Componentes.Etiqueta();
+        txtDocumentos = new Vistas.Estilos.Componentes.CampoTexto();
+        lbPrecio = new Vistas.Estilos.Componentes.Etiqueta();
+        txtPrecio = new Vistas.Estilos.Componentes.CampoTexto();
         chkActivo = new javax.swing.JCheckBox();
-        btnNuevoPlan = new javax.swing.JButton();
-        btnGuardarPlan = new javax.swing.JButton();
+        btnNuevoPlan = new Vistas.Estilos.Componentes.BotonAccion();
+        btnGuardarPlan = new Vistas.Estilos.Componentes.BotonAccion();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblPlanes = new javax.swing.JTable();
-        pnlInformacionLegal = new javax.swing.JPanel();
+        tblPlanes = new Vistas.Estilos.Componentes.TablaEstilo();
+        pnlInformacionLegal = new Vistas.Estilos.Componentes.PanelTarjeta();
         jScrollPane3 = new javax.swing.JScrollPane();
         txtInformacionLegal = new javax.swing.JTextArea();
-        btnGuardarInformacionLegal = new javax.swing.JButton();
+        btnGuardarInformacionLegal = new Vistas.Estilos.Componentes.BotonAccion();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
-        pnlTarifas.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTarifas.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Tarifas de instalación y mensualidad", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlTarifas.setTitulo("Tarifas de instalación y mensualidad");
 
         tblTarifas.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         tblTarifas.setModel(new javax.swing.table.DefaultTableModel(
@@ -159,6 +158,7 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
         });
         tblTarifas.setRowHeight(24);
         tblTarifas.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane1.setViewportView(tblTarifas);
         if (tblTarifas.getColumnModel().getColumnCount() > 0) {
             tblTarifas.getColumnModel().getColumn(0).setMinWidth(0);
@@ -169,8 +169,6 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
             tblTarifas.getColumnModel().getColumn(2).setMaxWidth(180);
         }
 
-        btnGuardarTarifas.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardarTarifas.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         btnGuardarTarifas.setText("GUARDAR TARIFAS");
         btnGuardarTarifas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -201,8 +199,7 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        pnlPaquetes.setBackground(new java.awt.Color(255, 255, 255));
-        pnlPaquetes.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Paquetes de facturación electrónica", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlPaquetes.setTitulo("Paquetes de facturación electrónica");
 
         lbNombrePlan.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lbNombrePlan.setText("Nombre:");
@@ -243,13 +240,13 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
             }
         });
 
-        chkActivo.setBackground(new java.awt.Color(255, 255, 255));
-        chkActivo.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
+        chkActivo.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        chkActivo.setForeground(new java.awt.Color(44, 62, 80));
+        chkActivo.setFocusPainted(false);
+        chkActivo.setOpaque(false);
         chkActivo.setSelected(true);
         chkActivo.setText("Estado activo");
 
-        btnNuevoPlan.setBackground(new java.awt.Color(255, 204, 204));
-        btnNuevoPlan.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         btnNuevoPlan.setText("NUEVO");
         btnNuevoPlan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -257,8 +254,6 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
             }
         });
 
-        btnGuardarPlan.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardarPlan.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         btnGuardarPlan.setText("GUARDAR PAQUETE");
         btnGuardarPlan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -290,6 +285,7 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
                 tblPlanesMouseClicked(evt);
             }
         });
+        jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane2.setViewportView(tblPlanes);
         if (tblPlanes.getColumnModel().getColumnCount() > 0) {
             tblPlanes.getColumnModel().getColumn(0).setMinWidth(0);
@@ -352,18 +348,16 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        pnlInformacionLegal.setBackground(new java.awt.Color(255, 255, 255));
-        pnlInformacionLegal.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Información legal de impresión (aplica a todos los clientes)", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14))); // NOI18N
+        pnlInformacionLegal.setTitulo("Información legal de impresión (aplica a todos los clientes)");
 
         txtInformacionLegal.setColumns(40);
         txtInformacionLegal.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtInformacionLegal.setLineWrap(true);
         txtInformacionLegal.setRows(3);
         txtInformacionLegal.setWrapStyleWord(true);
+        jScrollPane3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 224, 230)));
         jScrollPane3.setViewportView(txtInformacionLegal);
 
-        btnGuardarInformacionLegal.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardarInformacionLegal.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         btnGuardarInformacionLegal.setText("GUARDAR INFORMACIÓN LEGAL");
         btnGuardarInformacionLegal.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -512,27 +506,27 @@ public class PanelTarifasPlanes extends javax.swing.JPanel {
     }//GEN-LAST:event_btnGuardarInformacionLegalActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnGuardarInformacionLegal;
-    private javax.swing.JButton btnGuardarPlan;
-    private javax.swing.JButton btnGuardarTarifas;
-    private javax.swing.JButton btnNuevoPlan;
+    private Vistas.Estilos.Componentes.BotonAccion btnGuardarInformacionLegal;
+    private Vistas.Estilos.Componentes.BotonAccion btnGuardarPlan;
+    private Vistas.Estilos.Componentes.BotonAccion btnGuardarTarifas;
+    private Vistas.Estilos.Componentes.BotonAccion btnNuevoPlan;
     private javax.swing.JCheckBox chkActivo;
-    private javax.swing.JComboBox<String> cmbTipoPlan;
+    private Vistas.Estilos.Componentes.CampoLista cmbTipoPlan;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JLabel lbDocumentos;
-    private javax.swing.JLabel lbNombrePlan;
-    private javax.swing.JLabel lbPrecio;
-    private javax.swing.JLabel lbTipoPlan;
-    private javax.swing.JPanel pnlInformacionLegal;
-    private javax.swing.JPanel pnlPaquetes;
-    private javax.swing.JPanel pnlTarifas;
-    private javax.swing.JTable tblPlanes;
-    private javax.swing.JTable tblTarifas;
-    private javax.swing.JTextField txtDocumentos;
+    private Vistas.Estilos.Componentes.Etiqueta lbDocumentos;
+    private Vistas.Estilos.Componentes.Etiqueta lbNombrePlan;
+    private Vistas.Estilos.Componentes.Etiqueta lbPrecio;
+    private Vistas.Estilos.Componentes.Etiqueta lbTipoPlan;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlInformacionLegal;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlPaquetes;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlTarifas;
+    private Vistas.Estilos.Componentes.TablaEstilo tblPlanes;
+    private Vistas.Estilos.Componentes.TablaEstilo tblTarifas;
+    private Vistas.Estilos.Componentes.CampoTexto txtDocumentos;
     private javax.swing.JTextArea txtInformacionLegal;
-    private javax.swing.JTextField txtNombrePlan;
-    private javax.swing.JTextField txtPrecio;
+    private Vistas.Estilos.Componentes.CampoTexto txtNombrePlan;
+    private Vistas.Estilos.Componentes.CampoTexto txtPrecio;
     // End of variables declaration//GEN-END:variables
 }

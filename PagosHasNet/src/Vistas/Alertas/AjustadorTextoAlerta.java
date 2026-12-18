@@ -8,33 +8,47 @@ import javax.swing.JLabel;
 
 final class AjustadorTextoAlerta {
 
-    private static final int TAMANO_MINIMO = 11;
+    private static final int TAMANO_MINIMO_MENSAJE = 16;
+    private static final int ALTO_PREFERIDO_MENSAJE = 100;
+    private static final int MAXIMO_LINEAS_MENSAJE = 12;
     private static final String SUSPENSIVOS = "…";
 
     private AjustadorTextoAlerta() {
     }
 
-    static void ajustar(JLabel etiqueta, String texto, int ancho, int alto) {
+    static void ajustarMensaje(JLabel etiqueta, String texto, int ancho) {
+        String mensaje = texto == null ? "" : texto.trim();
+        ajustarCompleto(etiqueta, mensaje, ancho, ALTO_PREFERIDO_MENSAJE, TAMANO_MINIMO_MENSAJE);
+
+        FontMetrics metricas = etiqueta.getFontMetrics(etiqueta.getFont());
+        List<String> lineas = partir(mensaje, metricas, ancho);
+        if (lineas.size() > MAXIMO_LINEAS_MENSAJE) {
+            etiqueta.setText(aHtml(recortar(lineas, MAXIMO_LINEAS_MENSAJE, metricas, ancho)));
+            etiqueta.setToolTipText("<html><body style='width:400px'>" + escapar(mensaje).replace("\n", "<br>") + "</body></html>");
+        }
+    }
+
+    static void ajustarCompleto(JLabel etiqueta, String texto, int ancho, int altoPreferido, int tamanoMinimo) {
         String mensaje = texto == null ? "" : texto.trim();
         Font base = etiqueta.getFont();
+        int minimo = Math.min(tamanoMinimo, base.getSize());
 
-        for (int tamano = base.getSize(); tamano >= TAMANO_MINIMO; tamano--) {
+        Font elegida = base.deriveFont((float) minimo);
+        List<String> lineas = partir(mensaje, etiqueta.getFontMetrics(elegida), ancho);
+        for (int tamano = base.getSize(); tamano > minimo; tamano--) {
             Font fuente = base.deriveFont((float) tamano);
             FontMetrics metricas = etiqueta.getFontMetrics(fuente);
-            List<String> lineas = partir(mensaje, metricas, ancho);
-
-            if (lineas.size() * metricas.getHeight() <= alto || tamano == TAMANO_MINIMO) {
-                int maximoLineas = Math.max(1, alto / metricas.getHeight());
-                if (lineas.size() > maximoLineas) {
-                    lineas = recortar(lineas, maximoLineas, metricas, ancho);
-                }
-                etiqueta.setFont(fuente);
-                etiqueta.setText(aHtml(lineas));
+            List<String> candidatas = partir(mensaje, metricas, ancho);
+            if (candidatas.size() * metricas.getHeight() <= altoPreferido) {
+                elegida = fuente;
+                lineas = candidatas;
                 break;
             }
         }
 
-        etiqueta.setToolTipText("<html><body style='width:400px'>" + escapar(mensaje) + "</body></html>");
+        etiqueta.setFont(elegida);
+        etiqueta.setText(aHtml(lineas));
+        etiqueta.setToolTipText(null);
     }
 
     private static List<String> partir(String texto, FontMetrics metricas, int ancho) {

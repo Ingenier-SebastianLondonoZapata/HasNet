@@ -3486,27 +3486,9 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
         int indexComprobante = seleccion.getIndiceComprobante();
         String vendedor = seleccion.getVendedor();
 
-        List<String> omitidos = new ArrayList<>();
-        if (servicioDocumentos.esComprobanteElectronico(indexComprobante)) {
-            for (DocumentoSeleccionado doc : seleccionados) {
-                if (ServicioFacturacionDocumentos.esClientePorDefecto(doc.getNitCliente())) {
-                    omitidos.add(doc.getIdDocumento());
-                }
-            }
-        }
-
         boolean unificar = seleccion.isUnificar();
-        int totalDocs = seleccionados.size() - omitidos.size();
+        int totalDocs = seleccionados.size();
         StringBuilder mensaje = new StringBuilder();
-        if (!omitidos.isEmpty()) {
-            mensaje.append("Los siguientes documentos tienen el cliente por defecto (")
-                    .append(Constantes.CLIENTE_POR_DEFECTO)
-                    .append(") y no se facturarán electrónicamente:\n");
-            for (String omitido : omitidos) {
-                mensaje.append("  - ").append(omitido).append("\n");
-            }
-            mensaje.append("\n");
-        }
         mensaje.append(unificar
                 ? "Se facturarán " + totalDocs + " documento(s) agrupando por cliente. ¿Continuar?"
                 : "Se generará una factura por cada uno de los " + totalDocs + " documento(s). ¿Continuar?");
@@ -3559,12 +3541,7 @@ public class VistaDocumentos extends javax.swing.JInternalFrame {
 
     private SelectorComprobanteFacturacion.Seleccion solicitarSeleccionComprobante(ServicioFacturacionDocumentos servicio,
             List<DocumentoSeleccionado> seleccionados, String tipoCombo) {
-        List<String> nits = new ArrayList<>();
-        for (DocumentoSeleccionado doc : seleccionados) {
-            nits.add(doc.getNitCliente());
-        }
-
-        return SelectorComprobanteFacturacion.solicitar(this, servicio, nits,
+        return SelectorComprobanteFacturacion.solicitar(this, servicio,
                 ServicioFacturacionMasiva.obtenerDocumentoPorTipo(tipoCombo), vendedoresSeleccionados(),
                 seleccionados.size() > 1);
     }

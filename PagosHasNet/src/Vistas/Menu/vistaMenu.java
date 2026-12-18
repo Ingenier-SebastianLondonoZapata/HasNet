@@ -3,6 +3,9 @@ package Vistas.Menu;
 import Controlador.Alertas.controladorAlertas;
 import Controlador.FacturacionElectronica.controladorCrearJSONCreacion;
 import Controlador.FacturacionElectronica.controladorFacturacionElectronica;
+import Modelos.Clientes.ModalidadFacturacion;
+import Modelos.Clientes.NombreCliente;
+import Modelos.Clientes.modeloClienteRegistrado;
 import Modelos.Ingresos.modeloEstadoCliente;
 import Modelos.JSONCreacion.modeloCreacion;
 import Validaciones.Menu.validacionesMenu;
@@ -43,6 +46,11 @@ public class vistaMenu extends javax.swing.JFrame {
     private static final java.util.List<String> PERMISOS_CONFIGURACION = java.util.Arrays.asList(
             PERMISO_REGIMEN, PERMISO_DIAS_ALERTA, PERMISO_DIAS_GABELA, PERMISO_TERMINALES, PERMISO_ORDENES_SERVICIO, PERMISO_EMPRESAS);
     private static final String PERMISO_FACTURACION_ELECTRONICA = "FACTURACION ELECTRONICA";
+    private static final String PERMISO_PRUEBAS_FACTURACION = "PRUEBAS EN FACTURACION ELECTRONICA";
+    private static final java.util.List<String> PERMISOS_SOLO_LECTURA = java.util.Arrays.asList(
+            PERMISO_FACTURACION_ELECTRONICA, PERMISO_PRUEBAS_FACTURACION);
+    private static final String DEPARTAMENTO_DEFECTO = "ANTIOQUIA";
+    private static final String TITULO_CLIENTE_NUEVO = "Nuevo cliente";
     private static final String GRUPO_CONFIGURACION = "CONFIGURACIÓN ESTÁNDAR";
     private static final String GRUPO_MODULOS_ESTANDAR = "MÓDULOS ESTÁNDAR (INCLUIDOS EN LA MENSUALIDAD)";
     private static final String GRUPO_MODULOS_ESPECIALES = "MÓDULOS ESPECIALES (COBRO MENSUAL)";
@@ -88,16 +96,18 @@ public class vistaMenu extends javax.swing.JFrame {
     private static final String REGIMEN_COMUN = "COMÚN";
     private static final String REGIMEN_SIMPLIFICADO = "SIMPLIFICADO";
     private int terminalesCargadas;
-    private boolean facturacionElectronicaCargada;
+    private String idClienteEdicion;
+    private ModalidadFacturacion modalidadCargada = ModalidadFacturacion.SIN_FACTURACION;
+    private modeloClienteRegistrado clienteCargado;
     private final java.util.Set<String> serviciosEspecialesCargados = new java.util.HashSet<>();
     private int empresasCargadas;
     private Instancias instancias;
     TableRowSorter modeloOrdenado;
     TableRowSorter modeloOrdenado1;
-    String codigoFinal = "";
 
     public vistaMenu() {
         initComponents();
+        Vistas.Estilos.EstiloPantalla.aplicar(getContentPane());
 
         this.setLocationRelativeTo(null);
 
@@ -136,7 +146,7 @@ public class vistaMenu extends javax.swing.JFrame {
         pestanasListas = true;
 
         dtFechaInicio.setFormat(2);
-        dtFechaInicio.setText(metodosGenerales.fecha());
+        limpiarFormularioCliente();
     }
 
     public void limpiar() {
@@ -146,7 +156,6 @@ public class vistaMenu extends javax.swing.JFrame {
         txtFechaInicio.setText("");
         txtTelefono.setText("");
         terminalesCargadas = 0;
-        facturacionElectronicaCargada = false;
         serviciosEspecialesCargados.clear();
         empresasCargadas = 0;
 
@@ -196,8 +205,8 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         }
 
-        cmbDepartamento.setSelectedItem("ANTIOQUIA");
-        consultarMunicipios("ANTIOQUIA");
+        cmbDepartamento.setSelectedItem(DEPARTAMENTO_DEFECTO);
+        consultarMunicipios(DEPARTAMENTO_DEFECTO);
     }
 
     private void consultarMunicipios(String departamento) {
@@ -252,6 +261,7 @@ public class vistaMenu extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         grpRegimen = new javax.swing.ButtonGroup();
         grpDispositivoUSB = new javax.swing.ButtonGroup();
@@ -278,98 +288,100 @@ public class vistaMenu extends javax.swing.JFrame {
         grpPrueba = new javax.swing.ButtonGroup();
         grpFEletronica = new javax.swing.ButtonGroup();
         grpContable = new javax.swing.ButtonGroup();
+        grpModalidadFacturacion = new javax.swing.ButtonGroup();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         panelTarifas = new Vistas.Tarifas.PanelTarifasPlanes();
         pnlInformacionClientes = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblClientes = new javax.swing.JTable();
-        jPanel4 = new javax.swing.JPanel();
-        txtClienteId = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        txtClienteNit = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        txtClienteNombre = new javax.swing.JTextField();
+        tblClientes = new Vistas.Estilos.Componentes.TablaEstilo();
+        jPanel4 = new Vistas.Estilos.Componentes.PanelTarjeta();
+        txtClienteId = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel1 = new Vistas.Estilos.Componentes.Etiqueta();
+        jLabel2 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtClienteNit = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel3 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtClienteNombre = new Vistas.Estilos.Componentes.CampoTexto();
         jPanel9 = new javax.swing.JPanel();
         jSeparator1 = new javax.swing.JSeparator();
         pnlDatos = new javax.swing.JPanel();
-        lbNit = new javax.swing.JLabel();
-        txtIdentificacion = new javax.swing.JTextField();
-        lbDepartamento3 = new javax.swing.JLabel();
-        cmbNaturaleza = new javax.swing.JComboBox();
-        lbTipo = new javax.swing.JLabel();
-        cmbTipoIdentificacion = new javax.swing.JComboBox();
-        lbRazon = new javax.swing.JLabel();
-        txtRazonSocial = new javax.swing.JTextField();
-        lbPNombre = new javax.swing.JLabel();
-        txtPrimerNombre = new javax.swing.JTextField();
-        lbApellido = new javax.swing.JLabel();
-        txtPrimerApellido = new javax.swing.JTextField();
-        lbSapellido = new javax.swing.JLabel();
-        lbSNombre = new javax.swing.JLabel();
-        txtSegundoNombre = new javax.swing.JTextField();
-        txtSegundoApellido = new javax.swing.JTextField();
-        lbSNombre1 = new javax.swing.JLabel();
-        txtDireccion = new javax.swing.JTextField();
-        lbSapellido1 = new javax.swing.JLabel();
-        lbSapellido2 = new javax.swing.JLabel();
-        txtEmailErrores = new javax.swing.JTextField();
-        lbSapellido3 = new javax.swing.JLabel();
-        txtEmailEmisor = new javax.swing.JTextField();
-        lbSapellido4 = new javax.swing.JLabel();
-        txtEmailDefecto = new javax.swing.JTextField();
-        lbDepartamento = new javax.swing.JLabel();
-        cmbDepartamento = new javax.swing.JComboBox();
-        lbCiudad = new javax.swing.JLabel();
-        cmbCiudad = new javax.swing.JComboBox();
-        lbSapellido5 = new javax.swing.JLabel();
-        txtSitioWeb = new javax.swing.JTextField();
-        lbDepartamento5 = new javax.swing.JLabel();
-        cmbCodigoPostal = new javax.swing.JComboBox();
-        lbDepartamento6 = new javax.swing.JLabel();
-        cmbTipoRegimen = new javax.swing.JComboBox();
-        lbSapellido6 = new javax.swing.JLabel();
-        txtCodigoCiiu = new javax.swing.JTextField();
-        lbDepartamento7 = new javax.swing.JLabel();
-        cmbObligaciones = new javax.swing.JComboBox();
-        lbDepartamento8 = new javax.swing.JLabel();
-        cmbTributario = new javax.swing.JComboBox();
-        lbSapellido7 = new javax.swing.JLabel();
-        txtLogo = new javax.swing.JTextField();
-        jLabel10 = new javax.swing.JLabel();
+        pnlDatosBasicos = new Vistas.Estilos.Componentes.PanelTarjeta();
+        lbTipo = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbTipoIdentificacion = new Vistas.Estilos.Componentes.CampoLista();
+        lbNit = new Vistas.Estilos.Componentes.Etiqueta();
+        txtIdentificacion = new Vistas.Estilos.Componentes.CampoTexto();
+        lbRazon = new Vistas.Estilos.Componentes.Etiqueta();
+        txtRazonSocial = new Vistas.Estilos.Componentes.CampoTexto();
+        lbSapellido1 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtCelular = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel10 = new Vistas.Estilos.Componentes.Etiqueta();
         dtFechaInicio = new datechooser.beans.DateChooserCombo();
-        txtCelular = new javax.swing.JTextField();
-        btnGuardarCliente = new javax.swing.JButton();
-        btnLimpiarClientes = new javax.swing.JButton();
-        chkClienteFacturacionElectronica = new javax.swing.JCheckBox();
-        lbSapellido8 = new javax.swing.JLabel();
-        txtIdentificadorPruebasDian = new javax.swing.JTextField();
-        chkGenerarRegistroPruebas = new javax.swing.JCheckBox();
+        lbSNombre1 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtDireccion = new Vistas.Estilos.Componentes.CampoTexto();
+        lbDepartamento = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbDepartamento = new Vistas.Estilos.Componentes.CampoLista();
+        lbCiudad = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbCiudad = new Vistas.Estilos.Componentes.CampoLista();
+        lblLeyenda = new Vistas.Estilos.Componentes.Etiqueta();
+        pnlFacturacion = new Vistas.Estilos.Componentes.PanelTarjeta();
+        sepModalidad = new javax.swing.JSeparator();
+        sepModalidad.setForeground(new java.awt.Color(221, 226, 232));
+        pnlModalidad = new javax.swing.JPanel();
+        lblModalidad = new Vistas.Estilos.Componentes.Etiqueta();
+        rdbSinFacturacion = new javax.swing.JRadioButton();
+        rdbPruebas = new javax.swing.JRadioButton();
+        rdbProduccion = new javax.swing.JRadioButton();
+        lbDepartamento3 = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbNaturaleza = new Vistas.Estilos.Componentes.CampoLista();
+        lbDepartamento6 = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbTipoRegimen = new Vistas.Estilos.Componentes.CampoLista();
+        lbDepartamento5 = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbCodigoPostal = new Vistas.Estilos.Componentes.CampoLista();
+        lbSapellido6 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtCodigoCiiu = new Vistas.Estilos.Componentes.CampoTexto();
+        lbDepartamento7 = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbObligaciones = new Vistas.Estilos.Componentes.CampoLista();
+        lbDepartamento8 = new Vistas.Estilos.Componentes.Etiqueta();
+        cmbTributario = new Vistas.Estilos.Componentes.CampoLista();
+        lbSapellido2 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtEmailErrores = new Vistas.Estilos.Componentes.CampoTexto();
+        lbSapellido3 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtEmailEmisor = new Vistas.Estilos.Componentes.CampoTexto();
+        lbSapellido4 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtEmailDefecto = new Vistas.Estilos.Componentes.CampoTexto();
+        lbSapellido5 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtSitioWeb = new Vistas.Estilos.Componentes.CampoTexto();
+        lbSapellido7 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtLogo = new Vistas.Estilos.Componentes.CampoTexto();
+        lbSapellido8 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtIdentificadorPruebasDian = new Vistas.Estilos.Componentes.CampoTexto();
+        pnlAcciones = new javax.swing.JPanel();
+        btnGuardarCliente = new Vistas.Estilos.Componentes.BotonAccion();
+        btnLimpiarClientes = new Vistas.Estilos.Componentes.BotonAccion();
         pnlPermisos = new javax.swing.JPanel();
-        jLabel16 = new javax.swing.JLabel();
-        txtCodigo = new javax.swing.JTextField();
-        jLabel18 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        btnBusProd = new javax.swing.JButton();
-        jLabel19 = new javax.swing.JLabel();
-        txtNit1 = new javax.swing.JTextField();
-        jLabel22 = new javax.swing.JLabel();
-        txtTelefono = new javax.swing.JTextField();
-        jLabel23 = new javax.swing.JLabel();
-        txtFechaInicio = new javax.swing.JTextField();
-        lbNit9 = new javax.swing.JLabel();
+        jLabel16 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtCodigo = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel18 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtNombre = new Vistas.Estilos.Componentes.CampoTexto();
+        btnBusProd = new Vistas.Estilos.Componentes.BotonAccion();
+        jLabel19 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtNit1 = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel22 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtTelefono = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel23 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtFechaInicio = new Vistas.Estilos.Componentes.CampoTexto();
+        lbNit9 = new Vistas.Estilos.Componentes.Etiqueta();
         jScrollPane16 = new javax.swing.JScrollPane();
-        tblModulos = new javax.swing.JTable();
-        btnLimpiar = new javax.swing.JButton();
-        btnGuardarPermisos = new javax.swing.JButton();
+        tblModulos = new Vistas.Estilos.Componentes.TablaEstilo();
+        btnLimpiar = new Vistas.Estilos.Componentes.BotonAccion();
+        btnGuardarPermisos = new Vistas.Estilos.Componentes.BotonAccion();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblPagos = new javax.swing.JTable();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        txtPagosNit = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        txtPagosNombre = new javax.swing.JTextField();
+        tblPagos = new Vistas.Estilos.Componentes.TablaEstilo();
+        jPanel5 = new Vistas.Estilos.Componentes.PanelTarjeta();
+        jLabel5 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtPagosNit = new Vistas.Estilos.Componentes.CampoTexto();
+        jLabel6 = new Vistas.Estilos.Componentes.Etiqueta();
+        txtPagosNombre = new Vistas.Estilos.Componentes.CampoTexto();
         panelVentaPaquetes = new Vistas.Paquetes.PanelVentaPaquetes();
         panelIngresos = new Vistas.Ingresos.PanelIngresos();
         panelReportes = new Vistas.Reportes.PanelReportes();
@@ -388,6 +400,9 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
 
+        jTabbedPane1.setBackground(new java.awt.Color(255, 255, 255));
+        jTabbedPane1.setForeground(new java.awt.Color(44, 62, 80));
+        jTabbedPane1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jTabbedPane1.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
                 jTabbedPane1StateChanged(evt);
@@ -402,17 +417,17 @@ public class vistaMenu extends javax.swing.JFrame {
 
         pnlInformacionClientes.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblClientes.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblClientes.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "ID", "Nit", "Nombre", "Celular", "Fecha inicio"
+                "ID", "Nit", "Nombre", "Celular", "Fecha inicio", "Facturación"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, true, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -420,7 +435,13 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
         tblClientes.setRowHeight(24);
+        tblClientes.setToolTipText("Doble clic sobre un cliente para modificar sus datos o su facturación electrónica");
         tblClientes.getTableHeader().setReorderingAllowed(false);
+        tblClientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblClientesMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblClientes);
         if (tblClientes.getColumnModel().getColumnCount() > 0) {
             tblClientes.getColumnModel().getColumn(0).setPreferredWidth(150);
@@ -433,35 +454,37 @@ public class vistaMenu extends javax.swing.JFrame {
             tblClientes.getColumnModel().getColumn(4).setMinWidth(120);
             tblClientes.getColumnModel().getColumn(4).setPreferredWidth(120);
             tblClientes.getColumnModel().getColumn(4).setMaxWidth(120);
+            tblClientes.getColumnModel().getColumn(5).setMinWidth(130);
+            tblClientes.getColumnModel().getColumn(5).setPreferredWidth(130);
+            tblClientes.getColumnModel().getColumn(5).setMaxWidth(130);
         }
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Buscador", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 14))); // NOI18N
+        jPanel4.setTitulo("Buscador (doble clic sobre un cliente para modificarlo)");
 
-        txtClienteId.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtClienteId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtClienteId.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtClienteIdKeyReleased(evt);
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel1.setText("ID:");
 
-        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel2.setText("NIT:");
 
-        txtClienteNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtClienteNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtClienteNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtClienteNitKeyReleased(evt);
             }
         });
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel3.setText("NOMBRE:");
 
-        txtClienteNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtClienteNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtClienteNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtClienteNombreKeyReleased(evt);
@@ -503,7 +526,7 @@ public class vistaMenu extends javax.swing.JFrame {
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
 
-        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(221, 226, 232));
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
@@ -520,16 +543,47 @@ public class vistaMenu extends javax.swing.JFrame {
         );
 
         pnlDatos.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDatos.setLayout(new java.awt.GridBagLayout());
 
-        lbNit.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbNit.setText("Identificación:*");
+        pnlDatosBasicos.setTitulo("Nuevo cliente");
+        pnlDatosBasicos.setLayout(new java.awt.GridBagLayout());
+
+        lbTipo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbTipo.setText("Tipo identificación: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbTipo, gridBagConstraints);
+
+        cmbTipoIdentificacion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "REGISTRO_CIVIL", "TARJETA_IDENTIDAD", "CEDULA_CIUDADANIA", "TARJETA_EXTRANJERIA", "CEDULA_EXTRANJERIA", "NIT", "PASAPORTE", "DOC_ID_EXTRANJERO", "PEP", "NIT_OTRO_PAIS", "PPT", "NUIP" }));
+        cmbTipoIdentificacion.setName("Tipo"); // NOI18N
+        cmbTipoIdentificacion.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbTipoIdentificacion.setPreferredSize(new java.awt.Dimension(160, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(cmbTipoIdentificacion, gridBagConstraints);
+
+        lbNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbNit.setText("Identificación: *");
         lbNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 lbNitKeyReleased(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbNit, gridBagConstraints);
 
-        txtIdentificacion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdentificacion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdentificacion.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtIdentificacion.setName("CC/NIT"); // NOI18N
         txtIdentificacion.addActionListener(new java.awt.event.ActionListener() {
@@ -545,24 +599,26 @@ public class vistaMenu extends javax.swing.JFrame {
                 txtIdentificacionKeyTyped(evt);
             }
         });
+        txtIdentificacion.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtIdentificacion.setPreferredSize(new java.awt.Dimension(160, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(txtIdentificacion, gridBagConstraints);
 
-        lbDepartamento3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDepartamento3.setText("Naturaleza: *");
+        lbRazon.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbRazon.setText("Nombre o razón social: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbRazon, gridBagConstraints);
 
-        cmbNaturaleza.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbNaturaleza.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "JURIDICA", "NATURAL" }));
-
-        lbTipo.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbTipo.setText("Tipo id: *");
-
-        cmbTipoIdentificacion.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "REGISTRO_CIVIL", "TARJETA_IDENTIDAD", "CEDULA_CIUDADANIA", "TARJETA_EXTRANJERIA", "CEDULA_EXTRANJERIA", "NIT", "PASAPORTE", "DOC_ID_EXTRANJERO", "PEP", "NIT_OTRO_PAIS", "PPT", "NUIP" }));
-        cmbTipoIdentificacion.setName("Tipo"); // NOI18N
-
-        lbRazon.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbRazon.setText("Razón social: *");
-
-        txtRazonSocial.setEditable(false);
-        txtRazonSocial.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtRazonSocial.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtRazonSocial.setName("Razón social"); // NOI18N
         txtRazonSocial.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -574,71 +630,75 @@ public class vistaMenu extends javax.swing.JFrame {
                 txtRazonSocialKeyReleased(evt);
             }
         });
+        txtRazonSocial.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtRazonSocial.setPreferredSize(new java.awt.Dimension(115, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(txtRazonSocial, gridBagConstraints);
 
-        lbPNombre.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbPNombre.setText("P.Nombre:     ");
+        lbSapellido1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido1.setText("Celular: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbSapellido1, gridBagConstraints);
 
-        txtPrimerNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtPrimerNombre.setName("Primer nombre"); // NOI18N
-        txtPrimerNombre.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtPrimerNombreKeyReleased(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                txtPrimerNombreKeyTyped(evt);
-            }
-        });
-
-        lbApellido.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbApellido.setText("P.Apellido:   ");
-
-        txtPrimerApellido.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtPrimerApellido.setName("Primer apellido"); // NOI18N
-        txtPrimerApellido.addActionListener(new java.awt.event.ActionListener() {
+        txtCelular.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtCelular.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtPrimerApellidoActionPerformed(evt);
+                txtCelularActionPerformed(evt);
             }
         });
-        txtPrimerApellido.addKeyListener(new java.awt.event.KeyAdapter() {
+        txtCelular.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtPrimerApellidoKeyReleased(evt);
+                txtCelularKeyReleased(evt);
             }
         });
+        txtCelular.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtCelular.setPreferredSize(new java.awt.Dimension(160, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(txtCelular, gridBagConstraints);
 
-        lbSapellido.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido.setText("S.Apellido:");
+        jLabel10.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel10.setText("Fecha inicio: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(jLabel10, gridBagConstraints);
 
-        lbSNombre.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSNombre.setText("S.Nombre:");
+        dtFechaInicio.setFieldFont(new java.awt.Font("Dialog", java.awt.Font.PLAIN, 12));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(dtFechaInicio, gridBagConstraints);
 
-        txtSegundoNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtSegundoNombre.setName("Segundo nombre"); // NOI18N
-        txtSegundoNombre.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtSegundoNombreActionPerformed(evt);
-            }
-        });
-        txtSegundoNombre.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtSegundoNombreKeyReleased(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                txtSegundoNombreKeyTyped(evt);
-            }
-        });
+        lbSNombre1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSNombre1.setText("Dirección: †");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbSNombre1, gridBagConstraints);
 
-        txtSegundoApellido.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtSegundoApellido.setName("Segundo apellido"); // NOI18N
-        txtSegundoApellido.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtSegundoApellidoKeyReleased(evt);
-            }
-        });
-
-        lbSNombre1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSNombre1.setText("Dirección:");
-
-        txtDireccion.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtDireccion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtDireccion.setName("Segundo nombre"); // NOI18N
         txtDireccion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -653,25 +713,383 @@ public class vistaMenu extends javax.swing.JFrame {
                 txtDireccionKeyTyped(evt);
             }
         });
+        txtDireccion.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtDireccion.setPreferredSize(new java.awt.Dimension(115, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(txtDireccion, gridBagConstraints);
 
-        lbSapellido1.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido1.setText("Celular:");
+        lbDepartamento.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbDepartamento.setText("Departamento: †");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbDepartamento, gridBagConstraints);
 
-        lbSapellido2.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido2.setText("Email al que llegan los errores:");
+        cmbDepartamento.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbDepartamento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "DEPARTAMENTOS" }));
+        cmbDepartamento.setName("Departamento"); // NOI18N
+        cmbDepartamento.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbDepartamentoItemStateChanged(evt);
+            }
+        });
+        cmbDepartamento.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbDepartamento.setPreferredSize(new java.awt.Dimension(160, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(cmbDepartamento, gridBagConstraints);
 
-        txtEmailErrores.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        lbCiudad.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbCiudad.setText("Ciudad: †");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlDatosBasicos.add(lbCiudad, gridBagConstraints);
+
+        cmbCiudad.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbCiudad.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " " }));
+        cmbCiudad.setName("Ciudad"); // NOI18N
+        cmbCiudad.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbCiudadItemStateChanged(evt);
+            }
+        });
+        cmbCiudad.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbCiudad.setPreferredSize(new java.awt.Dimension(160, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlDatosBasicos.add(cmbCiudad, gridBagConstraints);
+
+        lblLeyenda.setFont(new java.awt.Font("Arial", 2, 12)); // NOI18N
+        lblLeyenda.setForeground(new java.awt.Color(102, 102, 102));
+        lblLeyenda.setText("* Obligatorio     † Obligatorio con facturación electrónica");
+        lblLeyenda.setPreferredSize(new java.awt.Dimension(10, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 8);
+        pnlDatosBasicos.add(lblLeyenda, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(6, 8, 0, 8);
+        pnlDatosBasicos.add(sepModalidad, gridBagConstraints);
+
+        pnlModalidad.setBackground(new java.awt.Color(255, 255, 255));
+        pnlModalidad.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 2));
+
+        lblModalidad.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblModalidad.setText("Modalidad:");
+        pnlModalidad.add(lblModalidad);
+
+        grpModalidadFacturacion.add(rdbSinFacturacion);
+        rdbSinFacturacion.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rdbSinFacturacion.setForeground(new java.awt.Color(44, 62, 80));
+        rdbSinFacturacion.setFocusPainted(false);
+        rdbSinFacturacion.setOpaque(false);
+        rdbSinFacturacion.setSelected(true);
+        rdbSinFacturacion.setText("Sin facturación");
+        rdbSinFacturacion.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                rdbModalidadFacturacionItemStateChanged(evt);
+            }
+        });
+        pnlModalidad.add(rdbSinFacturacion);
+
+        grpModalidadFacturacion.add(rdbPruebas);
+        rdbPruebas.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rdbPruebas.setForeground(new java.awt.Color(44, 62, 80));
+        rdbPruebas.setFocusPainted(false);
+        rdbPruebas.setOpaque(false);
+        rdbPruebas.setText("Pruebas");
+        rdbPruebas.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                rdbModalidadFacturacionItemStateChanged(evt);
+            }
+        });
+        pnlModalidad.add(rdbPruebas);
+
+        grpModalidadFacturacion.add(rdbProduccion);
+        rdbProduccion.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        rdbProduccion.setForeground(new java.awt.Color(44, 62, 80));
+        rdbProduccion.setFocusPainted(false);
+        rdbProduccion.setOpaque(false);
+        rdbProduccion.setText("Producción");
+        rdbProduccion.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                rdbModalidadFacturacionItemStateChanged(evt);
+            }
+        });
+        pnlModalidad.add(rdbProduccion);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 4, 3, 4);
+        pnlDatosBasicos.add(pnlModalidad, gridBagConstraints);
+
+        pnlAcciones.setBackground(new java.awt.Color(255, 255, 255));
+        pnlAcciones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 6, 0));
+
+        btnGuardarCliente.setText("GUARDAR");
+        btnGuardarCliente.setPreferredSize(new java.awt.Dimension(130, 36));
+        btnGuardarCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarClienteActionPerformed(evt);
+            }
+        });
+        pnlAcciones.add(btnGuardarCliente);
+
+        btnLimpiarClientes.setText("LIMPIAR");
+        btnLimpiarClientes.setPreferredSize(new java.awt.Dimension(130, 36));
+        btnLimpiarClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarClientesActionPerformed(evt);
+            }
+        });
+        pnlAcciones.add(btnLimpiarClientes);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHEAST;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 4, 3, 4);
+        pnlDatosBasicos.add(pnlAcciones, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.2;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 8);
+        pnlDatos.add(pnlDatosBasicos, gridBagConstraints);
+
+        pnlFacturacion.setTitulo("Facturación electrónica");
+        pnlFacturacion.setLayout(new java.awt.GridBagLayout());
+
+        lbDepartamento3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbDepartamento3.setText("Naturaleza: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbDepartamento3, gridBagConstraints);
+
+        cmbNaturaleza.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbNaturaleza.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "JURIDICA", "NATURAL" }));
+        cmbNaturaleza.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbNaturaleza.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(cmbNaturaleza, gridBagConstraints);
+
+        lbDepartamento6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbDepartamento6.setText("Tipo régimen: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbDepartamento6, gridBagConstraints);
+
+        cmbTipoRegimen.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbTipoRegimen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NO_RESPONSABLE_IVA", "RESPONSABLE_IVA" }));
+        cmbTipoRegimen.setName("Ciudad"); // NOI18N
+        cmbTipoRegimen.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbTipoRegimenItemStateChanged(evt);
+            }
+        });
+        cmbTipoRegimen.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbTipoRegimen.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(cmbTipoRegimen, gridBagConstraints);
+
+        lbDepartamento5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbDepartamento5.setText("Cód. postal: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbDepartamento5, gridBagConstraints);
+
+        cmbCodigoPostal.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbCodigoPostal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " " }));
+        cmbCodigoPostal.setName("Ciudad"); // NOI18N
+        cmbCodigoPostal.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbCodigoPostalItemStateChanged(evt);
+            }
+        });
+        cmbCodigoPostal.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbCodigoPostal.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(cmbCodigoPostal, gridBagConstraints);
+
+        lbSapellido6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido6.setText("Código CIIU: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido6, gridBagConstraints);
+
+        txtCodigoCiiu.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtCodigoCiiu.setName("Segundo apellido"); // NOI18N
+        txtCodigoCiiu.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtCodigoCiiuKeyReleased(evt);
+            }
+        });
+        txtCodigoCiiu.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtCodigoCiiu.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtCodigoCiiu, gridBagConstraints);
+
+        lbDepartamento7.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbDepartamento7.setText("Obligaciones: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbDepartamento7, gridBagConstraints);
+
+        cmbObligaciones.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbObligaciones.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "O-13 / Gran contribuyente", "O-15 / Autorretenedor", "O-23 / Agente de rentención IVA", "O-47 / Régimen simple de tributación", "R-99-PN / No responsable" }));
+        cmbObligaciones.setName("Ciudad"); // NOI18N
+        cmbObligaciones.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbObligacionesItemStateChanged(evt);
+            }
+        });
+        cmbObligaciones.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbObligaciones.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(cmbObligaciones, gridBagConstraints);
+
+        lbDepartamento8.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbDepartamento8.setText("Tributario: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbDepartamento8, gridBagConstraints);
+
+        cmbTributario.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cmbTributario.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01 / IVA", "04 / INC", "ZA / IVA e INC", "ZZ / No aplica" }));
+        cmbTributario.setName("Ciudad"); // NOI18N
+        cmbTributario.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbTributarioItemStateChanged(evt);
+            }
+        });
+        cmbTributario.setMinimumSize(new java.awt.Dimension(50, 27));
+        cmbTributario.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(cmbTributario, gridBagConstraints);
+
+        lbSapellido2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido2.setText("Email errores: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido2, gridBagConstraints);
+
+        txtEmailErrores.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEmailErrores.setName("Segundo apellido"); // NOI18N
         txtEmailErrores.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtEmailErroresKeyReleased(evt);
             }
         });
+        txtEmailErrores.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtEmailErrores.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtEmailErrores, gridBagConstraints);
 
-        lbSapellido3.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido3.setText("Email emisor correos:");
+        lbSapellido3.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido3.setText("Email emisor: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido3, gridBagConstraints);
 
-        txtEmailEmisor.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEmailEmisor.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEmailEmisor.setName("Segundo apellido"); // NOI18N
         txtEmailEmisor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -683,376 +1101,131 @@ public class vistaMenu extends javax.swing.JFrame {
                 txtEmailEmisorKeyReleased(evt);
             }
         });
+        txtEmailEmisor.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtEmailEmisor.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtEmailEmisor, gridBagConstraints);
 
-        lbSapellido4.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido4.setText("Email defecto, en caso de rebote:");
+        lbSapellido4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido4.setText("Email rebote: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido4, gridBagConstraints);
 
-        txtEmailDefecto.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtEmailDefecto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtEmailDefecto.setName("Segundo apellido"); // NOI18N
         txtEmailDefecto.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtEmailDefectoKeyReleased(evt);
             }
         });
+        txtEmailDefecto.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtEmailDefecto.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtEmailDefecto, gridBagConstraints);
 
-        lbDepartamento.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDepartamento.setText("Departamento:*");
+        lbSapellido5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido5.setText("Sitio web:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido5, gridBagConstraints);
 
-        cmbDepartamento.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbDepartamento.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "DEPARTAMENTOS" }));
-        cmbDepartamento.setName("Departamento"); // NOI18N
-        cmbDepartamento.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbDepartamentoItemStateChanged(evt);
-            }
-        });
-
-        lbCiudad.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbCiudad.setText("Ciudad:  *");
-
-        cmbCiudad.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbCiudad.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " " }));
-        cmbCiudad.setName("Ciudad"); // NOI18N
-        cmbCiudad.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbCiudadItemStateChanged(evt);
-            }
-        });
-
-        lbSapellido5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido5.setText("Sitio Web:");
-
-        txtSitioWeb.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtSitioWeb.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtSitioWeb.setName("Segundo apellido"); // NOI18N
         txtSitioWeb.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtSitioWebKeyReleased(evt);
             }
         });
+        txtSitioWeb.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtSitioWeb.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtSitioWeb, gridBagConstraints);
 
-        lbDepartamento5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDepartamento5.setText("Cod. postal: *");
+        lbSapellido7.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido7.setText("Logo Base64: *");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido7, gridBagConstraints);
 
-        cmbCodigoPostal.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbCodigoPostal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " " }));
-        cmbCodigoPostal.setName("Ciudad"); // NOI18N
-        cmbCodigoPostal.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbCodigoPostalItemStateChanged(evt);
-            }
-        });
-
-        lbDepartamento6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDepartamento6.setText("Tipo regimen:");
-
-        cmbTipoRegimen.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbTipoRegimen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NO_RESPONSABLE_IVA", "RESPONSABLE_IVA" }));
-        cmbTipoRegimen.setName("Ciudad"); // NOI18N
-        cmbTipoRegimen.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbTipoRegimenItemStateChanged(evt);
-            }
-        });
-
-        lbSapellido6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido6.setText("Codigo CIIU:");
-
-        txtCodigoCiiu.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtCodigoCiiu.setName("Segundo apellido"); // NOI18N
-        txtCodigoCiiu.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtCodigoCiiuKeyReleased(evt);
-            }
-        });
-
-        lbDepartamento7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDepartamento7.setText("Código obligaciones:");
-
-        cmbObligaciones.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbObligaciones.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "O-13 / Gran contribuyente", "O-15 / Autorretenedor", "O-23 / Agente de rentención IVA", "O-47 / Régimen simple de tributación", "R-99-PN / No responsable" }));
-        cmbObligaciones.setName("Ciudad"); // NOI18N
-        cmbObligaciones.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbObligacionesItemStateChanged(evt);
-            }
-        });
-
-        lbDepartamento8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbDepartamento8.setText("Código tributario:");
-
-        cmbTributario.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        cmbTributario.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01 / IVA", "04 / INC", "ZA / IVA e INC", "ZZ / No aplica" }));
-        cmbTributario.setName("Ciudad"); // NOI18N
-        cmbTributario.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                cmbTributarioItemStateChanged(evt);
-            }
-        });
-
-        lbSapellido7.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido7.setText("Logo Base64:");
-
-        txtLogo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtLogo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtLogo.setName("Segundo apellido"); // NOI18N
         txtLogo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtLogoKeyReleased(evt);
             }
         });
+        txtLogo.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtLogo.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtLogo, gridBagConstraints);
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        jLabel10.setText("Fecha inicio");
+        lbSapellido8.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lbSapellido8.setText("Id. pruebas DIAN:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 3, 4);
+        pnlFacturacion.add(lbSapellido8, gridBagConstraints);
 
-        dtFechaInicio.setFieldFont(new java.awt.Font("Dialog", java.awt.Font.PLAIN, 12));
-
-        txtCelular.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        txtCelular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtCelularActionPerformed(evt);
-            }
-        });
-        txtCelular.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtCelularKeyReleased(evt);
-            }
-        });
-
-        btnGuardarCliente.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardarCliente.setFont(new java.awt.Font("Calibri", 1, 16)); // NOI18N
-        btnGuardarCliente.setText("GUARDAR");
-        btnGuardarCliente.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnGuardarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnGuardarCliente.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnGuardarCliente.setMargin(new java.awt.Insets(2, 7, 2, 5));
-        btnGuardarCliente.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGuardarClienteActionPerformed(evt);
-            }
-        });
-
-        btnLimpiarClientes.setBackground(new java.awt.Color(255, 204, 204));
-        btnLimpiarClientes.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnLimpiarClientes.setText("LIMPIAR");
-        btnLimpiarClientes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnLimpiarClientesActionPerformed(evt);
-            }
-        });
-
-        chkClienteFacturacionElectronica.setSelected(true);
-        chkClienteFacturacionElectronica.setText("Generar Cliente Facturación Electrónica");
-
-        lbSapellido8.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
-        lbSapellido8.setText("Identificador pruebas DIAN");
-
-        txtIdentificadorPruebasDian.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtIdentificadorPruebasDian.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtIdentificadorPruebasDian.setName("Segundo apellido"); // NOI18N
         txtIdentificadorPruebasDian.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtIdentificadorPruebasDianKeyReleased(evt);
             }
         });
+        txtIdentificadorPruebasDian.setMinimumSize(new java.awt.Dimension(50, 27));
+        txtIdentificadorPruebasDian.setPreferredSize(new java.awt.Dimension(80, 27));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 3, 8);
+        pnlFacturacion.add(txtIdentificadorPruebasDian, gridBagConstraints);
 
-        chkGenerarRegistroPruebas.setText("Generar registro para pruebas");
-        chkGenerarRegistroPruebas.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                chkGenerarRegistroPruebasItemStateChanged(evt);
-            }
-        });
-
-        javax.swing.GroupLayout pnlDatosLayout = new javax.swing.GroupLayout(pnlDatos);
-        pnlDatos.setLayout(pnlDatosLayout);
-        pnlDatosLayout.setHorizontalGroup(
-            pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDatosLayout.createSequentialGroup()
-                .addContainerGap(21, Short.MAX_VALUE)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlDatosLayout.createSequentialGroup()
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(lbPNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbRazon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 129, Short.MAX_VALUE)
-                            .addComponent(lbTipo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbApellido, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbSNombre1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(pnlDatosLayout.createSequentialGroup()
-                                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(txtPrimerNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 182, Short.MAX_VALUE)
-                                    .addComponent(txtPrimerApellido)
-                                    .addComponent(txtDireccion))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(lbSNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(lbSapellido, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 94, Short.MAX_VALUE)
-                                    .addComponent(lbSapellido1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtCelular, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtSegundoApellido, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtSegundoNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(pnlDatosLayout.createSequentialGroup()
-                                .addComponent(cmbTipoIdentificacion, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(lbNit)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtIdentificacion))
-                            .addComponent(txtRazonSocial)))
-                    .addGroup(pnlDatosLayout.createSequentialGroup()
-                        .addComponent(lbDepartamento7, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbObligaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlDatosLayout.createSequentialGroup()
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(lbSapellido3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lbSapellido4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 245, Short.MAX_VALUE)
-                            .addComponent(lbSapellido2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtEmailEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtEmailErrores, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtEmailDefecto, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addGroup(pnlDatosLayout.createSequentialGroup()
-                            .addComponent(lbSapellido8, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(txtIdentificadorPruebasDian, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlDatosLayout.createSequentialGroup()
-                            .addComponent(lbSapellido7, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(txtLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(18, 18, 18)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(pnlDatosLayout.createSequentialGroup()
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbSapellido6, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbDepartamento6, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbDepartamento3, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbCiudad, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbSapellido5, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbDepartamento5, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lbDepartamento8)
-                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(cmbTributario, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbCodigoPostal, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtSitioWeb, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(cmbCiudad, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbDepartamento, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbNaturaleza, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbTipoRegimen, 0, 239, Short.MAX_VALUE)
-                            .addComponent(txtCodigoCiiu)
-                            .addComponent(dtFechaInicio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addComponent(chkClienteFacturacionElectronica, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(chkGenerarRegistroPruebas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnGuardarCliente, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnLimpiarClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE))
-                .addContainerGap(22, Short.MAX_VALUE))
-        );
-        pnlDatosLayout.setVerticalGroup(
-            pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDatosLayout.createSequentialGroup()
-                .addGap(3, 3, 3)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(pnlDatosLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbDepartamento8, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbTributario, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(pnlDatosLayout.createSequentialGroup()
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(lbNit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtIdentificacion, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(lbDepartamento3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbNaturaleza, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbTipoIdentificacion, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbRazon, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE)
-                            .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(txtRazonSocial, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                                .addComponent(lbDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(cmbDepartamento, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lbPNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                            .addComponent(txtPrimerNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                            .addComponent(lbSNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                            .addComponent(txtSegundoNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                            .addComponent(lbCiudad, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                            .addComponent(cmbCiudad))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlDatosLayout.createSequentialGroup()
-                                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(lbApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                                    .addComponent(txtPrimerApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                                    .addComponent(txtSegundoApellido, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                                    .addComponent(lbSapellido, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE))
-                                .addGap(2, 2, 2)
-                                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                        .addComponent(lbDepartamento5, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(cmbCodigoPostal, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                        .addComponent(lbSNombre1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
-                                        .addComponent(txtDireccion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
-                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(lbSapellido1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtCelular, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                            .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(lbSapellido5, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(txtSitioWeb, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(lbSapellido2, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE)
-                            .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(lbSapellido6, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(txtCodigoCiiu, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(txtEmailErrores, javax.swing.GroupLayout.DEFAULT_SIZE, 28, Short.MAX_VALUE))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(lbSapellido3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lbDepartamento6, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(cmbTipoRegimen, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(txtEmailEmisor, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(3, 3, 3)
-                        .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lbSapellido4, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtEmailDefecto, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlDatosLayout.createSequentialGroup()
-                        .addComponent(btnGuardarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnLimpiarClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addGap(3, 3, 3)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbDepartamento7, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbObligaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dtFechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(2, 2, 2)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbSapellido7, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(txtLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(chkClienteFacturacionElectronica)))
-                .addGap(2, 2, 2)
-                .addGroup(pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lbSapellido8, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(txtIdentificadorPruebasDian, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(chkGenerarRegistroPruebas)))
-                .addGap(9, 9, 9))
-        );
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.8;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 0);
+        pnlDatos.add(pnlFacturacion, gridBagConstraints);
 
         javax.swing.GroupLayout pnlInformacionClientesLayout = new javax.swing.GroupLayout(pnlInformacionClientes);
         pnlInformacionClientes.setLayout(pnlInformacionClientesLayout);
@@ -1085,10 +1258,10 @@ public class vistaMenu extends javax.swing.JFrame {
 
         pnlPermisos.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel16.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel16.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel16.setText("Codigo:");
 
-        txtCodigo.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtCodigo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCodigo.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtCodigo.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtCodigo.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1097,10 +1270,10 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
 
-        jLabel18.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel18.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel18.setText("Nombre:");
 
-        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNombre.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNombre.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNombre.setEnabled(false);
@@ -1115,24 +1288,17 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
 
-        btnBusProd.setBackground(new java.awt.Color(204, 204, 204));
-        btnBusProd.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        btnBusProd.setForeground(new java.awt.Color(255, 255, 255));
         btnBusProd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/buscar1.png"))); // NOI18N
-        btnBusProd.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        btnBusProd.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnBusProd.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        btnBusProd.setMargin(new java.awt.Insets(2, 7, 2, 5));
         btnBusProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBusProdActionPerformed(evt);
             }
         });
 
-        jLabel19.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel19.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel19.setText("Nit:");
 
-        txtNit1.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtNit1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtNit1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNit1.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtNit1.setEnabled(false);
@@ -1142,10 +1308,10 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
 
-        jLabel22.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel22.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel22.setText("Telefono:");
 
-        txtTelefono.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtTelefono.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtTelefono.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTelefono.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtTelefono.setEnabled(false);
@@ -1160,10 +1326,10 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
 
-        jLabel23.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel23.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel23.setText("Inicio");
 
-        txtFechaInicio.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtFechaInicio.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtFechaInicio.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtFechaInicio.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         txtFechaInicio.setEnabled(false);
@@ -1174,12 +1340,12 @@ public class vistaMenu extends javax.swing.JFrame {
         });
 
         lbNit9.setBackground(new java.awt.Color(204, 204, 204));
-        lbNit9.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        lbNit9.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lbNit9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbNit9.setText("Permisos");
         lbNit9.setOpaque(true);
 
-        tblModulos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblModulos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblModulos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"RÉGIMEN", null},
@@ -1221,6 +1387,7 @@ public class vistaMenu extends javax.swing.JFrame {
         });
         tblModulos.setRowHeight(28);
         tblModulos.getTableHeader().setReorderingAllowed(false);
+        jScrollPane16.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane16.setViewportView(tblModulos);
         if (tblModulos.getColumnModel().getColumnCount() > 0) {
             tblModulos.getColumnModel().getColumn(1).setMinWidth(180);
@@ -1228,8 +1395,6 @@ public class vistaMenu extends javax.swing.JFrame {
             tblModulos.getColumnModel().getColumn(1).setMaxWidth(180);
         }
 
-        btnLimpiar.setBackground(new java.awt.Color(255, 204, 204));
-        btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnLimpiar.setText("LIMPIAR");
         btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1237,8 +1402,6 @@ public class vistaMenu extends javax.swing.JFrame {
             }
         });
 
-        btnGuardarPermisos.setBackground(new java.awt.Color(46, 204, 113));
-        btnGuardarPermisos.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnGuardarPermisos.setText("GUARDAR");
         btnGuardarPermisos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1321,7 +1484,7 @@ public class vistaMenu extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        tblPagos.setFont(new java.awt.Font("Century Gothic", 0, 18)); // NOI18N
+        tblPagos.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblPagos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -1345,6 +1508,7 @@ public class vistaMenu extends javax.swing.JFrame {
                 tblPagosMouseClicked(evt);
             }
         });
+        jScrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(221, 226, 232)));
         jScrollPane2.setViewportView(tblPagos);
         if (tblPagos.getColumnModel().getColumnCount() > 0) {
             tblPagos.getColumnModel().getColumn(0).setMinWidth(0);
@@ -1367,23 +1531,22 @@ public class vistaMenu extends javax.swing.JFrame {
             tblPagos.getColumnModel().getColumn(6).setMaxWidth(160);
         }
 
-        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Buscador", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION));
+        jPanel5.setTitulo("Buscador");
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel5.setText("NIT:");
 
-        txtPagosNit.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtPagosNit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPagosNit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPagosNitKeyReleased(evt);
             }
         });
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 0, 16)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         jLabel6.setText("NOMBRE:");
 
-        txtPagosNombre.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        txtPagosNombre.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtPagosNombre.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPagosNombreKeyReleased(evt);
@@ -1533,64 +1696,18 @@ public class vistaMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_txtCelularKeyReleased
 
     private void btnGuardarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarClienteActionPerformed
-        validacionesMenu validacionesMenu = new validacionesMenu();
+        ModalidadFacturacion modalidad = modalidadSeleccionada();
         modeloCreacion modelo = llenarModeloCreacion();
+        String nombre = nombreCompleto();
 
-        if (!validacionesMenu.validaciones(modelo)) {
+        if (!new validacionesMenu().validaciones(modelo, nombre, modalidad)) {
             return;
         }
 
-        if (alertas.option("¿Desea continuar?")) {
-
-            if (!chkGenerarRegistroPruebas.isSelected() && instancias.getSql().existeCliente(txtIdentificacion.getText(), txtRazonSocial.getText())) {
-                alertas.alertFail("Ya existe un cliente registrado con la identificación " + txtIdentificacion.getText() + " y esa razón social");
-                return;
-            }
-
-            if (chkGenerarRegistroPruebas.isSelected()) {
-                if (!crearYEnviarJSON(modelo, false)) {
-                    alertas.alert("Error al crear emisor de facturación");
-                    return;
-                } else {
-                    alertas.alertSuccess("Empresa registrada con exito en pruebas");
-                    chkGenerarRegistroPruebas.setSelected(false);
-                    chkClienteFacturacionElectronica.setSelected(true);
-                }
-            } else {
-                if (chkClienteFacturacionElectronica.isSelected()) {
-                    if (!crearYEnviarJSON(modelo, true)) {
-                        alertas.alert("Error al crear emisor de facturación");
-                        return;
-                    }
-                }
-
-                String fechaInicio = metodos.desdeDate2(dtFechaInicio.getCurrent());
-                String fechaLimite = metodos.sumarMeses(fechaInicio, 1);
-                codigoFinal = generarIdentificadorCliente();
-
-                if (instancias.getSql().agregarCliente(codigoFinal, txtIdentificacion.getText(), cmbTipoIdentificacion.getSelectedItem().toString(),
-                        txtRazonSocial.getText(), txtCelular.getText(), fechaInicio)) {
-
-                    if (instancias.getSql().agregarDatosCliente(codigoFinal, modelo)) {
-                        if (!instancias.getSql().agregarRegistroPago(codigoFinal, fechaLimite)) {
-                            alertas.alertFail("Error al registrar la cuota");
-                            return;
-                        }
-
-                        try {
-                            instancias.getSqlIngresos().registrarVentaLicencia(codigoFinal);
-                        } catch (java.sql.SQLException | IllegalStateException ex) {
-                            Logger.getLogger(vistaMenu.class.getName()).log(Level.SEVERE, "No se pudo registrar el ingreso de la licencia", ex);
-                            alertas.alertFail("La empresa se registró, pero no se pudo registrar el ingreso de la licencia: " + ex.getMessage());
-                        }
-
-                        alertas.alertSuccess("Empresa registrada con exito");
-                        btnLimpiarClientesActionPerformed(evt);
-                        actualizarPagos();
-                        actualizarClientes();
-                    }
-                }
-            }
+        if (idClienteEdicion == null) {
+            crearCliente(modelo, nombre, modalidad);
+        } else {
+            modificarCliente(modelo, nombre, modalidad);
         }
     }//GEN-LAST:event_btnGuardarClienteActionPerformed
 
@@ -1671,7 +1788,7 @@ public class vistaMenu extends javax.swing.JFrame {
 
     private void txtIdentificacionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdentificacionKeyReleased
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            txtPrimerNombre.requestFocus();
+            txtRazonSocial.requestFocus();
         }
     }//GEN-LAST:event_txtIdentificacionKeyReleased
 
@@ -1680,54 +1797,10 @@ public class vistaMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_txtIdentificacionKeyTyped
 
     private void txtRazonSocialKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtRazonSocialKeyReleased
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            txtTelefono.requestFocus();
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtCelular.requestFocus();
         }
     }//GEN-LAST:event_txtRazonSocialKeyReleased
-
-    private void txtPrimerNombreKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPrimerNombreKeyReleased
-        txtRazonSocial.setText(txtPrimerNombre.getText() + " " + txtSegundoNombre.getText() + " " + txtPrimerApellido.getText() + " " + txtSegundoApellido.getText());
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            txtSegundoNombre.requestFocus();
-        }
-    }//GEN-LAST:event_txtPrimerNombreKeyReleased
-
-    private void txtPrimerNombreKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPrimerNombreKeyTyped
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtPrimerNombreKeyTyped
-
-    private void txtPrimerApellidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPrimerApellidoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtPrimerApellidoActionPerformed
-
-    private void txtPrimerApellidoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPrimerApellidoKeyReleased
-        txtRazonSocial.setText(txtPrimerNombre.getText() + " " + txtSegundoNombre.getText() + " " + txtPrimerApellido.getText() + " " + txtSegundoApellido.getText());
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            txtSegundoApellido.requestFocus();
-        }
-    }//GEN-LAST:event_txtPrimerApellidoKeyReleased
-
-    private void txtSegundoNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSegundoNombreActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtSegundoNombreActionPerformed
-
-    private void txtSegundoNombreKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSegundoNombreKeyReleased
-        txtRazonSocial.setText(txtPrimerNombre.getText() + " " + txtSegundoNombre.getText() + " " + txtPrimerApellido.getText() + " " + txtSegundoApellido.getText());
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            txtPrimerApellido.requestFocus();
-        }
-    }//GEN-LAST:event_txtSegundoNombreKeyReleased
-
-    private void txtSegundoNombreKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSegundoNombreKeyTyped
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtSegundoNombreKeyTyped
-
-    private void txtSegundoApellidoKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSegundoApellidoKeyReleased
-        txtRazonSocial.setText(txtPrimerNombre.getText() + " " + txtSegundoNombre.getText() + " " + txtPrimerApellido.getText() + " " + txtSegundoApellido.getText());
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER || evt.getKeyCode() == KeyEvent.VK_TAB) {
-            txtDireccion.requestFocus();
-        }
-    }//GEN-LAST:event_txtSegundoApellidoKeyReleased
 
     private void txtDireccionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDireccionActionPerformed
         // TODO add your handling code here:
@@ -1754,13 +1827,15 @@ public class vistaMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_txtEmailDefectoKeyReleased
 
     private void cmbDepartamentoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbDepartamentoItemStateChanged
-        try {
+        if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED && cmbDepartamento.getSelectedItem() != null) {
             consultarMunicipios(cmbDepartamento.getSelectedItem().toString());
-        } catch (Exception e) {
         }
     }//GEN-LAST:event_cmbDepartamentoItemStateChanged
 
     private void cmbCiudadItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbCiudadItemStateChanged
+        if (evt.getStateChange() != java.awt.event.ItemEvent.SELECTED || cmbDepartamento.getSelectedItem() == null) {
+            return;
+        }
         Object[][] codigosPostales = instancias.getSql().obtenerCodigosPostales(cmbDepartamento.getSelectedItem().toString(), cmbCiudad.getSelectedItem().toString());
         cmbCodigoPostal.removeAllItems();
         cmbCodigoPostal.addItem(" ");
@@ -1814,40 +1889,295 @@ public class vistaMenu extends javax.swing.JFrame {
 
 
     private void btnLimpiarClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarClientesActionPerformed
-        txtIdentificacion.setText("");
-        txtRazonSocial.setText("");
-        txtPrimerNombre.setText("");
-        txtSegundoNombre.setText("");
-        txtPrimerApellido.setText("");
-        txtSegundoApellido.setText("");
-
-        txtDireccion.setText("");
-        txtCelular.setText("");
-        txtEmailErrores.setText("");
-        txtEmailEmisor.setText("");
-        txtEmailDefecto.setText("");
-        txtLogo.setText("");
-        txtCodigoCiiu.setText("");
-        txtSitioWeb.setText("");
-
-        cmbObligaciones.setSelectedIndex(0);
-        cmbNaturaleza.setSelectedIndex(0);
-        cmbDepartamento.setSelectedIndex(0);
-        cmbCodigoPostal.setSelectedIndex(0);
-        cmbTipoRegimen.setSelectedIndex(0);
-        cmbTributario.setSelectedIndex(0);
-
-        chkClienteFacturacionElectronica.setSelected(true);
-        chkGenerarRegistroPruebas.setSelected(false);
+        limpiarFormularioCliente();
     }//GEN-LAST:event_btnLimpiarClientesActionPerformed
 
     private void txtIdentificadorPruebasDianKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtIdentificadorPruebasDianKeyReleased
         // TODO add your handling code here:
     }//GEN-LAST:event_txtIdentificadorPruebasDianKeyReleased
 
-    private void chkGenerarRegistroPruebasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_chkGenerarRegistroPruebasItemStateChanged
-        chkClienteFacturacionElectronica.setSelected(false);
-    }//GEN-LAST:event_chkGenerarRegistroPruebasItemStateChanged
+    private void rdbModalidadFacturacionItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_rdbModalidadFacturacionItemStateChanged
+        actualizarEstadoFormularioCliente();
+    }//GEN-LAST:event_rdbModalidadFacturacionItemStateChanged
+
+    private void tblClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClientesMouseClicked
+        int fila = tblClientes.getSelectedRow();
+        if (evt.getClickCount() > 1 && fila >= 0) {
+            cargarClienteEnFormulario(tblClientes.getValueAt(fila, 0).toString());
+        }
+    }//GEN-LAST:event_tblClientesMouseClicked
+
+    private void crearCliente(modeloCreacion modelo, String nombre, ModalidadFacturacion modalidad) {
+        if (instancias.getSql().existeCliente(modelo.getIdentificacion(), nombre)) {
+            alertas.alertFail("Ya existe un cliente registrado con la identificación " + modelo.getIdentificacion() + " y esa razón social");
+            return;
+        }
+
+        if (!alertas.option("¿Crear el cliente " + nombre + " con facturación: " + modalidad.getEtiqueta() + "?")) {
+            return;
+        }
+
+        if (modalidad.isFacturaElectronica() && !registrarEmisor(modelo, modalidad)) {
+            return;
+        }
+
+        String fechaInicio = metodos.desdeDate2(dtFechaInicio.getCurrent());
+        String fechaLimite = metodos.sumarMeses(fechaInicio, 1);
+        String idCliente = generarIdentificadorCliente();
+
+        if (!instancias.getSql().agregarCliente(idCliente, modelo.getIdentificacion(), modelo.getTipoIdentificacion(), nombre,
+                modelo.getTelefono(), fechaInicio, modalidad)) {
+            alertas.alertFail("No se pudo registrar el cliente");
+            return;
+        }
+
+        if (!instancias.getSql().agregarDatosCliente(idCliente, modelo)) {
+            alertas.alertFail("El cliente se registró, pero no se guardaron sus datos completos. Ábralo con doble clic y guárdelo de nuevo");
+        }
+
+        if (!instancias.getSql().agregarRegistroPago(idCliente, fechaLimite)) {
+            alertas.alertFail("Error al registrar la cuota");
+            return;
+        }
+
+        try {
+            instancias.getSqlIngresos().registrarVentaLicencia(idCliente);
+        } catch (java.sql.SQLException | IllegalStateException ex) {
+            Logger.getLogger(vistaMenu.class.getName()).log(Level.SEVERE, "No se pudo registrar el ingreso de la licencia", ex);
+            alertas.alertFail("La empresa se registró, pero no se pudo registrar el ingreso de la licencia: " + ex.getMessage());
+        }
+
+        if (modalidad.isFacturaElectronica()) {
+            registrarActivacionFacturacionElectronica(idCliente);
+        }
+
+        alertas.alertSuccess("Empresa registrada con éxito (facturación: " + modalidad.getEtiqueta() + ")");
+        limpiarFormularioCliente();
+        actualizarPagos();
+        actualizarClientes();
+    }
+
+    private void modificarCliente(modeloCreacion modelo, String nombre, ModalidadFacturacion modalidad) {
+        String idCliente = idClienteEdicion;
+        ModalidadFacturacion anterior = modalidadCargada;
+        boolean cambiaModalidad = modalidad != anterior;
+
+        if (!alertas.option(cambiaModalidad ? preguntaCambioModalidad(nombre, anterior, modalidad)
+                : "¿Guardar los cambios del cliente " + nombre + "?")) {
+            return;
+        }
+
+        if (cambiaModalidad && modalidad.isFacturaElectronica() && !registrarEmisor(modelo, modalidad)) {
+            return;
+        }
+
+        try {
+            instancias.getSql().actualizarCliente(idCliente, nombre, modelo, modalidad);
+        } catch (java.sql.SQLException ex) {
+            Logger.getLogger(vistaMenu.class.getName()).log(Level.SEVERE, "Error al actualizar el cliente", ex);
+            alertas.alertFail("No se pudieron guardar los cambios del cliente: " + ex.getMessage());
+            return;
+        }
+
+        if (!anterior.isFacturaElectronica() && modalidad.isFacturaElectronica()) {
+            registrarActivacionFacturacionElectronica(idCliente);
+        }
+
+        alertas.alertSuccess(cambiaModalidad
+                ? "Facturación de " + nombre + " cambiada de " + anterior.getEtiqueta() + " a " + modalidad.getEtiqueta()
+                + ". El cliente debe cerrar e iniciar sesión en HasNet para tomar el cambio"
+                : "Cliente actualizado con éxito");
+        limpiarFormularioCliente();
+        actualizarClientes();
+        actualizarPagos();
+    }
+
+    private String preguntaCambioModalidad(String nombre, ModalidadFacturacion anterior, ModalidadFacturacion nueva) {
+        String cambio = "Facturación de " + nombre + ": " + anterior.getEtiqueta() + " → " + nueva.getEtiqueta() + ". ";
+        switch (nueva) {
+            case PRUEBAS:
+                return cambio + "Se registrará el emisor en Domina PRUEBAS (habilitación DIAN) y HasNet facturará contra el ambiente de pruebas. ¿Continuar?";
+            case PRODUCCION:
+                return cambio + "Se registrará el emisor en Domina PRODUCCIÓN y HasNet empezará a emitir facturas electrónicas reales. ¿Continuar?";
+            default:
+                return cambio + "HasNet dejará de facturar electrónicamente para este cliente (el emisor no se elimina en Domina). ¿Continuar?";
+        }
+    }
+
+    private boolean registrarEmisor(modeloCreacion modelo, ModalidadFacturacion modalidad) {
+        if (crearYEnviarJSON(modelo, !modalidad.isPruebas())) {
+            return true;
+        }
+        String ambiente = modalidad.isPruebas() ? "PRUEBAS" : "PRODUCCIÓN";
+        return alertas.option("No se pudo registrar el emisor en Domina " + ambiente + ". Si el emisor ya estaba registrado en ese ambiente,"
+                + " ¿desea guardar el cliente de todas formas?");
+    }
+
+    private ModalidadFacturacion modalidadSeleccionada() {
+        if (rdbPruebas.isSelected()) {
+            return ModalidadFacturacion.PRUEBAS;
+        }
+        if (rdbProduccion.isSelected()) {
+            return ModalidadFacturacion.PRODUCCION;
+        }
+        return ModalidadFacturacion.SIN_FACTURACION;
+    }
+
+    private void seleccionarModalidad(ModalidadFacturacion modalidad) {
+        switch (modalidad) {
+            case PRUEBAS:
+                rdbPruebas.setSelected(true);
+                break;
+            case PRODUCCION:
+                rdbProduccion.setSelected(true);
+                break;
+            default:
+                rdbSinFacturacion.setSelected(true);
+        }
+        actualizarEstadoFormularioCliente();
+    }
+
+    private void actualizarEstadoFormularioCliente() {
+        boolean facturacion = modalidadSeleccionada().isFacturaElectronica();
+        for (java.awt.Component componente : pnlFacturacion.getComponents()) {
+            componente.setEnabled(facturacion);
+        }
+    }
+
+    private String nombreCompleto() {
+        return txtRazonSocial.getText().trim().replaceAll("\\s+", " ");
+    }
+
+    private void asignarNombre(modeloCreacion modelo, String nombre) {
+        modeloCreacion anterior = clienteCargado == null ? null : clienteCargado.getDatos();
+        if (anterior != null && nombre.equalsIgnoreCase(clienteCargado.getNombre())
+                && !(anterior.getNombres().isEmpty() && anterior.getPrimerApellido().isEmpty())) {
+            modelo.setNombres(anterior.getNombres());
+            modelo.setSegundoNombre(anterior.getSegundoNombre());
+            modelo.setPrimerApellido(anterior.getPrimerApellido());
+            modelo.setSegundoApellido(anterior.getSegundoApellido());
+            return;
+        }
+        NombreCliente partes = NombreCliente.repartir(nombre);
+        modelo.setNombres(partes.getPrimerNombre());
+        modelo.setSegundoNombre(partes.getSegundoNombre());
+        modelo.setPrimerApellido(partes.getPrimerApellido());
+        modelo.setSegundoApellido(partes.getSegundoApellido());
+    }
+
+    private void titularPanelCliente(String titulo) {
+        ((javax.swing.border.TitledBorder) pnlDatosBasicos.getBorder()).setTitle(titulo);
+        pnlDatosBasicos.repaint();
+    }
+
+    private void limpiarFormularioCliente() {
+        idClienteEdicion = null;
+        modalidadCargada = ModalidadFacturacion.SIN_FACTURACION;
+        clienteCargado = null;
+
+        for (javax.swing.JTextField campo : new javax.swing.JTextField[]{txtIdentificacion, txtRazonSocial, txtDireccion, txtCelular, txtEmailErrores, txtEmailEmisor, txtEmailDefecto, txtLogo,
+            txtCodigoCiiu, txtSitioWeb, txtIdentificadorPruebasDian}) {
+            campo.setText("");
+        }
+
+        cmbTipoIdentificacion.setSelectedItem("NIT");
+        cmbObligaciones.setSelectedIndex(0);
+        cmbNaturaleza.setSelectedIndex(0);
+        cmbTipoRegimen.setSelectedIndex(0);
+        cmbTributario.setSelectedIndex(0);
+        seleccionarDepartamento(DEPARTAMENTO_DEFECTO);
+
+        txtIdentificacion.setEditable(true);
+        dtFechaInicio.setEnabled(true);
+        dtFechaInicio.setText(metodosGenerales.fecha());
+        titularPanelCliente(TITULO_CLIENTE_NUEVO);
+        btnGuardarCliente.setText("GUARDAR");
+        seleccionarModalidad(ModalidadFacturacion.SIN_FACTURACION);
+    }
+
+    private void cargarClienteEnFormulario(String idCliente) {
+        modeloClienteRegistrado cliente;
+        try {
+            cliente = instancias.getSql().obtenerClienteRegistrado(idCliente);
+        } catch (java.sql.SQLException ex) {
+            Logger.getLogger(vistaMenu.class.getName()).log(Level.SEVERE, "Error al consultar el cliente", ex);
+            alertas.alertFail("No se pudo consultar el cliente: " + ex.getMessage());
+            return;
+        }
+        if (cliente == null) {
+            alertas.alertFail("No se encontró el cliente " + idCliente);
+            return;
+        }
+
+        limpiarFormularioCliente();
+        modeloCreacion datos = cliente.getDatos();
+
+        seleccionarItem(cmbTipoIdentificacion, datos.getTipoIdentificacion());
+        txtIdentificacion.setText(datos.getIdentificacion());
+        txtRazonSocial.setText(cliente.getNombre());
+        txtCelular.setText(datos.getTelefono());
+        txtDireccion.setText(datos.getDireccion());
+        if (cliente.getFechaInicio() != null && !cliente.getFechaInicio().isEmpty()) {
+            dtFechaInicio.setText(cliente.getFechaInicio());
+        }
+
+        if (cliente.getNombreDepartamento() != null) {
+            seleccionarDepartamento(cliente.getNombreDepartamento().toUpperCase());
+            if (cliente.getNombreMunicipio() != null) {
+                cmbCiudad.setSelectedItem(cliente.getNombreMunicipio());
+            }
+        }
+
+        seleccionarItem(cmbCodigoPostal, datos.getCodigoPostal());
+        seleccionarItem(cmbNaturaleza, datos.getTipoPersona());
+        seleccionarItem(cmbTipoRegimen, datos.getTipoRegimen());
+        seleccionarItemPorCodigo(cmbObligaciones, datos.getCodigoObligaciones() + " / ", true);
+        seleccionarItemPorCodigo(cmbTributario, " / " + ("NO_APLICA".equals(datos.getCodigoTributario()) ? "No aplica" : datos.getCodigoTributario()), false);
+        txtCodigoCiiu.setText(datos.getCodigoCIIU());
+        txtEmailErrores.setText(datos.getEmail());
+        txtEmailEmisor.setText(datos.getEmailRemitente());
+        txtEmailDefecto.setText(datos.getEmailDefecto());
+        txtSitioWeb.setText(datos.getSitioWeb());
+        txtLogo.setText(datos.getImagenHeaderIzquierda());
+        txtIdentificadorPruebasDian.setText(datos.getIdentificadorPruebasDIAN());
+
+        idClienteEdicion = cliente.getIdCliente();
+        clienteCargado = cliente;
+        modalidadCargada = cliente.getModalidad();
+        txtIdentificacion.setEditable(!modalidadCargada.isFacturaElectronica());
+        dtFechaInicio.setEnabled(false);
+        titularPanelCliente("Modificando: " + cliente.getNombre() + " (facturación: " + modalidadCargada.getEtiqueta() + ")");
+        btnGuardarCliente.setText("MODIFICAR");
+        seleccionarModalidad(modalidadCargada);
+        txtRazonSocial.requestFocus();
+    }
+
+    private void seleccionarDepartamento(String departamento) {
+        if (departamento.equals(cmbDepartamento.getSelectedItem())) {
+            consultarMunicipios(departamento);
+        } else {
+            cmbDepartamento.setSelectedItem(departamento);
+        }
+    }
+
+    private static void seleccionarItem(javax.swing.JComboBox combo, String valor) {
+        for (int i = 0; i < combo.getItemCount(); i++) {
+            if (String.valueOf(combo.getItemAt(i)).equalsIgnoreCase(valor)) {
+                combo.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
+
+    private static void seleccionarItemPorCodigo(javax.swing.JComboBox combo, String parte, boolean alInicio) {
+        for (int i = 0; i < combo.getItemCount(); i++) {
+            String item = String.valueOf(combo.getItemAt(i));
+            if (alInicio ? item.startsWith(parte) : item.endsWith(parte)) {
+                combo.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         limpiar();
@@ -1899,10 +2229,6 @@ public class vistaMenu extends javax.swing.JFrame {
             return;
         }
 
-        if (modelo.isFacturaElectronica() && !facturacionElectronicaCargada && !registrarActivacionFacturacionElectronica()) {
-            return;
-        }
-
         int especiales = serviciosEspecialesActivos().size();
         int empresas = modelo.getNumeroEmpresas();
         alertas.alertSuccess("Cambios guardados con éxito. Cobro mensual adicional: " + especiales + " módulo(s)/acción(es) especial(es)"
@@ -1910,22 +2236,19 @@ public class vistaMenu extends javax.swing.JFrame {
         limpiar();
     }//GEN-LAST:event_btnGuardarPermisosActionPerformed
 
-    private boolean registrarActivacionFacturacionElectronica() {
-        String idCliente = txtCodigo.getText();
+    private void registrarActivacionFacturacionElectronica(String idCliente) {
         try {
             if (instancias.getSqlIngresos().tieneActivacionFacturacionElectronica(idCliente)) {
-                return true;
+                return;
             }
             if (!alertas.option("Se activa la facturación electrónica. ¿Registrar el cobro único de activación?"
                     + " (Responda NO si el cliente ya la había pagado)")) {
-                return true;
+                return;
             }
             instancias.getSqlIngresos().registrarActivacionFacturacionElectronica(idCliente);
-            return true;
         } catch (java.sql.SQLException | IllegalStateException ex) {
             Logger.getLogger(vistaMenu.class.getName()).log(Level.SEVERE, "Error al registrar la activación de facturación electrónica", ex);
-            alertas.alertFail("Los permisos se guardaron, pero no se pudo registrar el cobro de facturación electrónica: " + ex.getMessage());
-            return false;
+            alertas.alertFail("El cliente se guardó, pero no se pudo registrar el cobro de facturación electrónica: " + ex.getMessage());
         }
     }
 
@@ -1959,18 +2282,15 @@ public class vistaMenu extends javax.swing.JFrame {
         modelo.setTipoServicio("FACTURACION");
         modelo.setTipoPersona(cmbNaturaleza.getSelectedItem().toString());
         modelo.setTipoIdentificacion(cmbTipoIdentificacion.getSelectedItem().toString());
-        modelo.setIdentificacion(txtIdentificacion.getText());
-        modelo.setNombres(txtPrimerNombre.getText());
-        modelo.setSegundoNombre(txtSegundoNombre.getText());
-        modelo.setPrimerApellido(txtPrimerApellido.getText());
-        modelo.setSegundoApellido(txtSegundoApellido.getText());
-        modelo.setDireccion(txtDireccion.getText());
-        modelo.setTelefono(txtCelular.getText());
-        modelo.setEmail(txtEmailErrores.getText());
-        modelo.setEmailRemitente(txtEmailEmisor.getText());
-        modelo.setEmailDefecto(txtEmailDefecto.getText());
+        modelo.setIdentificacion(txtIdentificacion.getText().trim());
+        asignarNombre(modelo, nombreCompleto());
+        modelo.setDireccion(txtDireccion.getText().trim());
+        modelo.setTelefono(txtCelular.getText().trim());
+        modelo.setEmail(txtEmailErrores.getText().trim());
+        modelo.setEmailRemitente(txtEmailEmisor.getText().trim());
+        modelo.setEmailDefecto(txtEmailDefecto.getText().trim());
 
-        if (cmbCiudad.getSelectedIndex() > 0) {
+        if (cmbCiudad.getSelectedIndex() > 0 && cmbDepartamento.getSelectedItem() != null) {
             Object[][] datosDepartamentoYCiudad = instancias.getSql().obtenerCodigoLugar(cmbDepartamento.getSelectedItem().toString(), cmbCiudad.getSelectedItem().toString());
 
             String cdDaneCiudad = datosDepartamentoYCiudad[0][1].toString();
@@ -1982,9 +2302,9 @@ public class vistaMenu extends javax.swing.JFrame {
         }
 
         modelo.setTipoRegimen(cmbTipoRegimen.getSelectedItem().toString());
-        modelo.setSitioWeb(txtSitioWeb.getText());
-        modelo.setCodigoPostal(cmbCodigoPostal.getSelectedItem().toString());
-        modelo.setCodigoCIIU(txtCodigoCiiu.getText());
+        modelo.setSitioWeb(txtSitioWeb.getText().trim());
+        modelo.setCodigoPostal(cmbCodigoPostal.getSelectedItem() == null ? "" : cmbCodigoPostal.getSelectedItem().toString().trim());
+        modelo.setCodigoCIIU(txtCodigoCiiu.getText().trim());
         modelo.setCodigoObligaciones(cmbObligaciones.getSelectedItem().toString().split(" / ")[0]);
 
         String codigoTributario = cmbTributario.getSelectedItem().toString().split(" / ")[1];
@@ -1992,8 +2312,8 @@ public class vistaMenu extends javax.swing.JFrame {
             codigoTributario = "NO_APLICA";
         }
         modelo.setCodigoTributario(codigoTributario);
-        modelo.setImagenHeaderIzquierda(txtLogo.getText());
-        modelo.setIdentificadorPruebasDIAN(txtIdentificadorPruebasDian.getText());
+        modelo.setImagenHeaderIzquierda(txtLogo.getText().trim());
+        modelo.setIdentificadorPruebasDIAN(txtIdentificadorPruebasDian.getText().trim());
         return modelo;
     }
 
@@ -2045,7 +2365,7 @@ public class vistaMenu extends javax.swing.JFrame {
         modelo.setFacturaElectronica(moduloActivo(PERMISO_FACTURACION_ELECTRONICA));
         modelo.setInventarioBodegas(moduloActivo("INVENTARIO POR BODEGAS"));
         modelo.setProductosSerial(moduloActivo("PRODUCTOS DETALLADOS"));
-        modelo.setPruebasFacturacionElectronica(moduloActivo("PRUEBAS EN FACTURACION ELECTRONICA"));
+        modelo.setPruebasFacturacionElectronica(moduloActivo(PERMISO_PRUEBAS_FACTURACION));
         modelo.setMultiempresa(moduloActivo(PERMISO_MULTIEMPRESA));
         modelo.setNumeroEmpresas(modelo.isMultiempresa() ? enteroPermiso(PERMISO_EMPRESAS) : 0);
         return modelo;
@@ -2059,7 +2379,8 @@ public class vistaMenu extends javax.swing.JFrame {
         DefaultTableModel modelo = new DefaultTableModel(new String[]{"Descripción", "Opción"}, 0) {
             @Override
             public boolean isCellEditable(int fila, int columna) {
-                return columna == 1 && !esGrupoPermiso(getValueAt(fila, 0));
+                Object etiqueta = getValueAt(fila, 0);
+                return columna == 1 && !esGrupoPermiso(etiqueta) && !PERMISOS_SOLO_LECTURA.contains(normalizarPermiso(String.valueOf(etiqueta)));
             }
         };
         for (String[] fila : FILAS_PERMISOS) {
@@ -2220,10 +2541,9 @@ public class vistaMenu extends javax.swing.JFrame {
         cargarModulo("OFTALMOLOGIA", modelo.isOftalmologia());
         cargarModulo("FACTURACION LOTE", modelo.isFacturacionLote());
         cargarModulo(PERMISO_FACTURACION_ELECTRONICA, modelo.isFacturaElectronica());
-        facturacionElectronicaCargada = modelo.isFacturaElectronica();
         cargarModulo("INVENTARIO POR BODEGAS", modelo.isInventarioBodegas());
         cargarModulo("PRODUCTOS DETALLADOS", modelo.isProductosSerial());
-        cargarModulo("PRUEBAS EN FACTURACION ELECTRONICA", modelo.isPruebasFacturacionElectronica());
+        cargarModulo(PERMISO_PRUEBAS_FACTURACION, modelo.isPruebasFacturacionElectronica());
         cargarModulo(PERMISO_MULTIEMPRESA, modelo.isMultiempresa());
         asignarPermiso(PERMISO_EMPRESAS, String.valueOf(modelo.getNumeroEmpresas()));
         serviciosEspecialesCargados.clear();
@@ -2295,21 +2615,19 @@ public class vistaMenu extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnBusProd;
-    private javax.swing.JButton btnGuardarCliente;
-    private javax.swing.JButton btnGuardarPermisos;
-    private javax.swing.JButton btnLimpiar;
-    private javax.swing.JButton btnLimpiarClientes;
-    private javax.swing.JCheckBox chkClienteFacturacionElectronica;
-    private javax.swing.JCheckBox chkGenerarRegistroPruebas;
-    private javax.swing.JComboBox cmbCiudad;
-    private javax.swing.JComboBox cmbCodigoPostal;
-    private javax.swing.JComboBox cmbDepartamento;
-    private javax.swing.JComboBox cmbNaturaleza;
-    private javax.swing.JComboBox cmbObligaciones;
-    private javax.swing.JComboBox cmbTipoIdentificacion;
-    private javax.swing.JComboBox cmbTipoRegimen;
-    private javax.swing.JComboBox cmbTributario;
+    private Vistas.Estilos.Componentes.BotonAccion btnBusProd;
+    private Vistas.Estilos.Componentes.BotonAccion btnGuardarCliente;
+    private Vistas.Estilos.Componentes.BotonAccion btnGuardarPermisos;
+    private Vistas.Estilos.Componentes.BotonAccion btnLimpiar;
+    private Vistas.Estilos.Componentes.BotonAccion btnLimpiarClientes;
+    private Vistas.Estilos.Componentes.CampoLista cmbCiudad;
+    private Vistas.Estilos.Componentes.CampoLista cmbCodigoPostal;
+    private Vistas.Estilos.Componentes.CampoLista cmbDepartamento;
+    private Vistas.Estilos.Componentes.CampoLista cmbNaturaleza;
+    private Vistas.Estilos.Componentes.CampoLista cmbObligaciones;
+    private Vistas.Estilos.Componentes.CampoLista cmbTipoIdentificacion;
+    private Vistas.Estilos.Componentes.CampoLista cmbTipoRegimen;
+    private Vistas.Estilos.Componentes.CampoLista cmbTributario;
     private datechooser.beans.DateChooserCombo dtFechaInicio;
     private javax.swing.ButtonGroup grpAgenda;
     private javax.swing.ButtonGroup grpCongeladas;
@@ -2322,6 +2640,7 @@ public class vistaMenu extends javax.swing.JFrame {
     private javax.swing.ButtonGroup grpInvBodegas;
     private javax.swing.ButtonGroup grpLaboratorio;
     private javax.swing.ButtonGroup grpMedico;
+    private javax.swing.ButtonGroup grpModalidadFacturacion;
     private javax.swing.ButtonGroup grpOftalmologia;
     private javax.swing.ButtonGroup grpOrdenesServicio;
     private javax.swing.ButtonGroup grpPTM;
@@ -2336,85 +2655,87 @@ public class vistaMenu extends javax.swing.JFrame {
     private javax.swing.ButtonGroup grpTipoImpresion;
     private javax.swing.ButtonGroup grpTipoOrden;
     private javax.swing.ButtonGroup grpVeterinaria;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel1;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel10;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel16;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel18;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel19;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel2;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel22;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel23;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel3;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel5;
+    private Vistas.Estilos.Componentes.Etiqueta jLabel6;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
+    private Vistas.Estilos.Componentes.PanelTarjeta jPanel4;
+    private Vistas.Estilos.Componentes.PanelTarjeta jPanel5;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane16;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JLabel lbApellido;
-    private javax.swing.JLabel lbCiudad;
-    private javax.swing.JLabel lbDepartamento;
-    private javax.swing.JLabel lbDepartamento3;
-    private javax.swing.JLabel lbDepartamento5;
-    private javax.swing.JLabel lbDepartamento6;
-    private javax.swing.JLabel lbDepartamento7;
-    private javax.swing.JLabel lbDepartamento8;
-    private javax.swing.JLabel lbNit;
-    private javax.swing.JLabel lbNit9;
-    private javax.swing.JLabel lbPNombre;
-    private javax.swing.JLabel lbRazon;
-    private javax.swing.JLabel lbSNombre;
-    private javax.swing.JLabel lbSNombre1;
-    private javax.swing.JLabel lbSapellido;
-    private javax.swing.JLabel lbSapellido1;
-    private javax.swing.JLabel lbSapellido2;
-    private javax.swing.JLabel lbSapellido3;
-    private javax.swing.JLabel lbSapellido4;
-    private javax.swing.JLabel lbSapellido5;
-    private javax.swing.JLabel lbSapellido6;
-    private javax.swing.JLabel lbSapellido7;
-    private javax.swing.JLabel lbSapellido8;
-    private javax.swing.JLabel lbTipo;
+    private Vistas.Estilos.Componentes.Etiqueta lbCiudad;
+    private Vistas.Estilos.Componentes.Etiqueta lbDepartamento;
+    private Vistas.Estilos.Componentes.Etiqueta lbDepartamento3;
+    private Vistas.Estilos.Componentes.Etiqueta lbDepartamento5;
+    private Vistas.Estilos.Componentes.Etiqueta lbDepartamento6;
+    private Vistas.Estilos.Componentes.Etiqueta lbDepartamento7;
+    private Vistas.Estilos.Componentes.Etiqueta lbDepartamento8;
+    private Vistas.Estilos.Componentes.Etiqueta lbNit;
+    private Vistas.Estilos.Componentes.Etiqueta lbNit9;
+    private Vistas.Estilos.Componentes.Etiqueta lbRazon;
+    private Vistas.Estilos.Componentes.Etiqueta lbSNombre1;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido1;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido2;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido3;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido4;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido5;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido6;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido7;
+    private Vistas.Estilos.Componentes.Etiqueta lbSapellido8;
+    private Vistas.Estilos.Componentes.Etiqueta lbTipo;
+    private Vistas.Estilos.Componentes.Etiqueta lblLeyenda;
+    private Vistas.Estilos.Componentes.Etiqueta lblModalidad;
     private Vistas.Ingresos.PanelIngresos panelIngresos;
     private Vistas.Reportes.PanelReportes panelReportes;
     private Vistas.Tarifas.PanelTarifasPlanes panelTarifas;
     private Vistas.Paquetes.PanelVentaPaquetes panelVentaPaquetes;
+    private javax.swing.JPanel pnlAcciones;
     private javax.swing.JPanel pnlDatos;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlDatosBasicos;
+    private Vistas.Estilos.Componentes.PanelTarjeta pnlFacturacion;
     private javax.swing.JPanel pnlInformacionClientes;
+    private javax.swing.JPanel pnlModalidad;
     private javax.swing.JPanel pnlPermisos;
-    private javax.swing.JTable tblClientes;
-    private javax.swing.JTable tblModulos;
-    private javax.swing.JTable tblPagos;
-    private javax.swing.JTextField txtCelular;
-    private javax.swing.JTextField txtClienteId;
-    private javax.swing.JTextField txtClienteNit;
-    private javax.swing.JTextField txtClienteNombre;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtCodigoCiiu;
-    private javax.swing.JTextField txtDireccion;
-    private javax.swing.JTextField txtEmailDefecto;
-    private javax.swing.JTextField txtEmailEmisor;
-    private javax.swing.JTextField txtEmailErrores;
-    private javax.swing.JTextField txtFechaInicio;
-    private javax.swing.JTextField txtIdentificacion;
-    private javax.swing.JTextField txtIdentificadorPruebasDian;
-    private javax.swing.JTextField txtLogo;
-    private javax.swing.JTextField txtNit1;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtPagosNit;
-    private javax.swing.JTextField txtPagosNombre;
-    private javax.swing.JTextField txtPrimerApellido;
-    private javax.swing.JTextField txtPrimerNombre;
-    private javax.swing.JTextField txtRazonSocial;
-    private javax.swing.JTextField txtSegundoApellido;
-    private javax.swing.JTextField txtSegundoNombre;
-    private javax.swing.JTextField txtSitioWeb;
-    private javax.swing.JTextField txtTelefono;
+    private javax.swing.JRadioButton rdbProduccion;
+    private javax.swing.JRadioButton rdbPruebas;
+    private javax.swing.JRadioButton rdbSinFacturacion;
+    private javax.swing.JSeparator sepModalidad;
+    private Vistas.Estilos.Componentes.TablaEstilo tblClientes;
+    private Vistas.Estilos.Componentes.TablaEstilo tblModulos;
+    private Vistas.Estilos.Componentes.TablaEstilo tblPagos;
+    private Vistas.Estilos.Componentes.CampoTexto txtCelular;
+    private Vistas.Estilos.Componentes.CampoTexto txtClienteId;
+    private Vistas.Estilos.Componentes.CampoTexto txtClienteNit;
+    private Vistas.Estilos.Componentes.CampoTexto txtClienteNombre;
+    private Vistas.Estilos.Componentes.CampoTexto txtCodigo;
+    private Vistas.Estilos.Componentes.CampoTexto txtCodigoCiiu;
+    private Vistas.Estilos.Componentes.CampoTexto txtDireccion;
+    private Vistas.Estilos.Componentes.CampoTexto txtEmailDefecto;
+    private Vistas.Estilos.Componentes.CampoTexto txtEmailEmisor;
+    private Vistas.Estilos.Componentes.CampoTexto txtEmailErrores;
+    private Vistas.Estilos.Componentes.CampoTexto txtFechaInicio;
+    private Vistas.Estilos.Componentes.CampoTexto txtIdentificacion;
+    private Vistas.Estilos.Componentes.CampoTexto txtIdentificadorPruebasDian;
+    private Vistas.Estilos.Componentes.CampoTexto txtLogo;
+    private Vistas.Estilos.Componentes.CampoTexto txtNit1;
+    private Vistas.Estilos.Componentes.CampoTexto txtNombre;
+    private Vistas.Estilos.Componentes.CampoTexto txtPagosNit;
+    private Vistas.Estilos.Componentes.CampoTexto txtPagosNombre;
+    private Vistas.Estilos.Componentes.CampoTexto txtRazonSocial;
+    private Vistas.Estilos.Componentes.CampoTexto txtSitioWeb;
+    private Vistas.Estilos.Componentes.CampoTexto txtTelefono;
     // End of variables declaration//GEN-END:variables
 
 }
