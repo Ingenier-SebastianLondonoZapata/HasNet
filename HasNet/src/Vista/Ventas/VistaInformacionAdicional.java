@@ -71,6 +71,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         txtCheque.setText(this.simbolo + " 0");
         txtTarjetaDebito.setText(this.simbolo + " 0");
         txtTarjetaCredito.setText(this.simbolo + " 0");
+        txtTransferencia.setText(this.simbolo + " 0");
         txtTotalPropina.setText(this.simbolo + " 0");
         txtTotalGeneral.setText(this.simbolo + " 0");
 
@@ -309,6 +310,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             txtCheque.setText(cero);
             txtTarjetaDebito.setText(cero);
             txtTarjetaCredito.setText(cero);
+            txtTransferencia.setText(cero);
         }
 
         txtValor.setEnabled(habilitar);
@@ -316,6 +318,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         txtCheque.setEnabled(habilitar);
         txtTarjetaDebito.setEnabled(habilitar);
         txtTarjetaCredito.setEnabled(habilitar);
+        txtTransferencia.setEnabled(habilitar);
         btnPagarTodo.setEnabled(habilitar);
 
         calcularEfectivo();
@@ -327,6 +330,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             txtCheque.setBackground(gris);
             txtTarjetaDebito.setBackground(gris);
             txtTarjetaCredito.setBackground(gris);
+            txtTransferencia.setBackground(gris);
         }
     }
 
@@ -370,6 +374,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         txtTarjetaDebito = new Vista.Estilos.Componentes.CampoTexto();
         lbCheque8 = new Vista.Estilos.Componentes.Etiqueta();
         txtTarjetaCredito = new Vista.Estilos.Componentes.CampoTexto();
+        lbTransferencia = new Vista.Estilos.Componentes.Etiqueta();
+        txtTransferencia = new Vista.Estilos.Componentes.CampoTexto();
         jSeparator2 = new javax.swing.JSeparator();
         txtTotalDinero = new Vista.Estilos.Componentes.CampoTexto();
         lbCheque1 = new Vista.Estilos.Componentes.Etiqueta();
@@ -509,6 +515,22 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             }
         });
 
+        lbTransferencia.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        lbTransferencia.setText("Transferencia:");
+
+        txtTransferencia.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        txtTransferencia.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtTransferencia.setText("0");
+        txtTransferencia.setName("Transferencia"); // NOI18N
+        txtTransferencia.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtTransferenciaKeyTyped(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTransferenciaKeyReleased(evt);
+            }
+        });
+
         jSeparator2.setForeground(new java.awt.Color(221, 226, 232));
 
         txtTotalDinero.setEditable(false);
@@ -645,6 +667,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                             .addComponent(lbCheque2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbNC, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lbCheque8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lbTransferencia, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
                                 .addComponent(lbEtiqueta, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))
@@ -656,7 +679,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                             .addComponent(txtValor, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
                             .addComponent(txtEfectivo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtTarjetaDebito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtTarjetaCredito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(txtTarjetaCredito, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtTransferencia, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPagarTodo, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -688,6 +712,10 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbCheque8, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtTarjetaCredito, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(2, 2, 2)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
@@ -896,6 +924,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         instancias.setNcDevuelta(big.getMoneda(txtNC.getText()));
         instancias.setTarjetaDevuelta(big.getMoneda(txtTarjetaDebito.getText()));
         instancias.setTarjetaCredito(big.getMoneda(txtTarjetaCredito.getText()));
+        instancias.setTransferencia(big.getMoneda(txtTransferencia.getText()));
         instancias.setChequeDevuelta(big.getMoneda(txtCheque.getText()));
         registrarPropina(porcPropina);
 
@@ -989,6 +1018,25 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         metodos.soloNum(evt);
     }//GEN-LAST:event_txtTarjetaCreditoKeyTyped
 
+    private void txtTransferenciaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTransferenciaKeyReleased
+        if (txtTransferencia.getText().equals("") || txtTransferencia.getText().equals(this.simbolo) || txtTransferencia.getText().equals(this.simbolo + " ")) {
+            txtTransferencia.setText("0");
+        }
+
+        txtTransferencia.setText(big.setMoneda(big.getMoneda(txtTransferencia.getText())));
+
+        calcularEfectivo();
+
+        if (big.getMoneda(txtTotalDinero.getText()).compareTo(valorTotal.add(big.getMoneda(txtTotalPropina.getText()))) == 1) {
+            txtTransferencia.setText(big.setMoneda(big.getMoneda(txtTransferencia.getText().substring(0, txtTransferencia.getText().length() - 1))));
+        }
+        calcularEfectivo();
+    }//GEN-LAST:event_txtTransferenciaKeyReleased
+
+    private void txtTransferenciaKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTransferenciaKeyTyped
+        metodos.soloNum(evt);
+    }//GEN-LAST:event_txtTransferenciaKeyTyped
+
     private void txtPorcPropinaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPorcPropinaKeyReleased
         if (!esRestaurante()) {
             return;
@@ -1038,7 +1086,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
 
     private void btnPagarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarTodoActionPerformed
         BigDecimal otrosPagos = big.getMoneda(txtNC.getText()).add(big.getMoneda(txtCheque.getText()))
-                .add(big.getMoneda(txtTarjetaCredito.getText())).add(big.getMoneda(txtTarjetaDebito.getText()));
+                .add(big.getMoneda(txtTarjetaCredito.getText())).add(big.getMoneda(txtTarjetaDebito.getText()))
+                .add(big.getMoneda(txtTransferencia.getText()));
         BigDecimal pendiente = valorTotal.add(big.getMoneda(txtTotalPropina.getText())).subtract(otrosPagos).max(BigDecimal.ZERO);
         txtValor.setText(big.setMoneda(pendiente));
         calcularEfectivo();
@@ -1054,7 +1103,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         total = big.getMoneda(txtTotal.getText());
 
         otrosPagos = (big.getMoneda(txtNC.getText()).add(big.getMoneda(txtCheque.getText())))
-                .add(big.getMoneda(txtTarjetaCredito.getText())).add(big.getMoneda(txtTarjetaDebito.getText()));
+                .add(big.getMoneda(txtTarjetaCredito.getText())).add(big.getMoneda(txtTarjetaDebito.getText()))
+                .add(big.getMoneda(txtTransferencia.getText()));
 
         efectivo = total.subtract(otrosPagos);
         totalPago = otrosPagos.add(big.getMoneda(txtValor.getText()));
@@ -1084,7 +1134,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     private void marcarEstadoPago(boolean completo) {
         Color fondo = completo ? FONDO_PAGO_COMPLETO : FONDO_PAGO_INCOMPLETO;
         Color texto = completo ? TEXTO_PAGO_COMPLETO : TEXTO_PAGO_INCOMPLETO;
-        for (javax.swing.JTextField campo : new javax.swing.JTextField[]{txtValor, txtNC, txtCheque, txtTarjetaCredito, txtTarjetaDebito}) {
+        for (javax.swing.JTextField campo : new javax.swing.JTextField[]{txtValor, txtNC, txtCheque, txtTarjetaCredito, txtTarjetaDebito, txtTransferencia}) {
             campo.setBackground(fondo);
             campo.setForeground(texto);
         }
@@ -1136,6 +1186,8 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
     private Vista.Estilos.Componentes.CampoTexto txtPorcPropina;
     private Vista.Estilos.Componentes.CampoTexto txtTarjetaCredito;
     private Vista.Estilos.Componentes.CampoTexto txtTarjetaDebito;
+    private Vista.Estilos.Componentes.CampoTexto txtTransferencia;
+    private Vista.Estilos.Componentes.Etiqueta lbTransferencia;
     private Vista.Estilos.Componentes.CampoTexto txtTotal;
     private Vista.Estilos.Componentes.CampoTexto txtTotalDinero;
     private Vista.Estilos.Componentes.CampoTexto txtTotalGeneral;

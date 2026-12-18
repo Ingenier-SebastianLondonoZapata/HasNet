@@ -88,7 +88,18 @@ public final class CatalogoMigraciones {
                     "ALTER TABLE bdMaestra MODIFY COLUMN ciudadEmpresa VARCHAR(100) CHARACTER SET utf8 NULL DEFAULT 'MEDELLIN'",
                     "UPDATE bdMaestra SET ciudadEmpresa = 'MEDELLIN' WHERE ciudadEmpresa IS NULL OR TRIM(ciudadEmpresa) = ''"),
             new Migracion("2026.12.09-observaciones-egreso",
-                    "ALTER TABLE bdEgreso ADD COLUMN IF NOT EXISTS observaciones VARCHAR(300) CHARACTER SET utf8 NULL DEFAULT NULL AFTER tipo")
+                    "ALTER TABLE bdEgreso ADD COLUMN IF NOT EXISTS observaciones VARCHAR(300) CHARACTER SET utf8 NULL DEFAULT NULL AFTER tipo"),
+            new Migracion("2026.12.16-medio-pago-transferencia",
+                    "ALTER TABLE bdDocumentos ADD COLUMN IF NOT EXISTS transferenciaGeneral DECIMAL(18,3) NULL DEFAULT 0 AFTER targetaGeneral",
+                    "ALTER TABLE bdEgreso ADD COLUMN IF NOT EXISTS tarjetaCredito DECIMAL(18,2) NULL DEFAULT 0 AFTER banco",
+                    "ALTER TABLE bdEgreso ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,2) NULL DEFAULT 0 AFTER tarjetaCredito",
+                    "ALTER TABLE bdCuadre ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,2) NULL DEFAULT 0 AFTER tarjeta",
+                    "ALTER TABLE bdCuadre ADD COLUMN IF NOT EXISTS transferenciaSistema DECIMAL(18,2) NULL DEFAULT 0 AFTER tarjetaSistema",
+                    "ALTER TABLE bdCuadre ADD COLUMN IF NOT EXISTS contTransferencia INT(11) NULL DEFAULT 0 AFTER contTarjeta",
+                    "ALTER TABLE bdCuadre ADD COLUMN IF NOT EXISTS gastoEfectivo DECIMAL(18,2) NULL DEFAULT NULL AFTER gasto"),
+            new Migracion("2026.12.17-transferencia-abonos-pagos",
+                    "ALTER TABLE bdAbonos ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,3) NULL DEFAULT 0 AFTER targeta",
+                    "ALTER TABLE bdIngreso ADD COLUMN IF NOT EXISTS transferencia DECIMAL(18,3) NULL DEFAULT 0 AFTER tarjeta")
     ));
 
     public static final class Consultas {
@@ -96,6 +107,7 @@ public final class CatalogoMigraciones {
         public static final String EGRESOS = "SELECT c.egreso AS egreso, e.nit AS nit, e.razon AS razon, e.telefono AS telefono, "
                 + "e.direccion AS direccion, e.total AS total, e.subtotal AS subtotal, e.iva AS iva, e.impoconsumo AS impoconsumo, "
                 + "e.cred1 AS cred1, e.cred2 AS cred2, e.deb1 AS deb1, e.deb2 AS deb2, e.cheque AS cheque, e.banco AS banco, "
+                + "e.tarjetaCredito AS tarjetaCredito, e.transferencia AS transferencia, "
                 + "e.efectivo AS efectivo, e.fecha AS fecha, c.codigo AS codigo, c.descripcion AS descripcion, c.valor AS valor, "
                 + "ce.concepto AS concepto, c.codigoUsuario AS codigoUsuario, c.subtotal AS sub, c.iva AS ivaa, "
                 + "c.tipoImpuesto AS tipoImpuesto, c.factura AS factura, e.egreso AS egreso1, SUBSTR(e.egreso, 5) AS egreso2 "

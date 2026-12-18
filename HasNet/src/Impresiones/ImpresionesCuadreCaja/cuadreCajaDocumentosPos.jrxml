@@ -9,8 +9,8 @@ FROM (
     SELECT 1 AS grupo,
         CONVERT(d.factura USING utf8) AS documento,
         CONVERT(IFNULL(d.terminal, '') USING utf8) AS terminal,
-        CONVERT(CASE WHEN d.tipoDocumento = 'separe' THEN CONCAT_WS(' + ', IF(d.efectivoGeneral > 0, 'Efectivo', NULL), IF(d.targetaGeneral > 0, 'Tarjeta', NULL), IF(d.chequeGeneral > 0, 'Cheque', NULL), IF(d.ncGeneral > 0, 'Nota crédito', NULL))
-             WHEN d.credito = 0 THEN IFNULL(NULLIF(CONCAT_WS(' + ', IF(d.efectivoGeneral > 0, 'Efectivo', NULL), IF(d.targetaGeneral + IFNULL(d.tarjetaCredito, 0) > 0, 'Tarjeta', NULL), IF(d.chequeGeneral > 0, 'Cheque', NULL), IF(d.ncGeneral > 0, 'Nota crédito', NULL)), ''), 'Efectivo')
+        CONVERT(CASE WHEN d.tipoDocumento = 'separe' THEN CONCAT_WS(' + ', IF(d.efectivoGeneral > 0, 'Efectivo', NULL), IF(d.targetaGeneral > 0, 'Tarjeta', NULL), IF(d.chequeGeneral > 0, 'Cheque', NULL), IF(IFNULL(d.transferenciaGeneral, 0) > 0, 'Transferencia', NULL), IF(d.ncGeneral > 0, 'Nota crédito', NULL))
+             WHEN d.credito = 0 THEN IFNULL(NULLIF(CONCAT_WS(' + ', IF(d.efectivoGeneral > 0, 'Efectivo', NULL), IF(d.targetaGeneral + IFNULL(d.tarjetaCredito, 0) > 0, 'Tarjeta', NULL), IF(d.chequeGeneral > 0, 'Cheque', NULL), IF(IFNULL(d.transferenciaGeneral, 0) > 0, 'Transferencia', NULL), IF(d.ncGeneral > 0, 'Nota crédito', NULL)), ''), 'Efectivo')
              WHEN d.sisteCredito = 1 THEN 'Sistecrédito'
              ELSE 'Crédito' END USING utf8) AS formaPago,
         CAST(d.totalGeneral AS DECIMAL(18,2)) AS total,
@@ -19,7 +19,7 @@ FROM (
     WHERE d.red = $P{idCuadre} AND d.tipoDocumento IN ('facturacion', 'notaDebito', 'separe')
     UNION ALL
     SELECT 2, CONVERT(a.factura USING utf8), CONVERT(IFNULL(a.terminal, '') USING utf8),
-        CONVERT(CONCAT_WS(' + ', IF(a.efectivo > 0, 'Efectivo', NULL), IF(a.targeta > 0, 'Tarjeta', NULL), IF(a.cheque > 0, 'Cheque', NULL), IF(a.nc > 0, 'Nota crédito', NULL)) USING utf8),
+        CONVERT(CONCAT_WS(' + ', IF(a.efectivo > 0, 'Efectivo', NULL), IF(a.targeta > 0, 'Tarjeta', NULL), IF(a.cheque > 0, 'Cheque', NULL), IF(IFNULL(a.transferencia, 0) > 0, 'Transferencia', NULL), IF(a.nc > 0, 'Nota crédito', NULL)) USING utf8),
         CAST(a.total AS DECIMAL(18,2)), a.id
     FROM bdAbonos a
     WHERE a.red = $P{idCuadre}
@@ -31,7 +31,7 @@ FROM (
     WHERE n.cuadre = $P{idCuadre}
     UNION ALL
     SELECT 4, CONVERT(e.Id USING utf8), CONVERT(IFNULL(e.terminal, '') USING utf8),
-        CONVERT(CONCAT('Gasto: ', IFNULL(NULLIF(CONCAT_WS(' + ', IF(e.efectivo > 0, 'Efectivo', NULL), IF(e.banco > 0, 'Tarjeta', NULL), IF(e.cheque > 0, 'Cheque', NULL), IF(0 > 0, 'Nota crédito', NULL)), ''), 'Efectivo')) USING utf8),
+        CONVERT(CONCAT('Gasto: ', IFNULL(NULLIF(CONCAT_WS(' + ', IF(e.efectivo > 0, 'Efectivo', NULL), IF(e.banco + IFNULL(e.tarjetaCredito, 0) > 0, 'Tarjeta', NULL), IF(e.cheque > 0, 'Cheque', NULL), IF(IFNULL(e.transferencia, 0) > 0, 'Transferencia', NULL), IF(0 > 0, 'Nota crédito', NULL)), ''), 'Efectivo')) USING utf8),
         CAST(e.total AS DECIMAL(18,2)), 0
     FROM bdEgreso e
     WHERE e.cuadre = $P{idCuadre}

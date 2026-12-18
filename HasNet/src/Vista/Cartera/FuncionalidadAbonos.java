@@ -6,6 +6,7 @@ import Modelo.Cartera.MediosPagoAbono;
 import clases.Instancias;
 import clases.big;
 import clases.metodosGenerales;
+import clases.Ventas.ndGarantia;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -140,7 +141,10 @@ public class FuncionalidadAbonos {
             medios.getRteIca(), medios.getRteFuente(), medios.getDescuentoPago(), "", fecha, instancias.getTerminal(),
             0, "PENDIENTE", referencia, instancias.getResolucion(), "0", "", "", "", "", "", "", "", ""};
 
-        if (!instancias.getSql().agregarAbono(metodos.llenarAbonos(vector))) {
+        ndGarantia abonoCaja = metodos.llenarAbonos(vector);
+        abonoCaja.setTransferencia(String.valueOf(medios.getTransferencia()));
+
+        if (!instancias.getSql().agregarAbono(abonoCaja)) {
             ControladorAlertas.alertFail("Hubo un problema al guardar el abono en caja");
             return false;
         }

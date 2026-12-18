@@ -113,6 +113,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
     int ultFila;
 
     private boolean plu = false, saltarPasos = false, cancelarCompra = false, preguntaLimpiar = true;
+    private Vista.Tesoreria.VistaMediosPagoGasto mediosPagoGasto;
 
     DecimalFormat df = new DecimalFormat("#.00");
     Icon icono = null;
@@ -1414,6 +1415,16 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
             contado = true;
         }
 
+        mediosPagoGasto = null;
+        if (!saltarPasos && contado && tipoProceso.equals(TipoDocumento.COMPRA.getValor()) && !tipoEgresoSeleccionado().equals("")) {
+            Vista.Tesoreria.VistaMediosPagoGasto dialogoMedios = new Vista.Tesoreria.VistaMediosPagoGasto(null, true, big.getMoneda(txtTotal.getText()));
+            dialogoMedios.setVisible(true);
+            if (!dialogoMedios.isAceptado()) {
+                return;
+            }
+            mediosPagoGasto = dialogoMedios;
+        }
+
         String ingreso = "";
         if (tipoProceso.equals(TipoDocumento.COMPRA.getValor())) {
             String consecutivoResolucion = obtenerConsecutivoResolucion();
@@ -1461,9 +1472,13 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
                 instancias.getGastos().setSaltarPasos(true);
                 if (!tipo.equals("")) {
                     BigDecimal subtotal = big.getMoneda(txtTotal.getText()).subtract(big.getMoneda(txtTotalIva.getText()));
+                    BigDecimal tarjetaDebito = mediosPagoGasto == null ? BigDecimal.ZERO : mediosPagoGasto.getTarjetaDebito();
+                    BigDecimal tarjetaCredito = mediosPagoGasto == null ? BigDecimal.ZERO : mediosPagoGasto.getTarjetaCredito();
+                    BigDecimal transferencia = mediosPagoGasto == null ? BigDecimal.ZERO : mediosPagoGasto.getTransferencia();
+                    BigDecimal cheque = mediosPagoGasto == null ? BigDecimal.ZERO : mediosPagoGasto.getCheque();
                     instancias.getGastos().cargarEgreso(txtNit.getText(), big.getMoneda(txtTotal.getText()), txtNumero.getText(),
                             "PAGOS PROVEEDORES", "CANCELACION FACTURA", tipo, ingreso, big.getMoneda(txtTotalIva.getText()), subtotal,
-                            BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, "registrandoCompra");
+                            BigDecimal.ZERO, tarjetaDebito, tarjetaCredito, transferencia, cheque, BigDecimal.ZERO, BigDecimal.ZERO, "registrandoCompra");
                 }
             }
         }
@@ -3556,7 +3571,7 @@ public class VistaIngreso extends javax.swing.JPanel implements ReceptorDetallad
 
         if ((txtDiasPlazo.getText().equals("") || txtDiasPlazo.getText().equals("0"))) {
             modeloDocumentoSoporte.setFormaPago("CONTADO");
-            modeloDocumentoSoporte.setMedioPago("EFECTIVO");
+            modeloDocumentoSoporte.setMedioPago(mediosPagoGasto == null ? "EFECTIVO" : mediosPagoGasto.getMedioPrincipal());
         } else {
             modeloDocumentoSoporte.setFormaPago("CREDITO");
             modeloDocumentoSoporte.setMedioPago("EFECTIVO");

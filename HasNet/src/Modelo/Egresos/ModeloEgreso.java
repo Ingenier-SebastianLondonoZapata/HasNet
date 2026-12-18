@@ -6,7 +6,7 @@ public class ModeloEgreso {
 
     private String id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento, usuario, terminal, estado, tipo, tipoComprobante;
     private String ingresoAsociado, egreso, observaciones;
-    private BigDecimal total, cheque, banco, efectivo, subtotal, iva, impoconsumo;
+    private BigDecimal total, cheque, banco, tarjetaCredito, transferencia, efectivo, subtotal, iva, impoconsumo;
 
     public String getTipoComprobante() {
         return tipoComprobante;
@@ -190,6 +190,22 @@ public class ModeloEgreso {
 
     public void setCheque(BigDecimal cheque) {
         this.cheque = cheque;
+    }
+
+    public BigDecimal getTarjetaCredito() {
+        return tarjetaCredito;
+    }
+
+    public void setTarjetaCredito(BigDecimal tarjetaCredito) {
+        this.tarjetaCredito = tarjetaCredito;
+    }
+
+    public BigDecimal getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(BigDecimal transferencia) {
+        this.transferencia = transferencia;
     }
 
     public BigDecimal getBanco() {

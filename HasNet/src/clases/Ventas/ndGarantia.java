@@ -7,6 +7,15 @@ public class ndGarantia {
     private String id, cliente, vendedor, red, fechaFactura, fechaVencimiento, comprobante, cotizacion, anula, cxc, usuario,
             observaciones, fechaAlerta, terminal, estado, factura, resolucion, tipoComprobante;
     private String copago, placa, garantia, diasGarantia, rango, terminos, conseMesa, notaAnulacion;
+    private String transferencia = "0";
+
+    public String getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(String transferencia) {
+        this.transferencia = transferencia;
+    }
 
     public String getTipoComprobante() {
         return tipoComprobante;

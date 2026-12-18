@@ -3,6 +3,7 @@ package Procesos.Facturacion.Servicio;
 import Enums.TipoDocumento;
 import Modelo.FacturacionMasiva.DocumentoSeleccionado;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
+import Utilidades.Constantes;
 import clases.Instancias;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -19,7 +20,7 @@ public class ServicioFacturacionMasiva {
     }
 
     public void procesarIndividual(List<DocumentoSeleccionado> documentos, String tipoCombo,
-            int indexComprobante, boolean imprimir) {
+            int indexComprobante, String vendedor, boolean imprimir) {
 
         String tipoDocumento = obtenerDocumentoPorTipo(tipoCombo);
         if (tipoDocumento == null) {
@@ -28,11 +29,12 @@ public class ServicioFacturacionMasiva {
         }
 
         List<String> errores = new ArrayList<>();
+        documentos = excluirClientePorDefecto(documentos, indexComprobante, errores);
         int exitosos = 0;
 
         for (DocumentoSeleccionado doc : documentos) {
             ResultadoFacturacion resultado = servicioDocumentos.facturar(tipoDocumento, doc.getIdDocumento(),
-                    indexComprobante, imprimir);
+                    indexComprobante, vendedor, imprimir);
             errores.addAll(resultado.getErrores());
             if (resultado.isFacturaGenerada()) {
                 exitosos++;
@@ -43,7 +45,7 @@ public class ServicioFacturacionMasiva {
     }
 
     public void procesarUnificado(List<DocumentoSeleccionado> documentos, String tipoCombo,
-            int indexComprobante, boolean imprimir) {
+            int indexComprobante, String vendedor, boolean imprimir) {
 
         String tipoDocumento = obtenerDocumentoPorTipo(tipoCombo);
         if (tipoDocumento == null) {
@@ -52,6 +54,7 @@ public class ServicioFacturacionMasiva {
         }
 
         List<String> errores = new ArrayList<>();
+        documentos = excluirClientePorDefecto(documentos, indexComprobante, errores);
         int exitosos = 0;
 
         for (List<DocumentoSeleccionado> grupo : agruparPorCliente(documentos).values()) {
@@ -61,7 +64,7 @@ public class ServicioFacturacionMasiva {
             }
 
             ResultadoFacturacion resultado = servicioDocumentos.facturarUnificado(tipoDocumento, ids,
-                    indexComprobante, imprimir);
+                    indexComprobante, vendedor, imprimir);
             errores.addAll(resultado.getErrores());
             if (resultado.isFacturaGenerada()) {
                 exitosos++;
@@ -69,6 +72,23 @@ public class ServicioFacturacionMasiva {
         }
 
         mostrarResumen(exitosos, errores);
+    }
+
+    private List<DocumentoSeleccionado> excluirClientePorDefecto(List<DocumentoSeleccionado> documentos,
+            int indexComprobante, List<String> errores) {
+        if (!servicioDocumentos.esComprobanteElectronico(indexComprobante)) {
+            return documentos;
+        }
+        List<DocumentoSeleccionado> validos = new ArrayList<>();
+        for (DocumentoSeleccionado doc : documentos) {
+            if (ServicioFacturacionDocumentos.esClientePorDefecto(doc.getNitCliente())) {
+                errores.add(doc.getIdDocumento() + ": no se facturó porque tiene el cliente por defecto ("
+                        + Constantes.CLIENTE_POR_DEFECTO + "); la facturación electrónica requiere un cliente válido.");
+            } else {
+                validos.add(doc);
+            }
+        }
+        return validos;
     }
 
     private Map<String, List<DocumentoSeleccionado>> agruparPorCliente(List<DocumentoSeleccionado> documentos) {
@@ -83,7 +103,7 @@ public class ServicioFacturacionMasiva {
         return grupos;
     }
 
-    private String obtenerDocumentoPorTipo(String tipoCombo) {
+    public static String obtenerDocumentoPorTipo(String tipoCombo) {
         switch (tipoCombo) {
             case "PEDIDOS":
                 return TipoDocumento.PEDIDO.getValor();

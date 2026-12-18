@@ -2,6 +2,7 @@ package Dao.Documentos;
 
 import Modelo.Reportes.CondicionSql;
 import Modelo.Reportes.SeleccionReporte;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -42,8 +43,14 @@ public final class ConsultaReporteDocumentos {
 
     private static final String ETIQUETA_FORMA_PAGO = "CASE WHEN d.sisteCredito = 1 THEN 'SISTECRÉDITO' WHEN d.credito = 1 THEN 'CRÉDITO' ELSE 'CONTADO' END";
 
-    private static final String ETIQUETA_ESTADO = "CASE WHEN d.anulada = 1 THEN 'ANULADA' WHEN d.tipoDocumento IN ('cotizacion', 'orden') "
-            + "THEN UPPER(COALESCE(NULLIF(TRIM(d.estadoGeneral), ''), 'PENDIENTE')) ELSE 'VIGENTE' END";
+    public static final String ESTADO_PENDIENTE = "PENDIENTE";
+    public static final String ESTADO_REALIZADO = "REALIZADO";
+
+    private static final List<String> ESTADOS_REALIZADO = Arrays.asList(ESTADO_REALIZADO, "FACTURADA");
+
+    private static final String ETIQUETA_ESTADO = "CASE WHEN d.anulada = 1 THEN 'ANULADA' WHEN d.tipoDocumento IN ('facturacion', 'notaDebito') "
+            + "THEN 'VIGENTE' WHEN UPPER(TRIM(d.estadoGeneral)) IN ('REALIZADO', 'FACTURADA') THEN 'REALIZADO' "
+            + "ELSE UPPER(COALESCE(NULLIF(TRIM(d.estadoGeneral), ''), 'PENDIENTE')) END";
 
     private static final String NOMBRE_VENDEDOR = "CASE WHEN d.vendedor LIKE 'Seleccione%' THEN '' ELSE d.vendedor END";
 
@@ -87,7 +94,7 @@ public final class ConsultaReporteDocumentos {
         return "SELECT d.idDocumento AS ordenId, d.factura AS factura, " + ETIQUETA_TIPO + " AS tipo, d.fechaFactura AS fechaFactura, "
                 + "CAST(d.horaFactura AS CHAR) AS hora, COALESCE(t.id, d.cliente) AS nit, t.nombre AS nombre, " + NOMBRE_VENDEDOR + " AS vendedor, "
                 + ETIQUETA_FORMA_PAGO + " AS formaPago, " + ETIQUETA_ESTADO + " AS estado, d.placa AS placa, d.observacion AS observacion, "
-                + "COALESCE(p.Codigo, dd.producto) AS codigo, dd.descripcion AS descripcion, dd.detalle AS detalle, COALESCE(dd.cant2, 0) AS cantidad, "
+                + "COALESCE(p.Codigo, dd.producto) AS codigo, dd.descripcion AS descripcion, dd.detalle AS detalle, COALESCE(dd.cantidad, 0) AS cantidad, "
                 + "COALESCE(dd.lista, 0) AS precio, COALESCE(dd.subtotal, 0) AS subtotal, COALESCE(dd.descuento, 0) AS descuento, "
                 + "COALESCE(dd.porcIva, 0) AS porcIva, COALESCE(dd.iva, 0) AS iva, COALESCE(dd.impoconsumo, 0) AS impoconsumo, "
                 + "COALESCE(dd.total, 0) AS total, COALESCE(dd.utilidad, 0) AS utilidad "
@@ -104,7 +111,7 @@ public final class ConsultaReporteDocumentos {
                 .en("d.tipoDocumento", tipos)
                 .ySi(VIGENTES.equals(anulacion), "d.anulada = 0")
                 .ySi(ANULADAS.equals(anulacion), "d.anulada = 1")
-                .en("d.estadoGeneral", seleccion.valores(ESTADO))
+                .en("d.estadoGeneral", estadosGuardados(seleccion.valores(ESTADO)))
                 .alguno(seleccion.valores(FORMA_PAGO), ConsultaReporteDocumentos::condicionFormaPago)
                 .alguno(seleccion.valores(IMPUESTOS), ConsultaReporteDocumentos::condicionImpuestos)
                 .en("d.cliente", seleccion.valores(CLIENTE))
@@ -123,6 +130,18 @@ public final class ConsultaReporteDocumentos {
             condicion.y("d.horaFactura BETWEEN " + CondicionSql.texto(horas.get(0)) + " AND " + CondicionSql.texto(horas.get(1)));
         }
         return condicion;
+    }
+
+    private static List<String> estadosGuardados(List<String> estados) {
+        List<String> guardados = new ArrayList<>();
+        for (String estado : estados) {
+            if (ESTADO_REALIZADO.equals(estado)) {
+                guardados.addAll(ESTADOS_REALIZADO);
+            } else {
+                guardados.add(estado);
+            }
+        }
+        return guardados;
     }
 
     private static String condicionFormaPago(String forma) {

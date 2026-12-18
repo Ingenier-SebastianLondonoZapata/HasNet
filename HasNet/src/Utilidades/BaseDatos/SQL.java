@@ -792,7 +792,7 @@ public class SQL {
 
     public Object[][] getResumenCostos1(String fechaInicio, String fechaFin) {
         String colName[] = {"total"};
-        String sql = "SELECT SUM(dd.cantidad * CAST(u.nuevoPonderado AS DOUBLE)) AS total FROM" + ConsultaDocumentos.ORIGEN
+        String sql = "SELECT SUM(dd.cant2 * CAST(u.nuevoPonderado AS DOUBLE)) AS total FROM" + ConsultaDocumentos.ORIGEN
                 + "LEFT JOIN bdUltimoPonderado u ON dd.producto = u.producto WHERE " + ConsultaDocumentos.filtroTipos(DaoDocumentos.TIPOS_FACTURA)
                 + " AND d.fechaFactura >= ? AND d.fechaFactura <= ? AND d.anulada = 0";
         return consultarFilas(colName, sql, fechaInicio, fechaFin);
@@ -4775,8 +4775,8 @@ public class SQL {
         String instruccion_sql = "insert into bdAbonos(id, cliente, vendedor, red, fechaFactura, fechaVencimiento, "
                 + "comprobante, cotizacion, anula, anulada, credito, cxc, usuario, observacion, fechaAlerta, terminal, estado, factura, resolucion, placa, "
                 + "garantia, diasGarantia, rango, terminos, notaAnulacion, conseMesa, tipoComprobante, efectivo, nc, cheque, targeta, total, descuentos, iva, subtotal, rtIva, "
-                + "rtIca, rtFuente, otros, devuelta, copago)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                + "rtIca, rtFuente, otros, devuelta, copago, transferencia)"
+                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosAbonos(nodo), metodos.pasarValoresGarantia(nodo), instruccion_sql);
         return ok;
     }
@@ -4786,19 +4786,23 @@ public class SQL {
         String instruccion_sql = "select id, cliente, vendedor, red, fechaFactura, fechaVencimiento, efectivo, nc, cheque, targeta, comprobante, "
                 + "cotizacion, anula, anulada, credito, total, descuentos, iva, subtotal, cxc, usuario, rtIva, rtIca, rtFuente, otros, "
                 + "observacion,fechaAlerta,terminal,devuelta,estado,factura, resolucion,copago, placa, garantia, diasGarantia, rango, terminos, "
-                + "notaAnulacion, conseMesa, tipoComprobante from bdAbonos where id = '" + id + "' or factura = '" + id + "'; ";
+                + "notaAnulacion, conseMesa, tipoComprobante, transferencia from bdAbonos where id = '" + id + "' or factura = '" + id + "'; ";
 
         //columnas de la tabla que se
         String[] colName = {"id", "cliente", "vendedor", "red", "fechaFactura", "fechaVencimiento", "efectivo", "nc", "cheque",
             "targeta", "comprobante", "cotizacion", "anula", "anulada", "credito", "total", "descuentos", "iva", "subtotal", "cxc",
             "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "fechaAlerta", "terminal", "devuelta", "estado", "factura",
-            "resolucion", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "tipoComprobante"};
+            "resolucion", "copago", "placa", "garantia", "diasGarantia", "rango", "terminos", "notaAnulacion", "conseMesa", "tipoComprobante",
+            "transferencia"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true,
-            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
+            true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true};
         //se realiza la consulta
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
 
         ndGarantia nodo = metodos.llenarAbonos(data);
+        if (data != null && data.length > 41 && data[41] != null) {
+            nodo.setTransferencia(String.valueOf(data[41]));
+        }
 
         return nodo;
     }
@@ -4811,8 +4815,9 @@ public class SQL {
                 + "totalVenta, totalCredito, totalContado, ncRealizadas, efectivoSistema, chequeSistema, tarjetaSistema, ncSistema,"
                 + "contContado, contCredito, contNcRecibidas, contNcRealizadas, contEfectivo, contCheque, contTarjeta, contAbonos, "
                 + "totalAbonos, totalFactSepares, totalCuotaInicial, contCuotaInicial,contGastos, totalncReembolsadas, contNcReembolsadas,"
-                + "gastosManuales, abonosCartera, abonosSepare, ventasDomi, itemDomi, propinas, sisteCredito)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                + "gastosManuales, abonosCartera, abonosSepare, ventasDomi, itemDomi, propinas, sisteCredito, "
+                + "transferencia, transferenciaSistema, contTransferencia, gastoEfectivo)"
+                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosCaja(nodo), metodos.pasarValoresCaja(nodo), instruccion_sql);
         return ok;
     }
@@ -5144,8 +5149,8 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "insert into bdIngreso(id, proveedor, fechaFactura, fechaVencimiento,"
                 + "tipo, concepto, credito, cxp, usuario,terminal, observaciones, hora, estado, bodega, tipoComprobante, total, descuentos, iva, "
-                + "subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, rtIca, efectivo, cheque, tarjeta, descFinanciero, descProntoPago)"
-                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
+                + "subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, rtIca, efectivo, cheque, tarjeta, descFinanciero, descProntoPago, transferencia)"
+                + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);";
         ok = Agregar_Registro(metodos.pasarDatosIngreso(nodo), metodos.pasarValoresIngreso(nodo), instruccion_sql);
         return ok;
     }
@@ -5155,7 +5160,7 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "update bdIngreso set proveedor=?, fechaFactura=?, fechaVencimiento=?,"
                 + "tipo=?, concepto=?, credito=?, cxp=?, usuario=?,terminal=?, observaciones=?, hora=?, estado=?, bodega=?, tipoComprobante=?, total=?, descuentos=?, iva=?, "
-                + "subtotal=?, rtIva=?, rtFuente=?, porRtFuente=?, impoconsumo=?, rtIca=?, efectivo=?, cheque=?, tarjeta=?, descFinanciero=?, descProntoPago=? "
+                + "subtotal=?, rtIva=?, rtFuente=?, porRtFuente=?, impoconsumo=?, rtIca=?, efectivo=?, cheque=?, tarjeta=?, descFinanciero=?, descProntoPago=?, transferencia=? "
                 + "where Id='" + nodo.getId() + "' ;";
 
         ok = Actualizar_Registro(metodos.pasarDatosIngreso(nodo), metodos.pasarValoresIngreso(nodo), instruccion_sql);
@@ -5273,15 +5278,18 @@ public class SQL {
         boolean ok = false;
         String instruccion_sql = "select id, proveedor, fechaFactura, fechaVencimiento, total, descuentos, iva, subtotal, tipo, concepto, "
                 + "credito, cxp, usuario,terminal, rtIva, rtFuente, porRtFuente, observaciones, hora, impoconsumo, estado, rtIca, efectivo, "
-                + "cheque, tarjeta, descFinanciero, descProntoPago, bodega, tipoComprobante "
+                + "cheque, tarjeta, descFinanciero, descProntoPago, bodega, tipoComprobante, transferencia "
                 + " from bdIngreso where Id = '" + Id + "'; ";
         String[] colName = {"id", "proveedor", "fechaFactura", "fechaVencimiento", "total", "descuentos", "iva", "subtotal", "tipo", "concepto",
             "credito", "cxp", "usuario", "terminal", "rtIva", "rtFuente", "porRtFuente", "observaciones", "hora", "impoconsumo", "estado",
-            "rtIca", "efectivo", "cheque", "tarjeta", "descFinanciero", "descProntoPago", "bodega", "tipoComprobante"};
+            "rtIca", "efectivo", "cheque", "tarjeta", "descFinanciero", "descProntoPago", "bodega", "tipoComprobante", "transferencia"};
         boolean[] cadena = {true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, true,
-            true, true, true, true, true, true, true, true, true, true, true};
+            true, true, true, true, true, true, true, true, true, true, true, true};
         Object[] data = GetRegistro(colName, cadena, instruccion_sql);
         ndIngreso nodo = metodos.llenarIngreso(data);
+        if (data != null && data.length > 29 && data[29] != null) {
+            nodo.setTransferencia(String.valueOf(data[29]));
+        }
         return nodo;
     }
 

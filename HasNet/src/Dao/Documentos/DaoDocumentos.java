@@ -29,7 +29,7 @@ public class DaoDocumentos {
     private static final Logger LOGGER = Logger.getLogger(DaoDocumentos.class.getName());
 
     private static final String COLUMNAS_ENCABEZADO = "tipoDocumento, factura,cliente, vendedor, red, "
-            + "fechaFactura, horaFactura, fechaVencimiento, fechaAlerta, efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, "
+            + "fechaFactura, horaFactura, fechaVencimiento, fechaAlerta, efectivoGeneral, ncGeneral, chequeGeneral, targetaGeneral, transferenciaGeneral, "
             + "tarjetaCredito, totalGeneral, descuentoGeneral, ivaGeneral, subtotalGeneral, impoconsumoGeneral, totalPropina, porcPropina, "
             + "devuelta, rtIva, rtIca, rtFuente, otros, copago, comprobante, cotizacion, credito, cxc, usuario, observacion, terminal, "
             + "estadoGeneral, estado2, resolucion, anulada, anula, fechaAnulacion, cuadreAnulacion, usuarioAnula, notaAnulacion, placa, "
@@ -113,6 +113,7 @@ public class DaoDocumentos {
         d.setNotaCredito(decimal(rs, "ncGeneral"));
         d.setCheque(decimal(rs, "chequeGeneral"));
         d.setTarjetaDebito(decimal(rs, "targetaGeneral"));
+        d.setTransferencia(decimal(rs, "transferenciaGeneral"));
         d.setTotal(decimal(rs, "totalGeneral"));
         d.setDescuento(decimal(rs, "descuentoGeneral"));
         d.setIva(decimal(rs, "ivaGeneral"));
@@ -368,7 +369,7 @@ public class DaoDocumentos {
         return Arrays.<Object>asList(
                 d.getTipoDocumento().getValor(), d.getFactura(), d.getCliente(), d.getVendedor(), d.getRed(),
                 fecha(d.getFechaFactura()), hora(d.getHoraFactura()), fecha(d.getFechaVencimiento()), fecha(d.getFechaAlerta()),
-                d.getEfectivo(), d.getNotaCredito(), d.getCheque(), d.getTarjetaDebito(),
+                d.getEfectivo(), d.getNotaCredito(), d.getCheque(), d.getTarjetaDebito(), d.getTransferencia(),
                 factura != null ? factura.getTarjetaCredito() : BigDecimal.ZERO,
                 d.getTotal(), d.getDescuento(), d.getIva(), d.getSubtotal(), d.getImpoconsumo(),
                 factura != null ? factura.getTotalPropina() : BigDecimal.ZERO,

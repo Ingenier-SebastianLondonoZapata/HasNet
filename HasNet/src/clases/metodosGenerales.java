@@ -1657,6 +1657,10 @@ public class metodosGenerales {
         nodo.setItemDomi(String.valueOf(vector[47]));
         nodo.setTotalPropinas(String.valueOf(vector[48]));
         nodo.setSisteCredito(String.valueOf(vector[49]));
+        nodo.setTransferencia(String.valueOf(vector[50]));
+        nodo.setTransferenciaSistema(String.valueOf(vector[51]));
+        nodo.setContTransferencia((int) vector[52]);
+        nodo.setGastoEfectivo(String.valueOf(vector[53]));
         return nodo;
     }
 
@@ -1804,7 +1808,8 @@ public class metodosGenerales {
     public Object[] pasarValoresGarantia(ndGarantia nodo) {
 
         Object[] vector = {nodo.getEfectivo(), nodo.getNc(), nodo.getCheque(), nodo.getTargeta(), nodo.getTotal(), nodo.getDescuentos(),
-            nodo.getIva(), nodo.getSubtotal(), nodo.getRtIva(), nodo.getRtIca(), nodo.getRtFuente(), nodo.getOtros(), nodo.getDevuelta(), nodo.getCopago()};
+            nodo.getIva(), nodo.getSubtotal(), nodo.getRtIva(), nodo.getRtIca(), nodo.getRtFuente(), nodo.getOtros(), nodo.getDevuelta(), nodo.getCopago(),
+            nodo.getTransferencia()};
         return vector;
     }
 
@@ -1824,7 +1829,8 @@ public class metodosGenerales {
             nodo.getContEfectivo(), nodo.getContCheque(), nodo.getContTarjeta(), nodo.getContAbonos(), nodo.getTotalAbonos(),
             nodo.getTotalFactSepares(), nodo.getTotalCuotaInicial(), nodo.getContCuotaInicial(), nodo.getContGastos(), nodo.getNcReembolsadas(),
             nodo.getContNcReembolsadas(), nodo.getGastosManuales(), nodo.getAbonosCartera(), nodo.getAbonosSepare(), nodo.getVentasDomi(), nodo.getItemDomi(),
-            nodo.getTotalPropinas(), nodo.getSisteCredito()
+            nodo.getTotalPropinas(), nodo.getSisteCredito(), nodo.getTransferencia(), nodo.getTransferenciaSistema(),
+            nodo.getContTransferencia(), nodo.getGastoEfectivo()
         };
 
         return vector;
@@ -1917,7 +1923,7 @@ public class metodosGenerales {
     public Object[] pasarValoresIngreso(ndIngreso nodo) {
         Object[] vector = {nodo.getTotal(), nodo.getDescuentos(), nodo.getIva(), nodo.getSubtotal(), nodo.getRtIva(), nodo.getRtFuente(),
             nodo.getPorRtFuente(), nodo.getImpoconsumo(), nodo.getIca(), nodo.getEfectivo(), nodo.getCheque(), nodo.getTarjeta(),
-            nodo.getDescFinanciero(), nodo.getDescProntoPago()};
+            nodo.getDescFinanciero(), nodo.getDescProntoPago(), nodo.getTransferencia()};
         return vector;
     }
 

@@ -29,7 +29,7 @@
     IFNULL(e.iva, 0) + IFNULL(e.impoconsumo, 0) AS impuestos,
     e.efectivo AS efectivo,
     e.cheque AS cheque,
-    e.banco AS banco,
+    CAST(IFNULL(e.banco, 0) + IFNULL(e.tarjetaCredito, 0) + IFNULL(e.transferencia, 0) AS DECIMAL(18,2)) AS banco,
     COALESCE(ce.codigoUsuario, c.codigoUsuario) AS codigo,
     ce.concepto AS concepto,
     c.descripcion AS descripcion,
@@ -538,7 +538,7 @@ ORDER BY c.Id]]>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Banco]]></text>
+				<text><![CDATA[Tarjeta / Transferencia]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="5" y="44" width="119" height="14" forecolor="#2C3E50" uuid="c57e4534-5a08-459c-b2ea-2f68528651f5"/>

@@ -128,7 +128,7 @@ public final class ConsultaCartera {
                 + "cx.vencimiento AS vencimiento, d.terminal AS terminal, ab.id AS id, "
                 + proporcional("efectivo") + ", " + proporcional("cheque") + ", " + proporcional("nc") + ", "
                 + proporcional("rtIva") + ", " + proporcional("rtIca") + ", " + proporcional("rtFuente") + ", " + proporcional("descuentos") + ", "
-                + "ab.comprobante AS tipoFact, " + proporcional("targeta") + ", " + proporcional("otros") + " "
+                + "ab.comprobante AS tipoFact, " + proporcional("targeta") + ", " + proporcional("transferencia") + ", " + proporcional("otros") + " "
                 + "FROM bdDocumentos d INNER JOIN bdterceros t ON t.idSistema = d.cliente "
                 + "INNER JOIN bdcxc cx ON cx.factura2 = d.factura INNER JOIN bdabonos ab ON ab.factura = cx.recibo "
                 + "WHERE (" + condicionDocumento + ") AND cx.tipo = 'ABONO'";

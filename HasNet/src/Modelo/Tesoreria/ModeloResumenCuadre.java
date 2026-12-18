@@ -23,6 +23,7 @@ public class ModeloResumenCuadre {
     private BigDecimal efectivo = BigDecimal.ZERO;
     private BigDecimal cheque = BigDecimal.ZERO;
     private BigDecimal tarjeta = BigDecimal.ZERO;
+    private BigDecimal transferencia = BigDecimal.ZERO;
     private BigDecimal notasCreditoRecibidas = BigDecimal.ZERO;
     private BigDecimal propinas = BigDecimal.ZERO;
     private BigDecimal base = BigDecimal.ZERO;
@@ -31,6 +32,7 @@ public class ModeloResumenCuadre {
     private BigDecimal notasCreditoRealizadas = BigDecimal.ZERO;
     private BigDecimal notasCreditoReembolsadas = BigDecimal.ZERO;
     private BigDecimal gastosRegistrados = BigDecimal.ZERO;
+    private BigDecimal gastosEfectivo = BigDecimal.ZERO;
 
     private int contContado;
     private int contCredito;
@@ -38,6 +40,7 @@ public class ModeloResumenCuadre {
     private int contEfectivo;
     private int contCheque;
     private int contTarjeta;
+    private int contTransferencia;
     private int contNcRealizadas;
     private int contNcRecibidas;
     private int contNcReembolsadas;
@@ -165,6 +168,14 @@ public class ModeloResumenCuadre {
         this.tarjeta = tarjeta;
     }
 
+    public BigDecimal getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(BigDecimal transferencia) {
+        this.transferencia = transferencia;
+    }
+
     public BigDecimal getNotasCreditoRecibidas() {
         return notasCreditoRecibidas;
     }
@@ -225,17 +236,25 @@ public class ModeloResumenCuadre {
         this.gastosRegistrados = gastosRegistrados;
     }
 
+    public BigDecimal getGastosEfectivo() {
+        return gastosEfectivo;
+    }
+
+    public void setGastosEfectivo(BigDecimal gastosEfectivo) {
+        this.gastosEfectivo = gastosEfectivo;
+    }
+
     public BigDecimal getEfectivoEsperado() {
-        return efectivo.subtract(notasCreditoReembolsadas).subtract(gastosRegistrados);
+        return efectivo.subtract(notasCreditoReembolsadas).subtract(gastosEfectivo);
     }
 
     public BigDecimal getEfectivoEnCaja() {
-        return base.add(efectivo).add(propinas).subtract(gastosRegistrados)
+        return base.add(efectivo).add(propinas).subtract(gastosEfectivo)
                 .subtract(notasCreditoReembolsadas).subtract(recogidaPendiente);
     }
 
     public BigDecimal getTotalEsperado() {
-        return getEfectivoEnCaja().add(cheque).add(tarjeta).add(notasCreditoRecibidas);
+        return getEfectivoEnCaja().add(cheque).add(tarjeta).add(transferencia).add(notasCreditoRecibidas);
     }
 
     public int getContContado() {
@@ -284,6 +303,14 @@ public class ModeloResumenCuadre {
 
     public void setContTarjeta(int contTarjeta) {
         this.contTarjeta = contTarjeta;
+    }
+
+    public int getContTransferencia() {
+        return contTransferencia;
+    }
+
+    public void setContTransferencia(int contTransferencia) {
+        this.contTransferencia = contTransferencia;
     }
 
     public int getContNcRealizadas() {

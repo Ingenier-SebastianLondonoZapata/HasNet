@@ -36,18 +36,20 @@
     CAST(IFNULL(c.efectivoSistema, 0) AS DECIMAL(18,2)) AS efectivoSistema,
     CAST(IFNULL(c.chequeSistema, 0) AS DECIMAL(18,2)) AS chequeSistema,
     CAST(IFNULL(c.tarjetaSistema, 0) AS DECIMAL(18,2)) AS tarjetaSistema,
+    CAST(IFNULL(c.transferenciaSistema, 0) AS DECIMAL(18,2)) AS transferenciaSistema,
     CAST(IFNULL(c.ncSistema, 0) AS DECIMAL(18,2)) AS ncSistema,
     CAST(IFNULL(rt.sumaFuente, 0) AS DECIMAL(18,2)) AS retencionFuente,
     CAST(IFNULL(rt.sumaIva, 0) AS DECIMAL(18,2)) AS retencionIva,
     CAST(IFNULL(c.recogida, 0) AS DECIMAL(18,2)) AS recogida,
-    CAST(IFNULL(c.efectivoSistema, 0) + IFNULL(c.chequeSistema, 0) + IFNULL(c.tarjetaSistema, 0) + IFNULL(c.ncSistema, 0) AS DECIMAL(18,2)) AS totalMedios,
+    CAST(IFNULL(c.efectivoSistema, 0) + IFNULL(c.chequeSistema, 0) + IFNULL(c.tarjetaSistema, 0) + IFNULL(c.transferenciaSistema, 0) + IFNULL(c.ncSistema, 0) AS DECIMAL(18,2)) AS totalMedios,
     CAST(IFNULL(c.contEfectivo, 0) AS SIGNED) AS contEfectivo,
     CAST(IFNULL(c.contCheque, 0) AS SIGNED) AS contCheque,
     CAST(IFNULL(c.contTarjeta, 0) AS SIGNED) AS contTarjeta,
+    CAST(IFNULL(c.contTransferencia, 0) AS SIGNED) AS contTransferencia,
     CAST(IFNULL(c.contNcRecibidas, 0) AS SIGNED) AS contNcRecibidas,
     CAST(IFNULL(rt.contFuente, 0) AS SIGNED) AS contRetencionFuente,
     CAST(IFNULL(rt.contIva, 0) AS SIGNED) AS contRetencionIva,
-    CAST(IFNULL(c.contEfectivo, 0) + IFNULL(c.contCheque, 0) + IFNULL(c.contTarjeta, 0) + IFNULL(c.contNcRecibidas, 0) AS SIGNED) AS contMedios,
+    CAST(IFNULL(c.contEfectivo, 0) + IFNULL(c.contCheque, 0) + IFNULL(c.contTarjeta, 0) + IFNULL(c.contTransferencia, 0) + IFNULL(c.contNcRecibidas, 0) AS SIGNED) AS contMedios,
     CAST(IFNULL(c.totalAbonos, 0) AS DECIMAL(18,2)) AS totalAbonos,
     CAST(IFNULL(c.abonosCartera, 0) AS DECIMAL(18,2)) AS abonosCartera,
     CAST(IFNULL(c.abonosSepare, 0) AS DECIMAL(18,2)) AS abonosSepare,
@@ -105,6 +107,7 @@ WHERE c.Id = $P{idCuadre}]]>
 	<field name="contEfectivo" class="java.lang.Long"/>
 	<field name="contCheque" class="java.lang.Long"/>
 	<field name="contTarjeta" class="java.lang.Long"/>
+	<field name="contTransferencia" class="java.lang.Long"/>
 	<field name="contNcRecibidas" class="java.lang.Long"/>
 	<field name="contRetencionFuente" class="java.lang.Long"/>
 	<field name="contRetencionIva" class="java.lang.Long"/>
@@ -130,6 +133,7 @@ WHERE c.Id = $P{idCuadre}]]>
 	<field name="efectivoSistema" class="java.math.BigDecimal"/>
 	<field name="chequeSistema" class="java.math.BigDecimal"/>
 	<field name="tarjetaSistema" class="java.math.BigDecimal"/>
+	<field name="transferenciaSistema" class="java.math.BigDecimal"/>
 	<field name="ncSistema" class="java.math.BigDecimal"/>
 	<field name="retencionFuente" class="java.math.BigDecimal"/>
 	<field name="retencionIva" class="java.math.BigDecimal"/>
@@ -728,7 +732,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<text><![CDATA[Nota crédito]]></text>
+				<text><![CDATA[Transferencia]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="145" y="285" width="50" height="12" forecolor="#2C3E50"/>
@@ -736,7 +740,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{contNcRecibidas} == null ? "0" : String.valueOf($F{contNcRecibidas}))]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{contTransferencia} == null ? "0" : String.valueOf($F{contTransferencia}))]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="195" y="285" width="80" height="12" forecolor="#2C3E50"/>
@@ -744,7 +748,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ncSistema} == null ? java.math.BigDecimal.ZERO : $F{ncSistema})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{transferenciaSistema} == null ? java.math.BigDecimal.ZERO : $F{transferenciaSistema})]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement x="0" y="297" width="275" height="12" mode="Transparent"/>
@@ -756,7 +760,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<text><![CDATA[Retención en la fuente]]></text>
+				<text><![CDATA[Nota crédito]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="145" y="297" width="50" height="12" forecolor="#2C3E50"/>
@@ -764,7 +768,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{contRetencionFuente} == null ? "0" : String.valueOf($F{contRetencionFuente}))]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{contNcRecibidas} == null ? "0" : String.valueOf($F{contNcRecibidas}))]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="195" y="297" width="80" height="12" forecolor="#2C3E50"/>
@@ -772,7 +776,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{retencionFuente} == null ? java.math.BigDecimal.ZERO : $F{retencionFuente})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{ncSistema} == null ? java.math.BigDecimal.ZERO : $F{ncSistema})]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement x="0" y="309" width="275" height="12" mode="Transparent"/>
@@ -784,7 +788,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<text><![CDATA[Retención IVA]]></text>
+				<text><![CDATA[Retención en la fuente]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="145" y="309" width="50" height="12" forecolor="#2C3E50"/>
@@ -792,7 +796,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($F{contRetencionIva} == null ? "0" : String.valueOf($F{contRetencionIva}))]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{contRetencionFuente} == null ? "0" : String.valueOf($F{contRetencionFuente}))]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="195" y="309" width="80" height="12" forecolor="#2C3E50"/>
@@ -800,7 +804,7 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{retencionIva} == null ? java.math.BigDecimal.ZERO : $F{retencionIva})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{retencionFuente} == null ? java.math.BigDecimal.ZERO : $F{retencionFuente})]]></textFieldExpression>
 			</textField>
 			<rectangle>
 				<reportElement x="0" y="321" width="275" height="12" mode="Transparent"/>
@@ -812,10 +816,38 @@ WHERE c.Id = $P{idCuadre}]]>
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
 				</textElement>
+				<text><![CDATA[Retención IVA]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="145" y="321" width="50" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{contRetencionIva} == null ? "0" : String.valueOf($F{contRetencionIva}))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="195" y="321" width="80" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{retencionIva} == null ? java.math.BigDecimal.ZERO : $F{retencionIva})]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="333" width="275" height="12" mode="Transparent"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#B8C1CA"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="333" width="145" height="12" forecolor="#2C3E50"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="false"/>
+					<paragraph leftIndent="3" rightIndent="3"/>
+				</textElement>
 				<text><![CDATA[Recogida parcial]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="195" y="321" width="80" height="12" forecolor="#2C3E50"/>
+				<reportElement x="195" y="333" width="80" height="12" forecolor="#2C3E50"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="false"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
@@ -823,11 +855,11 @@ WHERE c.Id = $P{idCuadre}]]>
 				<textFieldExpression><![CDATA[new java.text.DecimalFormat($P{simbolo} + " #,##0." + $P{cadenaDecimales}).format($F{recogida} == null ? java.math.BigDecimal.ZERO : $F{recogida})]]></textFieldExpression>
 			</textField>
 			<rectangle>
-				<reportElement x="0" y="333" width="275" height="13" backcolor="#2C3E50"/>
+				<reportElement x="0" y="345" width="275" height="13" backcolor="#2C3E50"/>
 				<graphicElement><pen lineWidth="0.75" lineColor="#2C3E50"/></graphicElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="0" y="333" width="145" height="13" forecolor="#FFFFFF"/>
+				<reportElement x="0" y="345" width="145" height="13" forecolor="#FFFFFF"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
@@ -835,7 +867,7 @@ WHERE c.Id = $P{idCuadre}]]>
 				<text><![CDATA[TOTAL MEDIOS]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="145" y="333" width="50" height="13" forecolor="#FFFFFF"/>
+				<reportElement x="145" y="345" width="50" height="13" forecolor="#FFFFFF"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 					<paragraph leftIndent="3" rightIndent="3"/>
@@ -843,7 +875,7 @@ WHERE c.Id = $P{idCuadre}]]>
 				<textFieldExpression><![CDATA[($F{contMedios} == null ? "0" : String.valueOf($F{contMedios}))]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="195" y="333" width="80" height="13" forecolor="#FFFFFF"/>
+				<reportElement x="195" y="345" width="80" height="13" forecolor="#FFFFFF"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
 					<paragraph leftIndent="3" rightIndent="3"/>

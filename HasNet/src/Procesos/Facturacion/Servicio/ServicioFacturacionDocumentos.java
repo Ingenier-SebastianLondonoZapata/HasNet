@@ -55,7 +55,7 @@ public class ServicioFacturacionDocumentos {
         }
 
         String tipoResolucion = comprobantes.get(indexComprobante).getTipoResolucion();
-        if (Constantes.esFacturacionElectronica(tipoResolucion) && contieneClientePorDefecto(nitsClientes)) {
+        if (Constantes.esFacturacionElectronica(tipoResolucion) && !contieneClienteValido(nitsClientes)) {
             return "No es posible generar facturación electrónica con el cliente por defecto ("
                     + Constantes.CLIENTE_POR_DEFECTO + ").\n"
                     + "La facturación electrónica requiere un cliente válido.";
@@ -64,25 +64,51 @@ public class ServicioFacturacionDocumentos {
         return null;
     }
 
-    public ResultadoFacturacion facturar(String tipoDocumento, String idDocumento, int indexComprobante, boolean imprimir) {
+    public boolean esComprobanteElectronico(int indexComprobante) {
+        List<ModeloResolucion> comprobantes = obtenerComprobantes();
+        return indexComprobante >= 0 && indexComprobante < comprobantes.size()
+                && Constantes.esFacturacionElectronica(comprobantes.get(indexComprobante).getTipoResolucion());
+    }
+
+    public static boolean esClientePorDefecto(String nit) {
+        String nitCliente = nit != null ? nit.trim() : "";
+        String nitBase = nitCliente.contains("-") ? nitCliente.split("-")[0] : nitCliente;
+        return nitBase.isEmpty() || Constantes.CLIENTE_POR_DEFECTO.equals(nitBase);
+    }
+
+    public String obtenerVendedorDocumento(String tipoDocumento, String idDocumento) {
+        DocumentoMovimiento documento = daoFactura.cargarDocumentoConvertible(tipoDocumento, idDocumento);
+        if (documento == null || documento.isEmpty() || documento.getCabecera() == null) {
+            return "";
+        }
+        String vendedor = documento.getCabecera().getVendedor();
+        return vendedor == null ? "" : vendedor.trim();
+    }
+
+    public String[] obtenerVendedores(String tipoDocumento) {
+        VistaFactura vistaFactura = obtenerVistaFactura(tipoDocumento);
+        return vistaFactura != null ? vistaFactura.getOpcionesVendedor() : new String[0];
+    }
+
+    public ResultadoFacturacion facturar(String tipoDocumento, String idDocumento, int indexComprobante, String vendedor, boolean imprimir) {
         List<String> ids = new ArrayList<>();
         ids.add(idDocumento);
-        return facturarDocumentos(tipoDocumento, ids, indexComprobante, imprimir, true);
+        return facturarDocumentos(tipoDocumento, ids, indexComprobante, vendedor, imprimir, true);
     }
 
     public ResultadoFacturacion facturarUnificado(String tipoDocumento, List<String> idsDocumentos, int indexComprobante,
-            boolean imprimir) {
-        return facturarDocumentos(tipoDocumento, idsDocumentos, indexComprobante, imprimir, true);
+            String vendedor, boolean imprimir) {
+        return facturarDocumentos(tipoDocumento, idsDocumentos, indexComprobante, vendedor, imprimir, true);
     }
 
-    public ResultadoFacturacion facturarSepareQueSeSalda(String idSepare, int indexComprobante, boolean imprimir) {
+    public ResultadoFacturacion facturarSepareQueSeSalda(String idSepare, int indexComprobante, String vendedor, boolean imprimir) {
         List<String> ids = new ArrayList<>();
         ids.add(idSepare);
-        return facturarDocumentos(TipoDocumento.PLAN_SEPARE.getValor(), ids, indexComprobante, imprimir, false);
+        return facturarDocumentos(TipoDocumento.PLAN_SEPARE.getValor(), ids, indexComprobante, vendedor, imprimir, false);
     }
 
     private ResultadoFacturacion facturarDocumentos(String tipoDocumento, List<String> ids, int indexComprobante,
-            boolean imprimir, boolean exigirSaldado) {
+            String vendedor, boolean imprimir, boolean exigirSaldado) {
 
         VistaFactura vistaFactura = obtenerVistaFactura(tipoDocumento);
         if (vistaFactura == null) {
@@ -107,7 +133,7 @@ public class ServicioFacturacionDocumentos {
         }
 
         try {
-            boolean generada = ejecutar(vistaFactura, tipoDocumento, facturables, indexComprobante, imprimir, errores);
+            boolean generada = ejecutar(vistaFactura, tipoDocumento, facturables, indexComprobante, vendedor, imprimir, errores);
             return new ResultadoFacturacion(generada, errores);
         } catch (Exception e) {
             errores.add(facturables.get(0) + ": " + e.getMessage());
@@ -119,7 +145,7 @@ public class ServicioFacturacionDocumentos {
     }
 
     private boolean ejecutar(VistaFactura vistaFactura, String tipoDocumento, List<String> ids, int indexComprobante,
-            boolean imprimir, List<String> errores) {
+            String vendedor, boolean imprimir, List<String> errores) {
 
         String principal = ids.get(0);
         boolean unificado = ids.size() > 1;
@@ -150,6 +176,7 @@ public class ServicioFacturacionDocumentos {
         }
 
         vistaFactura.seleccionarComprobanteParaConversion(indexComprobante);
+        vistaFactura.asignarVendedorConversion(vendedor);
         vistaFactura.setSaltarPasosFactura(true);
 
         // En el modo unificado cada documento se marca al final, solo si la factura se genero.
@@ -215,11 +242,9 @@ public class ServicioFacturacionDocumentos {
         return null;
     }
 
-    private boolean contieneClientePorDefecto(List<String> nitsClientes) {
+    private boolean contieneClienteValido(List<String> nitsClientes) {
         for (String nit : nitsClientes) {
-            String nitCliente = nit != null ? nit : "";
-            String nitBase = nitCliente.contains("-") ? nitCliente.split("-")[0] : nitCliente;
-            if (Constantes.CLIENTE_POR_DEFECTO.equals(nitBase)) {
+            if (!esClientePorDefecto(nit)) {
                 return true;
             }
         }

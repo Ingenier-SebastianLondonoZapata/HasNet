@@ -5,6 +5,7 @@ import Modelo.Cartera.AbonoCuenta;
 import Modelo.Cartera.MediosPagoAbono;
 import clases.Instancias;
 import clases.metodosGenerales;
+import clases.productos.ndIngreso;
 import formularios.Tesoreria.dlgTipoEgreso;
 import java.math.BigDecimal;
 import java.util.List;
@@ -72,7 +73,8 @@ public class FuncionalidadPagos {
         if (!tipo.equals("")) {
             instancias.getGastos().cargarEgreso(tercero, total, documentos, CODIGO_EGRESO, concepto, tipo,
                     consecutivoEgreso, BigDecimal.ZERO, BigDecimal.ZERO, medios.getEfectivo(), medios.getTarjeta(),
-                    medios.getCheque(), BigDecimal.ZERO, BigDecimal.ZERO, "registrandoPago");
+                    BigDecimal.ZERO, medios.getTransferencia(), medios.getCheque(), BigDecimal.ZERO, BigDecimal.ZERO,
+                    "registrandoPago");
         }
     }
 
@@ -115,7 +117,10 @@ public class FuncionalidadPagos {
             BigDecimal.ZERO, "PENDIENTE", medios.getRteIca(), medios.getEfectivo(), medios.getCheque(),
             medios.getTarjeta(), medios.getDescuentoFinanciero(), medios.getDescuentoPago(), "", ""};
 
-        if (!instancias.getSql().agregarIngreso(metodos.llenarIngreso(vector))) {
+        ndIngreso ingresoPago = metodos.llenarIngreso(vector);
+        ingresoPago.setTransferencia(String.valueOf(medios.getTransferencia()));
+
+        if (!instancias.getSql().agregarIngreso(ingresoPago)) {
             ControladorAlertas.alertFail("Hubo un problema al guardar el ingreso del pago");
             return false;
         }

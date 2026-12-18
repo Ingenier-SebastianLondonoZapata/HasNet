@@ -311,7 +311,7 @@ public class ServicioImportacionInventarioInicial {
         }
 
         String lote = texto(hoja, fila, columnas, "Lote");
-        String temperatura = texto(hoja, fila, columnas, "Temperatura");
+        String temperatura = textoDecimal(hoja, fila, columnas, "Temperatura");
 
         String clave = linea.getProducto().getIdSistema() + "|" + lote + "|" + fechaVence + "|" + temperatura;
         if (!detallesVistos.add(clave)) {
@@ -385,6 +385,20 @@ public class ServicioImportacionInventarioInicial {
         Double valor = hoja.numero(indice, fila);
         if (valor != null) {
             return new BigDecimal(valor).toBigInteger().toString();
+        }
+
+        return hoja.contenido(indice, fila).trim();
+    }
+
+    private String textoDecimal(HojaExcel hoja, int fila, Map<String, Integer> columnas, String columna) {
+        Integer indice = columnas.get(normalizar(columna));
+        if (indice == null) {
+            return "";
+        }
+
+        Double valor = hoja.numero(indice, fila);
+        if (valor != null) {
+            return BigDecimal.valueOf(valor).stripTrailingZeros().toPlainString();
         }
 
         return hoja.contenido(indice, fila).trim();

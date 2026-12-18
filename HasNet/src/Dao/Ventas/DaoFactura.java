@@ -156,7 +156,8 @@ public class DaoFactura {
             linea.setDescripcion(reg[1].toString());
             linea.setPrecio(reg[2].toString());
             linea.setPlu(plu);
-            linea.setCantidad(plu == 1 ? toDouble(reg[3]) : toDouble(reg[11]));
+            linea.setCantidad(toDouble(reg[3]));
+            linea.setUnidades(toDouble(reg[11]));
             linea.setPorcDescuento(reg[5].toString());
             linea.setRango(reg[17] != null ? reg[17].toString() : "");
             lineas.add(linea);
@@ -173,7 +174,8 @@ public class DaoFactura {
             linea.setDescripcion(reg[1].toString());
             linea.setPrecio(reg[2].toString());
             linea.setPlu(plu);
-            linea.setCantidad(plu == 1 ? toDouble(reg[3]) : toDouble(reg[14]));
+            linea.setCantidad(toDouble(reg[3]));
+            linea.setUnidades(toDouble(reg[14]));
             linea.setPorcDescuento(reg[5].toString());
             linea.setDescuento(reg[6].toString());
             linea.setPreparacion(reg[12] != null ? reg[12].toString() : "");
@@ -193,7 +195,8 @@ public class DaoFactura {
             linea.setDescripcion(reg[1].toString());
             linea.setPrecio(reg[2].toString());
             linea.setPlu(plu);
-            linea.setCantidad(plu == 1 ? toDouble(reg[3]) : toDouble(reg[14]));
+            linea.setCantidad(toDouble(reg[3]));
+            linea.setUnidades(toDouble(reg[14]));
             linea.setPorcDescuento(reg[5].toString());
             linea.setDescuento(reg[6].toString());
             linea.setPreparacion(reg[12] != null ? reg[12].toString() : "");
@@ -230,7 +233,8 @@ public class DaoFactura {
             linea.setDescripcion(reg[1].toString());
             linea.setPrecio(reg[2].toString());
             linea.setPlu(plu);
-            linea.setCantidad(plu == 1 ? toDouble(reg[3]) : toDouble(reg[14]));
+            linea.setCantidad(toDouble(reg[3]));
+            linea.setUnidades(toDouble(reg[14]));
             linea.setPorcDescuento(reg[5].toString());
             linea.setDescuento(reg[6].toString());
             linea.setDetalle(reg[15] != null ? reg[15].toString() : "");
@@ -252,7 +256,8 @@ public class DaoFactura {
             linea.setDescripcion(reg[1].toString());
             linea.setPrecio(reg[2].toString());
             linea.setPlu(plu);
-            linea.setCantidad(plu == 1 ? toDouble(reg[3]) : toDouble(reg[14]));
+            linea.setCantidad(toDouble(reg[3]));
+            linea.setUnidades(toDouble(reg[14]));
             linea.setPorcDescuento(reg[5].toString());
             linea.setDescuento(reg[6].toString());
             linea.setPreparacion(reg[15] != null ? reg[15].toString() : "");
@@ -335,7 +340,8 @@ public class DaoFactura {
             linea.setDescripcion(reg[9].toString());
             linea.setPrecio(reg[10].toString());
             linea.setPlu(plu);
-            linea.setCantidad(plu == 1 ? toDouble(reg[11]) : toDouble(reg[12]));
+            linea.setCantidad(toDouble(reg[11]));
+            linea.setUnidades(toDouble(reg[12]));
             linea.setPorcDescuento(reg[13].toString());
             linea.setDescuento(reg[14].toString());
             linea.setPreparacion(reg[16] != null ? reg[16].toString() : "");

@@ -31,7 +31,7 @@ public class DaoCuadreCaja {
         String sql = "SELECT f.factura, f.efectivoGeneral, f.targetaGeneral, f.tarjetaCredito, "
                 + "f.chequeGeneral, f.ncGeneral, f.totalGeneral, "
                 + "(SELECT COALESCE(SUM(p.cuotaInicial), 0) FROM bdPrestamo p WHERE p.factura = f.factura), "
-                + "f.terminal, f.comprobante, f.credito, f.conseMesa, f.totalPropina, f.sisteCredito "
+                + "f.terminal, f.comprobante, f.credito, f.conseMesa, f.totalPropina, f.sisteCredito, f.transferenciaGeneral "
                 + "FROM bdDocumentos f "
                 + "LEFT JOIN bdDocumentos s ON s.tipoDocumento = 'separe' AND s.estado2 = f.factura "
                 + "WHERE f.tipoDocumento IN ('facturacion', 'notaDebito') AND f.estadoGeneral = 'PENDIENTE' "
@@ -57,6 +57,7 @@ public class DaoCuadreCaja {
             doc.setLugar(texto(fila[11]));
             doc.setPropina(numero(fila[12]));
             doc.setSisteCredito(verdadero(fila[13]));
+            doc.setTransferencia(numero(fila[14]));
             documentos.add(doc);
         }
         return documentos;
@@ -66,7 +67,7 @@ public class DaoCuadreCaja {
         List<Object> params = new ArrayList<>();
         params.add(fecha);
         String sql = "SELECT s.factura, s.efectivoGeneral, s.targetaGeneral, s.chequeGeneral, "
-                + "s.ncGeneral, s.totalGeneral, s.terminal, s.comprobante "
+                + "s.ncGeneral, s.totalGeneral, s.terminal, s.comprobante, s.transferenciaGeneral "
                 + "FROM bdDocumentos s WHERE s.tipoDocumento = 'separe' AND (s.red IS NULL OR s.red = '') "
                 + "AND s.anulada = 0 AND s.fechaFactura = ?"
                 + filtroUsuario("s.usuario", usuario, params)
@@ -84,6 +85,7 @@ public class DaoCuadreCaja {
             doc.setTotal(numero(fila[5]));
             doc.setTerminal(texto(fila[6]));
             doc.setComprobante(texto(fila[7]));
+            doc.setTransferencia(numero(fila[8]));
             documentos.add(doc);
         }
         return documentos;
@@ -92,7 +94,7 @@ public class DaoCuadreCaja {
     public List<ModeloDocumentoCuadre> obtenerAbonos(String fecha, String usuario) {
         List<Object> params = new ArrayList<>();
         params.add(fecha);
-        String sql = "SELECT a.factura, a.id, a.efectivo, a.targeta, a.cheque, a.nc, a.total, a.terminal, a.comprobante "
+        String sql = "SELECT a.factura, a.id, a.efectivo, a.targeta, a.cheque, a.nc, a.total, a.terminal, a.comprobante, a.transferencia "
                 + "FROM bdAbonos a WHERE a.estado = 'PENDIENTE' AND a.anulada = 0 AND a.fechaFactura = ?"
                 + filtroUsuario("a.usuario", usuario, params)
                 + " ORDER BY LENGTH(a.factura), a.factura";
@@ -109,6 +111,7 @@ public class DaoCuadreCaja {
             doc.setTotal(numero(fila[6]));
             doc.setTerminal(texto(fila[7]));
             doc.setComprobante(texto(fila[8]));
+            doc.setTransferencia(numero(fila[9]));
             documentos.add(doc);
         }
         return documentos;
@@ -140,7 +143,7 @@ public class DaoCuadreCaja {
     public List<ModeloDocumentoCuadre> obtenerEgresos(String fecha, String usuario) {
         List<Object> params = new ArrayList<>();
         params.add(fecha);
-        String sql = "SELECT e.Id, e.efectivo, e.banco, e.cheque, e.total, e.terminal "
+        String sql = "SELECT e.Id, e.efectivo, e.banco, e.cheque, e.total, e.terminal, e.tarjetaCredito, e.transferencia "
                 + "FROM bdEgreso e WHERE e.estado = 'PENDIENTE' AND e.anulada = 0 AND DATE(e.fecha) = ?"
                 + filtroUsuario("e.usuario", usuario, params)
                 + " ORDER BY LENGTH(e.Id), e.Id";
@@ -155,6 +158,8 @@ public class DaoCuadreCaja {
             doc.setCheque(numero(fila[3]));
             doc.setTotal(numero(fila[4]));
             doc.setTerminal(texto(fila[5]));
+            doc.setTarjetaCredito(numero(fila[6]));
+            doc.setTransferencia(numero(fila[7]));
             documentos.add(doc);
         }
         return documentos;

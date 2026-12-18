@@ -20,10 +20,10 @@
 	<field name="razon" class="java.lang.String"/>
 	<field name="tipo" class="java.lang.String"/>
 	<variable name="total_3" class="java.math.BigDecimal" calculation="Sum">
-		<variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
+		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
 	</variable>
 	<variable name="grupo_3" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum">
-		<variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
+		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
 	</variable>
 	<variable name="total_4" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{iva}]]></variableExpression>
@@ -32,10 +32,10 @@
 		<variableExpression><![CDATA[$F{iva}]]></variableExpression>
 	</variable>
 	<variable name="total_5" class="java.math.BigDecimal" calculation="Sum">
-		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
+		<variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
 	</variable>
 	<variable name="grupo_5" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum">
-		<variableExpression><![CDATA[$F{valor}]]></variableExpression>
+		<variableExpression><![CDATA[$F{subtotal}]]></variableExpression>
 	</variable>
 	<variable name="cantidadGrupos" class="java.lang.Integer" incrementType="Group" incrementGroup="grupo" calculation="Count">
 		<variableExpression><![CDATA[$F{Id}]]></variableExpression>
@@ -264,7 +264,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -292,7 +292,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + " #,##0." + $P{cadenaDecimales}]]></patternExpression>
 			</textField>
 		</band>

@@ -1038,7 +1038,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         } else {
             rdMediaCarta.setSelected(true);
         }
-        aplicarBloqueoImpresionPos(filaResolucionSeleccionada());
+        aplicarBloqueoImpresion(filaResolucionSeleccionada());
     }
 
     private int filaResolucionSeleccionada() {
@@ -1050,14 +1050,18 @@ public final class VistaFactura extends javax.swing.JPanel {
         return -1;
     }
 
-    private void aplicarBloqueoImpresionPos(int fila) {
-        boolean resolucionPos = !esNotaDebito() && fila >= 0 && fila < tblComprobantes.getRowCount()
-                && Constantes.FACTURACION_ELECTRONICA_POS.equals(tblComprobantes.getValueAt(fila, 7));
+    private void aplicarBloqueoImpresion(int fila) {
+        Object tipo = !esNotaDebito() && fila >= 0 && fila < tblComprobantes.getRowCount() ? tblComprobantes.getValueAt(fila, 7) : null;
+        boolean resolucionPos = Constantes.FACTURACION_ELECTRONICA_POS.equals(tipo);
+        boolean resolucionElectronica = Constantes.FACTURACION_ELECTRONICA.equals(tipo);
         if (resolucionPos) {
             rdPos.setSelected(true);
+        } else if (resolucionElectronica) {
+            rdCarta.setSelected(true);
         }
+        rdPos.setEnabled(!resolucionElectronica);
         rdCarta.setEnabled(!resolucionPos);
-        rdMediaCarta.setEnabled(!resolucionPos);
+        rdMediaCarta.setEnabled(!resolucionPos && !resolucionElectronica);
     }
 
     public int getCantidadProductos() {
@@ -3502,6 +3506,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         instancias.setTarjetaDevuelta(big.getBigDecimal("0"));
         instancias.setChequeDevuelta(big.getBigDecimal("0"));
         instancias.setTarjetaCredito(big.getBigDecimal("0"));
+        instancias.setTransferencia(big.getBigDecimal("0"));
         instancias.setPropina(big.getBigDecimal("0"));
         instancias.setPorcPropina("0");
     }
@@ -4292,7 +4297,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         BigDecimal reservada = BigDecimal.ZERO;
         for (LineaProducto linea : lineasOriginales) {
             if (idDetalle.equals(linea.getIdProd())) {
-                reservada = reservada.add(Utilidades.convertirBigDecimal(linea.getCantidad()));
+                reservada = reservada.add(Utilidades.convertirBigDecimal(linea.getUnidades()));
             }
         }
         return reservada;
@@ -4880,20 +4885,11 @@ public final class VistaFactura extends javax.swing.JPanel {
 
     public void actualizarResolucion(int fila) {
         if (tblComprobantes.getRowCount() == 0 || esNotaDebito()) {
-            aplicarBloqueoImpresionPos(-1);
+            aplicarBloqueoImpresion(-1);
             return;
         }
 
-        aplicarBloqueoImpresionPos(fila);
-        if (Constantes.FACTURACION_ELECTRONICA_POS.equals(tblComprobantes.getValueAt(fila, 7))) {
-            rdPos.setSelected(true);
-        } else if (Constantes.FACTURACION_ELECTRONICA.equals(tblComprobantes.getValueAt(fila, 7))) {
-            if (DatosMaestra.getTipoImpresionPredeterminado().equals("facturaCompleta")) {
-                rdCarta.setSelected(true);
-            } else {
-                rdMediaCarta.setSelected(true);
-            }
-        }
+        aplicarBloqueoImpresion(fila);
 
         String resolucion = "", numeracion = "";
 
@@ -5148,6 +5144,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         if (DatosMaestra.getSufijoReporteImpresion().equals("Pos")) {
             rdPos.setSelected(true);
         }
+        aplicarBloqueoImpresion(filaResolucionSeleccionada());
         llenarComboVendedor(esDomicilio() ? domiciliariosDisponibles : vendedoresDisponibles);
         actualizarBotonesMesa();
         mesaCongelada = true;
@@ -6680,6 +6677,32 @@ public final class VistaFactura extends javax.swing.JPanel {
         }
     }
 
+    public String[] getOpcionesVendedor() {
+        String[] opciones = new String[cmbVendedor.getItemCount()];
+        for (int i = 0; i < opciones.length; i++) {
+            Object item = cmbVendedor.getItemAt(i);
+            opciones[i] = item == null ? "" : item.toString();
+        }
+        return opciones;
+    }
+
+    public void asignarVendedorConversion(String vendedor) {
+        String nombre = vendedor == null ? "" : vendedor.trim();
+        if (!nombre.isEmpty()) {
+            for (int i = 0; i < cmbVendedor.getItemCount(); i++) {
+                Object item = cmbVendedor.getItemAt(i);
+                if (item != null && nombre.equalsIgnoreCase(item.toString().trim())) {
+                    cmbVendedor.setSelectedIndex(i);
+                    return;
+                }
+            }
+            return;
+        }
+        if (cmbVendedor.getItemCount() > 0 && SeleccionEmpleado.esMarcador(String.valueOf(cmbVendedor.getItemAt(0)))) {
+            cmbVendedor.setSelectedIndex(0);
+        }
+    }
+
     private void llenarComboVendedor(String[] nombres) {
         Object seleccionado = cmbVendedor.getSelectedItem();
         cmbVendedor.removeAllItems();
@@ -7849,6 +7872,11 @@ public final class VistaFactura extends javax.swing.JPanel {
                 informacionMetodosPagos[1] = "TARJETA_DEBITO";
                 informacionMetodosPagos[2] = fechaVencimiento + " " + minutosFactura + ":" + segundosFactura + ":00";
                 informacionMetodosPagos[3] = instancias.getSql().getIDPago(numeroFactura, "TARJETA_DEBITO");
+            } else if (instancias.getTransferencia().compareTo(BigDecimal.ZERO) > 0 && instancias.getEfectivoDevuelta().compareTo(BigDecimal.ZERO) == 0) {
+                informacionMetodosPagos[0] = "CONTADO";
+                informacionMetodosPagos[1] = "TRANSFERENCIA_DEBITO";
+                informacionMetodosPagos[2] = fechaVencimiento + " " + minutosFactura + ":" + segundosFactura + ":00";
+                informacionMetodosPagos[3] = instancias.getSql().getIDPago(numeroFactura, "TRANSFERENCIA_DEBITO");
             }
         }
 
@@ -7974,7 +8002,7 @@ public final class VistaFactura extends javax.swing.JPanel {
             BigDecimal cantOriginal = BigDecimal.ZERO;
             for (LineaProducto linea : originales) {
                 if (fila.getIdProducto().equals(linea.getCodigo())) {
-                    cantOriginal = cantOriginal.add(Utilidades.convertirBigDecimal(linea.getCantidad()));
+                    cantOriginal = cantOriginal.add(Utilidades.convertirBigDecimal(linea.getUnidades()));
                 }
             }
             BigDecimal incremento = fila.getCantidad().subtract(cantOriginal);
@@ -7994,7 +8022,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         BigDecimal total = BigDecimal.ZERO;
         for (LineaProducto linea : lineasOriginales) {
             if (idProducto.equals(linea.getCodigo())) {
-                total = total.add(Utilidades.convertirBigDecimal(linea.getCantidad()));
+                total = total.add(Utilidades.convertirBigDecimal(linea.getUnidades()));
             }
         }
         return total;
@@ -8209,7 +8237,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         List<MovimientoInventario> movimientos = new ArrayList<>();
         for (LineaProducto linea : lineas) {
             ModeloProducto producto = daoProducto.obtenerDatosProducto(linea.getCodigo(), idBodega);
-            BigDecimal cantidad = Utilidades.convertirBigDecimal(linea.getCantidad());
+            BigDecimal cantidad = Utilidades.convertirBigDecimal(linea.getUnidades());
             movimientos.add(new MovimientoInventario(producto, cantidad, BigDecimal.ZERO, linea.getIdProd()));
             movimientos.addAll(servicioDiscosteo.explotarSiEsDiscosteo(producto, linea.getPreparacion(), idBodega, cantidad));
         }
@@ -8325,6 +8353,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         documento.setNotaCredito(instancias.getNcDevuelta());
         documento.setCheque(instancias.getChequeDevuelta());
         documento.setTarjetaDebito(instancias.getTarjetaDevuelta());
+        documento.setTransferencia(instancias.getTransferencia());
         documento.setTotal(big.getMoneda(txtTotal.getText().replace("Total: ", "")));
         documento.setDescuento(big.getMoneda(txtTotalDescuentos.getText()));
         documento.setIva(big.getMoneda(txtTotalIva.getText()));
@@ -8355,8 +8384,8 @@ public final class VistaFactura extends javax.swing.JPanel {
         detalle.setCodigoProducto(codigoProductoElectronico(fila));
         detalle.setDescripcion(valorTexto(tblProductos.getValueAt(fila, 1)));
         detalle.setPrecio(valorMoneda(tblProductos.getValueAt(fila, 2)));
-        detalle.setCantidad(valorNumerico(tblProductos.getValueAt(fila, 13)));
-        detalle.setCantidadUnidades(valorNumerico(tblProductos.getValueAt(fila, 3)));
+        detalle.setCantidad(valorNumerico(tblProductos.getValueAt(fila, 3)));
+        detalle.setCantidadUnidades(valorNumerico(tblProductos.getValueAt(fila, 13)));
         detalle.setPlu(valorEntero(tblProductos.getValueAt(fila, 12)));
         detalle.setDescuento(valorMoneda(tblProductos.getValueAt(fila, 6)));
         detalle.setPorcentajeDescuento(valorNumerico(tblProductos.getValueAt(fila, 5)).setScale(2, RoundingMode.HALF_DOWN));
@@ -8599,8 +8628,6 @@ public final class VistaFactura extends javax.swing.JPanel {
             }
 
             ModeloDetalleDocumento detalle = construirDetalle(i);
-            detalle.setCantidad(valorNumerico(tblProductos.getValueAt(i, 3)));
-            detalle.setCantidadUnidades(valorNumerico(tblProductos.getValueAt(i, 13)));
             detalle.setPorcentajeDescuento(Utilidades.convertirBigDecimal(obtenerValorTabla(i, 5)));
             detalle.setPreparacion(preparacion);
             detalle.setEstado(estadoDetalle);

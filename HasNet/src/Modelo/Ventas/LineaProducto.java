@@ -6,7 +6,8 @@ public class LineaProducto {
     private String descripcion;
     private String precio;        // campo "lista" en BD
     private int plu;
-    private String cantidad;      // resuelta: cantidad si plu==1, cant2 si no
+    private String cantidad;
+    private String unidades;
     private String porcDescuento;
     private String descuento;
     private String rango;         // null cuando no aplica
@@ -28,6 +29,9 @@ public class LineaProducto {
 
     public String getCantidad() { return cantidad; }
     public void setCantidad(String cantidad) { this.cantidad = cantidad; }
+
+    public String getUnidades() { return unidades == null ? cantidad : unidades; }
+    public void setUnidades(String unidades) { this.unidades = unidades; }
 
     public String getPorcDescuento() { return porcDescuento; }
     public void setPorcDescuento(String porcDescuento) { this.porcDescuento = porcDescuento; }

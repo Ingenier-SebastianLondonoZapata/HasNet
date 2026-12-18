@@ -21,7 +21,7 @@ public final class ConsultaDocumentos {
             "totalGeneral", "descuentoGeneral", "ivaGeneral", "subtotalGeneral", "impoconsumoGeneral", "comprobante", "cotizacion",
             "anulada", "anula", "credito", "cxc", "usuario", "rtIva", "rtIca", "rtFuente", "otros", "observacion", "terminal",
             "devuelta", "resolucion", "cuadreAnulacion", "usuarioAnula", "copago", "placa", "garantia", "diasGarantia", "terminos",
-            "conseMesa", "turno", "mesFacturado", "tarjetaCredito",
+            "conseMesa", "turno", "mesFacturado", "tarjetaCredito", "transferenciaGeneral",
             "totalPropina", "porcPropina", "idCosteo", "sisteCredito", "bodega", "tipoComprobante", "inicio", "hasta",
             "cantIncremento", "fechaUltimoPago", "cantFacturados"));
 

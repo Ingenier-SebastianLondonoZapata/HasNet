@@ -102,7 +102,8 @@ public final class ReportesVentas {
     public static DefinicionReporte conFiltrosDeDocumentos(DefinicionReporte definicion) {
         return definicion
                 .filtro(new FiltroOpcion(ANULACION, "Anulación", ReportesVentas::opcionesAnulacion))
-                .filtro(FiltroLista.de(ESTADO, "Estado", new OpcionFiltro("Pendiente", "PENDIENTE"), new OpcionFiltro("Realizado", "REALIZADO")))
+                .filtro(FiltroLista.de(ESTADO, "Estado", new OpcionFiltro("Pendiente", ESTADO_PENDIENTE),
+                        new OpcionFiltro("Realizado", ESTADO_REALIZADO)))
                 .filtro(FiltroLista.de(FORMA_PAGO, "Forma de pago", new OpcionFiltro("Contado", CONTADO),
                         new OpcionFiltro("Crédito", CREDITO), new OpcionFiltro("Sistecrédito", SISTECREDITO)))
                 .filtro(FiltroLista.de(IMPUESTOS, "Impuestos", new OpcionFiltro("Con IVA", CON_IVA),

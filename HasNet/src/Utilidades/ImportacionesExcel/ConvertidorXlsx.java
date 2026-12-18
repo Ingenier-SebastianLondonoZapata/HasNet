@@ -62,6 +62,12 @@ public final class ConvertidorXlsx {
                 + rango + "\"><formula1>" + xml(origen) + "</formula1></dataValidation>");
     }
 
+    public void validacionFecha(int hoja, String rango, String titulo, String mensaje) {
+        validaciones.computeIfAbsent(hoja, h -> new ArrayList<>()).add("<dataValidation type=\"date\" operator=\"greaterThan\" allowBlank=\"1\" showInputMessage=\"1\" showErrorMessage=\"1\""
+                + " errorTitle=\"" + xml(titulo) + "\" error=\"" + xml(mensaje) + "\" promptTitle=\"" + xml(titulo) + "\" prompt=\"" + xml(mensaje)
+                + "\" sqref=\"" + rango + "\"><formula1>1</formula1></dataValidation>");
+    }
+
     public void validacionPersonalizada(int hoja, String rango, String formula, String titulo, String mensaje) {
         agregarValidacion(hoja, "custom", rango, formula, titulo, mensaje);
     }

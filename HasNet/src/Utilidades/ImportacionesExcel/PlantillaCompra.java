@@ -62,6 +62,7 @@ public class PlantillaCompra implements DescargadorPlantillas.Personalizador {
                 "Seleccione una tarifa de impoconsumo de la lista: " + Constantes.TARIFAS_IMPOCONSUMO_PERMITIDOS);
         if (listasColorTalla != null) {
             listasColorTalla.agregar(hoja, opciones, xlsx, OPCIONES_COLOR);
+            PlantillaInventarioDetallado.columnaFecha(libro, xlsx);
         }
     }
 

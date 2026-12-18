@@ -1,6 +1,7 @@
 package Vista.Cartera;
 
 import Controlador.Alertas.ControladorAlertas;
+import Enums.TipoDocumento;
 import Modelo.FacturacionMasiva.ResultadoFacturacion;
 import Procesos.Facturacion.Vista.SelectorComprobanteFacturacion;
 import Procesos.Facturacion.Servicio.ServicioFacturacionDocumentos;
@@ -378,6 +379,8 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbCheque = new Vista.Estilos.Componentes.Etiqueta();
         lbTargeta = new Vista.Estilos.Componentes.Etiqueta();
         txtTargeta = new Vista.Estilos.Componentes.CampoTexto();
+        lbTransferencia = new Vista.Estilos.Componentes.Etiqueta();
+        txtTransferencia = new Vista.Estilos.Componentes.CampoTexto();
         lbTargeta1 = new Vista.Estilos.Componentes.Etiqueta();
         txtFuente = new Vista.Estilos.Componentes.CampoTexto();
         txtOtro = new Vista.Estilos.Componentes.CampoTexto();
@@ -483,6 +486,8 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         txtCreditoCheque = new Vista.Estilos.Componentes.CampoTexto();
         lbCreditoNC = new Vista.Estilos.Componentes.Etiqueta();
         txtCreditoNC = new Vista.Estilos.Componentes.CampoTexto();
+        lbCreditoTransferencia = new Vista.Estilos.Componentes.Etiqueta();
+        txtCreditoTransferencia = new Vista.Estilos.Componentes.CampoTexto();
         pnlInvisible = new javax.swing.JPanel();
         txtFactura = new Vista.Estilos.Componentes.CampoTexto();
         cmbListas = new Vista.Estilos.Componentes.CampoLista();
@@ -849,6 +854,39 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 8);
         jPanel9.add(txtTargeta, gridBagConstraints);
 
+        lbTransferencia.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lbTransferencia.setText("Transferencia");
+        lbTransferencia.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbTransferencia.setPreferredSize(new java.awt.Dimension(100, 18));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        jPanel9.add(lbTransferencia, gridBagConstraints);
+
+        txtTransferencia.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtTransferencia.setName("Transferencia"); // NOI18N
+        txtTransferencia.setPreferredSize(new java.awt.Dimension(100, 28));
+        txtTransferencia.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtTransferenciaKeyTyped(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTransferenciaKeyReleased(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        jPanel9.add(txtTransferencia, gridBagConstraints);
+
         lbTargeta1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         lbTargeta1.setText("Retención fuente");
         lbTargeta1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -928,11 +966,11 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 7;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 6, 8);
         jPanel9.add(txtNC, gridBagConstraints);
 
         lbNC.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -941,11 +979,11 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         lbNC.setPreferredSize(new java.awt.Dimension(100, 18));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 10);
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 0, 8);
         jPanel9.add(lbNC, gridBagConstraints);
 
         txtDescuentos.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -2039,6 +2077,20 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
             }
         });
 
+        lbCreditoTransferencia.setText("Transferencia");
+        lbCreditoTransferencia.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+
+        txtCreditoTransferencia.setText("$ 0");
+        txtCreditoTransferencia.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtCreditoTransferencia.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtMedioCreditoKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtMedioCreditoKeyTyped(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
         jPanel8Layout.setHorizontalGroup(
@@ -2058,6 +2110,10 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addComponent(txtCreditoCheque, 90, 149, Short.MAX_VALUE))
                 .addGap(8, 8, 8)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lbCreditoTransferencia, 90, 150, Short.MAX_VALUE)
+                    .addComponent(txtCreditoTransferencia, 90, 150, Short.MAX_VALUE))
+                .addGap(8, 8, 8)
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lbCreditoNC, 90, 150, Short.MAX_VALUE)
                     .addComponent(txtCreditoNC, 90, 150, Short.MAX_VALUE))
                 .addGap(6, 6, 6))
@@ -2069,12 +2125,14 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
                     .addComponent(lbCreditoEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbCreditoTarjeta, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbCreditoCheque, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbCreditoTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbCreditoNC, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(2, 2, 2)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtCreditoEfectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCreditoTarjeta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCreditoCheque, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCreditoTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCreditoNC, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(6, 6, 6))
         );
@@ -2426,12 +2484,29 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         }
 
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            txtNC.requestFocus();
+            txtTransferencia.requestFocus();
         } else {
             txtTargeta.setText(big.setMoneda(big.getMoneda(txtTargeta.getText())));
             calcularSaldo(txtTargeta);
         }
     }//GEN-LAST:event_txtTargetaKeyReleased
+
+    private void txtTransferenciaKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTransferenciaKeyTyped
+        metodos.soloNum(evt);
+    }//GEN-LAST:event_txtTransferenciaKeyTyped
+
+    private void txtTransferenciaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTransferenciaKeyReleased
+        if (txtTransferencia.getText().equals("") || txtTransferencia.getText().equals(this.simbolo) || txtTransferencia.getText().equals(this.simbolo + " ")) {
+            txtTransferencia.setText("0");
+        }
+
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            txtComprobante.requestFocus();
+        } else {
+            txtTransferencia.setText(big.setMoneda(big.getMoneda(txtTransferencia.getText())));
+            calcularSaldo(txtTransferencia);
+        }
+    }//GEN-LAST:event_txtTransferenciaKeyReleased
 
     private void txtChequeKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtChequeKeyTyped
         metodos.soloNum(evt);
@@ -2712,6 +2787,7 @@ public class VistaAbonos extends javax.swing.JInternalFrame {
         txtTargeta.setText(big.setMoneda(medios[1].subtract(mediosMora[1])));
         txtCheque.setText(big.setMoneda(medios[2].subtract(mediosMora[2])));
         txtNC.setText(big.setMoneda(medios[3].subtract(mediosMora[3])));
+        txtTransferencia.setText(big.setMoneda(medios[4].subtract(mediosMora[4])));
         calcularSaldo(txtEfectivo);
 
         String facturaMora = "";
@@ -3141,7 +3217,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
     }
 
     private void limpiarValoresAbono() {
-        for (JTextField campo : new JTextField[]{txtEfectivo, txtTargeta, txtCheque, txtNC, txtIva, txtIca, txtFuente, txtOtro, txtDescuentos}) {
+        for (JTextField campo : new JTextField[]{txtEfectivo, txtTargeta, txtCheque, txtNC, txtTransferencia, txtIva, txtIca, txtFuente, txtOtro, txtDescuentos}) {
             campo.setText(this.simbolo + " 0");
         }
     }
@@ -3281,7 +3357,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
     private MediosPagoAbono getMediosPago() {
         return new MediosPagoAbono(getValorCampo(txtEfectivo), getValorCampo(txtCheque), getValorCampo(txtTargeta),
                 getValorCampo(txtNC), getValorCampo(txtIva), getValorCampo(txtIca), getValorCampo(txtFuente),
-                getValorCampo(txtOtro), getValorCampo(txtDescuentos));
+                getValorCampo(txtOtro), getValorCampo(txtDescuentos), getValorCampo(txtTransferencia));
     }
 
     private boolean estaSeleccionada(int fila) {
@@ -3629,8 +3705,14 @@ private void mostrarColumnaSeleccion(boolean visible) {
         List<String> nits = new ArrayList<>();
         nits.add(txtNit.getText());
 
-        int comprobante = SelectorComprobanteFacturacion.solicitar(this, servicio, nits);
-        if (comprobante < 0) {
+        List<String> vendedoresSepares = new ArrayList<>();
+        for (AbonoCuenta cuenta : separesSaldados) {
+            vendedoresSepares.add(servicio.obtenerVendedorDocumento(TipoDocumento.PLAN_SEPARE.getValor(), cuenta.getIngreso()));
+        }
+
+        SelectorComprobanteFacturacion.Seleccion seleccion = SelectorComprobanteFacturacion.solicitar(this, servicio, nits,
+                TipoDocumento.PLAN_SEPARE.getValor(), vendedoresSepares);
+        if (seleccion == null) {
             ControladorAlertas.alert("El abono salda el plan separe y requiere generar la factura. "
                     + "Seleccione el tipo de comprobante para continuar; el abono no fue guardado.");
             return false;
@@ -3640,7 +3722,8 @@ private void mostrarColumnaSeleccion(boolean visible) {
 
         StringBuilder generadas = new StringBuilder();
         for (AbonoCuenta cuenta : separesSaldados) {
-            ResultadoFacturacion resultado = servicio.facturarSepareQueSeSalda(cuenta.getIngreso(), comprobante, imprimir);
+            ResultadoFacturacion resultado = servicio.facturarSepareQueSeSalda(cuenta.getIngreso(),
+                    seleccion.getIndiceComprobante(), seleccion.getVendedor(), imprimir);
 
             if (!resultado.isFacturaGenerada()) {
                 String yaGeneradas = generadas.length() == 0 ? ""
@@ -3771,13 +3854,13 @@ private void mostrarColumnaSeleccion(boolean visible) {
     }
 
     private MediosPagoAbono getMediosPagoMora(BigDecimal valor) {
-        BigDecimal[] mora = mediosMora != null ? mediosMora : new BigDecimal[]{valor, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO};
+        BigDecimal[] mora = mediosMora != null ? mediosMora : new BigDecimal[]{valor, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO};
         return new MediosPagoAbono(mora[0], mora[2], mora[1], mora[3], BigDecimal.ZERO, BigDecimal.ZERO,
-                BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO);
+                BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, mora[4]);
     }
 
     private javax.swing.JTextField[] camposMediosCredito() {
-        return new javax.swing.JTextField[]{txtCreditoEfectivo, txtCreditoTarjeta, txtCreditoCheque, txtCreditoNC};
+        return new javax.swing.JTextField[]{txtCreditoEfectivo, txtCreditoTarjeta, txtCreditoCheque, txtCreditoNC, txtCreditoTransferencia};
     }
 
     private BigDecimal[] valoresMediosCredito() {
@@ -4145,6 +4228,7 @@ private void mostrarColumnaSeleccion(boolean visible) {
         txtEfectivo.setText(cero);
         txtCheque.setText(cero);
         txtTargeta.setText(cero);
+        txtTransferencia.setText(cero);
         txtNC.setText(cero);
         txtIca.setText(cero);
         txtIva.setText(cero);
@@ -4625,6 +4709,8 @@ private void mostrarColumnaSeleccion(boolean visible) {
     private Vista.Estilos.Componentes.CampoTexto txtCreditoEfectivo;
     private Vista.Estilos.Componentes.CampoTexto txtCreditoNC;
     private Vista.Estilos.Componentes.CampoTexto txtCreditoTarjeta;
+    private Vista.Estilos.Componentes.CampoTexto txtCreditoTransferencia;
+    private Vista.Estilos.Componentes.Etiqueta lbCreditoTransferencia;
     private Vista.Estilos.Componentes.CampoTexto txtCuotas;
     private Vista.Estilos.Componentes.CampoTexto txtCuotas1;
     private Vista.Estilos.Componentes.CampoTexto txtDescuentos;
@@ -4652,6 +4738,8 @@ private void mostrarColumnaSeleccion(boolean visible) {
     private Vista.Estilos.Componentes.CampoTexto txtSaldoCuentas;
     private Vista.Estilos.Componentes.CampoTexto txtSaldoTotal;
     private Vista.Estilos.Componentes.CampoTexto txtTargeta;
+    private Vista.Estilos.Componentes.CampoTexto txtTransferencia;
+    private Vista.Estilos.Componentes.Etiqueta lbTransferencia;
     private Vista.Estilos.Componentes.CampoTexto txtTelefono;
     private Vista.Estilos.Componentes.CampoTexto txtTipo;
     private Vista.Estilos.Componentes.CampoTexto txtTotalAbonos;

@@ -29,7 +29,7 @@
 	<queryString>
 		<![CDATA[SELECT ab.abono, SUBSTR(ab.abono, 6) AS numeroRecibo, ab.fecha, t.nombre, t.id AS proveedor, ab.comprobante,
     ab.abonoActual, ab.abonoLetras,
-    IFNULL(i.efectivo, 0) AS efectivo, IFNULL(i.tarjeta, 0) AS tarjeta, IFNULL(i.cheque, 0) AS cheque,
+    IFNULL(i.efectivo, 0) AS efectivo, IFNULL(i.tarjeta, 0) AS tarjeta, IFNULL(i.transferencia, 0) AS transferencia, IFNULL(i.cheque, 0) AS cheque,
     IFNULL(i.rtIva, 0) AS rtIva, IFNULL(i.rtIca, 0) AS rtIca, IFNULL(i.rtFuente, 0) AS rtFuente,
     IFNULL(i.descFinanciero, 0) + IFNULL(i.descProntoPago, 0) AS descuentos,
     p.ingreso AS compra, p.valor AS estePago,
@@ -53,6 +53,7 @@ ORDER BY p.Id]]>
 	<field name="abonoLetras" class="java.lang.String"/>
 	<field name="efectivo" class="java.math.BigDecimal"/>
 	<field name="tarjeta" class="java.math.BigDecimal"/>
+	<field name="transferencia" class="java.math.BigDecimal"/>
 	<field name="cheque" class="java.math.BigDecimal"/>
 	<field name="rtIva" class="java.math.BigDecimal"/>
 	<field name="rtIca" class="java.math.BigDecimal"/>
@@ -168,6 +169,7 @@ ORDER BY p.Id]]>
 				<textElement verticalAlignment="Top"/>
 				<textFieldExpression><![CDATA[(($F{efectivo}.signum() > 0 ? "Efectivo:  " + $P{formato}.format($F{efectivo}) + "\n" : "")
 + ($F{tarjeta}.signum() > 0 ? "Tarjeta:  " + $P{formato}.format($F{tarjeta}) + "\n" : "")
++ ($F{transferencia}.signum() > 0 ? "Transferencia:  " + $P{formato}.format($F{transferencia}) + "\n" : "")
 + ($F{cheque}.signum() > 0 ? "Cheque:  " + $P{formato}.format($F{cheque}) + "\n" : "")
 + ($F{rtIva}.signum() > 0 ? "Rete IVA:  " + $P{formato}.format($F{rtIva}) + "\n" : "")
 + ($F{rtIca}.signum() > 0 ? "Rete ICA:  " + $P{formato}.format($F{rtIca}) + "\n" : "")

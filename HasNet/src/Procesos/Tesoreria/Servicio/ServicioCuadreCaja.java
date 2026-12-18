@@ -42,6 +42,7 @@ public class ServicioCuadreCaja {
         resumen.setEfectivo(acumulador.efectivo);
         resumen.setTarjeta(acumulador.tarjeta);
         resumen.setCheque(acumulador.cheque);
+        resumen.setTransferencia(acumulador.transferencia);
         resumen.setNotasCreditoRecibidas(acumulador.notaCredito);
 
         acumularEgresos(resumen, egresos);
@@ -170,10 +171,15 @@ public class ServicioCuadreCaja {
 
     private void acumularEgresos(ModeloResumenCuadre resumen, List<ModeloDocumentoCuadre> egresos) {
         BigDecimal total = BigDecimal.ZERO;
+        BigDecimal efectivo = BigDecimal.ZERO;
         for (ModeloDocumentoCuadre egreso : egresos) {
             total = total.add(egreso.getTotal());
+            BigDecimal otrosMedios = egreso.getTarjeta().add(egreso.getTarjetaCredito())
+                    .add(egreso.getCheque()).add(egreso.getTransferencia());
+            efectivo = efectivo.add(egreso.getTotal().subtract(otrosMedios).max(BigDecimal.ZERO));
         }
         resumen.setGastosRegistrados(total);
+        resumen.setGastosEfectivo(efectivo);
         resumen.setContGastos(egresos.size());
     }
 
@@ -191,6 +197,7 @@ public class ServicioCuadreCaja {
         BigDecimal efectivo = BigDecimal.ZERO;
         BigDecimal tarjeta = BigDecimal.ZERO;
         BigDecimal cheque = BigDecimal.ZERO;
+        BigDecimal transferencia = BigDecimal.ZERO;
         BigDecimal notaCredito = BigDecimal.ZERO;
 
         void acumularMediosPago(ModeloResumenCuadre resumen, ModeloDocumentoCuadre documento) {
@@ -207,6 +214,11 @@ public class ServicioCuadreCaja {
             cheque = cheque.add(documento.getCheque());
             if (esPositivo(documento.getCheque())) {
                 resumen.setContCheque(resumen.getContCheque() + 1);
+            }
+
+            transferencia = transferencia.add(documento.getTransferencia());
+            if (esPositivo(documento.getTransferencia())) {
+                resumen.setContTransferencia(resumen.getContTransferencia() + 1);
             }
 
             notaCredito = notaCredito.add(documento.getNotaCredito());

@@ -9,7 +9,7 @@
 	<parameter name="cadenaDecimales" class="java.lang.String">
 		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
 	</parameter>
-	<queryString><![CDATA[SELECT recibo, vencimiento, factura, turno, cliente, nombre, valor, efectivo, targeta, cheque, nc, (IFNULL(rtIva, 0) + IFNULL(rtIca, 0) + IFNULL(rtFuente, 0)) AS retenciones, (IFNULL(descuentos, 0) + IFNULL(otros, 0)) AS descuentosOtros FROM $P!{sql} ORDER BY vencimiento, recibo]]></queryString>
+	<queryString><![CDATA[SELECT recibo, vencimiento, factura, turno, cliente, nombre, valor, efectivo, targeta, IFNULL(transferencia, 0) AS transferencia, cheque, nc, (IFNULL(rtIva, 0) + IFNULL(rtIca, 0) + IFNULL(rtFuente, 0)) AS retenciones, (IFNULL(descuentos, 0) + IFNULL(otros, 0)) AS descuentosOtros FROM $P!{sql} ORDER BY vencimiento, recibo]]></queryString>
 	<field name="recibo" class="java.lang.String"/>
 	<field name="vencimiento" class="java.sql.Date"/>
 	<field name="factura" class="java.lang.String"/>
@@ -19,6 +19,7 @@
 	<field name="valor" class="java.math.BigDecimal"/>
 	<field name="efectivo" class="java.math.BigDecimal"/>
 	<field name="targeta" class="java.math.BigDecimal"/>
+	<field name="transferencia" class="java.math.BigDecimal"/>
 	<field name="cheque" class="java.math.BigDecimal"/>
 	<field name="nc" class="java.math.BigDecimal"/>
 	<field name="retenciones" class="java.math.BigDecimal"/>
@@ -33,6 +34,10 @@
 	</variable>
 	<variable name="suma_tarjeta" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{targeta}]]></variableExpression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<variable name="suma_transferencia" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{transferencia}]]></variableExpression>
 		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
 	</variable>
 	<variable name="suma_cheque" class="java.math.BigDecimal" calculation="Sum">
@@ -87,7 +92,7 @@
 				<text>Fecha</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="65" y="0" width="80" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="65" y="0" width="70" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -100,7 +105,7 @@
 				<text>Recibo</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="145" y="0" width="95" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="135" y="0" width="85" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -113,7 +118,7 @@
 				<text>Documento</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="240" y="0" width="85" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="220" y="0" width="75" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -126,7 +131,7 @@
 				<text>CC/NIT</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="325" y="0" width="150" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="295" y="0" width="110" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -139,7 +144,7 @@
 				<text>Cliente</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="475" y="0" width="85" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="405" y="0" width="85" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -152,7 +157,7 @@
 				<text>Valor abono</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="560" y="0" width="80" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="490" y="0" width="80" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -165,7 +170,7 @@
 				<text>Efectivo</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="640" y="0" width="75" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="570" y="0" width="75" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -176,6 +181,19 @@
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 				<text>Tarjeta</text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="645" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Transferencia</text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="715" y="0" width="70" height="18" backcolor="#E8EEF7"/>
@@ -248,7 +266,7 @@
 				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="65" y="0" width="80" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="65" y="0" width="70" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -261,7 +279,7 @@
 				<textFieldExpression><![CDATA[$F{recibo}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="145" y="0" width="95" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="135" y="0" width="85" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -274,7 +292,7 @@
 				<textFieldExpression>$F{factura} + ("SI".equals($P{conseManual}) &amp;&amp; $F{turno} != null &amp;&amp; !$F{turno}.trim().isEmpty() &amp;&amp; !"0".equals($F{turno}.trim()) ? " (" + $F{turno}.trim() + ")" : "")</textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="240" y="0" width="85" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="220" y="0" width="75" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -287,7 +305,7 @@
 				<textFieldExpression><![CDATA[$F{cliente} == null || "0".equals($F{cliente}.trim()) ? "" : $F{cliente}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="325" y="0" width="150" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="295" y="0" width="110" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -300,7 +318,7 @@
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="475" y="0" width="85" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="405" y="0" width="85" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -314,7 +332,7 @@
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="560" y="0" width="80" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="490" y="0" width="80" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -328,7 +346,7 @@
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="640" y="0" width="75" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="570" y="0" width="75" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -339,6 +357,20 @@
 						<font fontName="Arial" size="8"/>
 					</textElement>
 				<textFieldExpression><![CDATA[$F{targeta} == null || $F{targeta}.signum() == 0 ? null : $F{targeta}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="645" y="0" width="70" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{transferencia} == null || $F{transferencia}.signum() == 0 ? null : $F{transferencia}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -414,9 +446,9 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="154" splitType="Prevent">
+		<band height="169" splitType="Prevent">
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="0" y="0" width="475" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="0" y="0" width="405" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -429,7 +461,7 @@
 				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + ($V{REPORT_COUNT} == 1 ? " abono)" : " abonos)")]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="475" y="0" width="85" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="405" y="0" width="85" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -443,7 +475,7 @@
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="560" y="0" width="80" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="490" y="0" width="80" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -457,7 +489,7 @@
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="640" y="0" width="75" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="570" y="0" width="75" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -468,6 +500,20 @@
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 				<textFieldExpression><![CDATA[$V{suma_tarjeta}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="645" y="0" width="70" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_transferencia}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -579,6 +625,19 @@
 					</textElement>
 				<text>Tarjeta</text>
 			</staticText>
+			<staticText>
+				<reportElement x="0" y="76" width="150" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<text>Transferencia</text>
+			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="61" width="100" height="15"/>
 					<box leftPadding="3" rightPadding="3">
@@ -593,19 +652,6 @@
 				<textFieldExpression><![CDATA[$V{suma_tarjeta}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
-			<staticText>
-				<reportElement x="0" y="76" width="150" height="15"/>
-					<box leftPadding="3" rightPadding="3">
-						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					</box>
-					<textElement verticalAlignment="Middle">
-						<font fontName="Arial" size="8"/>
-					</textElement>
-				<text>Cheque</text>
-			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="76" width="100" height="15"/>
 					<box leftPadding="3" rightPadding="3">
@@ -617,7 +663,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<textFieldExpression><![CDATA[$V{suma_cheque}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{suma_transferencia}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<staticText>
@@ -631,7 +677,7 @@
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<text>Nota cr&#233;dito</text>
+				<text>Cheque</text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="91" width="100" height="15"/>
@@ -644,7 +690,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<textFieldExpression><![CDATA[$V{suma_nc}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{suma_cheque}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<staticText>
@@ -658,7 +704,7 @@
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<text>Retenciones</text>
+				<text>Nota cr&#233;dito</text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="106" width="100" height="15"/>
@@ -671,7 +717,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<textFieldExpression><![CDATA[$V{suma_retenciones}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{suma_nc}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<staticText>
@@ -685,10 +731,37 @@
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<text>Descuentos y otros</text>
+				<text>Retenciones</text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="121" width="100" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_retenciones}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="136" width="150" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<text>Descuentos y otros</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="136" width="100" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -702,7 +775,7 @@
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="136" width="150" height="16" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="0" y="151" width="150" height="16" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -715,7 +788,7 @@
 				<text>TOTAL ABONADO</text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="150" y="136" width="100" height="16" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="150" y="151" width="100" height="16" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>

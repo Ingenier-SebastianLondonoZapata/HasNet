@@ -6,8 +6,8 @@ public class ndCaja {
     private String efectivo, tarjeta, cheque, nc, total, sistema, diferencia, gasto, recogida, base;
 
     private String totalVenta, totalCredito, totalContado, ncRealizadas, efectivoSistema, chequeSistema, tarjetaSistema, ncSistema, gastosManuales,
-            abonosCartera, abonosSepare, ventasDomi, itemDomi, totalPropinas, sisteCredito;
-    private int contContado, contCredito, contNcRecibidas, contNcRealizadas, contEfectivo, contCheque, contTarjeta, contAbonos;
+            abonosCartera, abonosSepare, ventasDomi, itemDomi, totalPropinas, sisteCredito, transferencia, transferenciaSistema, gastoEfectivo;
+    private int contContado, contCredito, contNcRecibidas, contNcRealizadas, contEfectivo, contCheque, contTarjeta, contAbonos, contTransferencia;
     private String totalAbonos, primeraFactura, ultimaFactura, primerAbono, ultimoAbono;
     private String totalFactSepares;
     private String totalCuotaInicial;
@@ -15,6 +15,38 @@ public class ndCaja {
     private int contGastos;
     private String ncReembolsadas;
     private int contNcReembolsadas;
+
+    public String getGastoEfectivo() {
+        return gastoEfectivo;
+    }
+
+    public void setGastoEfectivo(String gastoEfectivo) {
+        this.gastoEfectivo = gastoEfectivo;
+    }
+
+    public String getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(String transferencia) {
+        this.transferencia = transferencia;
+    }
+
+    public String getTransferenciaSistema() {
+        return transferenciaSistema;
+    }
+
+    public void setTransferenciaSistema(String transferenciaSistema) {
+        this.transferenciaSistema = transferenciaSistema;
+    }
+
+    public int getContTransferencia() {
+        return contTransferencia;
+    }
+
+    public void setContTransferencia(int contTransferencia) {
+        this.contTransferencia = contTransferencia;
+    }
 
     public String getSisteCredito() {
         return sisteCredito;

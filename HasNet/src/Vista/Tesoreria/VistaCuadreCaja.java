@@ -127,21 +127,25 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         lbNit10 = new Vista.Estilos.Componentes.Etiqueta();
         lbNit9 = new Vista.Estilos.Componentes.Etiqueta();
         lbNit7 = new Vista.Estilos.Componentes.Etiqueta();
+        lbNitTransferencia = new Vista.Estilos.Componentes.Etiqueta();
         lbNit8 = new Vista.Estilos.Componentes.Etiqueta();
         lbNit11 = new Vista.Estilos.Componentes.Etiqueta();
         lbEsperadoEfectivo = new Vista.Estilos.Componentes.Etiqueta();
         lbEsperadoCheque = new Vista.Estilos.Componentes.Etiqueta();
         lbEsperadoTarjeta = new Vista.Estilos.Componentes.Etiqueta();
+        lbEsperadoTransferencia = new Vista.Estilos.Componentes.Etiqueta();
         lbEsperadoNotaCredito = new Vista.Estilos.Componentes.Etiqueta();
         lbTotalEsperado = new Vista.Estilos.Componentes.Etiqueta();
         txtEfectivo = new Vista.Estilos.Componentes.CampoTexto();
         txtCheque = new Vista.Estilos.Componentes.CampoTexto();
         txtTarjeta = new Vista.Estilos.Componentes.CampoTexto();
+        txtTransferencia = new Vista.Estilos.Componentes.CampoTexto();
         txtNotaCredito = new Vista.Estilos.Componentes.CampoTexto();
         txtTotal = new Vista.Estilos.Componentes.Etiqueta();
         lbDifEfectivo = new Vista.Estilos.Componentes.Etiqueta();
         lbDifCheque = new Vista.Estilos.Componentes.Etiqueta();
         lbDifTarjeta = new Vista.Estilos.Componentes.Etiqueta();
+        lbDifTransferencia = new Vista.Estilos.Componentes.Etiqueta();
         lbDifNotaCredito = new Vista.Estilos.Componentes.Etiqueta();
         lbDifTotal = new Vista.Estilos.Componentes.Etiqueta();
         jSeparator1 = new javax.swing.JSeparator();
@@ -359,6 +363,9 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         lbNit7.setText("Tarjeta");
         lbNit7.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
 
+        lbNitTransferencia.setText("Transferencia");
+        lbNitTransferencia.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
+
         lbNit8.setText("Nota crédito");
         lbNit8.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
 
@@ -376,6 +383,10 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         lbEsperadoTarjeta.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbEsperadoTarjeta.setText("$ 0");
         lbEsperadoTarjeta.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
+
+        lbEsperadoTransferencia.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lbEsperadoTransferencia.setText("$ 0");
+        lbEsperadoTransferencia.setFont(new java.awt.Font("Arial", 0, 17)); // NOI18N
 
         lbEsperadoNotaCredito.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbEsperadoNotaCredito.setText("$ 0");
@@ -439,6 +450,18 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
             }
         });
 
+        txtTransferencia.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtTransferencia.setText("$ 0");
+        txtTransferencia.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        txtTransferencia.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtTransferenciaKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtTransferenciaKeyTyped(evt);
+            }
+        });
+
         txtNotaCredito.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtNotaCredito.setText("$ 0");
         txtNotaCredito.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
@@ -472,6 +495,10 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         lbDifTarjeta.setText("$ 0");
         lbDifTarjeta.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
 
+        lbDifTransferencia.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lbDifTransferencia.setText("$ 0");
+        lbDifTransferencia.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+
         lbDifNotaCredito.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lbDifNotaCredito.setText("$ 0");
         lbDifNotaCredito.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
@@ -495,6 +522,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                             .addComponent(lbNit10, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
                             .addComponent(lbNit9, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
                             .addComponent(lbNit7, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
+                            .addComponent(lbNitTransferencia, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
                             .addComponent(lbNit8, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
                             .addComponent(lbNit11, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE))
                         .addGap(10, 10, 10)
@@ -503,6 +531,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                             .addComponent(lbEsperadoEfectivo, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbEsperadoCheque, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbEsperadoTarjeta, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
+                            .addComponent(lbEsperadoTransferencia, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbEsperadoNotaCredito, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbTotalEsperado, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE))
                         .addGap(10, 10, 10)
@@ -511,6 +540,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                             .addComponent(txtEfectivo, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
                             .addComponent(txtCheque, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
                             .addComponent(txtTarjeta, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
+                            .addComponent(txtTransferencia, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
                             .addComponent(txtNotaCredito, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
                             .addComponent(txtTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE))
                         .addGap(10, 10, 10)
@@ -519,6 +549,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                             .addComponent(lbDifEfectivo, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbDifCheque, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbDifTarjeta, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
+                            .addComponent(lbDifTransferencia, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbDifNotaCredito, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(lbDifTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)))
                     .addComponent(jSeparator1))
@@ -551,6 +582,12 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                     .addComponent(lbEsperadoTarjeta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtTarjeta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lbDifTarjeta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(3, 3, 3)
+                .addGroup(pnlCuadreLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lbNitTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbEsperadoTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lbDifTransferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(3, 3, 3)
                 .addGroup(pnlCuadreLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(lbNit8, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -933,6 +970,14 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         metodos.soloNum(evt);
     }//GEN-LAST:event_txtTarjetaKeyTyped
 
+    private void txtTransferenciaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTransferenciaKeyReleased
+        formatearCampo(txtTransferencia);
+    }//GEN-LAST:event_txtTransferenciaKeyReleased
+
+    private void txtTransferenciaKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtTransferenciaKeyTyped
+        metodos.soloNum(evt);
+    }//GEN-LAST:event_txtTransferenciaKeyTyped
+
     private void txtNotaCreditoKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNotaCreditoKeyTyped
         metodos.soloNum(evt);
     }//GEN-LAST:event_txtNotaCreditoKeyTyped
@@ -950,6 +995,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         BigDecimal efectivoContado = big.getMoneda(txtEfectivo.getText());
         BigDecimal chequeContado = big.getMoneda(txtCheque.getText());
         BigDecimal tarjetaContada = big.getMoneda(txtTarjeta.getText());
+        BigDecimal transferenciaContada = big.getMoneda(txtTransferencia.getText());
         BigDecimal notaCreditoContada = big.getMoneda(txtNotaCredito.getText());
 
         boolean hayMovimientos = !resumen.getDocumentos().isEmpty()
@@ -968,7 +1014,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 usuario = cmbUsuarios.getSelectedItem().toString();
             }
 
-            BigDecimal totalContado = efectivoContado.add(chequeContado).add(tarjetaContada).add(notaCreditoContada);
+            BigDecimal totalContado = efectivoContado.add(chequeContado).add(tarjetaContada).add(transferenciaContada).add(notaCreditoContada);
             BigDecimal recogidaPendiente = resumen.getRecogidaPendiente();
             BigDecimal diferencia = totalContado.subtract(resumen.getTotalEsperado());
             BigDecimal base = resumen.getBase();
@@ -986,7 +1032,8 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
                 resumen.getFacturasPlanSepare(), resumen.getCuotasIniciales(), resumen.getContCuotasIniciales(), resumen.getContGastos(),
                 resumen.getNotasCreditoReembolsadas(), resumen.getContNcReembolsadas(), BigDecimal.ZERO, resumen.getAbonosCartera(),
                 resumen.getAbonosPlanSepare(), resumen.getVentasDomicilio(), resumen.getProductoDomicilio(), resumen.getPropinas(),
-                resumen.getVentasSistecredito()
+                resumen.getVentasSistecredito(), transferenciaContada, resumen.getTransferencia(), resumen.getContTransferencia(),
+                resumen.getGastosEfectivo()
             };
 
             ndCaja nodo = metodos.llenarCaja(vector);
@@ -1032,6 +1079,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         txtEfectivo.setText("$ 0");
         txtCheque.setText("$ 0");
         txtTarjeta.setText("$ 0");
+        txtTransferencia.setText("$ 0");
         txtNotaCredito.setText("$ 0");
         calcularTotal();
     }//GEN-LAST:event_btnLimpiarActionPerformed
@@ -1122,8 +1170,9 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         BigDecimal efectivo = big.getMoneda(txtEfectivo.getText());
         BigDecimal cheque = big.getMoneda(txtCheque.getText());
         BigDecimal tarjeta = big.getMoneda(txtTarjeta.getText());
+        BigDecimal transferencia = big.getMoneda(txtTransferencia.getText());
         BigDecimal notaCredito = big.getMoneda(txtNotaCredito.getText());
-        BigDecimal totalContado = efectivo.add(cheque).add(tarjeta).add(notaCredito);
+        BigDecimal totalContado = efectivo.add(cheque).add(tarjeta).add(transferencia).add(notaCredito);
 
         txtTotal.setText(big.setMoneda(totalContado));
         String letras = Vista.Estilos.TotalEnLetras.enLetras(big.setMoneda(totalContado));
@@ -1132,6 +1181,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         mostrarDiferencia(lbDifEfectivo, efectivo.subtract(resumen.getEfectivoEnCaja()));
         mostrarDiferencia(lbDifCheque, cheque.subtract(resumen.getCheque()));
         mostrarDiferencia(lbDifTarjeta, tarjeta.subtract(resumen.getTarjeta()));
+        mostrarDiferencia(lbDifTransferencia, transferencia.subtract(resumen.getTransferencia()));
         mostrarDiferencia(lbDifNotaCredito, notaCredito.subtract(resumen.getNotasCreditoRecibidas()));
 
         BigDecimal diferencia = totalContado.subtract(resumen.getTotalEsperado());
@@ -1273,6 +1323,9 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         if (esPositivo(documento.getCheque())) {
             medios.add("Cheque");
         }
+        if (esPositivo(documento.getTransferencia())) {
+            medios.add("Transferencia");
+        }
         if (esPositivo(documento.getNotaCredito())) {
             medios.add("Nota crédito");
         }
@@ -1302,7 +1355,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         ponerValor(tblDesgloseEfectivo, DESGLOSE_BASE, datos.getBase());
         ponerValor(tblDesgloseEfectivo, DESGLOSE_EFECTIVO, datos.getEfectivo());
         ponerValor(tblDesgloseEfectivo, DESGLOSE_PROPINAS, datos.getPropinas());
-        ponerValor(tblDesgloseEfectivo, DESGLOSE_GASTOS, datos.getGastosRegistrados());
+        ponerValor(tblDesgloseEfectivo, DESGLOSE_GASTOS, datos.getGastosEfectivo());
         ponerValor(tblDesgloseEfectivo, DESGLOSE_NC_REEMBOLSADAS, datos.getNotasCreditoReembolsadas());
         ponerValor(tblDesgloseEfectivo, DESGLOSE_RECOGIDAS, datos.getRecogidaPendiente());
         ponerValor(tblDesgloseEfectivo, DESGLOSE_TOTAL, datos.getEfectivoEnCaja());
@@ -1310,6 +1363,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
         lbEsperadoEfectivo.setText(big.setMoneda(datos.getEfectivoEnCaja()));
         lbEsperadoCheque.setText(big.setMoneda(datos.getCheque()));
         lbEsperadoTarjeta.setText(big.setMoneda(datos.getTarjeta()));
+        lbEsperadoTransferencia.setText(big.setMoneda(datos.getTransferencia()));
         lbEsperadoNotaCredito.setText(big.setMoneda(datos.getNotasCreditoRecibidas()));
         lbTotalEsperado.setText(big.setMoneda(datos.getTotalEsperado()));
     }
@@ -1385,11 +1439,13 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.Etiqueta lbDifEfectivo;
     private Vista.Estilos.Componentes.Etiqueta lbDifNotaCredito;
     private Vista.Estilos.Componentes.Etiqueta lbDifTarjeta;
+    private Vista.Estilos.Componentes.Etiqueta lbDifTransferencia;
     private Vista.Estilos.Componentes.Etiqueta lbDifTotal;
     private Vista.Estilos.Componentes.Etiqueta lbEsperadoCheque;
     private Vista.Estilos.Componentes.Etiqueta lbEsperadoEfectivo;
     private Vista.Estilos.Componentes.Etiqueta lbEsperadoNotaCredito;
     private Vista.Estilos.Componentes.Etiqueta lbEsperadoTarjeta;
+    private Vista.Estilos.Componentes.Etiqueta lbEsperadoTransferencia;
     private Vista.Estilos.Componentes.Etiqueta lbLetras;
     private Vista.Estilos.Componentes.Etiqueta lbNit10;
     private Vista.Estilos.Componentes.Etiqueta lbNit11;
@@ -1397,6 +1453,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.Etiqueta lbNit18;
     private Vista.Estilos.Componentes.Etiqueta lbNit19;
     private Vista.Estilos.Componentes.Etiqueta lbNit7;
+    private Vista.Estilos.Componentes.Etiqueta lbNitTransferencia;
     private Vista.Estilos.Componentes.Etiqueta lbNit8;
     private Vista.Estilos.Componentes.Etiqueta lbNit9;
     private Vista.Estilos.Componentes.Etiqueta lbPendientes;
@@ -1421,6 +1478,7 @@ public class VistaCuadreCaja extends javax.swing.JInternalFrame {
     private Vista.Estilos.Componentes.CampoTexto txtIndicadorValores;
     private Vista.Estilos.Componentes.CampoTexto txtNotaCredito;
     private Vista.Estilos.Componentes.CampoTexto txtTarjeta;
+    private Vista.Estilos.Componentes.CampoTexto txtTransferencia;
     private Vista.Estilos.Componentes.Etiqueta txtTotal;
     // End of variables declaration//GEN-END:variables
 }

@@ -6,6 +6,15 @@ public class ndIngreso {
     private String total, descuentos, iva, subtotal, rtIva, rtFuente, porRtFuente, impoconsumo, ica, efectivo, cheque, tarjeta, descFinanciero,
             descProntoPago, bodega; // NUMEROS 
     private boolean credito;
+    private String transferencia = "0";
+
+    public String getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(String transferencia) {
+        this.transferencia = transferencia;
+    }
 
     public ndIngreso() {
 

@@ -168,6 +168,7 @@
                                   <Component id="lbCheque2" max="32767" attributes="0"/>
                                   <Component id="lbNC" max="32767" attributes="0"/>
                                   <Component id="lbCheque8" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="lbTransferencia" alignment="1" max="32767" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
                                       <Component id="lbEtiqueta" min="-2" pref="118" max="-2" attributes="0"/>
                                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
@@ -182,6 +183,7 @@
                                   <Component id="txtEfectivo" alignment="0" max="32767" attributes="0"/>
                                   <Component id="txtTarjetaDebito" max="32767" attributes="0"/>
                                   <Component id="txtTarjetaCredito" max="32767" attributes="0"/>
+                                  <Component id="txtTransferencia" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
@@ -223,6 +225,11 @@
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="lbCheque8" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
                           <Component id="txtTarjetaCredito" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lbTransferencia" alignment="3" min="-2" pref="30" max="-2" attributes="0"/>
+                          <Component id="txtTransferencia" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jSeparator2" min="-2" pref="2" max="-2" attributes="0"/>
@@ -399,6 +406,28 @@
               <Events>
                 <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTarjetaCreditoKeyTyped"/>
                 <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTarjetaCreditoKeyReleased"/>
+              </Events>
+            </Component>
+            <Component class="Vista.Estilos.Componentes.Etiqueta" name="lbTransferencia">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Transferencia:"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Arial" size="16" style="0"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="Vista.Estilos.Componentes.CampoTexto" name="txtTransferencia">
+              <Properties>
+                <Property name="horizontalAlignment" type="int" value="4"/>
+                <Property name="text" type="java.lang.String" value="0"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Arial" size="18" style="0"/>
+                </Property>
+                <Property name="name" type="java.lang.String" value="Transferencia" noResource="true"/>
+              </Properties>
+              <Events>
+                <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTransferenciaKeyTyped"/>
+                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtTransferenciaKeyReleased"/>
               </Events>
             </Component>
             <Component class="javax.swing.JSeparator" name="jSeparator2">

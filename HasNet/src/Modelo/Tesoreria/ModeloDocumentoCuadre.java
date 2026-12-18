@@ -15,6 +15,7 @@ public class ModeloDocumentoCuadre {
     private BigDecimal tarjeta = BigDecimal.ZERO;
     private BigDecimal tarjetaCredito = BigDecimal.ZERO;
     private BigDecimal cheque = BigDecimal.ZERO;
+    private BigDecimal transferencia = BigDecimal.ZERO;
     private BigDecimal notaCredito = BigDecimal.ZERO;
     private BigDecimal total = BigDecimal.ZERO;
     private BigDecimal cuotaInicial = BigDecimal.ZERO;
@@ -80,6 +81,14 @@ public class ModeloDocumentoCuadre {
 
     public void setCheque(BigDecimal cheque) {
         this.cheque = cheque;
+    }
+
+    public BigDecimal getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(BigDecimal transferencia) {
+        this.transferencia = transferencia;
     }
 
     public BigDecimal getNotaCredito() {

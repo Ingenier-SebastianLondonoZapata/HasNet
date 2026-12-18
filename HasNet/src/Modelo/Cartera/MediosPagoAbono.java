@@ -17,6 +17,7 @@ public class MediosPagoAbono {
     private final BigDecimal rteFuente;
     private final BigDecimal descuentoPago;
     private final BigDecimal descuentoFinanciero;
+    private final BigDecimal transferencia;
 
     /**
      * El orden es: medios de pago (efectivo, cheque, tarjeta, nota credito),
@@ -25,7 +26,7 @@ public class MediosPagoAbono {
      */
     public MediosPagoAbono(BigDecimal efectivo, BigDecimal cheque, BigDecimal tarjeta, BigDecimal notaCredito,
             BigDecimal rteIva, BigDecimal rteIca, BigDecimal rteFuente, BigDecimal descuentoPago,
-            BigDecimal descuentoFinanciero) {
+            BigDecimal descuentoFinanciero, BigDecimal transferencia) {
         this.efectivo = efectivo;
         this.cheque = cheque;
         this.tarjeta = tarjeta;
@@ -35,13 +36,14 @@ public class MediosPagoAbono {
         this.rteFuente = rteFuente;
         this.descuentoPago = descuentoPago;
         this.descuentoFinanciero = descuentoFinanciero;
+        this.transferencia = transferencia;
     }
 
     /**
      * Total que se reparte entre las cuentas por pagar.
      */
     public BigDecimal getTotalAbono() {
-        return efectivo.add(cheque).add(tarjeta).add(notaCredito).add(rteIva).add(rteIca)
+        return efectivo.add(cheque).add(tarjeta).add(transferencia).add(notaCredito).add(rteIva).add(rteIca)
                 .add(rteFuente).add(descuentoPago).add(descuentoFinanciero);
     }
 
@@ -53,7 +55,7 @@ public class MediosPagoAbono {
      * flujo.
      */
     public BigDecimal getTotalEgreso(boolean incluirDescuentoPago) {
-        BigDecimal total = efectivo.add(cheque).add(tarjeta).add(rteIva).add(rteIca).add(rteFuente);
+        BigDecimal total = efectivo.add(cheque).add(tarjeta).add(transferencia).add(rteIva).add(rteIca).add(rteFuente);
         return incluirDescuentoPago ? total.add(descuentoPago) : total;
     }
 
@@ -67,6 +69,10 @@ public class MediosPagoAbono {
 
     public BigDecimal getTarjeta() {
         return tarjeta;
+    }
+
+    public BigDecimal getTransferencia() {
+        return transferencia;
     }
 
     public BigDecimal getNotaCredito() {

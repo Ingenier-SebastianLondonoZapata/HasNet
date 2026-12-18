@@ -9,8 +9,8 @@
 	<parameter name="cadenaDecimales" class="java.lang.String">
 		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
 	</parameter>
-	<queryString><![CDATA[SELECT recibo, MIN(vencimiento) AS fecha, GROUP_CONCAT(DISTINCT ingreso ORDER BY ingreso SEPARATOR ', ') AS compras, MAX(nit) AS nit, MAX(nombre) AS nombre, SUM(valor) AS valor, MAX(efectivo) AS efectivo, MAX(cheque) AS cheque, MAX(tarjeta) AS tarjeta, MAX(retenciones) AS retenciones, MAX(descuentos) AS descuentos
-FROM (SELECT x.recibo, x.vencimiento, x.estado, x.terminal, x.ingreso, x.valor, i.proveedor, t.id AS nit, t.nombre, IFNULL(p.efectivo, 0) AS efectivo, IFNULL(p.cheque, 0) AS cheque, IFNULL(p.tarjeta, 0) AS tarjeta, IFNULL(p.rtIva, 0) + IFNULL(p.rtIca, 0) + IFNULL(p.rtFuente, 0) AS retenciones, IFNULL(p.descFinanciero, 0) + IFNULL(p.descProntoPago, 0) AS descuentos
+	<queryString><![CDATA[SELECT recibo, MIN(vencimiento) AS fecha, GROUP_CONCAT(DISTINCT ingreso ORDER BY ingreso SEPARATOR ', ') AS compras, MAX(nit) AS nit, MAX(nombre) AS nombre, SUM(valor) AS valor, MAX(efectivo) AS efectivo, MAX(cheque) AS cheque, MAX(tarjeta) AS tarjeta, MAX(transferencia) AS transferencia, MAX(retenciones) AS retenciones, MAX(descuentos) AS descuentos
+FROM (SELECT x.recibo, x.vencimiento, x.estado, x.terminal, x.ingreso, x.valor, i.proveedor, t.id AS nit, t.nombre, IFNULL(p.efectivo, 0) AS efectivo, IFNULL(p.cheque, 0) AS cheque, IFNULL(p.tarjeta, 0) AS tarjeta, IFNULL(p.transferencia, 0) AS transferencia, IFNULL(p.rtIva, 0) + IFNULL(p.rtIca, 0) + IFNULL(p.rtFuente, 0) AS retenciones, IFNULL(p.descFinanciero, 0) + IFNULL(p.descProntoPago, 0) AS descuentos
 FROM bdcxp x JOIN bdingreso i ON i.id = x.ingreso LEFT JOIN bdterceros t ON t.idSistema = i.proveedor LEFT JOIN bdingreso p ON p.id = x.recibo
 WHERE x.tipo = 'PAGO' AND x.ingreso <> '') pagos $P!{sql}
 GROUP BY recibo
@@ -24,6 +24,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 	<field name="efectivo" class="java.math.BigDecimal"/>
 	<field name="cheque" class="java.math.BigDecimal"/>
 	<field name="tarjeta" class="java.math.BigDecimal"/>
+	<field name="transferencia" class="java.math.BigDecimal"/>
 	<field name="retenciones" class="java.math.BigDecimal"/>
 	<field name="descuentos" class="java.math.BigDecimal"/>
 	<variable name="suma_valor" class="java.math.BigDecimal" calculation="Sum">
@@ -40,6 +41,10 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 	</variable>
 	<variable name="suma_tarjeta" class="java.math.BigDecimal" calculation="Sum">
 		<variableExpression><![CDATA[$F{tarjeta}]]></variableExpression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<variable name="suma_transferencia" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{transferencia}]]></variableExpression>
 		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
 	</variable>
 	<variable name="suma_retenciones" class="java.math.BigDecimal" calculation="Sum">
@@ -99,7 +104,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>Recibo</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="140" y="0" width="130" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="140" y="0" width="110" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -112,7 +117,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>Compras pagadas</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="270" y="0" width="90" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="250" y="0" width="80" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -125,7 +130,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>NIT</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="360" y="0" width="190" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="330" y="0" width="150" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -138,7 +143,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>Proveedor</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="550" y="0" width="90" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="480" y="0" width="90" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -151,7 +156,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>Valor pagado</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="640" y="0" width="80" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="570" y="0" width="80" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -164,7 +169,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>Efectivo</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="720" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="650" y="0" width="70" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -177,7 +182,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>Cheque</text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="790" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+				<reportElement mode="Opaque" x="720" y="0" width="70" height="18" backcolor="#E8EEF7"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -188,6 +193,19 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 				<text>Tarjeta</text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="790" y="0" width="70" height="18" backcolor="#E8EEF7"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<text>Transferencia</text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="860" y="0" width="75" height="18" backcolor="#E8EEF7"/>
@@ -247,7 +265,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<textFieldExpression><![CDATA[$F{recibo}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="140" y="0" width="130" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="140" y="0" width="110" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -260,7 +278,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<textFieldExpression><![CDATA[$F{compras}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="270" y="0" width="90" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="250" y="0" width="80" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -273,7 +291,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<textFieldExpression><![CDATA[$F{nit}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="360" y="0" width="190" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="330" y="0" width="150" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -286,7 +304,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="550" y="0" width="90" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="480" y="0" width="90" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -300,7 +318,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="640" y="0" width="80" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="570" y="0" width="80" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -314,7 +332,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="720" y="0" width="70" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="650" y="0" width="70" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -328,7 +346,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="790" y="0" width="70" height="15"/>
+				<reportElement stretchType="RelativeToTallestObject" x="720" y="0" width="70" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -339,6 +357,20 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 						<font fontName="Arial" size="8"/>
 					</textElement>
 				<textFieldExpression><![CDATA[$F{tarjeta} == null || $F{tarjeta}.signum() == 0 ? null : $F{tarjeta}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="790" y="0" width="70" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$F{transferencia} == null || $F{transferencia}.signum() == 0 ? null : $F{transferencia}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -386,9 +418,9 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="139" splitType="Prevent">
+		<band height="154" splitType="Prevent">
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="0" y="0" width="550" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="0" y="0" width="480" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -401,7 +433,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<textFieldExpression><![CDATA["TOTALES (" + $V{REPORT_COUNT} + ($V{REPORT_COUNT} == 1 ? " pago)" : " pagos)")]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="550" y="0" width="90" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="480" y="0" width="90" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -415,7 +447,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="640" y="0" width="80" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="570" y="0" width="80" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -429,7 +461,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="720" y="0" width="70" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="650" y="0" width="70" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -443,7 +475,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="790" y="0" width="70" height="17" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="720" y="0" width="70" height="17" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -454,6 +486,20 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 						<font fontName="Arial" size="8" isBold="true"/>
 					</textElement>
 				<textFieldExpression><![CDATA[$V{suma_tarjeta}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="790" y="0" width="70" height="17" backcolor="#F2F2F2"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_transferencia}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -564,6 +610,19 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 					</textElement>
 				<text>Tarjeta</text>
 			</staticText>
+			<staticText>
+				<reportElement x="0" y="91" width="150" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<text>Transferencia</text>
+			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="76" width="100" height="15"/>
 					<box leftPadding="3" rightPadding="3">
@@ -578,19 +637,6 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<textFieldExpression><![CDATA[$V{suma_tarjeta}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
-			<staticText>
-				<reportElement x="0" y="91" width="150" height="15"/>
-					<box leftPadding="3" rightPadding="3">
-						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
-						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
-						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
-						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
-					</box>
-					<textElement verticalAlignment="Middle">
-						<font fontName="Arial" size="8"/>
-					</textElement>
-				<text>Retenciones</text>
-			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="91" width="100" height="15"/>
 					<box leftPadding="3" rightPadding="3">
@@ -602,7 +648,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<textFieldExpression><![CDATA[$V{suma_retenciones}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{suma_transferencia}]]></textFieldExpression>
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<staticText>
@@ -616,10 +662,37 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 					<textElement verticalAlignment="Middle">
 						<font fontName="Arial" size="8"/>
 					</textElement>
-				<text>Descuentos</text>
+				<text>Retenciones</text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="150" y="106" width="100" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<textFieldExpression><![CDATA[$V{suma_retenciones}]]></textFieldExpression>
+				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="121" width="150" height="15"/>
+					<box leftPadding="3" rightPadding="3">
+						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<bottomPen lineWidth="0.25" lineColor="#9E9E9E"/>
+						<rightPen lineWidth="0.25" lineColor="#9E9E9E"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+				<text>Descuentos</text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="121" width="100" height="15"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -633,7 +706,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<patternExpression><![CDATA[$P{simbolo} + ($P{cadenaDecimales} == null || $P{cadenaDecimales}.isEmpty() ? " #,##0" : " #,##0." + $P{cadenaDecimales})]]></patternExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="121" width="150" height="16" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="0" y="136" width="150" height="16" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>
@@ -646,7 +719,7 @@ ORDER BY fecha, CAST(SUBSTRING_INDEX(recibo, '-', -1) AS UNSIGNED), recibo]]></q
 				<text>TOTAL PAGADO</text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="150" y="121" width="100" height="16" backcolor="#F2F2F2"/>
+				<reportElement mode="Opaque" x="150" y="136" width="100" height="16" backcolor="#F2F2F2"/>
 					<box leftPadding="3" rightPadding="3">
 						<topPen lineWidth="0.25" lineColor="#9E9E9E"/>
 						<leftPen lineWidth="0.25" lineColor="#9E9E9E"/>

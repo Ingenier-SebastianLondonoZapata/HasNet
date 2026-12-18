@@ -21,6 +21,7 @@ public class ModeloDocumento {
     private BigDecimal notaCredito = BigDecimal.ZERO;
     private BigDecimal cheque = BigDecimal.ZERO;
     private BigDecimal tarjetaDebito = BigDecimal.ZERO;
+    private BigDecimal transferencia = BigDecimal.ZERO;
     private BigDecimal total = BigDecimal.ZERO;
     private BigDecimal descuento = BigDecimal.ZERO;
     private BigDecimal iva = BigDecimal.ZERO;
@@ -180,6 +181,14 @@ public class ModeloDocumento {
 
     public void setTarjetaDebito(BigDecimal tarjetaDebito) {
         this.tarjetaDebito = tarjetaDebito;
+    }
+
+    public BigDecimal getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(BigDecimal transferencia) {
+        this.transferencia = transferencia == null ? BigDecimal.ZERO : transferencia;
     }
 
     public BigDecimal getTotal() {

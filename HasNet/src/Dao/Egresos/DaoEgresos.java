@@ -52,8 +52,8 @@ public class DaoEgresos {
     public boolean agregarEgreso(ModeloEgreso egreso) {
         String sql = "INSERT INTO bdEgreso (Id, nit, razon, telefono, direccion, cred1, cred2, deb1, deb2, fecha, documento, "
                 + "usuario, terminal, estado, tipo, ingresoAsociado, egreso, tipoComprobante, observaciones, "
-                + "total, cheque, banco, efectivo, subtotal, iva, impoconsumo) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "total, cheque, banco, efectivo, subtotal, iva, impoconsumo, tarjetaCredito, transferencia) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement stmt = conexion().prepareStatement(sql)) {
             stmt.setString(1, egreso.getId());
@@ -82,6 +82,8 @@ public class DaoEgresos {
             stmt.setBigDecimal(24, valor(egreso.getSubtotal()));
             stmt.setBigDecimal(25, valor(egreso.getIva()));
             stmt.setBigDecimal(26, valor(egreso.getImpoconsumo()));
+            stmt.setBigDecimal(27, valor(egreso.getTarjetaCredito()));
+            stmt.setBigDecimal(28, valor(egreso.getTransferencia()));
 
             return stmt.executeUpdate() > 0;
 

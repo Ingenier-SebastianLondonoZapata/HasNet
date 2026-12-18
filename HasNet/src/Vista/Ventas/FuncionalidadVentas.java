@@ -43,6 +43,7 @@ public class FuncionalidadVentas {
         instancias.setNcDevuelta(BigDecimal.ZERO);
         instancias.setTarjetaDevuelta(BigDecimal.ZERO);
         instancias.setTarjetaCredito(BigDecimal.ZERO);
+        instancias.setTransferencia(BigDecimal.ZERO);
         instancias.setChequeDevuelta(BigDecimal.ZERO);
         instancias.setDevuelta(BigDecimal.ZERO);
         instancias.setPorcPropina("0");
@@ -117,6 +118,7 @@ public class FuncionalidadVentas {
         agregarFormaPagoSiAplica(instancias, factura, "20", "CHEQUE", instancias.getChequeDevuelta(), fecha, hora);
         agregarFormaPagoSiAplica(instancias, factura, "49", "TARJETA_DEBITO", instancias.getTarjetaDevuelta(), fecha, hora);
         agregarFormaPagoSiAplica(instancias, factura, "48", "TARJETA_CREDITO", instancias.getTarjetaCredito(), fecha, hora);
+        agregarFormaPagoSiAplica(instancias, factura, "47", "TRANSFERENCIA_DEBITO", instancias.getTransferencia(), fecha, hora);
     }
 
     private void agregarFormaPagoSiAplica(Instancias instancias, String factura, String codigo, String descripcion,

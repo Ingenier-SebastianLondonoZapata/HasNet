@@ -218,7 +218,7 @@ public class Instancias {
     private BigDecimal efectivoDevuelta = big.getBigDecimal("0"), tarjetaDevuelta = big.getBigDecimal("0"),
             chequeDevuelta = big.getBigDecimal("0"), ncDevuelta = big.getBigDecimal("0"),
             totalPropina = big.getBigDecimal("0"), tarjetaCredito = big.getBigDecimal("0"),
-            propina = big.getBigDecimal("0");
+            transferencia = big.getBigDecimal("0"), propina = big.getBigDecimal("0");
 
     /* OPCIONES DE MAESTRA */
 
@@ -696,6 +696,14 @@ public class Instancias {
 
     public void setTarjetaCredito(BigDecimal tarjetaCredito) {
         this.tarjetaCredito = tarjetaCredito;
+    }
+
+    public BigDecimal getTransferencia() {
+        return transferencia;
+    }
+
+    public void setTransferencia(BigDecimal transferencia) {
+        this.transferencia = transferencia;
     }
 
     public String getPorcPropina() {
