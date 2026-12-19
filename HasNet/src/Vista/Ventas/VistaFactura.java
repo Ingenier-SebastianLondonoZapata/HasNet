@@ -6000,7 +6000,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         String[] facturaRelacionada = obtenerDatosFacturaRelacionada();
         modeloFacturacionElectronica.setPrefijoFacturaReferencia(facturaRelacionada[0]);
         modeloFacturacionElectronica.setNumeroFacturaReferencia(facturaRelacionada[1]);
-        modeloFacturacionElectronica.setConceptoNotaDebito(String.valueOf(cmbConcepto.getSelectedIndex()));
+        modeloFacturacionElectronica.setConceptoNotaDebito(cmbConcepto.getSelectedItem().toString());
         modeloFacturacionElectronica.setDescripcionNotaDebito(txtObservaciones.getText());
     }
 
