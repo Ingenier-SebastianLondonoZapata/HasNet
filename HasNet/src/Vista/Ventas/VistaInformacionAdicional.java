@@ -80,16 +80,7 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
         txtValor.requestFocus();
         this.cliente = cliente;
 
-        BigDecimal nc = new BigDecimal("0");
-        try {
-            Object[][] nodo = instancias.getSql().getNcCliente(cliente);
-            for (int i = 0; i < nodo.length; i++) {
-                nc = nc.add(big.getBigDecimal((String) nodo[i][0]));
-            }
-        } catch (Exception e) {
-        }
-
-        this.NC = nc;
+        this.NC = saldoNotasCredito(cliente);
 
         configurarPropina();
 
@@ -841,18 +832,14 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
 
     private void txtNCKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNCKeyReleased
         if (NC != null) {
-            if (NC.compareTo(big.getMoneda(txtNC.getText())) == -1) {
-                txtNC.setText(txtNC.getText().substring(0, txtNC.getText().length() - 1));
-                ControladorAlertas.alert("Valor no valido, el cliente no cuenta con esta suma");
-                txtNC.setText(this.simbolo + " 0");
-                return;
+            BigDecimal disponible = NC.setScale(0, java.math.RoundingMode.FLOOR);
+            BigDecimal digitado = valorEntero(txtNC.getText());
+            if (digitado.compareTo(disponible) > 0) {
+                txtNC.setText(big.setMonedaExacta(disponible));
+                ControladorAlertas.alert("El cliente solo cuenta con " + big.setMonedaExacta(disponible) + " en notas crédito");
+            } else {
+                txtNC.setText(big.setMonedaExacta(digitado));
             }
-
-            if (txtNC.getText().equals("") || txtNC.getText().equals(this.simbolo) || txtNC.getText().equals(this.simbolo + " ")) {
-                txtNC.setText(this.simbolo + " 0");
-            }
-
-            txtNC.setText(big.setMonedaExacta(big.getMoneda(txtNC.getText())));
 
             calcularEfectivo();
             if (big.getMoneda(txtTotalDinero.getText()).compareTo(valorTotal.add(big.getMoneda(txtTotalPropina.getText()))) == 1) {
@@ -863,6 +850,24 @@ public class VistaInformacionAdicional extends javax.swing.JDialog {
             txtNC.setText(this.simbolo + " 0");
         }
     }//GEN-LAST:event_txtNCKeyReleased
+
+    private BigDecimal saldoNotasCredito(String cliente) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Object[] nota : instancias.getSql().getNcCliente(cliente)) {
+            try {
+                total = total.add(big.getBigDecimal(nota[0]));
+            } catch (RuntimeException e) {
+                java.util.logging.Logger.getLogger(VistaInformacionAdicional.class.getName()).log(java.util.logging.Level.WARNING,
+                        "Saldo de nota crédito no válido: " + nota[0], e);
+            }
+        }
+        return total;
+    }
+
+    private static BigDecimal valorEntero(String texto) {
+        String digitos = texto == null ? "" : texto.replaceAll("[^0-9]", "");
+        return digitos.isEmpty() ? BigDecimal.ZERO : new BigDecimal(digitos);
+    }
 
     private void txtNCKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNCKeyTyped
         metodos.soloNum(evt);
