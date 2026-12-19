@@ -831,13 +831,14 @@
                     <Component class="Vista.Estilos.Componentes.CampoLista" name="cmbConcepto">
                       <Properties>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                          <StringArray count="6">
+                          <StringArray count="7">
                             <StringItem index="0" value="SELECCIONAR CONCEPTO..."/>
-                            <StringItem index="1" value="DEVOLUCION_BIENES"/>
-                            <StringItem index="2" value="ANULACION_FACTURA"/>
-                            <StringItem index="3" value="REBAJA_APLICADA"/>
-                            <StringItem index="4" value="AJUSTE_PRECIO"/>
-                            <StringItem index="5" value="OTROS"/>
+                            <StringItem index="1" value="Devolución de parte de los bienes; no aceptación de partes del servicio"/>
+                            <StringItem index="2" value="Anulación de factura electrónica"/>
+                            <StringItem index="3" value="Rebaja total aplicada"/>
+                            <StringItem index="4" value="Descuento total aplicado"/>
+                            <StringItem index="5" value="Rescisión: nulidad por falta de requisitos"/>
+                            <StringItem index="6" value="Otros"/>
                           </StringArray>
                         </Property>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">

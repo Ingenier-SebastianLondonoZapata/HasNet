@@ -670,7 +670,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         lbVendedor3.setText("Concepto:");
         lbVendedor3.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SELECCIONAR CONCEPTO...", "DEVOLUCION_BIENES", "ANULACION_FACTURA", "REBAJA_APLICADA", "AJUSTE_PRECIO", "OTROS" }));
+        cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SELECCIONAR CONCEPTO...", "Devolución de parte de los bienes; no aceptación de partes del servicio", "Anulación de factura electrónica", "Rebaja total aplicada", "Descuento total aplicado", "Rescisión: nulidad por falta de requisitos", "Otros" }));
         cmbConcepto.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
         rdReembolsarSi.setBackground(new java.awt.Color(255, 255, 255));
@@ -2146,7 +2146,7 @@ public class VistaNotaCredito extends javax.swing.JInternalFrame {
         modeloFacturacionElectronica.setPrefijoFacturaReferencia(obtenerDatosFactura()[0]);
         modeloFacturacionElectronica.setNumeroFacturaReferencia(obtenerDatosFactura()[1]);
         modeloFacturacionElectronica.setCufe(CUFE_FACTURA_ELECTRONICA);
-        modeloFacturacionElectronica.setConceptoNotaCredito(cmbConcepto.getSelectedItem().toString());
+        modeloFacturacionElectronica.setConceptoNotaCredito(Enums.ConceptoNotaCredito.codigoDeDescripcion(cmbConcepto.getSelectedItem()));
         modeloFacturacionElectronica.setDescripcionNotaCredito(txtObservaciones.getText());
 
         ModeloDescuentos[] resultadosDescuentos = obtenerDescuentosFactura(modeloFacturacionElectronica.getDescuentoTotal());

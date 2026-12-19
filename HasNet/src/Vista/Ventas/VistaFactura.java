@@ -2749,7 +2749,7 @@ public final class VistaFactura extends javax.swing.JPanel {
         lbConceptoNotaDebito.setText("Concepto:");
         lbConceptoNotaDebito.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
 
-        cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SELECCIONAR...", "INTERESES", "GASTOS_COBRAR", "CAMBIO_VALOR", "OTROS" }));
+        cmbConcepto.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "SELECCIONAR...", "Intereses", "Gastos por cobrar", "Cambio del valor", "Otros" }));
         cmbConcepto.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         rdNotaDebitoPos.setBackground(new java.awt.Color(255, 255, 255));
@@ -6000,7 +6000,9 @@ public final class VistaFactura extends javax.swing.JPanel {
         String[] facturaRelacionada = obtenerDatosFacturaRelacionada();
         modeloFacturacionElectronica.setPrefijoFacturaReferencia(facturaRelacionada[0]);
         modeloFacturacionElectronica.setNumeroFacturaReferencia(facturaRelacionada[1]);
-        modeloFacturacionElectronica.setConceptoNotaDebito(cmbConcepto.getSelectedItem().toString());
+        modeloFacturacionElectronica.setConceptoNotaDebito(notaDebitoPos
+                ? String.valueOf(cmbConcepto.getSelectedIndex())
+                : Enums.ConceptoNotaDebito.codigoDeDescripcion(cmbConcepto.getSelectedItem()));
         modeloFacturacionElectronica.setDescripcionNotaDebito(txtObservaciones.getText());
     }
 

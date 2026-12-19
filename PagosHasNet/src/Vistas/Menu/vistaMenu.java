@@ -1907,9 +1907,14 @@ public class vistaMenu extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tblClientesMouseClicked
 
+    private String nitEmisor(modeloCreacion modelo) {
+        return clases.IdentificacionEmisor.nitConDigito(modelo.getTipoIdentificacion(), txtIdentificacion.getText());
+    }
+
     private void crearCliente(modeloCreacion modelo, String nombre, ModalidadFacturacion modalidad) {
-        if (instancias.getSql().existeCliente(modelo.getIdentificacion(), nombre)) {
-            alertas.alertFail("Ya existe un cliente registrado con la identificación " + modelo.getIdentificacion() + " y esa razón social");
+        String nit = nitEmisor(modelo);
+        if (instancias.getSql().existeCliente(nit, nombre)) {
+            alertas.alertFail("Ya existe un cliente registrado con la identificación " + nit + " y esa razón social");
             return;
         }
 
@@ -1925,7 +1930,7 @@ public class vistaMenu extends javax.swing.JFrame {
         String fechaLimite = metodos.sumarMeses(fechaInicio, 1);
         String idCliente = generarIdentificadorCliente();
 
-        if (!instancias.getSql().agregarCliente(idCliente, modelo.getIdentificacion(), modelo.getTipoIdentificacion(), nombre,
+        if (!instancias.getSql().agregarCliente(idCliente, nit, modelo.getTipoIdentificacion(), nombre,
                 modelo.getTelefono(), fechaInicio, modalidad)) {
             alertas.alertFail("No se pudo registrar el cliente");
             return;
@@ -1972,7 +1977,7 @@ public class vistaMenu extends javax.swing.JFrame {
         }
 
         try {
-            instancias.getSql().actualizarCliente(idCliente, nombre, modelo, modalidad);
+            instancias.getSql().actualizarCliente(idCliente, nitEmisor(modelo), nombre, modelo, modalidad);
         } catch (java.sql.SQLException ex) {
             Logger.getLogger(vistaMenu.class.getName()).log(Level.SEVERE, "Error al actualizar el cliente", ex);
             alertas.alertFail("No se pudieron guardar los cambios del cliente: " + ex.getMessage());
@@ -2282,7 +2287,7 @@ public class vistaMenu extends javax.swing.JFrame {
         modelo.setTipoServicio("FACTURACION");
         modelo.setTipoPersona(cmbNaturaleza.getSelectedItem().toString());
         modelo.setTipoIdentificacion(cmbTipoIdentificacion.getSelectedItem().toString());
-        modelo.setIdentificacion(txtIdentificacion.getText().trim());
+        modelo.setIdentificacion(clases.IdentificacionEmisor.numero(txtIdentificacion.getText()));
         asignarNombre(modelo, nombreCompleto());
         modelo.setDireccion(txtDireccion.getText().trim());
         modelo.setTelefono(txtCelular.getText().trim());

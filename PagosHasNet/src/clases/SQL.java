@@ -170,7 +170,7 @@ public class SQL {
                 datos.setTipoServicio("FACTURACION");
                 datos.setTipoPersona(texto(res.getString("tipoPersona")));
                 datos.setTipoIdentificacion(primero(res.getString("tipoIdentificacion"), res.getString("tipoIdCliente")));
-                datos.setIdentificacion(primero(res.getString("identificacion"), res.getString("nit")));
+                datos.setIdentificacion(primero(res.getString("nit"), res.getString("identificacion")));
                 datos.setNombres(primero(res.getString("nombres"), res.getString("nombre")));
                 datos.setSegundoNombre(texto(res.getString("segundoNombre")));
                 datos.setPrimerApellido(texto(res.getString("primerApellido")));
@@ -197,7 +197,7 @@ public class SQL {
         }
     }
 
-    public void actualizarCliente(String idCliente, String nombre, modeloCreacion modelo, ModalidadFacturacion modalidad) throws SQLException {
+    public void actualizarCliente(String idCliente, String nit, String nombre, modeloCreacion modelo, ModalidadFacturacion modalidad) throws SQLException {
         StringBuilder actualizaciones = new StringBuilder();
         for (String columna : COLUMNAS_DATOS_CLIENTE.split(",\\s*")) {
             if (!"idCliente".equals(columna)) {
@@ -210,7 +210,7 @@ public class SQL {
         try {
             try (PreparedStatement pstm = conexion.prepareStatement("UPDATE bdClientes SET nit = ?, tipoIdentificacion = ?, nombre = ?, telefono = ?, "
                     + "facturaElectronica = ?, pruebasFacturacion = ? WHERE idCliente = ?")) {
-                pstm.setString(1, modelo.getIdentificacion());
+                pstm.setString(1, nit);
                 pstm.setString(2, modelo.getTipoIdentificacion());
                 pstm.setString(3, nombre);
                 pstm.setString(4, modelo.getTelefono());
